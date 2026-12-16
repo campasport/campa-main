@@ -367,7 +367,8 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .srow{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -16px 4px;padding:6px 16px 0}.srow::-webkit-scrollbar{display:none}
 .srow .cat{position:relative;padding:8px 10px 6px}.srow .cat .ci{position:relative}
 .srow .cat[aria-pressed="false"]{color:var(--text-tertiary,#8a8f8c)}
-.srow .cat[aria-pressed="false"] .ci{background:none;border:1.5px dashed var(--border-primary,#c9cfcb);color:var(--text-tertiary,#8a8f8c)}
+/* Off tiles use the same 1px solid line as the unselected chips below (Joseph Spanti, 17 Dec 2026). */
+.srow .cat[aria-pressed="false"] .ci{background:none;border:1px solid var(--border-control);color:var(--text-tertiary,#8a8f8c)}
 .srow .cat[aria-pressed="true"]::after{display:none}
 .srow .cat .tk{position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--bg-primary,#fff);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px var(--bg-brand-solid)}
 .srow .cat .ci .tk svg{width:10px!important;height:10px!important;stroke:var(--text-brand)!important;color:var(--text-brand)!important;stroke-width:3.5;fill:none}
