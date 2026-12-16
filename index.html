@@ -2336,7 +2336,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .payidbox .bkrow b{flex:1;text-align:right;word-break:break-all}
 .payidbox .copybtn{flex:none;border:1px solid var(--border-primary);background:var(--bg-primary);border-radius:var(--radius-pill);min-height:32px;padding:4px 12px;font:inherit;font-size:var(--text-xs);font-weight:600;color:var(--text-primary);cursor:pointer}
 
-.pilot #sportChips,.pilot #gSports,.pilot [data-pane="h-org"],.pilot [data-pane="h-offers"],.pilot [data-pane="g-disc"],.pilot #mapBtn,.pilot [data-view="wallet"],.pilot [data-view="oneinv"],.pilot [data-view="follows"],.pilot .pilot-hide,
+.pilot #sportChips,.pilot #gSports,.pilot [data-pane="g-hosts"],.pilot [data-pane="h-offers"],.pilot #allGroupsTitle,.pilot #allGroupsTitle~*,.pilot #mapBtn,.pilot [data-view="wallet"],.pilot [data-view="oneinv"],.pilot [data-view="follows"],.pilot .pilot-hide,
 /* The pilot is tennis only, so the sport filter on Calendar is hidden with the other sport pickers. */
 .pilot #calSports{display:none!important}
 
@@ -3912,6 +3912,52 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
 .pwshow{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--text-secondary);margin:4px 0 0;min-height:44px}.pwshow input{width:20px;height:20px;accent-color:var(--green-700,#287D6B)}
 .tourtree{margin:8px 0 12px;padding:12px 12px 6px;border-radius:16px;background:var(--bg-secondary,#FAFBFA);border:1px solid var(--border-secondary,#E6EBE8)}
 .feeinfo{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;border-radius:50%;border:1.5px solid var(--grey-400);background:none;color:var(--grey-600);font:600 10px/1 var(--body);padding:0;vertical-align:1px;cursor:pointer}.feeinfo::before{content:'';position:absolute;width:32px;height:32px}.feeinfo{position:relative}
+
+/* ===== 17 Dec 2026 (Joseph Spanti), MAIN and TRIAL: Airbnb-style type, three-line game card,
+   sport pickers, alert thumbnail rings. ===== */
+/* Type: one weight lighter, fixed size/line-height pairs, reading text 15/22, game facts stay 16px,
+   section headings bigger but lighter. Measured against airbnb.com.au at 390px. */
+.ecard h3{font-size:18px;line-height:22px;font-weight:650;letter-spacing:-0.01em}
+.ecard .when{font-size:15px;line-height:20px;font-weight:400;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+.ecard .when .cprice{font-size:15px;font-weight:600;color:var(--text-primary)}
+#detail .dtitle{font-weight:650;line-height:30px;letter-spacing:-0.015em;text-wrap:balance}
+#detail .dsum{font-size:14px;line-height:20px}
+#detail h2.dsec{font-size:21px;line-height:26px;font-weight:600;letter-spacing:-0.01em}
+#detail .irow .it b{font-weight:500;font-variant-numeric:tabular-nums}
+#detail .irow .it span{font-size:14px;line-height:20px;color:var(--text-tertiary)}
+#detail .dabout{font-size:15px;line-height:22px;color:var(--text-primary);text-wrap:pretty}
+#detail .orgline .orgtxt,#detail .orgline .orgtxt *{font-size:15px;line-height:20px}
+#detail .orgline b{font-weight:600}
+#detail ul.rules li,#detail ul.rules li span{font-size:15px;line-height:22px}
+#detail .whorow .it b{font-size:16px;font-weight:500}
+#detail .whorow .it span{font-size:14px;line-height:20px;color:var(--text-tertiary)}
+#seeAll{font-weight:600}
+/* Game card: three lines (title; when, where, price; level and type) and a fill bar.
+   The bar label is a fixed column so every bar ends in the same place. */
+.ecard .by{font-size:15px;line-height:20px;font-weight:400;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.ecard .going2{display:flex;align-items:center;gap:12px;margin:12px 0 2px;padding:0 8px}
+.ecard .gbar{flex:1;height:4px;border-radius:2px;background:var(--grey-100);overflow:hidden}
+.ecard .gbar i{display:block;height:100%;border-radius:2px;background:var(--green-500)}
+.ecard .glab{flex:0 0 84px;text-align:right;font-size:12px;line-height:16px;font-weight:500;color:var(--text-tertiary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ecard .going2.near .glab{color:var(--green-500);font-weight:600}
+.ecard .going2.full .gbar i{background:var(--green-700)}
+.ecard .going2.full .glab{color:var(--text-primary);font-weight:600}
+.ecard .going2.cx .gbar i{background:var(--grey-300)}
+.ecard .going2.cx .glab{color:var(--alert);font-weight:600}
+/* Sport pickers: search, one-line hint, then the filter sheet's swipe row of tiles. */
+.pkwrap .search{margin:0 0 6px}
+.pkwrap .search input{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;height:auto!important;min-height:0!important;border-radius:0!important}
+.pkwrap .pkhint:empty{display:none}
+.pkwrap .pknone{margin:8px 0 0}
+.srow .cat[aria-pressed="true"] .ci{box-shadow:inset 0 0 0 1.5px var(--green-500)}
+.onbsearch{margin:16px 0 0}.onbsearch input{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;height:auto!important;min-height:0!important}
+/* Alerts: square group photos get the same coloured ring as the circles, for the red
+   (urgent) and amber (needs you) alerts only. Drawn over the photo, which used to hide it. */
+#tab-notifications .list .nthumb .gthumb{position:relative}
+#tab-notifications .list .nthumb .nbadge{z-index:2}
+#tab-notifications .list [data-imp="1"] .nthumb .gthumb::after,#tab-notifications .list [data-imp="2"] .nthumb .gthumb::after,
+#tab-notifications .list .nurgent .nthumb .gthumb::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--apricot-300);pointer-events:none;z-index:1}
+#tab-notifications .list .nurgent .nthumb .gthumb::after{box-shadow:inset 0 0 0 2px var(--alert)}
 </style>
 </head>
 <body>
@@ -3934,7 +3980,7 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
       </div>
     </div>
     <div class="homesticky">
-    <div class="ttabs" role="tablist" aria-label="Home sections"><button role="tab" data-pane="h-games" aria-selected="true" aria-controls="h-games">Games</button><button role="tab" data-pane="h-org" aria-selected="false" aria-controls="h-org">Hosting</button><button role="tab" data-pane="h-offers" aria-selected="false" aria-controls="h-offers">Venues</button><button role="tab" data-pane="h-promo" aria-selected="false" aria-controls="h-promo">Promotions</button><button role="tab" data-pane="h-saved" aria-selected="false" aria-controls="h-saved">Saved</button><button role="tab" data-pane="h-past" aria-selected="false" aria-controls="h-past">Past</button></div>
+    <div class="ttabs" role="tablist" aria-label="Home sections"><button role="tab" data-pane="h-games" aria-selected="true" aria-controls="h-games">Games</button><button role="tab" data-pane="h-offers" aria-selected="false" aria-controls="h-offers">Venues</button><button role="tab" data-pane="h-promo" aria-selected="false" aria-controls="h-promo">Promotions</button><button role="tab" data-pane="h-saved" aria-selected="false" aria-controls="h-saved">Saved</button><button role="tab" data-pane="h-past" aria-selected="false" aria-controls="h-past">Past</button></div>
     <div id="discCtl">
     <div class="cats" role="group" aria-label="Filter by sport" id="sportChips"></div>
     </div>
@@ -3949,8 +3995,6 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
     </div>
     <div class="tpane hidden" id="h-saved" role="tabpanel"><h2 class="sr-only">Saved games</h2><p class="hint" style="margin:2px 0 12px">Games you save stay here until they start. Tap the ribbon again to remove one.</p><div id="savedList"></div></div>
     <div class="tpane hidden" id="h-past" role="tabpanel"><h2 class="sr-only">Past games</h2><p class="hint" style="margin:2px 0 12px">Every game you have played or hosted, newest first.</p><div id="playedList"></div></div>
-    <div class="tpane hidden" id="h-org" role="tabpanel"><h2 class="sr-only">Hosting</h2>
-    <p class="hint" style="margin:4px 0 10px">People and venues who run regular games near you. Follow to see their new games first.</p><div id="orgList"></div></div>
     <div class="tpane hidden" id="h-offers" role="tabpanel"><h2 class="sr-only">Venues</h2>
     <button class="bookcta" data-view="book"><span class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg></span><span class="bt"><b>Book a court</b><small>See open slots near you and split the cost</small></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
     <h2 class="sec">Clubs and venues near you</h2>
@@ -4023,24 +4067,27 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
   </section>
 
   <!-- GROUPS -->
-  <section class="screen hidden" id="tab-groups" aria-label="Groups">
-    <div class="pagehead"><h1 class="page">Groups</h1>
+  <section class="screen hidden" id="tab-groups" aria-label="Community">
+    <div class="pagehead"><h1 class="page">Community</h1>
       <div class="hdact">
       <button class="icon-btn gfilt" id="gfiltBtn" aria-label="Filter groups" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span class="badge hidden" id="gfiltBadge"></span></button>
       <button class="icon-btn" aria-label="Create a group" id="newGroup"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
       </div>
     </div>
     <div class="homesticky">
-    <div class="ttabs" role="tablist" aria-label="Groups sections"><button role="tab" data-pane="g-mine" aria-selected="true" aria-controls="g-mine">Your groups</button><button role="tab" data-pane="g-disc" aria-selected="false" aria-controls="g-disc">Discover</button><button role="tab" data-pane="g-inv" aria-selected="false" aria-controls="g-inv">Invites <span class="tdot">1</span></button></div>
+    <div class="ttabs" role="tablist" aria-label="Community sections"><button role="tab" data-pane="g-mine" aria-selected="true" aria-controls="g-mine">Groups</button><button role="tab" data-pane="g-hosts" aria-selected="false" aria-controls="g-hosts">Hosts</button><button role="tab" data-pane="g-inv" aria-selected="false" aria-controls="g-inv">Invites <span class="tdot">1</span></button></div>
     <div id="gCtl">
     <div class="cats" role="group" aria-label="Filter groups by sport" id="gSports"></div>
     </div>
     </div>
-    <div class="tpane" id="g-mine" role="tabpanel"><div id="commPrompt"></div><div class="list" id="groupList"></div></div>
-    <div class="tpane hidden" id="g-disc" role="tabpanel">
+    <!-- Groups (Joseph Spanti, 17 Dec 2026): one list like Home's games, your groups first, then all groups near you. -->
+    <div class="tpane" id="g-mine" role="tabpanel"><h2 class="sec">My groups</h2><div id="commPrompt"></div><div class="list" id="groupList"></div>
+    <h2 class="sec" id="allGroupsTitle">All groups</h2>
     <div id="commDisc"></div>
     <p class="hint" style="margin:8px 0 4px">Public groups near you</p>
     <div class="list" id="groupDisc"></div></div>
+    <div class="tpane hidden" id="g-hosts" role="tabpanel"><h2 class="sr-only">Hosts</h2>
+    <p class="hint" style="margin:4px 0 10px">People and venues who run regular games near you. Follow to see their new games first.</p><div id="orgList"></div></div>
     <div class="tpane hidden" id="g-inv" role="tabpanel"><div id="invList"></div></div>
   </section>
 
@@ -4264,7 +4311,7 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
   <nav class="tabs" aria-label="Main" id="tabs">
     <button data-tab="home" aria-current="page"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v10.5a1.5 1.5 0 0 0 1.5 1.5H10v-6h4v6h3.5a1.5 1.5 0 0 0 1.5-1.5V9"/></svg></span>Home</button>
     <button data-tab="notifications"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="nBadge" aria-hidden="true"></span></span>Alerts</button>
-    <button data-tab="groups"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="badge hidden" id="gBadge" style="background:var(--fg-brand-secondary)"></span></span>Groups</button>
+    <button data-tab="groups"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="badge hidden" id="gBadge" style="background:var(--fg-brand-secondary)"></span></span>Community</button>
     <button data-tab="calendar"><span class="ico"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>Calendar</button>
     <button data-tab="settings"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>Settings</button>
 </nav>
@@ -5614,6 +5661,36 @@ function toggleSave(id){const on=!savedGames.has(id);on?savedGames.add(id):saved
 /* Capture phase, so tapping the ribbon never opens the game underneath it. */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;e.stopPropagation();e.preventDefault();toggleSave(+b.dataset.save);},true);
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-save]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();toggleSave(+b.dataset.save);}},true);
+/* Game card lines 3 and 4 (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): level and type as plain
+   text, then a fill bar. "N/M going" normally; "N left" in green at 2 or fewer; "N waiting" when
+   full (the photo tag already says Full). A player who is in sees the count only. */
+function cardLine3(g){const bits=[bandText(g),vibeName(vibeOf(g))];
+  if(g.membersOnly&&typeof memOf==='function'&&memOf(g))bits.push('Members');
+  if(g.tour&&typeof TOUR_FMT!=='undefined'&&TOUR_FMT[g.tour.fmt])bits.push(TOUR_FMT[g.tour.fmt]);
+  return esc(bits.filter(Boolean).join(' \u00b7 '));}
+function cardFill(g){const n=g.in.length,cap=g.cap||1,left=cap-n-(g.offered?1:0),pct=Math.min(100,Math.round(n/cap*100));
+  let cls='',lab;
+  if(g.cancelled){cls=' cx';lab='Cancelled';}
+  else if(g.preview){lab=spotsText(g);}
+  else if(g.one){lab=n<cap?'Looking for 1':`${n}/${cap} players`;}
+  else if(n>=cap){cls=' full';lab=g.wait&&g.wait.length?`${g.wait.length} waiting`:'Full';}
+  else if(g.mine==='in'&&!isHost(g)){lab=`${n}/${cap} going`;}
+  else if(left<=2){cls=' near';lab=`${left} left`;}
+  else lab=`${n}/${cap} going`;
+  return `<div class="going2${cls}"><span class="gbar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="glab">${lab}</span></div>`;}
+/* Sport picker (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): a search box, a one-line hint and the
+   filter sheet's swipe row of sport tiles, picked sports first. Off: 1px solid grey; on: green
+   outline, pale fill and a tick. Replaces walls of wrapping sport pills. */
+const PK_TICK='<span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>';
+function sportPickerHTML(o){const sel=o.selected||[],order=[...sel.filter(k=>o.pool.includes(k)),...o.pool.filter(k=>!sel.includes(k))];
+  return `<label class="search pksearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" class="pkq" placeholder="Search ${o.pool.length} sports" aria-label="Search sports" autocomplete="off"></label>`+
+    `<p class="srhint pkhint">${o.hint||''}</p><div class="srow pkrow" role="group" aria-label="${esc(o.label||'Sports')}">${order.map(k=>`<button type="button" class="cat" ${o.attr}="${k}" aria-pressed="${sel.includes(k)}"><span class="ci">${ico(k,'i sm sp')}${PK_TICK}</span>${label(k)}</button>`).join('')}${o.extra||''}</div><p class="pknone hint hidden">No sport matches that.</p>`;}
+document.addEventListener('input',e=>{const q=e.target.closest&&e.target.closest('.pkq');if(!q)return;const t=q.value.trim().toLowerCase();
+  if(q.hasAttribute('data-obq')){if(typeof ob!=='undefined')ob.sq=q.value;document.querySelectorAll('.onb-pill[data-ob="sport"]').forEach(b=>b.classList.toggle('hidden',!!t&&!b.textContent.toLowerCase().includes(t)));return;}
+  const wrap=q.closest('.pkwrap');if(!wrap)return;let n=0;
+  wrap.querySelectorAll('.pkrow .cat').forEach(b=>{const m=!t||b.textContent.toLowerCase().includes(t);b.classList.toggle('hidden',!m);if(m)n++;});
+  const row=wrap.querySelector('.pkrow');if(row)row.scrollLeft=0;const no=wrap.querySelector('.pknone');if(no)no.classList.toggle('hidden',n>0);});
+function obHide(k){return typeof ob!=='undefined'&&ob.sq&&!label(k).toLowerCase().includes(ob.sq.trim().toLowerCase())?' hidden':'';}
 function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button class="ecard${g.mine==='in'||g.mine==='offered'||isHost(g)?' mine':''}${g.mine==='in'&&iPending(g)?' pend':''}" data-open="${g.id}">
       <div class="banner b-default">
         ${ico(g.sport)}${picCar(g)}
@@ -5633,8 +5710,8 @@ function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button 
       </div>
       <h3>${g.title}</h3>
       <div class="when">${whenDay(g)} · ${g.time} · ${g.venue}${sortBy==='near'&&kmText(g)?' · '+kmText(g):''} · <span class="cprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
-      <div class="by">${levelChip(g)}${g.membersOnly&&memOf(g)?'<span class="vibe v-members">Members</span>':''}${g.tour?`<span class="vibe v-tour">${TOUR_FMT[g.tour.fmt]}</span>`:''}${esc(g.desc||g.group)}</div>
-      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span style="color:${g.cancelled?'var(--alert)':'var(--green-500)'}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}</div>
+      <div class="by">${cardLine3(g)}</div>
+      ${cardFill(g)}
     </button>`;}
 function gameMatches(g){return !isSched(g)&&!isPast(g)&&inArea(g)&&(sport==='all'||g.sport===sport)&&matchWhen(g)&&passFilt(g)&&(!query||(g.title+g.venue+g.group).toLowerCase().includes(query));}
 let mapRefresh=null;
@@ -5972,7 +6049,7 @@ function openCreateMenu(){
 function renderGroups(){
   document.getElementById('groupRow').innerHTML=groups.filter(g=>g.member).map(g=>`<button class="gcard" data-group="${esc(g.name)}"><div class="gph">${ico(g.sport)}${pic(g)}</div><div class="gtxt"><b>${g.name}</b><span>Next: ${g.next}</span></div></button>`).join('');
   const mine=groups.filter(g=>g.member&&gPass(g)).sort(GSORTS[gSortBy]),disc=groups.filter(g=>!g.member&&gPass(g)).sort(GSORTS[gSortBy]);
-  document.getElementById('groupList').innerHTML=!groups.some(g=>g.member)?emptyState(EI.users,'No groups yet','Groups you join will show up here.','<button class="btn btn-secondary btn-md" data-pane-go="g-disc">Discover groups</button>'):mine.length?myGroupsHTML(mine):gEmpty();
+  document.getElementById('groupList').innerHTML=!groups.some(g=>g.member)?emptyState(EI.users,'No groups yet','Groups you join will show up here.','<button class="btn btn-secondary btn-md" data-allgroups>See all groups</button>'):mine.length?myGroupsHTML(mine):gEmpty();
   document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${g.name}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gUpcoming(g)}</span></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`).join(''):gEmpty();
   renderCommExtras();
   const have=['all',...SPORTS.filter(x=>x!=='all'&&groups.some(g=>gSports(g).includes(x)))];
@@ -8343,7 +8420,7 @@ const VIEWS={
         <!-- Sport sits above the cover on purpose: the stock images are sport specific,
              so the choice has to be made before there is anything sensible to show. -->
         <label class="field"><span>Main sport</span><select name="sport" id="ngSport">${sportOpts('tennis')}</select></label>
-        <div class="field"><span>Other sports (optional)</span><p class="hint" style="margin:0 0 8px">For clubs that run more than one. Games can be any of these.</p><div class="chips ngmore" id="ngMore" role="group" aria-label="Other sports" style="flex-wrap:wrap;margin:0;padding:0"></div></div>
+        <div class="field"><span>Other sports (optional)</span><div class="pkwrap" id="ngMore" style="margin-top:8px"></div></div>
         <div class="field"><span id="ngCovLbl">Cover</span>
           <div class="coverpick" id="ngCover" aria-labelledby="ngCovLbl"></div>
           <p class="hint" id="ngCount" style="margin:8px 0 0"></p>
@@ -8386,13 +8463,11 @@ const VIEWS={
            stock sheet follows the change; an uploaded photo is the organiser's own and
            is left alone. */
         let more=[],moreAll=false;
+        const ngHint=()=>(more.length?`<b>${more.length} selected.</b> `:'')+'For clubs that run more than one. Games can be any of these.';
         const drawMore=()=>{const box=document.getElementById('ngMore');if(!box)return;more=more.filter(k=>k!==sportSel.value);
-          /* 40 chips is a wall: show the common ones and anything picked, the rest on request. */
-          const TOP=['tennis','padel','pickleball','badminton','basketball','volleyball','football','netball'];
-          const pool=SPORTS.filter(k=>k!=='all'&&k!==sportSel.value),list=moreAll?pool:pool.filter(k=>TOP.includes(k)||more.includes(k));
-          box.innerHTML=list.map(k=>`<button type="button" class="chip" data-ngmore="${k}" aria-pressed="${more.includes(k)}">${ico(k,'i sm')}${label(k)}</button>`).join('')+(moreAll?'':`<button type="button" class="chip chipadd" data-ngall="1">Show all ${pool.length}</button>`);};
+          box.innerHTML=sportPickerHTML({pool:SPORTS.filter(k=>k!=='all'&&k!==sportSel.value),selected:more,attr:'data-ngmore',hint:ngHint(),label:'Other sports'});};
         drawMore();
-        document.getElementById('ngMore').onclick=e=>{if(e.target.closest('[data-ngall]')){moreAll=true;drawMore();return;}const b=e.target.closest('[data-ngmore]');if(!b)return;const k=b.dataset.ngmore;more=more.includes(k)?more.filter(x=>x!==k):[...more,k];b.setAttribute('aria-pressed',more.includes(k));};
+        document.getElementById('ngMore').onclick=e=>{const b=e.target.closest('[data-ngmore]');if(!b)return;const k=b.dataset.ngmore;more=more.includes(k)?more.filter(x=>x!==k):[...more,k];b.setAttribute('aria-pressed',more.includes(k));const h=document.querySelector('#ngMore .pkhint');if(h)h.innerHTML=ngHint();};
         sportSel.addEventListener('change',drawMore);
         sportSel.addEventListener('change',()=>{
           if(fromStock!=null){
@@ -8743,7 +8818,7 @@ const VIEWS={
 
       <h2 class="sec">My sports and levels</h2>
       <div class="list">${mine.map(k=>{const i=me.info[k]||{};return `<button class="row" data-view="sport" data-sport="${k}"><div class="sicon">${ico(k)}</div><div class="main"><b>${label(k)}</b><span>${lvlName(me.levels[k],k)} · ${i.format||i.pos||'Any format'}${i.years?' · '+i.years:''}</span></div><span class="lvlbadge">${lvlShow(me.levels[k],k)}</span>${chevron()}</button>`;}).join('')||'<p class="hint notice">Add a sport so organisers can match you to the right games.</p>'}</div>
-      ${others.length?`<p class="hint pilot-hide" style="margin:12px 0 8px">Add a sport</p><div class="chips pilot-hide" style="flex-wrap:wrap;margin:0;padding:0">${others.map(k=>`<button class="chip" data-view="sport" data-sport="${k}">${ico(k,'i sm')}${label(k)}</button>`).join('')}<button type="button" class="chip chipadd" data-pfother="1" aria-label="Add your own sport"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your own</button></div>`:''}
+      ${others.length?`<div class="pkwrap pilot-hide" style="margin-top:16px"><h3 class="fh">Add a sport</h3>${sportPickerHTML({pool:others,selected:[],attr:'data-view="sport" data-sport',hint:'Tap a sport to add it and set your level.',label:'Add a sport'})}<div style="margin-top:8px"><button type="button" class="chip chipadd" style="margin:0" data-pfother="1" aria-label="Add your own sport"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your own</button></div></div>`:''}
 
       <h2 class="sec">Cover photo</h2>
       <div id="pfCover">${pfCoverHTML()}</div>
@@ -8987,7 +9062,7 @@ const VIEWS={
   book(){const vs=VENUES.filter(v=>v.sports.includes(bookSport)).sort((a,b)=>a.km-b.km);
     return {title:'Book a court',html:`
       <div class="previewnote">Venue names and prices are placeholders.</div>
-      <div class="chips" role="group" aria-label="Sport" style="margin-top:12px">${SPORTS.filter(x=>x!=='all').map(k=>`<button class="chip" data-bs="${k}" aria-pressed="${k===bookSport}">${ico(k,'i sm')}${label(k)}</button>`).join('')}</div>
+      <div class="pkwrap" style="margin-top:12px">${sportPickerHTML({pool:SPORTS.filter(x=>x!=='all'),selected:[bookSport],attr:'data-bs',hint:'',label:'Sport'})}</div>
       <h2 class="sec">${vs.length?`${vs.length} venue${vs.length===1?'':'s'} near ${esc(me.area)}`:`No ${label(bookSport)} venues near ${esc(me.area)} yet`}</h2>
       <div class="list">${vs.map(v=>{const r=v.rate[bookSport];return `<button class="row" data-view="court" data-venue="${v.id}"><div class="sicon">${ico(bookSport)}</div><div class="main"><b>${v.name}</b><span>${v.area} · ${v.km} km · ${v.courts} courts${v.lights?' · lights':''}</span></div><div class="end"><strong>${r?money(r):'Free'}</strong>${r?'per hour':'public court'}</div></button>`;}).join('')||'<p class="hint notice">No venues for this sport yet.</p>'}</div>`,
       after(){document.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{bookSport=b.dataset.bs;route();});}};},
@@ -9665,8 +9740,9 @@ function render(){
   renderHome();renderGroups();renderMyGames();alertSummary();{const tc=document.getElementById('tab-calendar');if(tc&&!tc.classList.contains('hidden'))renderCalendar();}if(current&&stack.length&&stack[stack.length-1].type==='game')renderDetail();}
 
 document.addEventListener('click',e=>{
-  const tt=e.target.closest('.ttabs [data-pane]'); if(tt){const bar=tt.parentElement;bar.querySelectorAll('[data-pane]').forEach(b=>{const on=b===tt;b.setAttribute('aria-selected',on);const pn=document.getElementById(b.dataset.pane);if(pn)pn.classList.toggle('hidden',!on);});if(tt.dataset.pane==='h-games'){renderMyGames();renderWho();}if(tt.dataset.pane.startsWith('h-')){document.getElementById('mapBtn').classList.toggle('hidden',tt.dataset.pane!=='h-games');document.getElementById('discCtl').classList.toggle('hidden',tt.dataset.pane!=='h-games');}if(tt.dataset.pane.startsWith('g-'))document.getElementById('gCtl').classList.toggle('hidden',tt.dataset.pane==='g-inv');return;}
-  const nff=e.target.closest('[data-nfind]'); if(nff){goTab('home');document.querySelector('[data-pane="h-org"]').click();return;}
+  const tt=e.target.closest('.ttabs [data-pane]'); if(tt){const bar=tt.parentElement;bar.querySelectorAll('[data-pane]').forEach(b=>{const on=b===tt;b.setAttribute('aria-selected',on);const pn=document.getElementById(b.dataset.pane);if(pn)pn.classList.toggle('hidden',!on);});if(tt.dataset.pane==='h-games'){renderMyGames();renderWho();}if(tt.dataset.pane.startsWith('h-')){document.getElementById('mapBtn').classList.toggle('hidden',tt.dataset.pane!=='h-games');document.getElementById('discCtl').classList.toggle('hidden',tt.dataset.pane!=='h-games');}if(tt.dataset.pane.startsWith('g-')){document.getElementById('gCtl').classList.toggle('hidden',tt.dataset.pane!=='g-mine');document.getElementById('gfiltBtn').classList.toggle('hidden',tt.dataset.pane!=='g-mine');}return;}
+  const nff=e.target.closest('[data-nfind]'); if(nff){goTab('groups');document.querySelector('[data-pane="g-hosts"]').click();return;}
+  if(e.target.closest('[data-allgroups]')){const t=document.getElementById('allGroupsTitle');if(t)t.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});return;}
   if(e.target.closest('#nTrashBtn')){push({type:'trash'});return;}
 
   const da=e.target.closest('#tab-settings [data-act]'); if(da){toast(da.dataset.act);return;}
@@ -11753,8 +11829,8 @@ const TOUR_STEPS=[
    b:'News from your groups: new games, offers, a spot opening up, or a change to the time or court. You choose what you get in Settings.',
    cta:'Next',
    before(){stack=[];goTab('notifications');}},
-  {sel:'#tabs [data-tab="groups"]', t:'Groups: find games by who runs them',
-   b:'The other way to find games: by organiser, club or venue. Each group has its members, all its games and a group chat. Communities hold several groups: tap one to open it.',
+  {sel:'#tabs [data-tab="groups"]', t:'Community: the people behind the games',
+   b:'Your groups sit at the top, with all groups near you underneath. Each group has its members, its games and a group chat, and communities hold several groups. Hosts lists the people and venues who run games, so you can follow them.',
    cta:'Next',
    before(){stack=[];goTab('groups');}},
   {sel:'#tabs [data-tab="calendar"]', t:'Calendar shows the weeks ahead',
@@ -11781,10 +11857,10 @@ const TOUR_STEPS=[
    before(){stack=[];goTab('home');}},
   /* The hosting strip in Alerts was retired when Hosting became a tab on Home, so this step
      points at that tab (14 Dec 2026). */
-  {host:true, sel:'#tab-home .ttabs [data-pane="h-org"]', t:'Hosting has its own tab',
-   b:'If you run games, the Hosting tab on Home is your way in: your groups, the games you host, and anything waiting on you.',
+  {host:true, sel:'#tab-groups .ttabs [data-pane="g-hosts"]', t:'Players find you under Hosts',
+   b:'Community › Hosts lists the people and venues who run games. When someone follows you, your new games reach them first.',
    cta:'Next',
-   before(){stack=[];goTab('home');}},
+   before(){stack=[];goTab('groups');const b=document.querySelector('#tab-groups .ttabs [data-pane="g-hosts"]');if(b)b.click();}},
   {host:true, t:'This is your hosting hub',
    b:'Post a game, see who is in, and clear your to-do list. Nothing here is visible to players.',
    cta:'Next',
