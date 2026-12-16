@@ -362,7 +362,8 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 /* Sports on the home row (Joseph Spanti, 17 Dec 2026, option 3): the same icon tiles as Home, inside the filter.
    Swipe sideways, tap to turn a sport on or off. Green with a tick = on the row, dashed grey = off. Replaces the second sheet. */
 .srhead{display:flex;align-items:baseline;justify-content:space-between}.srreset{border:0;background:none;font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--text-brand);padding:4px 0;cursor:pointer}
-.srhint{margin:-4px 0 4px;font-size:var(--text-sm);color:var(--text-secondary)}
+/* Hint under the heading (Joseph Spanti, 17 Dec 2026): 13px and darker, with the count picked out. */
+.srhint{margin:-2px 0 4px;font-size:13px;line-height:1.4;color:var(--text-primary)}.srhint b{font-weight:600}
 .srow{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -16px 4px;padding:6px 16px 0}.srow::-webkit-scrollbar{display:none}
 .srow .cat{position:relative;padding:8px 10px 6px}.srow .cat .ci{position:relative}
 .srow .cat[aria-pressed="false"]{color:var(--text-tertiary,#8a8f8c)}
@@ -5451,7 +5452,7 @@ function renderChips(){
    if(sport!=='all'&&!shown.includes(sport))sport='all';
    document.getElementById('sportChips').innerHTML=shown.map(s=>`<button class="cat" data-s="${s}" aria-pressed="${s===sport}"><span class="ci">${ico(s,'i sm')}</span>${s==='all'?'All games':label(s)}</button>`).join('');
    const sub=document.getElementById('sportPickSub');
-   if(sub)sub.textContent=`Tap a sport to add or remove it. ${shownSports.length||SPORTS.length-1} on the row.`;
+   if(sub)sub.innerHTML=`Tap a sport to add or remove it. <b>${shownSports.length||SPORTS.length-1} on the row</b>`;
    const fr=document.getElementById('filtRow');
    if(fr){const all=SPORTS.filter(x=>x!=='all'),isOn=x=>!shownSports.length||shownSports.includes(x);
      fr.innerHTML=all.map(x=>`<button class="cat" type="button" data-showsport="${x}" aria-pressed="${isOn(x)}" aria-label="${label(x)}, ${isOn(x)?'on':'off'} the home row"><span class="ci">${ico(x,'i sm')}<span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></span>${label(x)}</button>`).join('');}
