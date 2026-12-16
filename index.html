@@ -364,6 +364,12 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .srow .cat .tk{position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--bg-primary,#fff);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px var(--bg-brand-solid)}
 .srow .cat .ci .tk svg{width:10px!important;height:10px!important;stroke:var(--text-brand)!important;color:var(--text-brand)!important;stroke-width:3.5;fill:none}
 .srow .cat[aria-pressed="false"] .tk{display:none}
+/* Option B (Joseph Spanti, 17 Dec 2026): on = light tile with a dark green tick circle, so it never reads as Home's dark "viewing now" tile. */
+.srow .cat[aria-pressed="true"] .ci{background:var(--bg-brand-soft)!important;color:var(--text-brand)!important}
+.srow .cat[aria-pressed="true"] .ci svg.i{color:var(--text-brand)!important;stroke:var(--text-brand)!important}
+.srow .cat .tk{background:var(--bg-brand-solid)!important;box-shadow:0 0 0 2px var(--bg-primary,#fff)!important}
+.srow .cat .ci .tk svg{stroke:#fff!important;color:#fff!important}
+
 
 .osm{position:absolute;left:8px;bottom:6px;font-size:var(--text-xs);color:var(--text-secondary);background:rgba(255,255,255,.8);padding:1px 4px;border-radius:var(--radius-xs);pointer-events:none}
 .mapbox svg.bg{position:absolute;inset:0;width:100%;height:100%}
