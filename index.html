@@ -847,6 +847,11 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 .paylines span{color:var(--text-tertiary);flex:0 0 auto}.paylines b{text-align:right;font-weight:600}
 .paylines .tot{border-top:1px solid var(--border-secondary);padding-top:8px;font-size:var(--text-md)}.paylines .tot b{font-weight:700}
 #payPop:focus{outline:none}
+/* Taller pay sheet (Joseph Spanti, 17 Dec 2026): the important parts (credit, ways to pay, total) should fit without scrolling. */
+#payPop.share-pop{max-height:calc(100% - 16px)}
+#payMethods[hidden],#payRestHead[hidden]{display:none!important}
+/* Small phones (360x640): the game summary card goes, since the game is already open behind the sheet. */
+@media (max-height:700px){#payBody .lpv{display:none}#payFoot .hint:last-child{display:none}#payBody .paymethods [role=radio]{min-height:0;padding-top:9px;padding-bottom:9px}#payBody .lcredit{margin-top:4px;padding:9px 12px}#payLines{gap:4px;margin-top:8px}#payLines .pw{display:none}}
 .costpick{grid-template-columns:repeat(4,1fr);gap:8px}.costpick button{font-size:var(--text-xs);padding:12px 0;border:1.5px solid transparent}
 .costpick button[aria-checked="true"]{background:var(--bg-brand-solid);border-color:var(--green-700);color:var(--text-on-brand)}
 .walletcard{background:var(--bg-brand-solid);color:var(--text-on-brand);border-radius:var(--radius-3xl);padding:16px 20px;margin-top:4px}
@@ -2090,10 +2095,6 @@ nav.tabs.mini button .badge{transform:scale(.85)}
 #payBody .hint{margin-top:12px}
 #costMore{padding:0 16px 12px}
 .fsub{font-weight:700;font-size:var(--text-sm);margin:0 0 8px;color:var(--text-primary)}
-.alertnudge{display:flex;align-items:flex-start;gap:12px;background:var(--bg-secondary);border:1px solid var(--border-secondary);border-radius:var(--radius-xl);padding:12px;margin:0 0 12px}
-.alertnudge .an-ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sel-bg);color:var(--action);display:flex;align-items:center;justify-content:center}
-.alertnudge .an-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:var(--text-sm)}.alertnudge .an-t small{color:var(--text-tertiary);font-size:var(--text-xs)}
-.alertnudge .btn{align-self:flex-start;margin-top:8px}
 .iossteps{background:var(--bg-secondary);border-radius:var(--radius-xl);padding:12px 16px;margin:12px 0 16px;font-size:var(--text-sm);display:flex;flex-direction:column;gap:4px}.iossteps>span{color:var(--text-tertiary)}.iossteps ol{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:2px}
 .alertlist{margin:12px 0 8px}
 .venuebtn{width:100%;border:0;background:none;padding:0;font:inherit;font-size:var(--text-sm);text-align:left;cursor:pointer;align-items:flex-start}.venuebtn>svg{margin-top:1px}
@@ -2328,6 +2329,50 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .cmseg button[aria-pressed="true"] small{color:var(--brand-500,#287D6B);font-weight:600}
 /* Court map (14 Dec 2026, Joseph): taller sheet so the summary, map and Done fit without scrolling. */
 .share-pop.cmpop{max-height:96%}
+/* 3D court view (Joseph Spanti, 17 Dec 2026). Soft geometry: grid ground, pale mint courts, your court darker. */
+.c3stage{position:relative;height:clamp(230px,calc(96dvh - 390px),440px);border-radius:var(--radius-xl);overflow:hidden;background:linear-gradient(#f7fbfa,#eef6f3);perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c3cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.c3ground{position:absolute;transform-style:preserve-3d;border-radius:18px;background-color:#f4f9f7;background-image:linear-gradient(rgba(25,69,61,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(25,69,61,.06) 1px,transparent 1px);background-size:20px 20px}
+.c3court{position:absolute;width:72px;height:156px;transform-style:preserve-3d;cursor:pointer}
+.c3court svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c3f{fill:#e3f4ee;stroke:#b7d9cc;stroke-width:1.2}.c3f.me{fill:#9fdcc8;stroke:var(--green-700);stroke-width:2.4}.c3f.grp{fill:#c6eadd;stroke:var(--green-500);stroke-width:1.6}
+.c3l{fill:none;stroke:#c4e3d8;stroke-width:1}.c3l.me,.c3l.grp{stroke:#fff}
+.c3n{stroke:#a9cdbf;stroke-width:1.6;stroke-dasharray:2 2}.c3n.me{stroke:var(--green-700);stroke-dasharray:none}
+.c3num{position:absolute;left:0;right:0;top:-22px;text-align:center;font-size:12px;font-weight:600;color:#7aa597}
+.c3court.me .c3num{color:var(--green-700);font-weight:700}
+.c3fence{position:absolute;border:1px dashed #c6d6d0;border-radius:6px}
+.c3box{position:absolute;transform-style:preserve-3d}
+.c3box i{position:absolute;left:0;top:0;display:block;border:1px solid #c4cfcb;background:#f3f5f4}.c3box i.s{background:#e4e9e7}.c3box i.s2{background:#d9dfdc}
+.c3box b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:600;color:#7c8784}
+.c3park{position:absolute;width:300px;height:86px;border:1px solid #cfd8d5;border-radius:8px;background:repeating-linear-gradient(90deg,transparent 0 33px,#d7dfdc 33px 34px)}
+.c3lbl{position:absolute;font-size:11px;font-weight:600;color:#7c8784}
+.c3route{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.c3route path{fill:none;stroke:#2F6FED;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 10;opacity:0;transition:opacity .3s}.c3route path.on{opacity:1}
+.c3pin{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:opacity .4s}
+.c3bb{position:absolute;left:-22px;bottom:0;width:44px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.c3av.avatar{width:32px;height:32px;font-size:11px;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(2,30,25,.25)}
+.c3av.you{background:var(--green-700);color:#fff}
+.c3nm{margin-top:3px;background:#fff;border-radius:999px;padding:0 6px;font-size:10px;font-weight:600;color:var(--green-700);box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:nowrap}
+.c3stem{width:2px;height:12px;background:rgba(25,69,61,.35)}
+.c3sh{position:absolute;left:-9px;top:-4px;width:18px;height:8px;border-radius:50%;background:rgba(2,30,25,.18)}
+.c3mdot{width:14px;height:14px;border-radius:50%;background:#C8372D;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.c3meet .c3nm{color:#C8372D}
+.c3ground.far .c3pl,.c3ground .c3pl:not(.foc){opacity:0;pointer-events:none}
+.c3ground.edit .c3pl{cursor:grab;touch-action:none}.c3av img{-webkit-user-drag:none;user-select:none;pointer-events:none}.c3pl.pick .c3av{box-shadow:0 0 0 3px var(--green-500),0 4px 10px rgba(2,30,25,.25)}.c3pl.lift{z-index:5;opacity:.9}.c3pl.lift .c3av{transform:scale(1.15)}
+.c3edit{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;justify-content:center;z-index:2}.c3stage.editing .c3way,.c3stage.editing .c3views{display:none}
+.c3ehint{pointer-events:none;z-index:3;position:absolute;top:10px;left:10px;right:10px;text-align:center;font-size:12.5px;color:var(--text-secondary);background:rgba(255,255,255,.92);border-radius:999px;padding:6px 10px}.c3ground.far .c3meet .c3nm{opacity:0}
+.c3walk{position:absolute;width:0;height:0;opacity:0}.c3walk.on{opacity:1}
+.c3walk span{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#2F6FED;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,237,.18)}
+.c3views{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;justify-content:center}
+.c3views button{border:1px solid var(--border-secondary);background:rgba(255,255,255,.94);border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:13px;font-weight:600;color:var(--green-700)}
+.c3views button[aria-pressed="true"]{background:var(--green-700);color:#fff;border-color:var(--green-700)}
+.c3tip{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:14px;padding:9px 14px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.c3tip[hidden]{display:none}.c3tip b{font-size:15px}.c3tip span{font-size:12.5px;color:var(--text-secondary)}
+.c3way{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2}
+.c3stage .c3tip:not([hidden])~.c3way{display:none}
+@media (max-height:700px){.cmpop .cmhint{display:none}}
+@media (prefers-reduced-motion:reduce){.c3cam,.c3bb{transition:none}}
+
 .cmpop .cm{max-height:max(220px,calc(96vh - 450px));max-height:max(220px,calc(96dvh - 450px));width:auto;max-width:100%;margin:0 auto}
 .cmsum .nt{display:flex;flex-direction:column;gap:2px;font-size:var(--text-sm);color:var(--text-secondary)}
 .cmsum .nt b{color:var(--text-primary);font-size:var(--text-md)}
@@ -3359,10 +3404,19 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 .commlink .i{stroke:currentColor}
 /* Host prompt: one-off card for anyone running two or more groups outside a community. */
 .commprompt{display:flex;gap:10px;align-items:center;padding:8px 10px 8px 8px;margin:0 0 12px;border-radius:var(--radius-3xl);background:var(--bg-brand-soft)}
+.lcredit{display:flex;align-items:center;gap:12px;width:100%;border:1.5px solid var(--border-secondary);background:var(--bg-primary);border-radius:var(--radius-xl);padding:12px;margin:12px 0 4px;cursor:pointer;text-align:left;color:var(--text-primary);font:inherit;min-height:56px}
+.lcredit[aria-checked="true"]{border-color:var(--green-500);background:var(--bg-brand-soft)}.lcredit.off{opacity:.5}.lcredit .pmt{flex:1 1 auto;display:flex;flex-direction:column}.lcredit .pmt small{font-size:var(--text-sm);color:var(--text-secondary)}
+.lcredit .lcsplit{font-size:12px;color:var(--text-tertiary);margin-top:2px}.lcredit .pmic{flex:none}
+.lsw{width:44px;height:26px;border-radius:13px;background:var(--grey-300,#D0D5DD);position:relative;flex:0 0 auto;transition:background .15s}.lsw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.2);transition:left .15s}
+.lcredit[aria-checked="true"] .lsw{background:var(--green-500)}.lcredit[aria-checked="true"] .lsw i{left:21px}
+#payRestHead{margin:12px 0 6px}
+.commprompt.cpgrey{background:var(--grey-50)}.commprompt.cpgrey .cpico{background:var(--bg-brand-solid);color:var(--text-on-brand)}.commprompt.cpgrey .cpico .i{stroke:var(--text-on-brand)}.commprompt.cpgrey .cptx{text-wrap:balance}
 .commprompt .cpico{flex:0 0 auto;width:32px;height:32px;border-radius:var(--radius-md);background:var(--bg-primary);display:grid;place-items:center}
 .commprompt .cpico .i{width:17px;height:17px}
 .commprompt .cptx{flex:1;min-width:0;font-size:var(--text-sm);line-height:18px;font-weight:500;color:var(--text-secondary)}
 .commprompt .btn{flex:0 0 auto}
+#detail .alertnudge .cptx,#detail .alertnudge .cptx span{white-space:nowrap!important;text-wrap:nowrap!important}.alertnudge .cptx{overflow:hidden;text-overflow:ellipsis}.alertnudge .anshort{display:none}
+@media (max-width:419px){.alertnudge .anlong{display:none}.alertnudge .anshort{display:inline}}
 .commprompt .cpx{flex:0 0 auto;width:30px;height:30px;border:0;background:none;padding:0;border-radius:50%;
   color:var(--text-tertiary);display:grid;place-items:center;cursor:pointer}
 .commprompt .cpx:hover{background:var(--bg-tertiary)}
@@ -3981,15 +4035,7 @@ span.lhbtn{cursor:default}
 .lhsheet .act .ic{width:40px;height:40px;border-radius:50%;background:var(--green-50);display:grid;place-items:center;color:var(--green-700);flex:none}
 .lhsheet .act.red .ic{background:var(--red-50,#FEF3F2);color:var(--alert)}
 
-/* 17 Dec 2026 (Joseph Spanti), MAIN and TRIAL: hybrid margins, sentence-case headings, 1 on 1 price. */
-/* Margins: feeds (Home, Groups, Calendar, Alerts, Settings) stay 16px; the game page and every page that slides
-   in (forms, profiles, venue and group pages) get 20px. Edge-to-edge parts bleed the extra 4px too. */
-#screen-game,#screen-sub{padding-left:20px;padding-right:20px}
-:is(#screen-game,#screen-sub) :is(.chips,.cats,.srow,.groups-row,.mapchips){margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
-:is(#screen-game,#screen-sub) .swipe{margin-left:-20px;margin-right:-20px}
-:is(#screen-game,#screen-sub) :is(.hero-bleed,.sk.hero,.guestpage .gbanner){margin-left:-20px;margin-right:-20px}
-:is(#screen-game,#screen-sub) .detail-head{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
-:is(#screen-game,#screen-sub) .vfoot{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+/* 17 Dec 2026 (Joseph Spanti), MAIN and TRIAL: sentence-case headings, 1 on 1 price. Side margins stay 16px everywhere. */
 /* Section labels: sentence-case headings instead of small capitals, like the game page's section headings.
    Inside sheets they step down to 17px. */
 h2.sec,.fh{text-transform:none;font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);font-size:19px;line-height:24px;font-weight:600;letter-spacing:-0.01em;color:var(--text-primary)}
@@ -3998,6 +4044,87 @@ h2.sec,.fh{text-transform:none;font-family:var(--display);font-variation-setting
 .onec .nm{font-size:16px;line-height:22px;font-weight:600}
 .onec .wh{font-size:14px;line-height:20px;font-weight:400;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
 .onec .oprice{margin-left:auto;align-self:center;font-size:15px;font-weight:600;color:var(--text-primary);padding-left:8px;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+
+/* Paid at the start of the price detail line (Joseph Spanti, 17 Dec 2026). */
+#detail .irow .it span b.paidmark{display:inline;margin:0;vertical-align:baseline;font-size:inherit;line-height:inherit;letter-spacing:normal;color:var(--green-700);font-weight:600;white-space:nowrap}
+#detail .irow .it span b.paidmark svg{width:14px;height:14px;margin:0 3px 0 0;vertical-align:-2px}
+
+/* Game card, version B (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL). */
+.ecard .when{font-size:15px;line-height:20px}
+.ecard .when .cprice{font-size:15px}
+.ecard .lvl{padding:0 8px;font-size:var(--text-sm);line-height:20px;color:var(--text-tertiary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecard .lvl .rate{color:var(--text-secondary-strong);font-weight:500;font-variant-numeric:tabular-nums}
+.ecard .lvl .star{width:12px;height:12px;fill:currentColor;vertical-align:-1px;margin-right:2px}
+/* Spacing: 6px under the title, the two info lines close together, 6px before the faces row. */
+.ecard h3{margin-bottom:6px}
+.ecard .going{margin-top:6px}
+.going .sl{color:var(--text-tertiary);font-weight:500}
+.going .sl.near{color:var(--green-500);font-weight:700}
+.going .sl.full{color:var(--text-primary);font-weight:600}
+.going .sl.cx{color:var(--alert);font-weight:600}
+
+/* Game card lines (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): line 2 "when and how much", line 3 "where and who",
+   both 15px so the card reads as title, info, people. The venue is a shade darker than the level. */
+.ecard .lvl{font-size:15px;line-height:20px}
+.ecard .lvl .vn{color:var(--text-secondary-strong)}
+@media (max-width:374px){.ecard .lvl .fmt{display:none}}
+/* No faces yet: hide the empty faces slot so "0 going" lines up with the text above. */
+.going .stack:empty{display:none}
+
+/* Info lines identical (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): lines 2 and 3 are Inter 15/20, regular, grey-700;
+   the price is the only bold item. */
+.ecard .when,.ecard .lvl,.ecard .lvl .vn,.ecard .when .rate{font-size:15px;line-height:20px;font-weight:400;color:var(--grey-700)}
+.ecard .when .cprice{font-weight:700;color:var(--text-strong)}
+.ecard .when .star{width:12px;height:12px;fill:currentColor;vertical-align:-1px;margin-right:2px}
+
+/* Rating a game and host rating (Joseph Spanti, 17 Dec 2026, MAIN). */
+.rtgame{display:flex;gap:12px;align-items:center;margin:4px 0 20px}
+.rtgame .gthumb{width:56px;height:56px;border-radius:12px;flex:none;overflow:hidden}
+.rtgame b{display:block;font-size:16px;line-height:22px;color:var(--text-primary)}
+.rtgame span{display:block;font-size:14px;line-height:20px;color:var(--grey-700)}
+.rtq{font-family:var(--display);font-size:19px;line-height:24px;font-weight:600;text-align:center;margin:0 0 12px;color:var(--text-primary)}
+.rtstars{display:flex;justify-content:center;gap:6px}
+.rtstars button{width:48px;height:48px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rtstars svg{width:38px;height:38px;fill:none;stroke:var(--grey-400);stroke-width:1.6}
+.rtstars .on svg{fill:var(--text-primary);stroke:var(--text-primary)}
+.rtlab{text-align:center;font-size:15px;line-height:20px;color:var(--grey-700);margin:6px 0 20px;min-height:20px}
+.rth{font-size:15px;font-weight:600;color:var(--text-primary);margin:0 0 10px}.rth span{font-weight:400;color:var(--grey-600)}
+.rttags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.rttags button{border:1px solid var(--grey-200);border-radius:999px;padding:8px 14px;min-height:36px;font:inherit;font-size:14px;line-height:18px;color:var(--text-primary);background:#fff;cursor:pointer}
+.rttags button.on{border-color:var(--green-500);background:var(--bg-brand-soft);box-shadow:inset 0 0 0 .5px var(--green-500)}
+.rtta{width:100%;border:1px solid var(--grey-200);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;min-height:76px;resize:none;box-sizing:border-box}
+.rtnote{font-size:13px;line-height:18px;color:var(--grey-600);margin:10px 0 16px}
+.rtskip{display:block;margin:10px auto 0}
+#shareBody #rtSend[disabled]{background:var(--grey-100);color:var(--grey-500);border-color:transparent}
+.pstats .prate b svg{width:15px;height:15px;fill:currentColor;vertical-align:-1px;margin-right:3px}
+.ptxt .star{width:12px;height:12px;fill:currentColor;vertical-align:-1px;margin:0 2px}
+
+/* Chat header pill: a photo for one-to-one chats too, and room on the left whenever there is no photo,
+   so the name never touches the pill's outline (Joseph Spanti, 17 Dec 2026). */
+#sheetTitle > .chhead .chthumb.avatar{flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;position:relative;overflow:hidden}
+#sheetTitle > .chhead:not(:has(.chthumb)){padding-left:18px}
+
+/* Host view of ratings (Joseph Spanti, 17 Dec 2026, MAIN). */
+.hrsum{display:flex;gap:16px;align-items:center;padding:4px 0 16px;border-bottom:1px solid var(--border-secondary)}
+.hrbig{font-family:var(--display);font-size:40px;line-height:44px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:6px}
+.hrbig svg{width:28px;height:28px;fill:currentColor}
+.hrsum p{margin:0;font-size:14px;line-height:20px;color:var(--grey-700)}
+.hrtags{padding:16px 0;border-bottom:1px solid var(--border-secondary)}
+.hrh{font-size:15px;line-height:20px;font-weight:600;margin:0 0 10px;color:var(--text-primary)}
+.hrpills{display:flex;flex-wrap:wrap;gap:8px}
+.hrpills span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--grey-200);border-radius:999px;padding:7px 8px 7px 14px;font-size:14px;line-height:18px;color:var(--text-primary);background:var(--bg-primary)}
+.hrpills em{font-style:normal;font-weight:600;font-size:13px;min-width:22px;height:22px;border-radius:11px;background:var(--bg-brand-soft);color:var(--green-700);display:inline-flex;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box}
+.hrrow{padding:20px 0;border-bottom:1px solid var(--border-secondary)}.hrrow:last-of-type{border-bottom:0}
+.hrwho{display:flex;gap:12px;align-items:center}
+.hrwho .avatar{width:48px;height:48px;flex:none;font-size:15px}
+.hrwho b{display:block;font-size:16px;line-height:22px;font-weight:600;color:var(--text-primary)}
+.hrwho span:not(.avatar){display:block;font-size:14px;line-height:20px;color:var(--grey-700)}
+.hrmeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 6px;font-size:14px;line-height:20px;color:var(--grey-700)}
+.hrst{display:flex;gap:1px}.hrst svg{width:12px;height:12px;fill:var(--text-primary)}.hrst svg.off{fill:var(--grey-200)}
+.hrmeta b{font-weight:600;color:var(--text-primary)}
+.hrnt{font-size:15px;line-height:22px;color:var(--text-primary);margin:0}
+.hrtg{font-size:14px;line-height:20px;color:var(--grey-700);margin:6px 0 0}
+.hrhint{font-size:13px;line-height:18px;color:var(--grey-600);margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -4143,7 +4270,7 @@ h2.sec,.fh{text-transform:none;font-family:var(--display);font-variation-setting
     </div>
     <div id="calGrid"></div>
     <div id="calList"></div>
-    <button class="feed calsync" data-view="calfeed"><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg></span><span style="flex:1"><b>Sync my games to my phone calendar</b><span>Updates automatically when games change</span></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    
   </section>
 
   <!-- SETTINGS -->
@@ -4151,14 +4278,14 @@ h2.sec,.fh{text-transform:none;font-family:var(--display);font-variation-setting
     <div class="pagehead"><h1 class="page">Settings</h1></div>
     <div class="list setprofile" style="margin:8px 0 16px"><button class="row" data-view="profile"><div class="avatar">JS</div><div class="main"><b id="setName">Joseph S.</b><span id="setSub">Gold Coast · Tennis 3.5, Padel 3.0</span></div><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div><button type="button" class="pfnudge hidden" id="pfNudge" data-view="profile"><span class="pfring" id="pfRing" aria-hidden="true"></span><span class="pftx"><b id="pfNudgeT">Finish your profile</b><small id="pfNudgeSub"></small></span><span class="pfgo">Finish</span></button>
     <div class="set-group">
-      <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Area<small id="setArea">Gold Coast</small></span><button class="btn btn-secondary btn-sm" id="setAreaBtn">Change</button></div>
+      <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Area<small id="setArea">Gold Coast</small></span><button class="btn btn-secondary btn-sm" id="setAreaBtn">Edit</button></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email and phone<small>joe@example.com · 0491 570 110</small></span><button class="btn btn-secondary btn-sm" data-act="Would let you change your contact details.">Edit</button></div>
     </div>
     <div class="set-group">
       <div class="toggle" id="setAlertRow"></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg><span>Only tell me about my games<small>Quiet by default. No noise from games you have not joined.</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Quiet by default"></button></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Daily summary<small>One message at 7am</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Daily summary"></button></div>
-      <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Sync my games to my phone calendar<small>Games you join appear in Apple or Google Calendar, and update if they change</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Add my games to my phone calendar"></button></div>
+      <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Sync my games to my phone calendar<small>Games you join appear in Apple or Google Calendar, and update if they change</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Add my games to my phone calendar" id="setCalSync"></button></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Game reminders<small>One reminder, 2 hours before</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Game reminders"></button></div>
     </div>
     <div class="set-group">
@@ -5146,7 +5273,7 @@ function initPaid(){games.forEach(g=>{const p=payOf(g);if(p.mode==='free')return
 /* Group passes are switched off for now (Joseph, 13 Dec 2026). Set PASSES_ON to true to bring
    back the sample pass, the pay-sheet option, the wallet section and the host setting. */
 const PASSES_ON=false;
-const wallet={credits:{'Sam':8},card:'Visa ending 4417',passes:PASSES_ON?{'Tennis Social':{left:6,of:10}}:{},history:[{t:'Thu pickleball mixer',a:-8,d:'2 Nov'},{t:'Refund: Tue twilight padel',a:15,d:'28 Oct'}].concat(PASSES_ON?[{t:'Burleigh 10-game pass',a:-90,d:'12 Oct'}]:[])};
+const wallet={campa:12,credits:{'Sam':8},card:'Visa ending 4417',passes:PASSES_ON?{'Tennis Social':{left:6,of:10}}:{},history:[{t:'Thu pickleball mixer',a:-8,d:'2 Nov'},{t:'Refund: Tue twilight padel',a:15,d:'28 Oct'}].concat(PASSES_ON?[{t:'Burleigh 10-game pass',a:-90,d:'12 Oct'}]:[])};
 const FEE=0; // players pay exactly the price the host sets; nothing is added at checkout
 /* Campa's 5% booking fee sits inside the price players pay (Joseph, 7 Dec 2026). The host sets a
    round all-in price, e.g. $16, and players see the fee as part of it ("Includes $0.76 Campa
@@ -5236,12 +5363,18 @@ const PHONE_PAY=(()=>{const ua=navigator.userAgent||'';
   if(/iPhone|iPad|iPod|Macintosh/i.test(ua))return {name:'Apple Pay',sub:'Face ID'};
   return {name:'Apple Pay or Google Pay',sub:'On this browser'};})();
 const hostOf=g=>g.poster||((groups.find(x=>x.name===g.group)||{}).organiser)||'the host';
-const creditFor=g=>wallet.credits[hostOf(g)]||0;
-const creditTotal=()=>Object.values(wallet.credits).reduce((a,b)=>a+b,0);
+/* Campa credit (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): one balance called Campa credit. Credit from a
+   card payment sits with Campa and works on any game (wallet.campa). Credit from a PayID payment sits in that
+   host's bank, so it only works on their games (wallet.credits[host]). Spending uses the host part first. */
+const creditFor=g=>(wallet.campa||0)+(wallet.credits[hostOf(g)]||0);
+const creditTotal=()=>(wallet.campa||0)+Object.values(wallet.credits).reduce((a,b)=>a+b,0);
+function spendCredit(g,amt){const h=hostOf(g);const a=Math.min(amt,creditFor(g));const fh=Math.min(a,wallet.credits[h]||0);wallet.credits[h]=Math.round(((wallet.credits[h]||0)-fh)*100)/100;wallet.campa=Math.round(((wallet.campa||0)-(a-fh))*100)/100;return a;}
+function addCredit(g,amt,payid){if(payid){const h=hostOf(g);wallet.credits[h]=Math.round(((wallet.credits[h]||0)+amt)*100)/100;}else wallet.campa=Math.round(((wallet.campa||0)+amt)*100)/100;}
+function creditSplit(g){const a=wallet.campa||0,h=wallet.credits[hostOf(g)]||0;return a>0&&h>0?`${money(a)} for any game · ${money(h)} for ${esc(hostOf(g))}'s games`:h>0?`For ${esc(hostOf(g))}'s games`:'';}
 const refOf=g=>Object.assign({},REF_DEF,payOf(g).ref||{});
 const REF_AS={credit:'as '+'credit',card:'to your card',choice:'as credit or to your card'};
 function refText(g,short){const r=refOf(g);if(r.as==='none')return 'No refunds if you drop out. If the game is cancelled, everyone is refunded in full.';
-  const lead=`Drop out up to ${r.hrs} hours before and keep the full amount as credit with ${hostOf(g)}, or get your game price back on your card (the service fee isn't refunded).`;
+  const lead=`Drop out up to ${r.hrs} hours before and keep the full amount as Campa credit, or get your game price back on your card (the service fee isn't refunded).`;
   return short?`Full credit, or a card refund less fees, up to ${r.hrs} hours before.`:lead+` After that, ${r.late==='fill'?'refunded only if someone takes your spot from the waitlist':'no refund'}.`;}
 function dropCase(g){const r=refOf(g);if(r.as==='none')return 'none';if(hoursUntil(g)>r.hrs)return 'full';if(r.late!=='fill')return 'none';
   /* "Refunded only if someone takes your spot": when someone is already waiting, they take
@@ -5258,8 +5391,8 @@ function share(g){const p=payOf(g);return p.mode==='split'?p.amt/Math.max(g.cap,
 function priceText(g,long){const p=payOf(g);
   if(p.mode==='free')return long?'<b>Free</b>':'Free';
   /* Once the organiser has confirmed, drop the waiting sentence: it contradicts the Paid tag beside it. */
-  if(p.mode==='venue')return long?`<b>${money(p.amt)}</b>, paid to ${payToOf(g)==='You'?'you':esc(payToOf(g))} by bank transfer.${(p.paid||[]).includes('You')?'':' Your spot is held until they confirm it.'}`:`${money(p.amt)}${isHost(g)?'':' to organiser'}`;
-  if(p.mode==='split')return long?`<b>${money(dueOf(g))} each</b>, ${money(p.amt)} court hire split ${g.cap} ways, paid when you join`:`${money(dueOf(g))} split`;
+  if(p.mode==='venue')return long?`<b>${money(p.amt)}</b>, paid to ${payToOf(g)==='You'?'you':esc(payToOf(g))} by bank transfer.${(p.paid||[]).includes('You')?'':' Your spot is held until they confirm it.'}`:`${money(p.amt)}${isHost(g)?'':' to '+esc(payToOf(g))}`;
+  if(p.mode==='split')return long?`<b>${money(dueOf(g))}</b> per player, ${money(p.amt)} court hire split ${g.cap} ways, paid when you join`:`${money(dueOf(g))} split`;
   return long?`<b>${money(p.amt)}</b> per player, paid when you join`:money(p.amt);}
 const iPaid=g=>(payOf(g).paid||[]).includes('You');
 const iPending=g=>(payOf(g).pending||[]).includes('You');
@@ -5748,10 +5881,30 @@ function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button 
           return (mark?`<span class="price mark">${mark}</span>`:st1?`<span class="on tl">${st1}</span>`:pr)+saveBtn(g);})()}
       </div>
       <h3>${g.title}</h3>
-      <div class="when">${whenDay(g)} · ${g.time} · ${g.venue}${sortBy==='near'&&kmText(g)?' · '+kmText(g):''} · <span class="cprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
-      <div class="by">${levelChip(g)}${g.membersOnly&&memOf(g)?'<span class="vibe v-members">Members</span>':''}${g.tour?`<span class="vibe v-tour">${TOUR_FMT[g.tour.fmt]}</span>`:''}${esc(g.desc||g.group)}</div>
-      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span style="color:${g.cancelled?'var(--alert)':'var(--green-500)'}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}</div>
+      <div class="when">${longDate(g)} · ${g.time} · ${cardRate(g)}<span class="cprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
+      <div class="lvl">${cardLevel(g)}</div>
+      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span class="${spotsCls(g)}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}</div>
     </button>`;}
+/* Game card, version B (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): title; day · time · venue · price;
+   the level as plain grey text; faces with "4 going · 8 spots left". No description. "Spots left" is grey,
+   and turns bold green only when 3 or fewer are left, so green means "nearly full". */
+function spotsCls(g){if(g.cancelled)return 'sl cx';if(g.preview)return 'sl';const left=g.cap-g.in.length-(g.offered?1:0);
+  return left<=0?'sl full':left<=3?'sl near':'sl';}
+/* Host rating on the card (Joseph Spanti, 17 Dec 2026, MAIN only): the level, then a star and the host's
+   average rating from players who rated their games. Hosts with no ratings yet show no star. */
+/* Host ratings (Joseph Spanti, 17 Dec 2026, MAIN): the average of players' ratings of their games and how many.
+   The star only shows once a host has 3 or more ratings, so one early rating doesn't define them. Sample data. */
+const HOST_RATING={You:{avg:4.9,n:12},Sam:{avg:4.8,n:36},Alex:{avg:4.7,n:28},Ben:{avg:4.6,n:14},Tom:{avg:4.8,n:11},Mia:{avg:4.9,n:52},Kai:{avg:4.7,n:19},Priya:{avg:5.0,n:7},Jo:{avg:4.8,n:31},Nina:{avg:4.6,n:22},Ana:{avg:4.7,n:9},Dan:{avg:4.5,n:6},Fern:{avg:4.9,n:17},Hugo:{avg:4.6,n:8},Jess:{avg:4.8,n:21},Kym:{avg:4.7,n:5},Noor:{avg:4.9,n:13},Theo:{avg:4.5,n:2},'Bounce Padel Club':{avg:4.8,n:40},'Coastline Tennis Centre':{avg:4.7,n:40},'Nerang Indoor Sports Hall':{avg:4.6,n:40}};
+const RATE_MIN=3,RATE_WINDOW_H=168;
+const hostRating=n=>{const r=HOST_RATING[n];return r&&r.n>=RATE_MIN?r:null;};
+const CARD_STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+/* Line 3 is "where and who" (Joseph Spanti, 17 Dec 2026): venue (and distance when sorted by nearest), level,
+   then Members or the format. The format hides first on narrow phones. */
+/* The host's rating sits on line 2, before the price (Joseph Spanti, 17 Dec 2026): "Wed 11 Nov · 6:30pm · ★ 4.8 · $10". */
+function cardRate(g){const r=hostRating(hostOf(g));return r?`<span class="rate" aria-label="Host rated ${r.avg.toFixed(1)} out of 5">${CARD_STAR}${r.avg.toFixed(1)}</span> · `:'';}
+function cardLevel(g){
+  return `<span class="vn">${esc(g.venue)}${sortBy==='near'&&kmText(g)?' '+kmText(g):''}</span> · `+esc(bandText(g))
+    +(g.membersOnly&&memOf(g)?' · Members':'')+(g.tour?`<span class="fmt"> · ${TOUR_FMT[g.tour.fmt]}</span>`:'');}
 function gameMatches(g){return !isSched(g)&&!isPast(g)&&inArea(g)&&(sport==='all'||g.sport===sport)&&matchWhen(g)&&passFilt(g)&&(!query||(g.title+g.venue+g.group).toLowerCase().includes(query));}
 let mapRefresh=null;
 function renderList(){
@@ -5775,7 +5928,7 @@ function renderList(){
      is true, that nothing is running nearby yet, and offers the one action that helps. */
   if(areaEmpty){el.innerHTML=emptyState(EI.search,`No games near ${esc(me.area)} yet`,
     `Nothing is running in your area right now. Widen your search or change your location to find active games.`,
-    `<button class="btn btn-primary btn-md" data-view="location">Change area</button>`);return;}
+    `<button class="btn btn-primary btn-md" data-view="location">Edit area</button>`);return;}
   el.innerHTML=list.length?list.map(g=>{let h='';if(sortBy==='date'&&!query){const w=wkKey(g);if(w!==lw){h=`<p class="wkhead">${wkLabel(w)}</p>`;lw=w;}}return h+ecard(g);}).join('')
     :emptyState(EI.search,`No ${sport==='all'?'':label(sport).toLowerCase()+' '}games found`,
        (filtCount()||query||sport!=='all')?'Try a different day or sport, or clear your filters.':'Nothing is on yet. Start one and invite your group.',
@@ -6002,6 +6155,13 @@ function renderCommExtras(){
     return (q&&(gSport==='all'||gs.some(g=>gSports(g).includes(gSport))))||gs.some(g=>!g.member&&gPass(g));});
   cd.innerHTML=show.length?`<h2 class="sec lbl">Communities</h2><div class="list">${show.map(commRow).join('')}</div>`:'';
 }
+let calSynced=false,calSyncOff=false;
+function setCalSync(on){calSynced=on;const sw=document.getElementById('setCalSync');if(sw)sw.setAttribute('aria-checked',String(on));try{renderCalendar();}catch(err){}}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#csOn')){setCalSync(true);push({type:'calfeed'});toast('Your games will now show in your phone calendar.');return;}
+  if(e.target.closest('#csOff')){calSyncOff=true;renderCalendar();toast('Got it. You can turn this on any time in Settings.');return;}
+  if(e.target.closest('#setCalSync')){setTimeout(()=>{const sw=document.getElementById('setCalSync');calSynced=sw.getAttribute('aria-checked')==='true';try{renderCalendar();}catch(err){}},0);}
+});
 document.addEventListener('click',e=>{
   if(e.target.closest('#cpOff')){commPromptOff=true;renderCommExtras();toast('Got it. You can make a community any time from the + button.');return;}
   const nc=e.target.closest('[data-newcomm]');if(nc){push({type:'newcomm',pre:nc.dataset.newcomm?[nc.dataset.newcomm]:[]});return;}
@@ -6438,6 +6598,97 @@ function seeMoreRow(g,n){g.checkedIn=g.checkedIn||[];const [pt,pk]=payStatOf(g,n
 function seeMoreHTML(g,plan,ri){const courts=plan.rounds[ri]||[],bench=(plan.bench||[])[ri]||[];const row=n=>seeMoreRow(g,n);
   return courts.map((c,ci)=>`<div class="smcourt"><p class="smhd"><b>${esc(courtName(g,ci))}</b><span>Round ${ri+1} · ${roundTime(g,ri)}</span></p>${[...c.A,...c.B].map(row).join('')}</div>`).join('')
     +(bench.length?`<div class="smcourt"><p class="smhd"><b>Sitting out</b><span>Round ${ri+1}</span></p>${bench.map(row).join('')}</div>`:'');}
+/* 3D court view (Joseph Spanti, 17 Dec 2026, MAIN; TRIAL to follow): a soft, technical-drawing view of the
+   venue. Views run widest to closest: Above, Side, Arrive (opens here), Court. Zoomed out, only your court is
+   highlighted; faces and names appear at Court. Show me the way draws the walk from the car park past the
+   clubhouse (the meet point) to your court. Venues without a saved layout get a predicted one: one row of
+   courts with the clubhouse at the end. */
+const C3={cw:72,ch:156,gap:6,y0:110,rowGap:44};
+function c3Layout(g,N){const v=VENUES.find(x=>x.area===g.venue)||{};
+  if(v.layout)return v.layout;
+  return {rows:[['club'].concat(Array.from({length:N},(_,i)=>i+1))],clubSpan:1,bottom:'Car park',predicted:true};}
+function c3Geo(L){const {cw,ch,gap,y0,rowGap}=C3,span=L.clubSpan||2,pos={};let W=0,club=null;
+  L.rows.forEach((rw,ri)=>{let x=22;const y=y0+ri*(ch+rowGap);
+    rw.forEach(c=>{if(c==='club'){const w=span*cw+(span-1)*gap;club={x,y,w};x+=w+gap+4;return;}pos[c]={x,y};x+=cw+gap;});W=Math.max(W,x+16);});
+  const lastY=y0+(L.rows.length-1)*(ch+rowGap)+ch;
+  if(!club)club={x:W/2-40,y:lastY+20,w:80};
+  return {pos,club,W,H:lastY+190,lastY};}
+const C3SVG=(st)=>`<svg viewBox="0 0 56 122" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="56" height="122" rx="2" class="c3f ${st}"/><g class="c3l ${st}"><rect x="4" y="5" width="48" height="112"/><line x1="10" y1="5" x2="10" y2="117"/><line x1="46" y1="5" x2="46" y2="117"/><line x1="10" y1="35" x2="46" y2="35"/><line x1="10" y1="87" x2="46" y2="87"/><line x1="28" y1="35" x2="28" y2="87"/></g><line x1="-2" y1="61" x2="58" y2="61" class="c3n ${st}"/></svg>`;
+function c3Html(g,r,plan,N){
+  const L=c3Layout(g,N),Gm=c3Geo(L),{cw,ch}=C3,cs=plan&&plan.rounds[r.ri]||[];let h='';
+  const me=r.court;
+  /* fence around the courts */
+  L.rows.forEach((rw,ri)=>{const y=C3.y0+ri*(ch+C3.rowGap);h+=`<div class="c3fence" style="left:14px;top:${y-12}px;width:${Gm.W-26}px;height:${ch+24}px"></div>`;});
+  Object.entries(Gm.pos).forEach(([c,p])=>{c=+c;const st=c===me?'me':r.host&&c<=r.courts?'grp':'';
+    h+=`<div class="c3court ${st}" data-c3c="${c}" style="left:${p.x}px;top:${p.y}px">${C3SVG(st)}<div class="c3num">${c}</div></div>`;});
+  const cl=Gm.club,cd=108,chh=30;
+  h+=`<div class="c3box" style="left:${cl.x}px;top:${cl.y+24}px;width:${cl.w}px;height:${cd}px"><i style="width:${cl.w}px;height:${cd}px;transform:translateZ(${chh}px)"></i><i class="s" style="top:${cd}px;width:${cl.w}px;height:${chh}px;transform-origin:0 0;transform:rotateX(90deg)"></i><i class="s2" style="left:${cl.w}px;width:${chh}px;height:${cd}px;transform-origin:0 0;transform:rotateY(-90deg)"></i><i class="s2" style="width:${chh}px;height:${cd}px;transform-origin:0 0;transform:rotateY(-90deg)"></i><b style="transform:translateZ(${chh+1}px)">Clubhouse</b></div>`;
+  const cpx=Math.max(20,Math.min(Gm.W-320,cl.x+cl.w/2-150)),cpy=Gm.lastY+70;
+  h+=`<div class="c3park" style="left:${cpx}px;top:${cpy}px"></div><div class="c3lbl" style="left:${cpx}px;top:${cpy+92}px">${esc(L.bottom||'Car park')}</div>`;
+  const ccx=cl.x+cl.w/2,front=Gm.lastY+18;
+  h+=`<div class="c3pin c3meet" style="left:${ccx}px;top:${cl.y+cd+40}px"><div class="c3bb" data-c3bb><span class="c3mdot"></span><span class="c3nm">Meet here</span></div></div>`;
+  /* route: car park, up to the path in front of the courts, along to your court (or the clubhouse when sitting out) */
+  const tx=me&&Gm.pos[me]?Gm.pos[me].x+cw/2:ccx,ty=me&&Gm.pos[me]?Gm.pos[me].y+ch-8:cl.y+cd+30;
+  const pts=[[cpx+150,cpy+10],[cpx+150,front+26],[ccx,front+26],[ccx,front],[tx,front],[tx,ty]];
+  h+=`<svg class="c3route" width="${Gm.W}" height="${Gm.H}"><path id="c3Path" d="${pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ')}"/></svg>`;
+  /* players: faces on every court, shown only up close */
+  Object.entries(Gm.pos).forEach(([c,p])=>{const cc=cs[+c-1];if(!cc)return;[cc.A,cc.B].forEach((sd,si)=>sd.slice(0,2).forEach((nm,k)=>{
+    const px=p.x+(k?52:20),py=p.y+(si?124:46);
+    h+=`<div class="c3pin c3pl" data-c3pc="${c}" data-ri="${r.ri}" data-ci="${+c-1}" data-sd="${si?'B':'A'}" data-n="${esc(nm)}" style="left:${px}px;top:${py}px"><span class="c3sh"></span><div class="c3bb" data-c3bb><span class="avatar c3av${nm==='You'?' you':''}">${ini(nm)}${face(nm)}</span><span class="c3nm">${esc(pFirst(nm))}</span><span class="c3stem"></span></div></div>`;}));});
+  h+=`<div class="c3walk" id="c3Walk" style="left:${pts[0][0]}px;top:${pts[0][1]}px"><span></span></div>`;
+  return {html:h,Gm,L};}
+function c3Mount(g,r,plan,N,stage){
+  const {html,Gm}=c3Html(g,r,plan,N);
+  stage.innerHTML=`<div class="c3cam" id="c3Cam"><div class="c3ground" id="c3Ground" style="width:${Gm.W}px;height:${Gm.H}px;left:${-Gm.W/2}px;top:${-Gm.H/2}px">${html}</div></div>
+    <div class="c3views" role="group" aria-label="View">${[['top','Above'],['side','Side'],['arrive','Arrive'],['me','Court']].map(([k,l])=>`<button type="button" data-c3v="${k}">${l}</button>`).join('')}</div>
+    <div class="c3tip" id="c3Tip" hidden><b id="c3Tb"></b><span id="c3Ts"></span></div>`;
+  const cam=stage.querySelector('#c3Cam'),G=stage.querySelector('#c3Ground'),{cw,ch}=C3;
+  const sw=()=>stage.clientWidth||340,fit=()=>sw()/Gm.W*.94;
+  const me=r.court&&Gm.pos[r.court]?r.court:null,focusX=me?Gm.pos[me].x+cw/2:Gm.club.x+Gm.club.w/2,focusY=me?Gm.pos[me].y+ch/2:Gm.club.y+80;
+  const near=(Gm.club.x+Gm.club.w/2+focusX)/2;
+  const V={top:()=>({rx:0,rz:0,s:fit(),cx:Gm.W/2,cy:Gm.H/2}),side:()=>({rx:72,rz:0,s:Math.min(1,fit()*1.8),cx:near,cy:focusY+40}),
+    arrive:()=>({rx:58,rz:-18,s:Math.min(1.1,fit()*2.1),cx:near,cy:focusY+80}),edit:()=>{const cs2=Object.entries(Gm.pos).filter(([c])=>+c<=(r.courts||0)).map(([,p])=>p);if(!cs2.length)return V.top();
+      const x0=Math.min(...cs2.map(p=>p.x)),x1=Math.max(...cs2.map(p=>p.x))+cw,y0=Math.min(...cs2.map(p=>p.y)),y1=Math.max(...cs2.map(p=>p.y))+ch;
+      return {rx:0,rz:0,s:Math.min(1.6,sw()/(x1-x0+40),((stage.clientHeight||300)-96)/(y1-y0+16)),cx:(x0+x1)/2,cy:(y0+y1)/2-6};},
+    me:()=>({rx:54,rz:-10,s:Math.min(sw()/(cw*3.4),(stage.clientHeight||300)/(ch*1.5)),cx:focusX,cy:focusY-14})};
+  let view='arrive',turn=0,focC=null;
+  const set=(k,cxO,cyO)=>{view=k;const v=V[k]();const cx=cxO??v.cx,cy=cyO??v.cy;
+    cam.style.transform=`scale(${v.s}) rotateX(${v.rx}deg) rotateZ(${v.rz+turn}deg) translate(${Gm.W/2-cx}px,${Gm.H/2-cy}px)`;
+    G.querySelectorAll('[data-c3bb]').forEach(b=>b.style.transform=`rotateZ(${-(v.rz+turn)}deg) rotateX(${-v.rx}deg)`);
+    G.classList.toggle('far',k!=='me'&&k!=='edit');G.classList.toggle('edit',k==='edit');
+    /* Court view shows the faces on the one court you're looking at, not its neighbours (17 Dec 2026). */
+    const foc=k==='me'?(cxO!=null?focC:(me||1)):null;G.querySelectorAll('.c3pl').forEach(p=>p.classList.toggle('foc',k==='edit'||+p.dataset.c3pc===foc));
+    stage.querySelectorAll('[data-c3v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c3v===k&&cxO==null)));};
+  stage.querySelectorAll('[data-c3v]').forEach(b=>b.onclick=()=>{turn=0;haptic('tap');set(b.dataset.c3v);});
+  G.addEventListener('click',e=>{if(view==='edit')return;const c=e.target.closest('[data-c3c]');if(!c)return;focC=+c.dataset.c3c;const p=Gm.pos[focC];turn=0;haptic('tap');set('me',p.x+cw/2,p.y+ch/2);
+    stage.querySelectorAll('[data-c3v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c3v==='me'&&+c.dataset.c3c===me)));});
+  /* drag sideways to turn */
+  let dx=null;stage.onpointerdown=e=>{if(view==='edit'||e.target.closest('button,[data-c3c]'))return;dx=e.clientX;cam.style.transition='none';};
+  stage.onpointermove=e=>{if(dx==null)return;turn+=(e.clientX-dx)*.35;dx=e.clientX;const v=V[view]();set(view);};
+  stage.onpointerup=stage.onpointercancel=()=>{if(dx==null)return;dx=null;cam.style.transition='';};
+  set('arrive');
+  /* Host editing (Joseph Spanti, 17 Dec 2026): the plan seen flat from above with every player on the game's
+     courts. Drag a face onto another, or tap one then the other, to swap them. Undo from the toast. */
+  let pick=null,drag=null;
+  const ref=el=>({ri:+el.dataset.ri,ci:+el.dataset.ci,sd:el.dataset.sd,n:el.dataset.n});
+  const doSwap=(a,b)=>{if(!a||!b||a===b)return;const before=JSON.stringify(teamPlan);if(swapPlayers(ref(a),ref(b))){haptic('success');
+      if(g.courtsShared)g.courtsChanged=true;const A=pFirst(a.dataset.n),B=pFirst(b.dataset.n);(opts.onEdit||(()=>{}))();
+      toastUndo(`Swapped ${A} and ${B}.`,()=>{teamPlan=JSON.parse(before);(opts.onEdit||(()=>{}))();});}};
+  const opts={};
+  G.addEventListener('dragstart',e=>e.preventDefault());
+  G.addEventListener('pointerdown',e=>{if(view!=='edit')return;const p=e.target.closest('.c3pl');if(!p)return;e.stopPropagation();drag={el:p,x:e.clientX,y:e.clientY,moved:false};});
+  addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const dx2=e.clientX-drag.x,dy2=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx2,dy2)<8)return;drag.moved=true;drag.el.classList.add('lift');drag.el.style.translate=`${dx2/(V.edit().s)}px ${dy2/(V.edit().s)}px`;});
+  addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('lift');d.el.style.translate='';
+    if(d.moved){d.el.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY);d.el.style.pointerEvents='';const to=t&&t.closest('.c3pl');if(to&&to!==d.el)doSwap(d.el,to);return;}
+    if(pick&&pick!==d.el){const a=pick;pick=null;a.classList.remove('pick');doSwap(a,d.el);}else if(pick===d.el){pick=null;d.el.classList.remove('pick');}else{pick=d.el;d.el.classList.add('pick');haptic('tap');}});
+  return {opts,edit(on){turn=0;set(on?'edit':'arrive');},way(){const p=stage.querySelector('#c3Path'),w=stage.querySelector('#c3Walk'),tip=stage.querySelector('#c3Tip');if(!p)return;turn=0;set('arrive');
+    const L0=p.getTotalLength(),m=Math.round(L0*.15);p.classList.add('on');w.classList.add('on');tip.hidden=false;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,st=performance.now(),dur=reduce?1:5000;
+    const step=n=>{const t=Math.min(1,(n-st)/dur),q=p.getPointAtLength(t*L0);w.style.left=q.x+'px';w.style.top=q.y+'px';const left=Math.round((1-t)*m);
+      stage.querySelector('#c3Tb').textContent=me?(left>2?`Court ${me} · ${left} m`:`You're at court ${me}`):(left>2?`Clubhouse · ${left} m`:"You're at the clubhouse");
+      stage.querySelector('#c3Ts').textContent=t<.3?'Head up from the car park':t<.6?'Past the clubhouse, the meet point':me&&left>2?`Court ${me} is ahead`:me?(r.partner.length?`${andList(r.partner.map(pFirst))} is on your side`:'This is your court'):'Wait here for the next round';
+      if(t<1)requestAnimationFrame(step);};requestAnimationFrame(step);}};}
+
 function openCourtMap(g,ri=0){
   /* Hosts see the map too, with every court in the game marked (Joseph, 6 Dec 2026). */
   let rs=myRounds(g);
@@ -6479,13 +6730,22 @@ function openCourtMap(g,ri=0){
     document.getElementById('shareBody').innerHTML=`<p style="margin:0 0 12px;color:var(--text-secondary)">${esc(venueOf(g).name)} · ${longDate(g)}</p>
       ${rs.length>1?`<div class="cmseg" role="group" aria-label="Round">${rs.map(x=>`<button type="button" data-cmr="${x.ri}" aria-pressed="${x.ri===ri}">Round ${x.ri+1} · ${x.t}</button>`).join('')}</div>`:''}
       ${r.host?'':`<div class="cmsum"><div class="ncourt${r.court?'':' off'}"><small>${r.court?'Court':'Rest'}</small><b>${r.court||'–'}</b></div><div class="nt"><b>${r.court?esc(courtName(g,r.court-1)):'Sitting out'}${rs.length>1?' · Round '+(r.ri+1):''} · ${r.t}</b>${r.court?`<span>${r.partner.length?'With '+esc(andList(r.partner))+'. ':''}${r.opp.length?'Against '+esc(andList(r.opp))+'.':''}</span>`:`<span>You're first on next round.</span>`}</div></div>`}
-      <div class="cmwrap">${LAY?`<div class="cmscroll" id="cmScroll">${svg}</div>`:svg}${(()=>{if(!plan)return '';const bn=(plan.bench||[])[r.ri]||[];
-        return bn.length?`<p class="cmbench">Sitting out: ${esc(andList(bn.map(pFirst)))}</p>`:'';})()}<div class="cmlegend">${r.host?'<span><i class="grp"></i>Courts in this game</span>':'<span><i class="me"></i>Your court</span>'}<span><i class="meet"></i>Meet point</span></div></div>
-      ${r.host?`<p class="hint" style="margin:12px 0 16px">${r.courts} court${r.courts===1?'':'s'} in round ${r.ri+1} at ${r.t}. ${g.courtsShared?'Everyone in the game sees this map with their own court highlighted.':'Players see this once you share the courts.'} Levels, payments, check-in and notes are in Manage game › Player list.</p><button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button>`:`
-      <p class="hint" style="margin:8px 0 16px">${rs.length>1&&r.courts===1?'One court tonight, so you stay on it. Your partner changes each round. ':''}Meet at the clubhouse before your first round. Courts can change if the organiser moves players.</p>
+      <div class="c3stage" id="c3Stage"></div>${(()=>{if(!plan)return '';const bn=(plan.bench||[])[r.ri]||[];
+        return bn.length?`<p class="cmbench">Sitting out: ${esc(andList(bn.map(pFirst)))}</p>`:'';})()}
+      ${r.host?`<p class="hint cmhint" style="margin:12px 0 16px">${r.courts} court${r.courts===1?'':'s'} in round ${r.ri+1} at ${r.t}. ${g.courtsShared?'Everyone in the game sees this map with their own court highlighted.':'Players see this once you share the courts.'} Levels, payments, check-in and notes are in Manage game › Player list.</p><button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button>`:`
+      <p class="hint cmhint" style="margin:8px 0 16px">${rs.length>1&&r.courts===1?'One court tonight, so you stay on it. Your partner changes each round. ':''}Meet at the clubhouse before your first round. Courts can change if the organiser moves players.</p>
       <button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button>`}`;
     document.querySelectorAll('[data-cmr]').forEach(b=>b.onclick=()=>{ri=+b.dataset.cmr;draw();const nb=document.querySelector(`[data-cmr="${ri}"]`);if(nb)nb.focus();});
     document.getElementById('cmDone').onclick=closeShare;
+    {const st=document.getElementById('c3Stage');const c3=c3Mount(g,r,plan,N,st);
+     const canEdit=r.host&&isHost(g)&&plan===teamPlan;
+     st.insertAdjacentHTML('beforeend',`<div class="c3edit c3way" style="left:10px;right:10px;transform:none">${canEdit?'<button type="button" class="btn btn-secondary btn-sm" id="c3Ed">Move players</button>':''}<button type="button" class="btn btn-secondary btn-sm" id="c3Way">Show me the way</button></div>`);
+     document.getElementById('c3Way').onclick=()=>{haptic('tap');c3.way();};
+     if(canEdit){const ed=document.getElementById('c3Ed');
+       const enter=()=>{st.classList.add('editing');c3.edit(true);st.insertAdjacentHTML('beforeend',`<p class="c3ehint" id="c3Eh">Drag or tap two players to swap them</p><div class="c3edit" id="c3Eb"><button type="button" class="btn btn-primary btn-sm" id="c3Done">Done moving</button></div>`);
+         document.getElementById('c3Done').onclick=()=>{st.classList.remove('editing');document.getElementById('c3Eh').remove();document.getElementById('c3Eb').remove();c3.edit(false);};};
+       ed.onclick=()=>{haptic('tap');enter();};
+       c3.opts.onEdit=()=>{draw();const st2=document.getElementById('c3Stage');if(st2&&!st2.classList.contains('editing'))document.getElementById('c3Ed').click();try{paintTeams&&paintTeams();}catch(err){}};}}
     const sc=document.getElementById('cmScroll');if(sc){const m=sc.querySelector('[data-mine]');const x=m?+m.getAttribute('x')+37:sc.scrollWidth/2;sc.scrollLeft=Math.max(0,x-sc.clientWidth/2);}};
   draw();
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
@@ -6517,12 +6777,20 @@ const durText=g=>{const h=(g.dur||90)/60;return h===1?'1 hour':`${h} hours`;};
    between the sentences and not in the middle of one (Joseph, 8 Dec 2026). A sentence wider
    than its box still wraps inside itself. */
 function sentHTML(t){return String(t).split(/(?<=[.!?])\s+/).map(x=>`<span class="sent">${esc(x)}</span>`).join(' ');}
+/* Paid on one line (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): the tick and a bold "Paid" start the
+   detail line instead of wrapping under the price, e.g. "✓ Paid to Joseph by bank transfer". */
+function paidLine(g){const d=priceParts(g)[1],p=payOf(g);
+  if(!(g.mine==='in'&&p.mode!=='free'&&iPaid(g)&&!iPending(g)))return d;
+  const m='<b class="paidmark">'+TICK+'Paid</b>';
+  return p.mode==='venue'?d.replace(/^Paid /,m+' '):m+' · '+d.replace(/\.? ?Paid when you join$/,'');}
+/* Price line (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): "per player" everywhere instead of "each", and
+   the payee's name instead of "the organiser" when players pay a host by bank transfer. */
 function priceParts(g){const p=payOf(g);
   if(p.mode==='free')return ['Free','Nothing to pay'];
-  if(p.mode==='venue')return [`${money(p.amt)} per player`,`Paid to the organiser by bank transfer${(p.paid||[]).includes('You')?'':'. Your spot is held until they confirm it'}`];
-  if(p.mode==='split')return [`${money(dueOf(g))} each`,`${money(p.amt)} court hire split ${g.cap} ways. Includes all fees${p.bank?'. Pay in the app or by bank transfer':''}`];
-  if(p.memberAmt!=null&&memOf(g))return [`${money(dueOf(g))} each`,`Members ${money(p.memberAmt)}, guests ${money(p.amt)}${isMember(g)?". You're a member":''}. ${p.bank?'Pay in the app or by bank transfer':'Paid when you join'}`];
-  return [`${money(p.amt)} each`,`Includes all fees. ${p.bank?'Pay in the app or by bank transfer':'Paid when you join'}`];}
+  if(p.mode==='venue')return [`${money(p.amt)} per player`,`Paid to ${payToOf(g)==='You'?'you':esc(payToOf(g))} by bank transfer${(p.paid||[]).includes('You')?'':'. Your spot is held until they confirm it'}`];
+  if(p.mode==='split')return [`${money(dueOf(g))} per player`,`${money(p.amt)} court hire split ${g.cap} ways. Includes all fees${p.bank?'. Pay in the app or by bank transfer':''}`];
+  if(p.memberAmt!=null&&memOf(g))return [`${money(dueOf(g))} per player`,`Members ${money(p.memberAmt)}, guests ${money(p.amt)}${isMember(g)?". You're a member":''}. ${p.bank?'Pay in the app or by bank transfer':'Paid when you join'}`];
+  return [`${money(p.amt)} per player`,`Includes all fees. ${p.bank?'Pay in the app or by bank transfer':'Paid when you join'}`];}
 
 /* ---------- Replies close (Joseph, 7 Dec 2026) ----------
    Hosts pick when replies close in New game. The game page shows the deadline, with a
@@ -6543,6 +6811,79 @@ function openMsgHost(g){const h=(groups.find(x=>x.name===g.group)||{}).organiser
   document.getElementById('mhSend').onclick=()=>{if(!document.getElementById('mhText').value.trim())return;closeShare();toast(`Sent to ${h}.`);};
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');}
 
+
+/* ---------- Rating a game (Joseph Spanti, 17 Dec 2026, MAIN) ----------
+   After a game, players who were there get an alert and a "Rate game" button on the past game.
+   Five stars first; once one is tapped, optional "What went well?" tags and a note. Ratings are
+   not anonymous: the host sees who rated. Players can rate for 7 days after the game. Each
+   rating updates the host's average; the star shows on cards and profiles from 3 ratings. */
+const gameRatings={};
+const RATE_WORD=['','Not great','Could be better','Good','Great','Brilliant'];
+const RATE_TAGS=['Well organised','Good level match','Friendly group','Started on time','Good courts','Would play again'];
+function canRate(g){return !!g&&isPast(g)&&!g.cancelled&&!isHost(g)&&(g.in||[]).includes('You')&&!(g.noshow||[]).includes('You')&&(!g.attended||g.attended.includes('You'))&&-hoursUntil(g)<=RATE_WINDOW_H;}
+function openRate(g){if(!g||!canRate(g))return;const h=hostOf(g),st={n:0,tags:[]};shareOpener=document.activeElement;
+  const STAR_BIG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+  document.getElementById('shareTitle').textContent='Rate your game';
+  const draw=()=>{const note=document.getElementById('rtNote');const keep=note?note.value:'';
+    document.getElementById('shareBody').innerHTML=`<div class="rtgame"><div class="gthumb">${pic(g)}</div><div><b>${esc(g.title)}</b><span>${longDate(g)} \u00b7 ${esc(g.venue)} \u00b7 Hosted by ${esc(h)}</span></div></div>
+    <p class="rtq">How was it?</p><div class="rtstars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===st.n}" class="${i<=st.n?'on':''}" data-rt="${i}" aria-label="${i} star${i>1?'s':''}">${STAR_BIG}</button>`).join('')}</div>
+    <p class="rtlab">${st.n?RATE_WORD[st.n]:'Tap a star'}</p>
+    ${st.n?`<p class="rth">What went well? <span>Optional</span></p><div class="rttags">${RATE_TAGS.map(t=>`<button type="button" class="${st.tags.includes(t)?'on':''}" aria-pressed="${st.tags.includes(t)}" data-rtag="${esc(t)}">${t}</button>`).join('')}</div>
+    <label class="field"><span class="sr-only">Note for ${esc(h)}</span><textarea id="rtNote" class="rtta" placeholder="Anything else for ${esc(h)}? Optional" maxlength="300"></textarea></label>
+    <p class="rtnote">${esc(h)} sees your name, your stars and what went well.</p>`:''}
+    <button type="button" class="btn btn-primary btn-block" id="rtSend"${st.n?'':' disabled'}>Send rating</button><button type="button" class="link rtskip" id="rtSkip">Not now</button>`;
+    const n2=document.getElementById('rtNote');if(n2)n2.value=keep;
+    document.querySelectorAll('#shareBody [data-rt]').forEach(b=>b.onclick=()=>{st.n=+b.dataset.rt;draw();});
+    document.querySelectorAll('#shareBody [data-rtag]').forEach(b=>b.onclick=()=>{const t=b.dataset.rtag;st.tags=st.tags.includes(t)?st.tags.filter(x=>x!==t):[...st.tags,t];draw();});
+    document.getElementById('rtSkip').onclick=closeShare;
+    document.getElementById('rtSend').onclick=()=>{if(!st.n)return;const nt=document.getElementById('rtNote');
+      gameRatings[g.id]={stars:st.n,tags:st.tags.slice(),note:nt?nt.value.trim():''};
+      const r=HOST_RATING[h]||(HOST_RATING[h]={avg:0,n:0});r.avg=Math.round((r.avg*r.n+st.n)/(r.n+1)*10)/10;r.n++;
+      closeShare();renderRateAlerts();try{renderDetail();}catch(_){}try{renderHome();}catch(_){}toast(`Thanks. ${h} can see your rating.`);};};
+  draw();document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');}
+/* One alert per game you can still rate, at the top of Playing. Not urgent, so no coloured ring. */
+function renderRateAlerts(){const l=document.getElementById('nList');if(!l)return;l.querySelectorAll('[data-rate]').forEach(x=>x.remove());
+  const STAR_S='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+  const html=games.filter(g=>canRate(g)&&!gameRatings[g.id]).sort((a,b)=>hoursUntil(b)-hoursUntil(a)).map(g=>{const ago=Math.max(1,Math.round(-hoursUntil(g)));
+    return `<button class="row" data-kind="game" data-rate="${g.id}" data-open="${g.id}" data-imp="3"><div class="sicon">${STAR_S}</div><div class="main"><b>How was ${esc(g.title)}?</b><span>Rate ${esc(hostOf(g))}\u2019s game. It takes 5 seconds</span></div><span class="ntime">${ago<24?ago+'h':Math.round(ago/24)+'d'}</span><span class="unreaddot" aria-label="Unread"></span></button>`;}).join('');
+  if(html)l.insertAdjacentHTML('afterbegin',html);}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rate]');if(!r)return;e.stopPropagation();openRate(games.find(x=>x.id===+r.dataset.rate));},true);
+setTimeout(renderRateAlerts,0);
+
+/* ---------- Host view of a game's ratings (Joseph Spanti, 17 Dec 2026, MAIN) ----------
+   Manage game > Ratings, for games you hosted. The average for this game, how many of the players
+   who came have rated, and until when; "What went well" as pills with counts (option A); then each
+   rating like an Airbnb review: photo, name, games played with you, stars and when, the note, the
+   tags. Ratings are not anonymous. Only hosts and co-hosts see this. Sample data. */
+const RATINGS_IN={803:[
+  {n:'Mia',s:5,t:['Well organised','Friendly group','Would play again'],note:'Loved the rotation format, everyone got a good hit. See you Thursday!',ago:'2 hours ago',with:14},
+  {n:'Kai',s:4,t:['Well organised','Good courts'],note:'Courts were great. We started about 10 minutes late but it was a fun night.',ago:'5 hours ago',with:6},
+  {n:'Lou',s:5,t:['Friendly group','Good level match'],note:'',ago:'Yesterday',with:1}]};
+function rateUntil(g){const d=gameDate(g);d.setDate(d.getDate()+7);return `${DAYS[(d.getDay()+6)%7]} ${d.getDate()} ${MON3[d.getMonth()]}`;}
+function openRatings(g){const R=RATINGS_IN[g.id]||[],came=(g.attended||g.in).filter(n=>n!=='You'&&!(g.noshow||[]).includes(n)).length;shareOpener=document.activeElement;
+  const ST='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+  const avg=R.length?(R.reduce((a,r)=>a+r.s,0)/R.length).toFixed(1):'';const open=-hoursUntil(g)<=RATE_WINDOW_H;
+  const cnt={};R.forEach(r=>r.t.forEach(t=>cnt[t]=(cnt[t]||0)+1));const tags=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const me=hostRating('You');
+  document.getElementById('shareTitle').textContent='Ratings';
+  document.getElementById('shareBody').innerHTML=R.length?`<div class="hrsum"><div class="hrbig">${ST}${avg}</div><p>From ${R.length} of ${came} player${came===1?'':'s'}<br>${open?`Players can rate until ${rateUntil(g)}`:'Rating has closed for this game'}</p></div>
+    ${tags.length?`<div class="hrtags"><p class="hrh">What went well</p><div class="hrpills">${tags.map(([t,c])=>`<span>${esc(t)}<em>${c}</em></span>`).join('')}</div></div>`:''}
+    ${R.map(r=>`<div class="hrrow"><div class="hrwho"><span class="avatar">${ini(r.n)}${face(r.n)}</span><div><b>${esc(r.n)}</b><span>${r.with>1?r.with+' games with you':'First game with you'}</span></div></div>
+      <div class="hrmeta"><span class="hrst" aria-label="${r.s} out of 5">${[1,2,3,4,5].map(i=>ST.replace('<svg ',`<svg class="${i<=r.s?'':'off'}" `)).join('')}</span><span aria-hidden="true">\u00b7</span><b>${esc(r.ago)}</b></div>
+      ${r.note?`<p class="hrnt">${esc(r.note)}</p>`:''}${r.t.length?`<p class="hrtg">${r.t.map(esc).join(' \u00b7 ')}</p>`:''}</div>`).join('')}
+    <p class="hrhint">Only you and your co-hosts see this.${me?` Your overall rating is \u2605 ${me.avg.toFixed(1)} from ${me.n} ratings.`:''}</p>`
+   :`<div class="empty-mini"><p class="hrh" style="margin-top:4px">No ratings yet</p><p class="hrhint" style="margin-top:4px">${open?`Players who came can rate this game until ${rateUntil(g)}. You'll see their stars, notes and what went well here.`:'Nobody rated this game.'}</p></div>`;
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');}
+/* Chat on a profile (Joseph Spanti, 17 Dec 2026, MAIN): the floating Chat pill shows on a person's
+   profile, bottom centre like on games and groups, and opens a one-to-one chat. */
+/* One-to-one chat header (Joseph Spanti, 17 Dec 2026, MAIN): their photo and who they are, like group and game chats. */
+function dmLine(n){const h=HOSTS[n];return h?`${h.venue?'Venue':h.role||'Organiser'} · ${h.area}`:'Direct chat';}
+/* Trial (Joseph Spanti, 17 Dec 2026): chat is open to anyone, and contact details stay a separate
+   request. If it gets abused, set CHAT_OPEN to false and chat goes back to people who accepted
+   your contact request. Blocked people never get the Chat pill either way. */
+const CHAT_OPEN=true;
+const connected=n=>!!n&&n!=='You'&&!blocked.has(n)&&(CHAT_OPEN||ctReq[n]==='yes');
+ctReq.Alex='yes';
 /* ---------- Polls in a game (Joseph, 7 Dec 2026) ----------
    The host writes the question and options. Players in the game vote on the game page;
    anyone else sees the results and is told to join to vote. */
@@ -6606,7 +6947,7 @@ function hubHTML(){const gp=wallet.gp,hosted=games.filter(isHost).filter(g=>payO
   </div>
   <h2 class="sec">Defaults for new games</h2>
   <div class="set-group">
-    <div class="toggle"><span>Drop-out refunds<small>Players choose full credit with you, or their game price back on their card</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Refund as credit"></button></div>
+    <div class="toggle"><span>Drop-out refunds<small>Players choose full Campa credit, or their game price back on their card</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Refund as credit"></button></div>
     ${PASSES_ON?`<div class="toggle"><span>Sell a group pass<small>e.g. 10 games for the price of 9</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Sell a group pass"></button></div>`:''}
   </div>`;}
 function wireHub(root,redraw){
@@ -6688,6 +7029,12 @@ function gone(){return {title:'Game',html:emptyState(EI.cal,"This game isn't ava
    title (audit, 7 Dec 2026). */
 function fixHeads(){document.querySelectorAll('.screen').forEach(sc=>{const t=sc.querySelector('.title[data-hd],.title[role=heading]');if(!t)return;t.dataset.hd='1';
   const own=[...sc.querySelectorAll('h1')].some(h=>h!==t);if(own){t.removeAttribute('role');t.removeAttribute('aria-level');}else{t.setAttribute('role','heading');t.setAttribute('aria-level','1');}});}
+/* Alerts banner, same style as the calendar sync banner (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL):
+   one line, dark bell tile, Turn on and an x. The x hides it for that game only. */
+/* One message for every game (Joseph Spanti, 17 Dec 2026): alerts are one switch per player, so the x hides it everywhere. */
+function alertBanOff(g){if(window.__alertBanOff)return true;try{return localStorage.getItem('campaAlertBanOff')==='all';}catch(e){return false;}}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-alertx]');if(!x)return;window.__alertBanOff=true;try{localStorage.setItem('campaAlertBanOff','all');}catch(err){}
+  const b=x.closest('.alertnudge');if(b)b.remove();});
 function renderDetail(){setTimeout(fixHeads,0);
   const g=current; if(!g) return;
   document.querySelector('#screen-game .detail-head .title').textContent=g.title;
@@ -6713,14 +7060,14 @@ function renderDetail(){setTimeout(fixHeads,0);
     ${g.cancelled?`<div class="urgent-card" style="margin:8px 0 12px"><b>Cancelled${g.cancelReason?': '+esc(g.cancelReason):''}</b><br><span style="font-size:var(--text-sm)">Everyone who replied has been told${payOf(g).mode==='fixed'?' and card payments refunded':''}.</span></div>`:''}
     <!-- Alerts and the two urgent notes sit straight under the title while you're playing
          (Joseph, 7 Dec 2026), so they're reachable at short notice. -->
-    ${!notifOn&&!g.cancelled&&['in','wait','offered'].includes(g.mine)?`<div class="alertnudge"><span class="an-ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="an-t"><b>${g.mine==='wait'?'Know the moment a spot opens':'Hear if this game changes'}</b><small>Alerts are off. We only send urgent ones about games you're in.</small><button class="btn btn-secondary btn-sm" id="alertOn">Turn on alerts</button></span></div>`:''}
+    ${!notifOn&&!g.cancelled&&!alertBanOff(g)&&['in','wait','offered'].includes(g.mine)?`<div class="commprompt cpgrey alertnudge" role="region" aria-label="Game alerts"><span class="cpico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="cptx"><span class="anlong">Get alerts for your games</span><span class="anshort">Get game alerts</span></span><button type="button" class="btn btn-secondary btn-sm" id="alertOn">Turn on</button><button type="button" class="cpx" id="alertX" data-alertx="all" aria-label="Not now"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>`:''}
     ${quickNotes(g)}
     <!-- The essentials first: when, where, how much (Joseph, 7 Dec 2026). The going bar is
          gone; spots left sit in the line under the title and in Who's playing. -->
     <div class="drule dtoprule"></div>
     <div class="irow" data-field="time">${DI.clock}<div class="it"><b>${longDate(g).replace(/ · /,', ')}, ${g.time}</b><span>${durText(g)}${g.series?' · Every week':''}</span></div></div>
     <div class="vrow"><button type="button" class="irow venuebtn" data-field="venue" data-view="venue" aria-label="${esc(venueOf(g).name)}, ${esc(addrText(g))}. Venue details">${DI.pin}<div class="it"><b>${esc(venueOf(g).name)}</b><span>${esc(addrText(g))}</span></div></button>${g.venueOpen?'':`<button type="button" class="vcopy" data-copyaddr="${g.id}" aria-label="Copy address">${VCOPY_I}</button>`}</div>
-    <div class="irow" data-field="price">${DI.card}<div class="it"><b>${priceParts(g)[0]}${g.mine==='in'&&payOf(g).mode!=='free'&&iPaid(g)&&!iPending(g)?' <span class="paidmark">'+TICK+'Paid</span>':''}</b><span>${priceParts(g)[1]}</span></div>${payOf(g).mode!=='free'?`<button type="button" class="infobtn" id="payInfo" aria-label="How payment works for this game">${INFO_I}</button>`:''}</div>
+    <div class="irow" data-field="price">${DI.card}<div class="it"><b>${priceParts(g)[0]}</b><span>${paidLine(g)}</span></div>${payOf(g).mode!=='free'?`<button type="button" class="infobtn" id="payInfo" aria-label="How payment works for this game">${INFO_I}</button>`:''}</div>
     ${g.chargeFailed&&g.mine==='in'&&!iPaid(g)&&!iPending(g)?`<div class="payself failnote" role="status"><b>Your payment didn't go through</b><span>${esc(wallet.card||'Your card')} was declined when a spot opened. Pay ${money(dueOf(g))} by ${esc(g.payBy||'11:00am')} to keep your spot, or it goes to ${g.wait[0]?esc(g.wait[0]):'the next person'} on the waitlist.</span></div>`:''}
     ${iPending(g)&&!isHost(g)?`<div class="payself"><span>Waiting for the organiser to confirm your ${money(payOf(g).amt)} transfer. Your spot is held.</span></div>`:''}
     ${closeRow(g)}
@@ -6852,8 +7199,8 @@ function leaveGame(g,prev){
     /* A spot paid with group credit goes back as credit. Offering it back to a card turned
        credit into cash, which the host never received. */
     const c=dropCase(g),r=refOf(g),to=paidBy==='credit'?'credit':(leaveGame.to||'credit'),back=to==='credit'?amt:Math.max(0,Math.round((amt-svcFee(dueOf(g)))*100)/100);leaveGame.to=null;
-    if(c==='full'){if(to==='credit'){wallet.credits[hostOf(g)]=creditFor(g)+amt;wallet.history.unshift({t:'Credit: '+g.title,a:amt,d:'Today'});}else wallet.history.unshift({t:'Refund to card: '+g.title,a:back,d:'Today'});
-      setTimeout(()=>toast(to==='credit'?`${money(amt)} credit with ${hostOf(g)}, ready for their next game.`:`${money(back)} refunded to ${wallet.card||'your card'}. It can take 3 to 5 business days.`,'warn'),50);}
+    if(c==='full'){if(to==='credit'){addCredit(g,amt,paidBy==='payid');wallet.history.unshift({t:'Credit: '+g.title,a:amt,d:'Today'});}else wallet.history.unshift({t:'Refund to card: '+g.title,a:back,d:'Today'});
+      setTimeout(()=>toast(to==='credit'?`${money(amt)} is back as Campa credit, ready for your next game.`:`${money(back)} refunded to ${wallet.card||'your card'}. It can take 3 to 5 business days.`,'warn'),50);}
     else if(c==='fill'){g.refundIfFilled=(g.refundIfFilled||[]).concat('You');g.fillHow='card';setTimeout(()=>toast(`You get ${money(amt)} back only if someone takes your spot.`,'warn'),50);}
     else setTimeout(()=>toast(`You've dropped out. The ${money(amt)} isn't refunded.`,'warn'),50);
     }
@@ -6906,10 +7253,11 @@ function drawRsvp(g){
     else if(!jg.invited&&gr.privacy==='Private'){info=`<b>${amt}</b><span>Members only. Ask to join first</span>`;act=btn('joingrp','Ask to join');}
     else{info=`<b>${amt}</b><span>Join the group to play</span>`;act=btn('joingrp',jg.invited?'Accept invite':'Join group');}
   } else if(past){const wasIn=g.in.includes('You')||g.mine==='in';
-    info=wasIn?`<span class="pring">${TICK}</span><span class="ptxt"><b>Played</b><span>${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}</span></span>`
+    const myR=gameRatings[g.id];
+    info=wasIn?`<span class="pring">${TICK}</span><span class="ptxt"><b>Played</b><span>${myR?`You rated ${CARD_STAR}${myR.stars}`:`${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}`}</span></span>`
       :host?`<span class="ptxt"><b>Hosted</b><span>${g.in.length} played \u00b7 ${DAYS[g.day%7]} ${g.time}</span></span>`
       :`<span class="ptxt"><b>Not played</b><span>${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}</span></span>`;
-    act='';
+    act=canRate(g)&&!myR?btn('rate','Rate game'):'';
   } else if(g.mine==='in'){
     const pend=iPending(g),due=paid&&!host&&!iPaid(g)&&!pend;
     if(!pend&&!due){
@@ -7531,7 +7879,7 @@ function orgTool(g,k){
   if(k==='pay'){const p=payOf(g);
     if(p.mode==='free'){panel.innerHTML=`<div class="otbox"><b>Payments</b><p>This game is free. There is nothing to collect.</p></div>`;return;}
     const rows=paidSplit(g);
-    panel.innerHTML=`<div class="otbox"><b>Payments</b><p>${payCount(g)||'No players yet'}, ${money(dueOf(g))} each. Tick anyone who has paid you by bank transfer.</p><div class="list">${rows.map(r=>`<label class="row" style="cursor:${r.paid?'default':'pointer'}"><input type="checkbox" data-pp="${esc(r.n)}" ${r.paid?'checked disabled':''} style="width:20px;height:20px;accent-color:var(--action)"><div class="avatar sm">${ini(r.n)}${face(r.n)}</div><div class="main"><b>${r.n==='You'?'You':r.n}</b><span>${r.paid?'Paid':'Not paid yet'}</span></div></label>`).join('')}</div>${rows.some(r=>!r.paid)?'<button class="btn btn-primary btn-block" id="ppSave">Confirm payments</button>':''}</div>`;
+    panel.innerHTML=`<div class="otbox"><b>Payments</b><p>${payCount(g)||'No players yet'}, ${money(dueOf(g))} per player. Tick anyone who has paid you by bank transfer.</p><div class="list">${rows.map(r=>`<label class="row" style="cursor:${r.paid?'default':'pointer'}"><input type="checkbox" data-pp="${esc(r.n)}" ${r.paid?'checked disabled':''} style="width:20px;height:20px;accent-color:var(--action)"><div class="avatar sm">${ini(r.n)}${face(r.n)}</div><div class="main"><b>${r.n==='You'?'You':r.n}</b><span>${r.paid?'Paid':'Not paid yet'}</span></div></label>`).join('')}</div>${rows.some(r=>!r.paid)?'<button class="btn btn-primary btn-block" id="ppSave">Confirm payments</button>':''}</div>`;
     const sv=document.getElementById('ppSave');
     if(sv)sv.onclick=()=>{const ch=[...panel.querySelectorAll('[data-pp]:checked:not(:disabled)')].map(x=>x.dataset.pp);
       if(!ch.length){toast('Tick the people who have paid first.');return;}
@@ -8244,7 +8592,7 @@ const VIEWS={
           <div class="takehome" id="takeHome"></div>
           <p class="hint" id="costHint" style="margin:-4px 0 16px"></p>
           <div id="refBox"><p class="fsub">If a player drops out</p>
-          <label class="field"><span>Refunds for drop-outs</span><select name="refAs" id="refAs">${opts([['choice','Yes: full credit with you, or card less fees'],['none','No refunds']],'choice')}</select></label>
+          <label class="field"><span>Refunds for drop-outs</span><select name="refAs" id="refAs">${opts([['choice','Yes: full Campa credit, or card less fees'],['none','No refunds']],'choice')}</select></label>
           <div id="refMore"><label class="field"><span>Full refund up to</span><select name="refHrs">${opts([['12','12 hours before'],['24','24 hours before'],['48','48 hours before']],'24')}</select></label>
           <label class="field"><span>After that</span><select name="refLate">${opts([['fill','Only if their spot is filled'],['none','No refund']],'fill')}</select></label></div>
           <p class="hint" style="margin:-4px 0 16px">Players see this before they pay and again if they drop out. If you cancel the game, everyone is refunded in full.</p></div>
@@ -8772,7 +9120,7 @@ const VIEWS={
     const parse=p=>{const m=p.match(/^(.*) (QLD|NSW|VIC|WA|SA|TAS|ACT|NT)(?: (\d{4}))?$/);return m?{name:m[1],sub:{QLD:'Queensland',NSW:'New South Wales',VIC:'Victoria',WA:'Western Australia',SA:'South Australia',TAS:'Tasmania',ACT:'Australian Capital Territory',NT:'Northern Territory'}[m[2]]+(m[3]?' '+m[3]:'')}:{name:p,sub:''};};
     const ki=Math.max(0,AREA_KM.indexOf(t.km));
     return {title:'Your area',html:`<div class="arv">
-      <div class="arpick" id="arvPick"><span class="arpin">${PIN}</span><span class="arpt"><b id="arvName">${esc(t.name)}</b><small id="arvSub">${esc(t.sub)}</small></span><button type="button" class="arch" id="arvChange">Change</button></div>
+      <div class="arpick" id="arvPick"><span class="arpin">${PIN}</span><span class="arpt"><b id="arvName">${esc(t.name)}</b><small id="arvSub">${esc(t.sub)}</small></span><button type="button" class="arch" id="arvChange">Edit</button></div>
       <div id="arvSearch" class="hidden">
         <label class="search obsearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="arvQ" type="search" placeholder="Search suburb, city or postcode" aria-label="Search suburb, city or postcode" autocomplete="off"></label>
         <button type="button" class="arlocate" id="arvLocate">${PIN}Use my current location</button>
@@ -9041,7 +9389,7 @@ const VIEWS={
         <h1 class="gtitle">${esc(n)}</h1>
         <p class="gline"><b>${h.venue?'Venue':h.role||'Organiser'}</b> · ${esc(h.area)} · ${[...new Set((gr.length?gr:hin).flatMap(x=>gSports(x).map(label)))].join(', ')||'No groups yet'}${h.since?` · ${h.venue?'Hosting since':'Since'} ${h.since}`:''}</p>
       </div>
-      ${h.hosted!=null?`<div class="pstats"><div><b>${h.hosted}</b><span>Games run</span></div><div><b>${h.regulars}</b><span>Regulars</span></div><div><b>${h.fill}%</b><span>Games filled</span></div></div>
+      ${h.hosted!=null?`<div class="pstats">${(r=>r?`<div class="prate"><b>${CARD_STAR}${r.avg.toFixed(1)}</b><span>${r.n} ratings</span></div>`:`<div class="prate"><b>New</b><span>Not rated yet</span></div>`)(hostRating(n))}<div><b>${h.hosted}</b><span>Games run</span></div><div><b>${h.regulars}</b><span>Regulars</span></div></div>
       <div class="drule" style="margin:16px 0"></div>`:''}
       ${contactMode(n)!=='off'?`<div class="ctbox"><h2 class="cth" style="margin:0 0 4px">Contact</h2><div id="hostContact">${contactBlock(n)}</div></div>`:''}${h.bio?`<p class="pq" style="margin:16px 0 12px">${esc(h.bio)}</p>`:''}
       
@@ -9119,7 +9467,7 @@ const VIEWS={
     return {title:'Payments and wallet',html:`
       <div class="ttabs" role="tablist" aria-label="Wallet"><button role="tab" data-pane="w-pay" aria-selected="true">Paying</button><button role="tab" data-pane="w-host" aria-selected="false">Hosting</button></div>
       <div class="tpane" id="w-pay" role="tabpanel">
-        <div class="walletcard"><span>Game credit</span><b>${money(creditTotal())}</b><small>${Object.entries(wallet.credits).filter(([,v])=>v>0).map(([k,v])=>`${money(v)} with ${esc(k)}`).join(' · ')||'From drop-outs. Credit is kept with the group you paid.'}</small><small>Used first on your next paid game with that group. Ask for it back on your card any time, less the card fee.</small></div>
+        <div class="walletcard"><span>Campa credit</span><b>${money(creditTotal())}</b><small>${[(wallet.campa||0)>0?`${money(wallet.campa)} for any game`:''].concat(Object.entries(wallet.credits).filter(([,v])=>v>0).map(([k,v])=>`${money(v)} for ${esc(k)}'s games`)).filter(Boolean).join(' · ')||'From drop-outs. Use it on your next game.'}</small><small>Used first on your next paid game with that group. Ask for it back on your card any time, less the card fee.</small></div>
         <h2 class="sec">Pay with</h2>
         <div class="list"><div class="row" style="cursor:default"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><div class="main"><b>${PHONE_PAY.name}</b><span>Default</span></div></div>
         ${wallet.card?`<div class="row" style="cursor:default"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div><div class="main"><b>${wallet.card}</b><span>Expires ${wallet.exp||'08/28'}</span></div><button class="btn btn-outline btn-sm" id="cardRemove">Remove</button></div>`:''}</div>
@@ -9366,6 +9714,7 @@ function myChatKeys(scope){
       c.group=gm.group||null;
       /* A game chat is listed for the people in the game, once someone has said something. */
       return chatJoined(k)&&c.msgs.length>0&&(!scope||c.group===scope);}
+    if(k.startsWith('dm-'))return !scope&&c.msgs.length>0;
     const grp=c.group||(k.startsWith('grp-')?k.slice(4):null);
     c.group=grp; const g=groups.find(x=>x.name===grp);
     return g&&g.member&&(!scope||grp===scope);});
@@ -9376,7 +9725,8 @@ function updateMsgBadge(){
   const gb=document.getElementById('gBadge');if(gb){const t=n+invites.length;gb.textContent=t;gb.classList.toggle('hidden',!t);gb.closest('button').setAttribute('aria-label',`Groups${t?', '+t+' new':''}`);}
   // The floating button counts what it opens: this game's thread, this group's chats, or everything.
   let f=n,lab='Messages';
-  if(fab.dataset.key){const c=chats[chatKey(fab.dataset.key)];f=(c&&c.unread)||0;lab='Game chat';}
+  if(fab.dataset.dm){const c=chats['dm-'+fab.dataset.dm];f=(c&&c.unread)||0;lab='Chat with '+fab.dataset.dm;}
+  else if(fab.dataset.key){const c=chats[chatKey(fab.dataset.key)];f=(c&&c.unread)||0;lab='Game chat';}
   else if(fab.dataset.scope){f=myChatKeys(fab.dataset.scope).reduce((a,k)=>a+(chats[k].unread||0),0);lab=fab.dataset.scope+' chat';}
   const fb=document.getElementById('fabBadge');fb.textContent=f;fb.classList.toggle('hidden',!f);
   fab.setAttribute('aria-label',`${lab}${f?', '+f+' unread':''}`);
@@ -9519,8 +9869,8 @@ function showChat(key,keepFilter){
   const c=ensureChat(key); sheetKey=key; c.unread=0; updateMsgBadge(); renderSheetTabs();
   /* The header always names the chat: group photo, group name, and what kind of chat it is. */
   {const gg=chatGroup(key),gm=(!gg&&key.startsWith('game-'))?games.find(x=>x.id===+key.slice(5)):null,
-    o=gg||gm,t=document.getElementById('sheetTitle'),mut=c.muted?`<span class="mutebadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M4 9a8 8 0 0 1 10-7.9"/><path d="M6 9c0 6-2 7-2 7h14"/><path d="m2 2 20 20"/></svg></span>`:'';
-   t.innerHTML=`<button type="button" class="chhead" id="chatMenuBtn" aria-haspopup="dialog" aria-label="${esc(gg?gg.name:c.title)}, chat options">${o?`<span class="chthumb${c.muted?' ismuted':''}">${pic(o)}${mut}</span>`:''}<span class="chtxt"><span class="chname">${esc(gg?gg.name:c.title)}</span><small>${gg?`Group chat · ${mem(gg.members)}`:gm?`Game chat · ${longDate(gm)} ${gm.time}`:'Chat'}</small></span></button>`;
+    o=gg||gm,dmN=key.startsWith('dm-')?key.slice(3):'',t=document.getElementById('sheetTitle'),mut=c.muted?`<span class="mutebadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M4 9a8 8 0 0 1 10-7.9"/><path d="M6 9c0 6-2 7-2 7h14"/><path d="m2 2 20 20"/></svg></span>`:'';
+   t.innerHTML=`<button type="button" class="chhead" id="chatMenuBtn" aria-haspopup="dialog" aria-label="${esc(gg?gg.name:c.title)}, chat options">${o?`<span class="chthumb${c.muted?' ismuted':''}">${pic(o)}${mut}</span>`:dmN?`<span class="chthumb avatar${c.muted?' ismuted':''}">${ini(dmN)}${face(dmN)}${mut}</span>`:''}<span class="chtxt"><span class="chname">${esc(gg?gg.name:c.title)}</span><small>${gg?`Group chat · ${mem(gg.members)}`:gm?`Game chat · ${longDate(gm)} ${gm.time}`:dmN?esc(dmLine(dmN)):'Chat'}</small></span></button>`;
    t.querySelector('#chatMenuBtn').onclick=()=>openChatMenu(key);}
   document.getElementById('sheetTitle').classList.add('haschat');
   document.querySelector('.sheet-head').classList.toggle('noback',!!sheetScope);
@@ -9607,9 +9957,17 @@ function renderCalendar(){
       out+=gs.map(g=>`<div class="list calcard${g.mine||isHost(g)?' mine':''}${g.mine==='in'&&iPending(g)?' pend':''}">${gameCardSmall(g)}</div>`).join('');}
     return out;};
   const mineHtml=block(g=>isYours(g)), otherHtml=block(g=>!isYours(g));
-  if(mineHtml) html+='<h2 class="sec">My games</h2>'+mineHtml;
+  /* Calendar sync banner (Joseph, 17 Dec 2026, option B): one line under My games while sync is
+     off, grey like an action, dark icon tile. Turn on opens the feed; the x hides it for good. */
+  const syncBan=(!calSynced&&!calSyncOff)?`<div class="commprompt cpgrey" role="region" aria-label="Calendar sync">
+    <span class="cpico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg></span>
+    <span class="cptx">Add your games to your phone calendar</span>
+    <button type="button" class="btn btn-secondary btn-sm" id="csOn">Turn on</button>
+    <button type="button" class="cpx" id="csOff" aria-label="Not now"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>`:'';
+  if(mineHtml) html+='<h2 class="sec">My games</h2>'+syncBan+mineHtml;
+  else html+=syncBan;
   if(otherHtml) html+='<h2 class="sec">All games</h2>'+otherHtml;
-  list.innerHTML=html||emptyState(EI.cal,'No games in this period','Try another week, or change the sport in the filter.');
+  list.innerHTML=(html===syncBan?html+emptyState(EI.cal,'No games in this period','Try another week, or change the sport in the filter.'):html)||emptyState(EI.cal,'No games in this period','Try another week, or change the sport in the filter.');
   const pv=document.getElementById('calPrev'),nx=document.getElementById('calNext');
   if(pv)pv.onclick=()=>{if(calView==='agenda')calWeek=Math.max(-8,calWeek-1);else calMonth=Math.max(9,calMonth-1);calSel=null;renderCalendar();};
   if(nx)nx.onclick=()=>{if(calView==='agenda')calWeek=Math.min(7,calWeek+1);else calMonth=Math.min(11,calMonth+1);calSel=null;renderCalendar();};
@@ -9686,7 +10044,8 @@ function show(id){
   {const jb=document.getElementById('joinBar');if(jb){jb.classList.add('hidden');jb.classList.remove('confirmed','fx-join');jb.innerHTML='';}}
   document.getElementById('mapBtn').classList.toggle('hidden',id!=='tab-home'||document.getElementById('h-games').classList.contains('hidden'));
   const top=stack.length?stack[stack.length-1]:null, onGroup=id==='screen-sub'&&top&&top.type==='group'&&(g0=>g0&&(g0.member||g0.privacy!=='Private'))(groups.find(g=>g.name===top.name));
-  const fab=document.getElementById('chatFab'); fab.classList.toggle('hidden',!(id==='tab-groups'||onGroup||(inGame&&current&&chatAccess('game-'+current.id)!=='none'))); fab.classList.toggle('low',!!onGroup); fab.classList.toggle('ongame',inGame);placeFab();requestAnimationFrame(placeFab);
+  const onDm=id==='screen-sub'&&top&&top.type==='host'&&connected(top.host)?top.host:'';
+  const fab=document.getElementById('chatFab'); fab.classList.toggle('hidden',!(id==='tab-groups'||onGroup||onDm||(inGame&&current&&chatAccess('game-'+current.id)!=='none')));fab.dataset.dm=onDm; fab.classList.toggle('low',!!onGroup); fab.classList.toggle('ongame',inGame);placeFab();requestAnimationFrame(placeFab);
   fab.dataset.key=inGame&&current?'game-'+current.id:'';
   fab.dataset.scope=onGroup?top.name:'';
   updateMsgBadge();
@@ -9860,6 +10219,7 @@ const qEl=document.getElementById('q');if(qEl)qEl.addEventListener('input',e=>{q
 document.getElementById('backBtn').addEventListener('click',pop);
 document.getElementById('subBack').addEventListener('click',pop);
 document.getElementById('chatFab').addEventListener('click',e=>{const t=e.currentTarget;
+  if(t.dataset.dm){const k='dm-'+t.dataset.dm,c=ensureChat(k);c.title=t.dataset.dm;c.dm=true;openSheet(k,null);return;}
   if(t.dataset.key&&current){ensureChat(t.dataset.key);const gr=groups.find(x=>x.name===current.group);openSheet(t.dataset.key,gr&&gr.member?gr.name:null);return;}
   const sc=t.dataset.scope;openSheet(sc?'grp-'+sc:null,sc||null);});
 document.getElementById('cmClose').onclick=closeChatMenu;
@@ -10158,10 +10518,11 @@ function openPay(g,mode){
   const total=paidOf(g);
   t.textContent='Join and pay';
   b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${g.venue}</span><span>Spot held while you pay</span></div></div>
-    <div class="paymethods" role="radiogroup" aria-label="Pay with">
+    ${creditFor(g)>0?`<button type="button" class="lcredit" role="switch" id="payCr" aria-checked="true"><span class="pmic">$</span><span class="pmt"><b>Use my Campa credit</b><small id="payCrSub"></small>${creditSplit(g)?`<span class="lcsplit">${creditSplit(g)}</span>`:''}</span><span class="lsw" aria-hidden="true"><i></i></span></button>`:''}
+    <p class="fsub" id="payRestHead" hidden></p>
+    <div class="paymethods" id="payMethods" role="radiogroup" aria-label="Pay with">
       ${pass?`<button type="button" role="radio" data-pm="pass" aria-checked="true"><span class="pmic">${ico(g.sport,'i sm')}</span><span class="pmt"><b>Group pass</b><small>${pass.left} of ${pass.of} games left</small></span></button>`:''}
-      <button type="button" role="radio" data-pm="credit" aria-checked="${!pass&&creditFor(g)>=dueOf(g)}" ${creditFor(g)<=0?'disabled':''}><span class="pmic">$</span><span class="pmt"><b>Credit with ${esc(hostOf(g))}</b><small>${money(creditFor(g))} available</small></span></button>
-      <button type="button" role="radio" data-pm="apple" aria-checked="${!pass&&creditFor(g)<dueOf(g)}"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><span class="pmt"><b>${PHONE_PAY.name}</b><small>${PHONE_PAY.sub}</small></span></button>
+      <button type="button" role="radio" data-pm="apple" aria-checked="${!pass}"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><span class="pmt"><b>${PHONE_PAY.name}</b><small>${PHONE_PAY.sub}</small></span></button>
       <button type="button" role="radio" data-pm="card" aria-checked="false"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span><span class="pmt"><b>${wallet.card||'Debit or credit card'}</b><small>${wallet.card?'Saved card':'Add a new card'}</small></span></button>
       ${p.bank?`<button type="button" role="radio" data-pm="payid" aria-checked="false"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M12 3 3 8h18Z"/><path d="M9 21v-7M15 21v-7"/></svg></span><span class="pmt"><b>Bank transfer</b><small>PayID to the host. Your spot is held until they confirm it</small></span></button>`:''}
     </div>
@@ -10187,30 +10548,37 @@ function openPay(g,mode){
   let pm=(b.querySelector('[data-pm][aria-checked="true"]')||{}).dataset?.pm||'apple';
   /* Credit that doesn't cover the whole game: the player picks how to pay the rest
      (audit bug, fixed 7 Dec 2026). */
-  let restPm='apple';
-  const draw=()=>{const usePass=pm==='pass',useCredit=pm==='credit';const gp0=dueOf(g),left=useCredit?Math.max(0,gp0-creditFor(g)):gp0,feeNow=left>0?svcFee(gp0):0;const due=usePass?0:Math.round((left+feeNow)*100)/100;
+  /* Campa credit is a switch above the ways to pay (Joseph Spanti, 17 Dec 2026, as in TRIAL): use part of it and
+     pay the rest with the method picked below. */
+  let useCr=creditFor(g)>0;const restPm='apple';
+  const draw=()=>{const usePass=pm==='pass',useCredit=!usePass&&useCr&&creditFor(g)>0;const gp0=dueOf(g),cr=useCredit?Math.min(creditFor(g),gp0):0,left=Math.max(0,gp0-cr),feeNow=left>0?svcFee(gp0):0;const due=usePass?0:Math.round((left+feeNow)*100)/100;
     const via=pm==='apple'?PHONE_PAY.name:pm==='card'?(wallet.card||'New card'):pm==='payid'?'PayID':'';
-    const rest=useCredit&&due>0,pr=document.getElementById('payRest');pr.classList.toggle('hidden',!rest);
+    {const sw=document.getElementById('payCr');if(sw){sw.setAttribute('aria-checked',String(useCr));sw.classList.toggle('off',usePass);
+      document.getElementById('payCrSub').textContent=useCr?(left===0?`${money(cr)} of your ${money(creditFor(g))} covers this game`:`${money(cr)} off, ${money(left)} left to pay`):`You have ${money(creditFor(g))}. Turn on to use it.`;}
+     const pmw=document.getElementById('payMethods');pmw.hidden=useCredit&&left===0;
+     const rh=document.getElementById('payRestHead');rh.hidden=!(useCredit&&left>0);rh.textContent=`Pay the other ${money(left)} with`;}
+    const rest=false,pr=document.getElementById('payRest');pr.classList.toggle('hidden',true);
     if(rest)pr.innerHTML=`<p class="fsub">Pay the remaining ${money(due)} with</p><div class="restpm">${[['apple',PHONE_PAY.name],['card',wallet.card||'New card']].concat(p.bank?[['payid','PayID']]:[]).map(([k,l])=>`<button type="button" role="radio" data-rpm="${k}" aria-checked="${restPm===k}">${esc(l)}</button>`).join('')}</div>`;
     pr.querySelectorAll('[data-rpm]').forEach(x=>x.onclick=()=>{restPm=x.dataset.rpm;draw();});
-    document.getElementById('payCard').classList.toggle('hidden',!((pm==='card'||(rest&&restPm==='card'))&&!wallet.card));
-    document.getElementById('payId').classList.toggle('hidden',!(pm==='payid'||(rest&&restPm==='payid')));
-    {const amtEl=document.querySelector('#payId .bankbox b');if(amtEl)amtEl.textContent=money(pm==='payid'?total:due);}
+    document.getElementById('payCard').classList.toggle('hidden',!(due>0&&(pm==='card'||(rest&&restPm==='card'))&&!wallet.card));
+    document.getElementById('payId').classList.toggle('hidden',!(due>0&&(pm==='payid'||(rest&&restPm==='payid'))));
+    {const amtEl=document.querySelector('#payId .bankbox b');if(amtEl)amtEl.textContent=money(due);}
     {const er=document.getElementById('payErr');if(er)er.hidden=true;}
     document.getElementById('payLines').innerHTML=usePass?`<div><span>Group pass</span><b>1 game</b></div><div><span>Passes left after</span><b>${pass.left-1} of ${pass.of}</b></div><div class="tot"><span>To pay</span><b>$0</b></div>`
-      :`<div><span>${p.mode==='split'?'Your share':'Game'}</span><b>${money(dueOf(g))}</b></div>${feeNow>0?`<div><span>Service fee<button type="button" class="feeinfo" aria-label="What is the service fee?" data-feeinfo>?</button></span><b>${money(feeNow)}</b></div>`:''}${useCredit?`<div><span>Credit</span><b>−${money(Math.min(creditFor(g),gp0))}</b></div>${due>0?`<div><span>Rest on</span><b>${restPm==='apple'?PHONE_PAY.name:restPm==='payid'?'PayID':esc(wallet.card||'New card')}</b></div>`:''}`:`<div><span>Paying with</span><b>${via}</b></div>`}<div class="tot"><span>Total</span><b>${money(due)}</b></div>`;
-    document.getElementById('payGo').textContent=usePass?'Use 1 pass and join':due===0?'Join with credit':(pm==='payid'||(rest&&restPm==='payid'))?`I've sent ${money(due)}`:`Pay ${money(due)} and join`;
+      :`<div><span>${p.mode==='split'?'Your share':'Game'}</span><b>${money(dueOf(g))}</b></div>${feeNow>0?`<div><span>Service fee<button type="button" class="feeinfo" aria-label="What is the service fee?" data-feeinfo>?</button></span><b>${money(feeNow)}</b></div>`:''}${useCredit?`<div><span>Campa credit</span><b>−${money(cr)}</b></div>`:''}${due>0?`<div class="pw"><span>Paying with</span><b>${via}</b></div>`:''}<div class="tot"><span>Total</span><b>${money(due)}</b></div>`;
+    document.getElementById('payGo').textContent=usePass?'Use 1 pass and join':due===0?'Join with Campa credit':(pm==='payid'||(rest&&restPm==='payid'))?`I've sent ${money(due)}`:`Pay ${money(due)} and join`;
     return {due,usePass,useCredit};};
+  {const sw=document.getElementById('payCr');if(sw)sw.onclick=()=>{useCr=!useCr;haptic('tap');draw();};}
   b.querySelectorAll('[data-pm]').forEach(x=>x.onclick=()=>{pm=x.dataset.pm;b.querySelectorAll('[data-pm]').forEach(y=>y.setAttribute('aria-checked',y===x));draw();});
   b.querySelectorAll('[data-copy]').forEach(x=>x.onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(x.dataset.copy);}catch(e){}x.innerHTML=TICK_SM;x.classList.add('done');haptic('tap');toast(x.getAttribute('aria-label').replace('Copy','Copied')+'.');setTimeout(()=>{x.innerHTML=COPY_I;x.classList.remove('done');},1600);});
   draw();cardFormat(document.getElementById('payCard'));
   document.getElementById('payGo').onclick=e=>{const r=draw();
-    if(pm==='payid'||(r.useCredit&&r.due>0&&restPm==='payid')){const org=(groups.find(x=>x.name===g.group)||{}).organiser||'the organiser';const pb=e.currentTarget;g.chargeFailed=false;
-      busy(pb,'Holding your spot…',()=>{if(r.useCredit){wallet.credits[hostOf(g)]=Math.max(0,creditFor(g)-Math.min(creditFor(g),dueOf(g)));}p.how='payid';p.pending=[...(p.pending||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';
+    if(r.due>0&&pm==='payid'){const org=(groups.find(x=>x.name===g.group)||{}).organiser||'the organiser';const pb=e.currentTarget;g.chargeFailed=false;
+      busy(pb,'Holding your spot…',()=>{if(r.useCredit){spendCredit(g,dueOf(g));}p.how='payid';p.pending=[...(p.pending||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';
         btnDone(pb,'Spot held',()=>{closePay();render();toast(org==='You'?'Spot held. Confirm the transfer in Payments.':`Spot held. ${org} will confirm your transfer.`);});},700);return;}
-    if((pm==='card'||(r.useCredit&&r.due>0&&restPm==='card'))&&!wallet.card){const c=cardRead(document.getElementById('payCard'));if(!c){const er=document.getElementById('payErr');if(er){er.textContent='Check the card details above, then try again.';er.hidden=false;}return;}if(c.save){wallet.card=c.label;wallet.exp=c.exp;}}
+    if(r.due>0&&pm==='card'&&!wallet.card){const c=cardRead(document.getElementById('payCard'));if(!c){const er=document.getElementById('payErr');if(er){er.textContent='Check the card details above, then try again.';er.hidden=false;}return;}if(c.save){wallet.card=c.label;wallet.exp=c.exp;}}
     busy(e.currentTarget,r.usePass?'Joining…':'Paying…',()=>{
-    if(r.usePass)pass.left--; else if(r.useCredit)wallet.credits[hostOf(g)]=Math.max(0,creditFor(g)-Math.min(creditFor(g),dueOf(g)));
+    if(r.usePass)pass.left--; else if(r.useCredit)spendCredit(g,dueOf(g));
     wallet.history.unshift({t:g.title,a:-(r.usePass?0:r.useCredit?dueOf(g)+(r.due>0?svcFee(dueOf(g)):0):total),d:'Today'});
     /* Remember how this spot was paid for, so dropping out gives back the same thing. */
     p.how=r.usePass?'pass':r.useCredit?'credit':'card';
@@ -10227,7 +10595,7 @@ function openBooking(ven,sp,day,court,dur,time,price){
   const b=document.getElementById('payBody');
   b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${ven.name}</b></div><div><span>When</span><b>${DAYS[day%7]} ${time} · ${dur/60} hr</b></div><div><span>Court</span><b>Court ${court}</b></div><div><span>Court hire</span><b>${price?money(price):'Free'}</b></div></div>
     <div class="paymethods" role="radiogroup" aria-label="How to pay">
-      <button type="button" role="radio" data-bpay="split" aria-checked="${!!price}" ${price?'':'disabled'}><span class="pmic">÷</span><span class="pmt"><b>Split with players</b><small>${price?`${money(price/cap)} each across ${cap}. You pay your share now.`:'Nothing to split'}</small></span></button>
+      <button type="button" role="radio" data-bpay="split" aria-checked="${!!price}" ${price?'':'disabled'}><span class="pmic">÷</span><span class="pmt"><b>Split with players</b><small>${price?`${money(price/cap)} per player across ${cap}. You pay your share now.`:'Nothing to split'}</small></span></button>
       <button type="button" role="radio" data-bpay="all" aria-checked="${!price}"><span class="pmic">$</span><span class="pmt"><b>${price?'Pay it all now':'Book it'}</b><small>${price?money(price)+' today, sort it out with friends later':'Free public court'}</small></span></button>
     </div>
     <div class="toggle" style="padding:8px 0"><span>Post as a game<small>Open the spots to your group</small></span><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Post as a game" id="bPost"></button></div>
@@ -10263,15 +10631,15 @@ function dropConfirm(g,go){
   const warn=c==='full'?'':`<div class="dropwarn ${c}"><b>${c==='none'&&r.as==='none'?'This game has no refunds':`The game starts in ${h} hour${h===1?'':'s'}`}</b><span>${c==='fill'?`It's inside the ${r.hrs}-hour refund window, so you're refunded only if someone from the waitlist takes your spot.`:r.as==='none'?`${esc((groups.find(x=>x.name===g.group)||{}).organiser||'The organiser')} has set no refunds for drop-outs.`:`It's inside the ${r.hrs}-hour refund window, so the ${amt} you paid isn't refunded.`}</span></div>`;
   const due=paidOf(g),fee=svcFee(dueOf(g));
   const body=c==='full'?(byPass?`<p style="font-size:var(--text-sm);margin:4px 0 12px">You used 1 pass for this game. It goes straight back on your ${esc(g.group)} pass.</p>`
-      :payOf(g).how==='credit'?`<p style="font-size:var(--text-sm);margin:4px 0 12px">You paid ${amt} with credit. It goes straight back as credit with ${esc(hostOf(g))}.</p>`
+      :payOf(g).how==='credit'?`<p style="font-size:var(--text-sm);margin:4px 0 12px">You paid ${amt} with credit. It goes straight back as Campa credit.</p>`
       :`<p style="font-size:var(--text-sm);margin:4px 0 12px">You paid ${amt}. Choose how you want it back.</p>`):warn;
   const byCredit=payOf(g).how==='credit';
   const btns=c==='full'&&byPass
     ?`<button class="btn btn-primary btn-block" id="cfOk">Drop out and get my pass back</button><button class="btn btn-ghost btn-block" id="cfNo">Keep my spot</button>`
     :c==='full'&&byCredit
-    ?`<button class="btn btn-primary btn-block" id="cfOk">Drop out and keep ${amt} as credit</button><button class="btn btn-ghost btn-block" id="cfNo">Keep my spot</button>`
+    ?`<button class="btn btn-primary btn-block" id="cfOk">Drop out and keep ${amt} as Campa credit</button><button class="btn btn-ghost btn-block" id="cfNo">Keep my spot</button>`
     :c==='full'
-    ?`<button type="button" class="sbopt" data-dropto="credit"><span class="refamt">${amt}</span><span><b>Keep as credit</b><span class="tag going sbtag">Full amount</span><small>With ${esc(hostOf(g))}. Ready straight away and used on their next game. You can cash it out later.</small></span></button>
+    ?`<button type="button" class="sbopt" data-dropto="credit"><span class="refamt">${amt}</span><span><b>Keep as Campa credit</b><span class="tag going sbtag">Full amount</span><small>${payOf(g).how==='payid'?`Ready straight away for ${esc(hostOf(g))}'s games.`:'Ready straight away. Use it on any game on Campa.'} You can cash it out later.</small></span></button>
       <button type="button" class="sbopt" data-dropto="card"><span class="refamt">${money(due-fee)}</span><span><b>Refund to card</b><small>${amt} less the ${money(fee)} service fee, back on ${esc(wallet.card||'your card')} in 3 to 5 business days.</small></span></button>
       <button class="btn btn-ghost btn-block" id="cfNo">Keep my spot</button>`
     :`<button class="btn btn-danger-solid btn-block" id="cfOk">${c==='none'?'Drop out without a refund':c==='fill'?'Drop out anyway':'Drop out'}</button><button class="btn btn-secondary btn-block" id="cfNo">Keep my spot</button>`;
@@ -10862,6 +11230,7 @@ document.getElementById('rsvpBar').addEventListener('click',e=>{const b=e.target
      keeps its ring, because there the ring is the only thing showing where you are. */
   if(e.detail>0)try{b.blur();}catch(err){}
   if(b.dataset.v==='joingrp'){if(!b.classList.contains('joining'))joinFromGame(current,b);return;}
+  if(b.dataset.v==='rate'){openRate(current);return;}
   reply(b.dataset.v);});
 
 initPaid();renderGroups();renderHome();renderInvites();renderOrgs();renderMyGames();renderMessages();syncMe();initSwipe();sortLatest();
@@ -11242,7 +11611,7 @@ function obRender(){
      phone can't get a fix, the grey map and suburb search are the way in. */
   if(!ob.areas.length&&ob.loc==null&&!ob.locAsked){ob.locAsked=true;setTimeout(obAskLoc,450);}
   h=`<h1 id="onbTitle">Set your play area</h1><p class="lead">Pick your suburb and how far you will travel. Your exact spot is never shown.</p>
-    ${ob.areas.length?`<div class="arpick"><span class="arpin">${obIcon(OBI.pin)}</span><b>${esc(ob.areas[0])}</b><button type="button" class="arch" data-ob="archange">Change</button></div>`:`
+    ${ob.areas.length?`<div class="arpick"><span class="arpin">${obIcon(OBI.pin)}</span><b>${esc(ob.areas[0])}</b><button type="button" class="arch" data-ob="archange">Edit</button></div>`:`
     <button class="btn btn-secondary btn-block" data-ob="locate" style="margin-bottom:10px">${obIcon(OBI.pin)}Use my location</button>
     <label class="search obsearch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="obAreaQ" type="search" placeholder="Search suburb, city or postcode" aria-label="Search suburb, city or postcode" autocomplete="off" aria-controls="obAreaList"></label>
     <div class="list obsugg hidden" id="obAreaList" role="listbox"></div>`}
@@ -12158,15 +12527,15 @@ function openGamePhotos(g){
   document.getElementById('sharePop').classList.remove('hidden');
   document.getElementById('shareClose').focus({preventScroll:true});}
 function openGameMenu(){const g=current;if(!g)return;shareOpener=document.activeElement;const host=isHost(g);
-  const I={hosts:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',edit:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',photos:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',guest:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',attend:'<path d="M20 6 9 17l-5-5"/>',send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',nudge:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',dup:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',cancel:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',report:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',group:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',pay:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',results:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',poll:'<path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/>',players:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>'};
+  const I={hosts:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',edit:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',photos:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',guest:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',attend:'<path d="M20 6 9 17l-5-5"/>',send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',nudge:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',dup:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',cancel:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',report:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',group:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',pay:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',results:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',ratings:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',poll:'<path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/>',players:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>'};
   const opt=(k,l,danger,cnt)=>`<button type="button" class="sheetopt${danger?' danger':''}" data-gmo="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${l}${cnt?`<span class="cnt">${cnt}</span>`:''}</button>`;
   document.getElementById('shareTitle').textContent=host?'Manage game':'Game options';
   document.getElementById('shareBody').innerHTML=host
-    ?(isSched(g)?opt('send','Send invite now'):'')+(canAddPhotos(g)?opt('photos','Add photos'):'')+opt('share','Share game')+opt('edit','Edit game')+opt('msg','Message players')+opt('poll',g.poll?'Edit poll':'Add a poll')+((g.noreply||[]).length?opt('nudge',`Remind ${g.noreply.length} who ${g.noreply.length===1?"hasn't":"haven't"} replied`):'')+opt('guest','Add a guest')+opt('pay','Payments',false,payCount(g))+opt('players','Player list')+opt('hosts','Hosts and Paid to')+opt('attend','Attendance')+opt('results','Results')+opt('dup','Duplicate game')+repeatRow(g)+(g.cancelled?'':opt('cancel','Cancel game',true))
+    ?(isSched(g)?opt('send','Send invite now'):'')+(canAddPhotos(g)?opt('photos','Add photos'):'')+opt('share','Share game')+opt('edit','Edit game')+opt('msg','Message players')+opt('poll',g.poll?'Edit poll':'Add a poll')+((g.noreply||[]).length?opt('nudge',`Remind ${g.noreply.length} who ${g.noreply.length===1?"hasn't":"haven't"} replied`):'')+opt('guest','Add a guest')+opt('pay','Payments',false,payCount(g))+opt('players','Player list')+opt('hosts','Hosts and Paid to')+opt('attend','Attendance')+opt('results','Results')+(isPast(g)&&!g.cancelled?opt('ratings','Ratings',false,(RATINGS_IN[g.id]||[]).length||''):'')+opt('dup','Duplicate game')+repeatRow(g)+(g.cancelled?'':opt('cancel','Cancel game',true))
     :(canAddPhotos(g)?opt('photos','Add photos'):'')+opt('share','Share game')+opt('group','Go to group')+opt('report','Report game',true);
   {const rs=document.querySelector('#shareBody [data-repeatsw]');if(rs)rs.onclick=()=>repeatToggle(rs);}
   document.querySelectorAll('#shareBody [data-gmo]').forEach(b=>b.onclick=()=>{const k=b.dataset.gmo;closeShare();
-    setTimeout(()=>{if(k==='share')openShare({type:'game',id:g.id});
+    setTimeout(()=>{if(k==='ratings'){openRatings(g);return;}if(k==='share')openShare({type:'game',id:g.id});
       else if(k==='group')push({type:'group',name:g.group});
       else if(k==='report')openReport('game',null);
       else if(k==='photos')openGamePhotos(g);
