@@ -2328,7 +2328,96 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .cmseg button small{display:block;font-weight:500;font-size:var(--text-xs,12px);color:var(--text-secondary);margin-top:1px}
 .cmseg button[aria-pressed="true"] small{color:var(--brand-500,#287D6B);font-weight:600}
 /* Court map (14 Dec 2026, Joseph): taller sheet so the summary, map and Done fit without scrolling. */
-.share-pop.cmpop{max-height:96%}
+.share-pop.cmpop{max-height:calc(100% - 8px)}
+
+/* Round picker, option B (17 Dec 2026) */
+.cmrnd{position:relative;margin:0 0 12px}
+.cmrrow{display:flex;background:var(--grey-100,#eef1f0);background:#eef1f0;border-radius:16px;padding:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-behavior:smooth}
+.cmrrow::-webkit-scrollbar{display:none}
+.cmrrow button{flex:1 0 auto;scroll-snap-align:center;border:0;background:none;border-radius:12px;padding:0 14px;min-height:40px;font:inherit;font-weight:600;font-size:14px;color:var(--text-secondary);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;cursor:pointer}
+.cmrrow button small{font-size:14px;font-weight:500;opacity:.75;line-height:inherit}
+/* Round and time share one baseline, so the pill reads as one line (Joseph Spanti, 17 Dec 2026). */
+.cmrrow button{align-items:baseline;line-height:40px}
+.cmrrow button[aria-pressed="true"]{background:#fff;color:var(--green-700);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.cmrnd.more::after{content:"";position:absolute;right:0;top:0;bottom:0;width:32px;border-radius:0 16px 16px 0;background:linear-gradient(90deg,rgba(238,241,240,0),#eef1f0);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cmrrow{scroll-behavior:auto}}
+
+/* Host court map (17 Dec 2026): courts across the screen, stacked down it. */
+.hmap{background:#f4f9f7;background-image:linear-gradient(rgba(25,69,61,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(25,69,61,.05) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--border-secondary);border-radius:var(--radius-xl);max-height:clamp(220px,calc(96dvh - 420px),470px);overflow-y:auto;overscroll-behavior:contain}
+.hmlist{display:flex;flex-direction:column;gap:6px;padding:12px 12px 12px 30px}
+.hmc{height:104px;border-radius:4px;background:#e3f4ee;border:1.5px solid #b7d9cc;position:relative;flex:none}
+.hmc.grp{background:#c6eadd;border-color:var(--green-500)}
+.hmc svg{position:absolute;inset:0;width:100%;height:100%}
+.hml{fill:none;stroke:#c4e3d8;stroke-width:1.2}.hmc.grp .hml{stroke:#fff}
+.hmnet{stroke:#a9cdbf;stroke-width:1.6}.hmc.grp .hmnet{stroke:var(--green-700)}
+.hmn{position:absolute;left:-22px;top:50%;margin-top:-9px;width:18px;text-align:center;font-size:12px;font-weight:600;color:#7aa597}
+.hmc.grp .hmn{color:var(--green-700);font-weight:700}
+.hmhalf{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;width:46%}
+.hmhalf.A{left:2%}.hmhalf.B{right:2%}
+.hmp{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--text-primary);background:#fff;border-radius:999px;padding:2px 8px 2px 2px;box-shadow:0 1px 2px rgba(0,0,0,.1);max-width:100%;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.hmav.avatar{width:22px;height:22px;font-size:9px;flex:none}
+.hmav img{-webkit-user-drag:none;pointer-events:none}
+.hmap.edit .hmp{cursor:grab;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.hmp.pick{outline:2.5px solid var(--green-500)}.hmp.lift{opacity:.4}
+
+.hmghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.hmclub{height:64px;border-radius:6px;background:#eef1f0;border:1px solid #cfd8d5;display:grid;place-items:center;font-size:11px;font-weight:600;color:#7c8784;position:relative}
+.hmclub i{position:absolute;left:-22px;top:50%;margin-top:-6px;width:12px;height:12px;border-radius:50%;background:#C8372D;border:2px solid #fff}
+.hmpark{height:46px;border:1px solid #cfd8d5;border-radius:8px;background:repeating-linear-gradient(0deg,transparent 0 21px,#d7dfdc 21px 22px);display:grid;place-items:center;font-size:11px;font-weight:600;color:#7c8784;margin-top:6px}
+.hmbtn{margin-bottom:8px}
+/* Edit mode looks like the earlier Move players: big photos with a white ring and shadow, names under them, a hint pill on top. */
+.hmap.edit .hmc.grp{height:112px}
+.hmap.edit .hmhalf{gap:7px;width:41%}.hmap.edit .hmhalf.A{left:2.5%}.hmap.edit .hmhalf.B{right:2.5%}
+.hmap.edit .hmp{max-width:100%;box-sizing:border-box}.hmap.edit .hmnm{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hmap.edit .hmp{font-size:13px;font-weight:600;padding:3px 8px 3px 3px;gap:5px;box-shadow:0 2px 6px rgba(2,30,25,.22)}
+.hmap.edit .hmp{animation:hmjig .3s ease-in-out infinite alternate;transform-origin:50% 60%}
+.hmap.edit .hmhalf .hmp:nth-child(2){animation-delay:-.15s;animation-duration:.34s}
+.hmap.edit .hmhalf.B .hmp:nth-child(1){animation-delay:-.08s;animation-duration:.32s}
+.hmap.edit .hmhalf.B .hmp:nth-child(2){animation-delay:-.22s}
+.hmap.edit .hmp.pick,.hmap.edit .hmp.lift{animation:none;transform:scale(1.06)}
+@keyframes hmjig{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
+@media (prefers-reduced-motion:reduce){.hmap.edit .hmp{animation:none}}
+.hmap:not(.edit) .hmp{-webkit-touch-callout:none}
+.hmap.edit .hmp::after{content:"";flex:none;width:8px;height:8px;margin-left:2px;background:radial-gradient(circle,#7d8f8a 1.4px,transparent 1.7px) 0 0/4px 4px}
+.hmap.edit .hmp .hmav.avatar{width:28px;height:28px;font-size:10px}
+.hmap.edit .hmp.pick{outline:2.5px solid var(--green-500);outline-offset:1px}
+.cmpop.hmed .cmvenue,.cmpop.hmed .cmrnd,.cmpop.hmed .cmhint,.cmpop.hmed #cmDone{display:none}
+.cmpop .hmap{max-height:max(220px,calc(100dvh - 430px))}
+.cmpop.hmed .hmap{max-height:none;overflow:visible}
+.hmap.edit .hmp,.hmbench.edit .hmp{transition:translate .2s cubic-bezier(.2,.8,.2,1)}
+.hmap.edit .hmp.tgt,.hmbench .hmp.tgt{outline:2.5px solid var(--green-500);outline-offset:1px;animation:none;transform:scale(1.04);z-index:2;box-shadow:0 6px 14px rgba(2,30,25,.25)}
+.hmap.edit .hmp.aimoved,.hmbench .hmp.aimoved{outline:2px solid #f0a35e;outline-offset:1px}
+.hmlv{font-style:normal;font-size:11px;font-weight:700;color:var(--text-tertiary);background:var(--grey-50,#f4f6f5);border-radius:6px;padding:0 3px;line-height:16px;flex:none}
+@media (max-width:374px){.hmap.edit .hmp{font-size:12.5px;gap:4px;padding-right:6px}.hmap.edit .hmp .hmav.avatar{width:26px;height:26px}.hmap.edit .hmp::after{margin-left:0}}
+.hmtot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:1;font-size:10.5px;font-weight:700;color:var(--green-700);background:rgba(255,255,255,.92);border-radius:999px;padding:0 7px;line-height:16px;white-space:nowrap}
+.hmbench{margin:12px 0 0;padding:10px 12px;border:1.5px dashed var(--border-primary);border-radius:var(--radius-xl);background:#fff}
+.hmbench b{display:block;font-size:12.5px;font-weight:600;color:var(--text-secondary);margin:0 0 8px}
+.hmbl{display:flex;flex-wrap:wrap;gap:8px}.hmbe{font-size:13px;color:var(--text-tertiary)}
+.hmbench.edit .hmp{font-size:13px;font-weight:600;padding:3px 9px 3px 3px;gap:6px;box-shadow:0 2px 6px rgba(2,30,25,.22);cursor:grab;touch-action:none}
+.hmbench.edit .hmp .hmav.avatar{width:28px;height:28px}
+.hmbench .hmp.pick{outline:2.5px solid var(--green-500);outline-offset:1px}
+.hmai{margin:0 0 12px}
+.hmai .asug button.on{background:var(--bg-brand-solid);border-color:var(--bg-brand-solid);color:var(--text-on-brand)}
+.hmai .asug button:disabled{opacity:1;cursor:default}
+.hmai .asug{margin-bottom:8px}
+/* Green loading skeleton while Campa rearranges the courts. */
+.hmap.hmload .hmp{animation:none!important;color:transparent!important;box-shadow:none!important;outline:none!important;background:linear-gradient(90deg,var(--green-100,#d3efe6) 0%,var(--green-50,#eef9f5) 50%,var(--green-100,#d3efe6) 100%)!important;background-size:200% 100%!important;animation:shimmer 1s linear infinite!important}
+.hmap.hmload .hmp>*{visibility:hidden}.hmap.hmload .hmp::after{visibility:hidden}.hmap.hmload .hmtot{color:transparent;background:var(--green-50,#eef9f5)}.hmai .ahd{position:relative;padding-right:36px}
+.hmaimin{position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--text-brand);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hmaibar{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 12px;padding:0 14px;border:1px solid var(--green-200);background:var(--green-50);border-radius:var(--radius-full);font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--text-brand);cursor:pointer;text-align:left}
+.hmaibar span{flex:1}
+.hmaimin:focus-visible,.hmaibar:focus-visible{outline:2px solid var(--green-500);outline-offset:2px}
+.cmpop.hmed #hmEd{margin-top:0}
+.cmfoot{width:calc(100% + 32px);max-width:none;box-sizing:border-box}
+.cmfoot.row{flex-direction:row}.cmfoot.row .btn{flex:1 1 0}
+.hmghost{transform:translate(-50%,-50%) scale(1.12) rotate(-2deg)!important;box-shadow:0 14px 28px rgba(2,30,25,.28),0 4px 8px rgba(2,30,25,.18)!important}
+.hmap.edit .hmp.lift,.hmbench .hmp.lift{opacity:1;background:transparent;box-shadow:none;outline:2px dashed rgba(25,69,61,.45);outline-offset:-1px;animation:none}
+.hmap.edit .hmp.lift>*,.hmbench .hmp.lift>*{visibility:hidden}
+/* Buttons stay pinned to the bottom of the court map sheet, even when the content scrolls (Joseph Spanti, 17 Dec 2026). */
+.cmfoot{position:sticky;bottom:0;z-index:3;background:var(--bg-primary);margin:0 -16px;padding:10px 16px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -1px 0 var(--border-secondary)}
+.cmfoot .btn{margin:0}
+.cmpop.hmed .cmfoot{margin-top:12px}
+.hmtip{position:sticky;top:8px;z-index:2;margin:8px 10px 0;text-align:center;font-size:12.5px;color:var(--text-secondary);background:rgba(255,255,255,.95);border-radius:999px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 /* 3D court view (Joseph Spanti, 17 Dec 2026). Soft geometry: grid ground, pale mint courts, your court darker. */
 .c3stage{position:relative;height:clamp(230px,calc(96dvh - 390px),440px);border-radius:var(--radius-xl);overflow:hidden;background:linear-gradient(#f7fbfa,#eef6f3);perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .c3cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
@@ -6638,7 +6727,7 @@ function c3Html(g,r,plan,N){
   h+=`<div class="c3walk" id="c3Walk" style="left:${pts[0][0]}px;top:${pts[0][1]}px"><span></span></div>`;
   return {html:h,Gm,L};}
 function c3Mount(g,r,plan,N,stage){
-  const {html,Gm}=c3Html(g,r,plan,N);
+  const {html,Gm}=c3Html(g,r,plan,N);hmEdit=false;
   stage.innerHTML=`<div class="c3cam" id="c3Cam"><div class="c3ground" id="c3Ground" style="width:${Gm.W}px;height:${Gm.H}px;left:${-Gm.W/2}px;top:${-Gm.H/2}px">${html}</div></div>
     <div class="c3views" role="group" aria-label="View">${[['top','Above'],['side','Side'],['arrive','Arrive'],['me','Court']].map(([k,l])=>`<button type="button" data-c3v="${k}">${l}</button>`).join('')}</div>
     <div class="c3tip" id="c3Tip" hidden><b id="c3Tb"></b><span id="c3Ts"></span></div>`;
@@ -6689,7 +6778,68 @@ function c3Mount(g,r,plan,N,stage){
       stage.querySelector('#c3Ts').textContent=t<.3?'Head up from the car park':t<.6?'Past the clubhouse, the meet point':me&&left>2?`Court ${me} is ahead`:me?(r.partner.length?`${andList(r.partner.map(pFirst))} is on your side`:'This is your court'):'Wait here for the next round';
       if(t<1)requestAnimationFrame(step);};requestAnimationFrame(step);}};}
 
-function openCourtMap(g,ri=0){
+
+/* Host court map (Joseph Spanti, 17 Dec 2026): hosts get a simple flat map, players keep the 3D view.
+   Courts run across the screen and stack down it in the venue's order (the game's courts first),
+   one pair either side of the net. Move players: drag a name onto another, or tap two, to swap.
+   The map keeps its scroll position while you move people. */
+let hmEdit=false,hmPick=null,hmAiOpen=true,hmSnap=null,hmAiChip=null;
+function hmOrder(g,N){const v=VENUES.find(x=>x.area===g.venue)||{};
+  if(v.layout){const row=v.layout.rows.flat();const o=row.slice().reverse();return o[0]===1||o.indexOf(1)<o.indexOf(row[0])?o:row;}
+  return Array.from({length:N},(_,i)=>i+1);}
+function hmHTML(g,r,plan,N){const cs=plan&&plan.rounds[r.ri]||[];const L=(VENUES.find(x=>x.area===g.venue)||{}).layout;
+  const pl=(nm,ci,sd)=>`<span class="hmp${hmEdit&&aiMoved.has(nm+'|'+r.ri)?' aimoved':''}" data-ri="${r.ri}" data-ci="${ci}" data-sd="${sd}" data-n="${esc(nm)}"><span class="avatar hmav">${ini(nm)}${face(nm)}</span><span class="hmnm">${esc(pFirst(nm))}</span>${hmEdit?`<i class="hmlv" aria-label="level ${lvlOf(nm)}">${lvlOf(nm)}</i>`:''}</span>`;
+  hmHTML._pl=pl;
+  /* Only the courts in use this round (Joseph Spanti, 17 Dec 2026): empty courts, the clubhouse and car park took space
+     and the game page already has the venue map and directions. */
+  const row=hmOrder(g,N).filter(c=>c!=='club'&&c<=(r.courts||0)&&cs[c-1]).map(c=>{
+    const cc=c<=(r.courts||0)?cs[c-1]:null;
+    return `<div class="hmc${cc?' grp':''}"><span class="hmn">${c}</span>${cc&&hmEdit?`<span class="hmtot" title="Levels added up on each side" aria-label="Levels ${sideSum(cc.A)} versus ${sideSum(cc.B)}">${sideSum(cc.A)} v ${sideSum(cc.B)}</span>`:''}<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><g class="hml"><rect x="6" y="6" width="288" height="108"/><line x1="6" y1="18" x2="294" y2="18"/><line x1="6" y1="102" x2="294" y2="102"/><line x1="80" y1="18" x2="80" y2="102"/><line x1="220" y1="18" x2="220" y2="102"/><line x1="80" y1="60" x2="220" y2="60"/></g><line class="hmnet" x1="150" y1="0" x2="150" y2="120"/></svg>${cc?['A','B'].map(sd=>`<div class="hmhalf ${sd}">${(cc[sd]||[]).map(nm=>pl(nm,c-1,sd)).join('')}</div>`).join(''):''}</div>`;}).join('');
+  const bn=(plan&&(plan.bench||[])[r.ri])||[];
+  const bench=hmEdit||bn.length?`<div class="hmbench${hmEdit?' edit':''}" id="hmBench"><b>Sitting out this round</b><div class="hmbl">${bn.length?bn.map(nm=>pl(nm,-1,'BENCH')).join(''):'<span class="hmbe">Everybody is on. Tap a player, then here, to rest them.</span>'}</div></div>`:'';
+  const ai=hmEdit?(hmAiOpen?`<div class="askcampa hmai" id="hmAi"><div class="ahd">${SPARK_I}<span>Ask Campa to arrange the courts</span><button type="button" class="hmaimin" id="hmAiMin" aria-label="Minimise Ask Campa" aria-expanded="true"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button></div>
+      <div class="asug" role="group" aria-label="Quick options">${AI_CHIPS.map(c=>`<button type="button" data-hmai="${c}" aria-pressed="${hmAiChip===c}"${hmAiChip===c?' class="on"':''}>${c}</button>`).join('')}</div>
+      <div class="athread hidden" id="aiThread" tabindex="0" role="log" aria-live="polite" aria-label="Campa's suggestions"></div>
+      <form class="ainp" id="hmAiForm" autocomplete="off"><input type="text" id="hmAiText" maxlength="160" placeholder='e.g. "Keep Mia and Liam apart"' aria-label="Ask Campa"><button type="submit" aria-label="Send">${SEND_I}</button></form></div>`
+    :`<button type="button" class="hmaibar" id="hmAiMin" aria-expanded="false">${SPARK_I}<span>Ask Campa to arrange the courts</span><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`):'';
+  return ai+`<div class="hmap${hmEdit?' edit':''}" id="hmMap" aria-label="${esc(venueOf(g).name)} courts">${hmEdit?`<p class="hmtip"><b>Round ${r.ri+1} · ${esc(r.t)}</b> · Drag or tap two to swap</p>`:''}<div class="hmlist">${row}</div></div>`+(hmEdit&&aiMoved.size?'<p class="aimlegend"><span class="aimsw" aria-hidden="true"></span>Moved by Campa</p>':'')+bench;}
+/* Undo puts the saved plan back into the same object, so the open map keeps pointing at it. */
+function hmRestore(json){const o=JSON.parse(json);Object.keys(teamPlan).forEach(k=>delete teamPlan[k]);Object.assign(teamPlan,o);}
+function hmWire(onSwap){const m=document.getElementById('hmMap');if(!m)return;
+  /* Hold a player for half a second to start moving, like holding an app icon on iPhone (Joseph Spanti, 17 Dec 2026). */
+  if(!hmEdit){if(!document.getElementById('hmEd'))return;m.querySelectorAll('.hmp').forEach(p=>{p.onpointerdown=e=>{const sx=e.clientX,sy=e.clientY;
+      const t=setTimeout(()=>{stop();haptic('success');const k=[p.dataset.ri,p.dataset.ci,p.dataset.sd,p.dataset.n];hmEdit=true;onSwap();
+        const q=[...document.querySelectorAll('#hmMap .hmp')].find(x=>x.dataset.ri===k[0]&&x.dataset.ci===k[1]&&x.dataset.sd===k[2]&&x.dataset.n===k[3]);if(q){hmPick=q;q.classList.add('pick');}},480);
+      const mv=ev=>{if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>8)stop();};
+      const stop=()=>{clearTimeout(t);removeEventListener('pointermove',mv);removeEventListener('pointerup',stop);removeEventListener('pointercancel',stop);};
+      addEventListener('pointermove',mv);addEventListener('pointerup',stop);addEventListener('pointercancel',stop);};});return;}
+  const ref=el=>({ri:+el.dataset.ri,ci:+el.dataset.ci,sd:el.dataset.sd,n:el.dataset.n});
+  const swap=(a,b)=>{if(!a||!b||a===b)return;const before=JSON.stringify(teamPlan);if(swapPlayers(ref(a),ref(b))){hmAiChip=null;haptic('success');const A=pFirst(a.dataset.n),B=pFirst(b.dataset.n);onSwap();
+    toastUndo(`Swapped ${A} and ${B}.`,()=>{hmRestore(before);onSwap();});}};
+  m.addEventListener('dragstart',e=>e.preventDefault());
+  /* Drag a player onto another to swap them, or tap one then the other (Joseph Spanti, 17 Dec 2026:
+     one editor, one behaviour). A swap keeps every court full and the levels close. Tap a player,
+     then the Sitting out strip, to rest them. */
+  const scroller=()=>document.getElementById('shareBody');
+  const bz=document.getElementById('hmBench');
+  if(bz)bz.onclick=e=>{if(e.target.closest('.hmp')||!hmPick)return;const a=ref(hmPick),before=JSON.stringify(teamPlan);hmPick=null;
+    if(movePlayer(a,{ri:a.ri,sd:'BENCH'})){haptic('success');onSwap();toastUndo(`${pFirst(a.n)} is sitting out this round.`,()=>{hmRestore(before);onSwap();});}};
+  document.querySelectorAll('#hmMap .hmp,#hmBench .hmp').forEach(p=>{p.onpointerdown=e=>{e.preventDefault();const sx=e.clientX,sy=e.clientY;let gh=null,moved=false,tg=null;
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<8)return;
+      if(!moved){moved=true;gh=p.cloneNode(true);gh.classList.remove('pick');gh.classList.add('hmghost');document.body.appendChild(gh);p.classList.add('lift');if(hmPick){hmPick.classList.remove('pick');hmPick=null;}}
+      gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px';
+      const sc=scroller(),r=sc.getBoundingClientRect();if(ev.clientY<r.top+40)sc.scrollTop-=10;else if(ev.clientY>r.bottom-120)sc.scrollTop+=10;
+      const t=document.elementFromPoint(ev.clientX,ev.clientY),q=t&&t.closest('.hmp');const nt=q&&q!==p?q:null;
+      if(nt!==tg){if(tg){tg.classList.remove('tgt');tg.style.translate='';}tg=nt;
+        /* Like the Edit courts screen: the player under your finger slides into your empty spot, so you see the swap before you let go. */
+        if(tg){tg.classList.add('tgt');const h=p.getBoundingClientRect(),q2=tg.getBoundingClientRect();tg.style.translate=`${(h.left+h.width/2)-(q2.left+q2.width/2)}px ${(h.top+h.height/2)-(q2.top+q2.height/2)}px`;haptic('tap');}}};
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+      if(moved){gh.remove();p.classList.remove('lift');if(tg){tg.classList.remove('tgt');tg.style.translate='';if(ev.type!=='pointercancel')swap(p,tg);}return;}
+      if(hmPick&&hmPick!==p){const a=hmPick;hmPick=null;swap(a,p);}else if(hmPick===p){hmPick=null;p.classList.remove('pick');}else{hmPick=p;p.classList.add('pick');haptic('tap');}};
+    addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);};});}
+
+function openCourtMap(g,ri=0,edit=false){
+  hmEdit=!!edit;hmPick=null;hmSnap=null;hmAiChip=null;openCourtMap._st=null;openCourtMap._sb=0;aiMoved=new Set();aiThread=[];
   /* Hosts see the map too, with every court in the game marked (Joseph, 6 Dec 2026). */
   let rs=myRounds(g);
   if(!rs&&isHost(g)){if(!teamPlan||teamPlan.gid!==g.id)teamPlan=hostPlanFor(g);}
@@ -6727,17 +6877,48 @@ function openCourtMap(g,ri=0){
 }
     svg+=`<text class="clubt" x="${VW/2}" y="${VH-8}">Entrance and car park</text></svg>`;
     if(LAY)svg=drawLayout(r);
-    document.getElementById('shareBody').innerHTML=`<p style="margin:0 0 12px;color:var(--text-secondary)">${esc(venueOf(g).name)} · ${longDate(g)}</p>
-      ${rs.length>1?`<div class="cmseg" role="group" aria-label="Round">${rs.map(x=>`<button type="button" data-cmr="${x.ri}" aria-pressed="${x.ri===ri}">Round ${x.ri+1} · ${x.t}</button>`).join('')}</div>`:''}
+    document.getElementById('shareBody').innerHTML=`<p class="cmvenue" style="margin:0 0 12px;color:var(--text-secondary)">${esc(venueOf(g).name)} · ${longDate(g)}</p>
+      ${rs.length>1?`<div class="cmrnd${rs.length>2?' more':''}"><div class="cmrrow" id="cmRounds" role="group" aria-label="Round">${rs.map(x=>`<button type="button" data-cmr="${x.ri}" aria-pressed="${x.ri===ri}" aria-label="Round ${x.ri+1}, ${x.t}">Round ${x.ri+1}<small>· ${esc(x.t)}</small></button>`).join('')}</div></div>`:''}
       ${r.host?'':`<div class="cmsum"><div class="ncourt${r.court?'':' off'}"><small>${r.court?'Court':'Rest'}</small><b>${r.court||'–'}</b></div><div class="nt"><b>${r.court?esc(courtName(g,r.court-1)):'Sitting out'}${rs.length>1?' · Round '+(r.ri+1):''} · ${r.t}</b>${r.court?`<span>${r.partner.length?'With '+esc(andList(r.partner))+'. ':''}${r.opp.length?'Against '+esc(andList(r.opp))+'.':''}</span>`:`<span>You're first on next round.</span>`}</div></div>`}
-      <div class="c3stage" id="c3Stage"></div>${(()=>{if(!plan)return '';const bn=(plan.bench||[])[r.ri]||[];
+      ${r.host?hmHTML(g,r,plan,N):'<div class="c3stage" id="c3Stage"></div>'}${(()=>{if(!plan||r.host)return '';const bn=(plan.bench||[])[r.ri]||[];
         return bn.length?`<p class="cmbench">Sitting out: ${esc(andList(bn.map(pFirst)))}</p>`:'';})()}
-      ${r.host?`<p class="hint cmhint" style="margin:12px 0 16px">${r.courts} court${r.courts===1?'':'s'} in round ${r.ri+1} at ${r.t}. ${g.courtsShared?'Everyone in the game sees this map with their own court highlighted.':'Players see this once you share the courts.'} Levels, payments, check-in and notes are in Manage game › Player list.</p><button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button>`:`
+      ${r.host?`<p class="hint cmhint" style="margin:12px 0 16px">${r.courts} court${r.courts===1?'':'s'} in round ${r.ri+1} at ${r.t}. ${g.courtsShared?'Everyone in the game sees this map with their own court highlighted.':'Players see this once you share the courts.'} ${isHost(g)&&plan===teamPlan?'Hold a player to move them. ':''}Levels, payments, check-in and notes are in Manage game › Player list.</p><div class="cmfoot${hmEdit?' row':''}">${hmEdit?`<button type="button" class="btn btn-secondary" id="hmCancel">Cancel</button><button type="button" class="btn btn-primary" id="hmSave">Save courts</button>`:isHost(g)&&plan===teamPlan?`<button type="button" class="btn btn-secondary btn-block hmbtn" id="hmEd">Move players</button>`:''}<button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button></div>`:`
       <p class="hint cmhint" style="margin:8px 0 16px">${rs.length>1&&r.courts===1?'One court tonight, so you stay on it. Your partner changes each round. ':''}Meet at the clubhouse before your first round. Courts can change if the organiser moves players.</p>
-      <button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button>`}`;
+      <div class="cmfoot"><button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button></div>`}`;
     document.querySelectorAll('[data-cmr]').forEach(b=>b.onclick=()=>{ri=+b.dataset.cmr;draw();const nb=document.querySelector(`[data-cmr="${ri}"]`);if(nb)nb.focus();});
-    document.getElementById('cmDone').onclick=closeShare;
-    {const st=document.getElementById('c3Stage');const c3=c3Mount(g,r,plan,N,st);
+    document.getElementById('cmDone').onclick=closeShare;document.getElementById('sharePop').classList.toggle('hmed',!!(r.host&&hmEdit));
+    /* Round picker (Joseph Spanti, 17 Dec 2026, option B): numbers with the time under each. Up to 6 fit;
+       more scroll sideways, and the chosen round slides to the middle. */
+    {const rr=document.getElementById('cmRounds');const on=rr&&rr.querySelector('[aria-pressed="true"]');
+     if(on&&rr.scrollWidth>rr.clientWidth)rr.scrollLeft=Math.max(0,on.offsetLeft-(rr.clientWidth-on.offsetWidth)/2);
+     if(rr)rr.scrollLeft=openCourtMap._rl!=null&&!on?openCourtMap._rl:rr.scrollLeft;}
+    if(r.host){if(hmEdit&&hmSnap==null&&teamPlan)hmSnap=JSON.stringify(teamPlan);const m=document.getElementById('hmMap');if(m&&openCourtMap._st!=null)m.scrollTop=openCourtMap._st;
+      const redraw=()=>{const m2=document.getElementById('hmMap'),sb=document.getElementById('shareBody');openCourtMap._st=m2?m2.scrollTop:null;openCourtMap._sb=sb?sb.scrollTop:0;draw();{const sb2=document.getElementById('shareBody');if(sb2)sb2.scrollTop=openCourtMap._sb;}try{paintTeams&&paintTeams();}catch(err){}};
+      const eb=document.getElementById('hmEd');if(eb)eb.onclick=()=>{haptic('tap');hmEdit=true;hmPick=null;redraw();};
+      /* Cancel or Save courts while moving players, as on the old Edit courts screen (Joseph Spanti, 17 Dec 2026).
+         Nothing reaches players until the courts are shared, so Save keeps the draft and Cancel throws it away. */
+      const leave=save=>{const changed=hmSnap&&hmSnap!==JSON.stringify(teamPlan);if(!save&&changed)hmRestore(hmSnap);
+        hmEdit=false;hmPick=null;hmSnap=null;hmAiChip=null;aiMoved=new Set();aiThread=[];redraw();
+        if(save&&changed){teamPlan.edited=true;toast(g.courtsShared?'Courts saved. Players still see the old draw until you share the changes.':'Courts saved. Players see them once you share the courts.');}
+        else if(!save&&changed)toast('Changes discarded.');};
+      const hc=document.getElementById('hmCancel'),hs=document.getElementById('hmSave');
+      if(hc)hc.onclick=()=>{haptic('tap');leave(false);};if(hs)hs.onclick=()=>{haptic('success');leave(true);};
+      hmWire(redraw);
+      /* Ask Campa sits above the map while moving players, and folds down to one line (Joseph Spanti, 17 Dec 2026). */
+      const mn=document.getElementById('hmAiMin');if(mn)mn.onclick=()=>{hmAiOpen=!hmAiOpen;redraw();};
+      drawThread();
+      /* Quick options (Joseph Spanti, 17 Dec 2026): the chosen option turns green and nothing else is added, to save space.
+         Typed requests show Campa's reply only. While Campa works the courts shimmer in green, like a loading skeleton. */
+      const ask=(t,chip)=>{const map=document.getElementById('hmMap');const run=()=>{const keep=teamPlan,before=JSON.stringify(teamPlan),n0=aiThread.length;current=g;aiAsk(t);
+          if(teamPlan!==keep){const np=JSON.stringify(teamPlan);teamPlan=keep;hmRestore(np);}
+          const changed=before!==JSON.stringify(teamPlan);
+          if(chip){aiThread.length=n0;hmAiChip=chip;}else{aiThread.splice(n0,1);}
+          redraw();if(changed)toastUndo(chip?`${chip}: courts rearranged.`:'Courts rearranged.',()=>{hmRestore(before);aiMoved=new Set();hmAiChip=null;redraw();});
+          else if(chip)toast('The courts already fit that.');};
+        if(map&&!matchMedia('(prefers-reduced-motion: reduce)').matches){map.classList.add('hmload');document.querySelectorAll('[data-hmai],#hmAiForm button').forEach(b=>b.disabled=true);setTimeout(run,750);}else run();};
+      document.querySelectorAll('[data-hmai]').forEach(b=>b.onclick=()=>{if(b.dataset.hmai===hmAiChip)return;haptic('tap');ask(b.dataset.hmai,b.dataset.hmai);});
+      const af=document.getElementById('hmAiForm');if(af)af.onsubmit=e=>{e.preventDefault();const i=document.getElementById('hmAiText');const t=i.value.trim();if(!t)return;i.value='';hmAiChip=null;ask(t);};}
+    else{const st=document.getElementById('c3Stage');const c3=c3Mount(g,r,plan,N,st);
      const canEdit=r.host&&isHost(g)&&plan===teamPlan;
      st.insertAdjacentHTML('beforeend',`<div class="c3edit c3way" style="left:10px;right:10px;transform:none">${canEdit?'<button type="button" class="btn btn-secondary btn-sm" id="c3Ed">Move players</button>':''}<button type="button" class="btn btn-secondary btn-sm" id="c3Way">Show me the way</button></div>`);
      document.getElementById('c3Way').onclick=()=>{haptic('tap');c3.way();};
@@ -7017,7 +7198,7 @@ function aiAsk(text){const g=current;if(!g||!teamPlan)return;const t=' '+text.to
   teamUndo.push(before);teamPlan=plan;teamPlan.edited=true;teamPick=null;aiMoved=new Set(moved);
   paintTeams();flipChips(Object.keys(rects).map(n=>({n,ri:teamRound,from:rects[n]})));
   const rn=teamPlan.rounds.length,who=new Set(moved.map(k=>k.split('|')[0])).size;
-  aiThread.push({title:`Here's a plan for ${rn} round${rn===1?'':'s'}`,items,note:`${who} player${who===1?'':'s'} moved, outlined below. Undo puts them back. Nothing is shared until you save.`});drawThread();haptic('tap');}
+  aiThread.push({title:`Here's a plan for ${rn} round${rn===1?'':'s'}`,items,note:`${who} player${who===1?'':'s'} moved, outlined below. Undo puts them back. Players see it once you share the courts.`});drawThread();haptic('tap');}
 
 /* ---------- Hosting stats (Joseph, 7 Dec 2026) ---------- */
 const HS_DATA={'4w':{pct:88,up:4,lab:'the 4 weeks before',bars:[['Wk 1',82],['Wk 2',90],['Wk 3',86],['Wk 4',94]],run:6,pl:21,ns:0},
@@ -8089,7 +8270,7 @@ function paintTeams(){
   const un=host.querySelector('#teamUndo');
   if(un)un.onclick=()=>{if(!teamUndo.length)return;const rects={};host.querySelectorAll('.plr').forEach(el=>rects[el.dataset.p]=el.getBoundingClientRect());teamPlan=JSON.parse(teamUndo.pop());teamPick=null;aiMoved=new Set();paintTeams();flipChips(Object.keys(rects).map(n=>({n,ri:teamRound,from:rects[n]})));toast('Undone.');};
   const ec=host.querySelector('#editCourts');
-  if(ec)ec.onclick=()=>{teamEdit=false;teamPick=null;push({type:'editcourts'});};
+  if(ec)ec.onclick=()=>{teamEdit=false;teamPick=null;openCourtMap(g,0,true);};
   const st=host.querySelector('#shareTeams');
   if(st)st.onclick=()=>{const c=ensureChat('game-'+g.id);c.msgs.push({who:'You',text:(g.sport==='golf'?'Groups':'Teams')+' for tonight are up in the app.'});toast('Posted to the group chat.');};
   host.querySelectorAll('[data-tround]').forEach(b=>b.onclick=()=>{teamRound=+b.dataset.tround;teamPick=null;paintTeams();const nb=host.querySelector(`[data-tround="${teamRound}"]`);if(nb)nb.focus({preventScroll:true});});
@@ -10779,7 +10960,7 @@ function setAreaLabel(a){const n=document.getElementById('setArea');if(n)n.textC
    8 Dec 2026) and the header space went to search. */
 document.getElementById('filtPop').addEventListener('click',e=>{if(e.target.closest('[data-area]')){closeFilt();push({type:'location'});}});
 document.getElementById('setAreaBtn').addEventListener('click',()=>push({type:'location'}));
-function closeShare(){document.getElementById('sharePop').classList.remove('cmpop');if(openCustomSport._cancel){const c=openCustomSport._cancel;openCustomSport._cancel=null;setTimeout(()=>c(),0);}stopDeck();const lb=document.getElementById('locBtn');if(lb)lb.classList.remove('open');document.getElementById('shareBg').classList.add('hidden');
+function closeShare(){if(hmEdit&&hmSnap&&teamPlan&&hmSnap!==JSON.stringify(teamPlan))hmRestore(hmSnap);hmEdit=false;hmSnap=null;document.getElementById('sharePop').classList.remove('cmpop','hmed');if(openCustomSport._cancel){const c=openCustomSport._cancel;openCustomSport._cancel=null;setTimeout(()=>c(),0);}stopDeck();const lb=document.getElementById('locBtn');if(lb)lb.classList.remove('open');document.getElementById('shareBg').classList.add('hidden');
   const pop=document.getElementById('sharePop');pop.classList.add('hidden');
   pop.classList.remove('pop-split','pop-scrolls');
   const f=document.getElementById('shareFoot');f.innerHTML='';f.classList.add('hidden');
