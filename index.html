@@ -6524,8 +6524,9 @@ function openPeopleSheet(title,sections){pplOpener=document.activeElement;pplSec
 function closePeopleSheet(){document.getElementById('pplBg').classList.add('hidden');document.getElementById('pplPop').classList.add('hidden');if(pplOpener&&pplOpener.focus)pplOpener.focus();}
 function seeAllBtn(total,id){return total>PEOPLE_MAX?`<button class="link more" id="${id}">See all ${total}</button>`:'';}
 function memberRow(g,n){return `<div class="row" style="cursor:default"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${n==='You'?'You':n}</b><span>${n===g.organiser?'Organiser':'Player'}${LEVEL[n]!=null?' · '+lvlName(LEVEL[n]):''}</span></div></div>`;}
-function person(name,status,host){
-  const tag=status==='in'?'<span class="tag in">'+TICK+'Going</span>':status==='maybe'?'<span class="tag maybe">Maybe</span>':`<span class="tag wait">Waitlist</span>`;
+/* Lists that already sit under a Going or Waitlist heading leave the status tag out (Joseph Spanti, 17 Dec 2026). */
+function person(name,status,host,noTag){
+  const tag=noTag?'':status==='in'?'<span class="tag in">'+TICK+'Going</span>':status==='maybe'?'<span class="tag maybe">Maybe</span>':`<span class="tag wait">Waitlist</span>`;
   /* One badge per player. Organiser takes precedence over First game. */
   const badges=host?'<span class="badge-s role">Organiser</span>':(name==='Ben'||name==='Ava'?'<span class="badge-s new">First game</span>':'');
   const me=name==='You';
@@ -7316,9 +7317,9 @@ function renderDetail(){setTimeout(fixHeads,0);
   const dp=document.getElementById('declinePay'); if(dp) dp.addEventListener('click',()=>{const p=payOf(g);const n=g.in.find(x=>(p.pending||[]).includes(x));if(!n)return;confirmBox(`Release ${n}'s spot?`,`${n} said they transferred but nothing has arrived. They will be told, and everyone on the waitlist is told the spot is free.`,'Release spot',()=>{g.in=g.in.filter(x=>x!==n);p.pending=p.pending.filter(x=>x!==n);offerNext(g);renderDetail();},true);});
   
   const sa=document.getElementById('seeAll');if(sa)sa.addEventListener('click',()=>{const lead=[org,g.lead].filter(Boolean);const r=rankPeople(g.in,lead);
-    openPeopleSheet("Who's playing",[{label:'Organiser',items:r.filter(n=>lead.includes(n)).map(n=>({name:n,html:person(n,'in',true)}))},
-      {label:'Going',items:r.filter(n=>!lead.includes(n)).map(n=>({name:n,html:person(n,'in')}))},
-      {label:'Waitlist',items:g.wait.map(n=>({name:n,html:person(n,'wait')}))}]);});
+    openPeopleSheet("Who's playing",[{label:'Organiser',items:r.filter(n=>lead.includes(n)).map(n=>({name:n,html:person(n,'in',true,1)}))},
+      {label:'Going',items:r.filter(n=>!lead.includes(n)).map(n=>({name:n,html:person(n,'in',false,1)}))},
+      {label:'Waitlist',items:g.wait.map(n=>({name:n,html:person(n,'wait',false,1)}))}]);});
 
 
 }
@@ -7328,7 +7329,7 @@ function openPeople(which){
   document.getElementById('pWaiting').setAttribute('aria-pressed',String(which!=='going'));
   document.getElementById('pGoing').textContent=`Going ${g.in.length}`;
   document.getElementById('pWaiting').textContent=`Waiting ${g.wait.length}`;
-  const rows=which==='going'?g.in.map((n,i)=>person(n,'in',i===0)):[...g.maybe.map(n=>person(n,'maybe')),...g.wait.map(n=>person(n,'wait'))];
+  const rows=which==='going'?g.in.map((n,i)=>person(n,'in',i===0,1)):[...g.maybe.map(n=>person(n,'maybe')),...g.wait.map(n=>person(n,'wait'))];
   document.getElementById('peopleList').innerHTML=rows.join('')||emptyState(EI.users,'No one here','People appear here once they reply.');
 }
 function reAdd(g,prev){if(prev==='in')g.in.push('You');else if(prev==='maybe')g.maybe.push('You');else if(prev==='wait')g.wait.push('You');g.mine=prev;}
