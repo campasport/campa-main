@@ -4353,6 +4353,14 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
    (the "meta" step), people line 13 / 18 (the "detail" step). Title stays 20. Was 15 / 15 / 14. */
 .ecard .when,.ecard .when .cprice,.ecard .when .rate,.ecard .lvl,.ecard .lvl .vn{font-size:14px;line-height:20px}
 .ecard .going,.ecard .going .sl{font-size:13px;line-height:18px}
+/* Area map on Google (18 Dec 2026, MAIN) */
+.armap .argmap{position:absolute;inset:0;z-index:1}
+.armap.glive .armapimg,.armap.glive .arring,.armap.glive .arfade{visibility:hidden}
+.armap.glive{cursor:auto;touch-action:auto}
+.armap .argmap .ardot{z-index:auto}
+/* Tick on the Hosting / Playing photo tag (18 Dec 2026), sized like the tags' ticks */
+.banner .price.mark .tick{width:12px;height:12px;stroke-width:1.5}
+.banner .price.mark{-webkit-backdrop-filter:none;backdrop-filter:none}/* solid tag: the frosted blur only thickened its tick */
 </style>
 </head>
 <body>
@@ -5014,7 +5022,7 @@ function cropSave(){
    the middle. After a drag, the nearest named suburb to the centre becomes the area. */
 (function(){let drag=null;
   document.addEventListener('pointerdown',e=>{const m=e.target.closest('.armap');if(!m||m.classList.contains('empty')||m.classList.contains('off'))return;
-    if(e.target.closest('[data-arz]')||!m.querySelector('.armapimg'))return;
+    if(e.target.closest('[data-arz]')||!m.querySelector('.armapimg')||m._g)return;
     e.preventDefault();
     const o=m._o||[-18,96];drag={m,x:e.clientX,y:e.clientY,o0:o.slice(),moved:false};m.classList.add('panning');e.stopPropagation();try{m.setPointerCapture(e.pointerId);}catch(_){}},true);
   document.addEventListener('pointermove',e=>{if(!drag)return;const {m}=drag,z=m._z||1;
@@ -6110,7 +6118,7 @@ function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button 
              Playing), then a status (Full, Cancelled, waitlist), otherwise the price. The price
              is always on the date line too. The save ribbon owns the top-right corner. */
           const st1=st&&st!==HOSTING_TAG?st.replace(HOSTING_TAG,''):st;
-          return (mark?`<span class="price mark">${mark}</span>`:st1?`<span class="on tl">${st1}</span>`:pr)+saveBtn(g);})()}
+          return (mark?`<span class="price mark">${TICK}${mark}</span>`:st1?`<span class="on tl">${st1}</span>`:pr)+saveBtn(g);})()}
       </div>
       <h3>${g.title}</h3>
       <div class="when">${longDate(g)} · ${g.time} · ${cardRate(g)}<span class="cprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
@@ -7789,7 +7797,8 @@ const PLACE_STR=p=>`${p[0]} ${p[1]}${p[2]?' '+p[2]:''}`;
 /* Rank: whole name starts with the query, then any word in it, then anywhere. */
 function searchPlaces(q,n=8){q=q.trim().toLowerCase();if(!q)return [];const sc=p=>{const nm=p[0].toLowerCase(),all=(PLACE_STR(p)).toLowerCase();return nm.startsWith(q)?0:nm.split(' ').some(w=>w.startsWith(q))?1:all.includes(q)?2:9;};
   return AU_PLACES.map(p=>[sc(p),p]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1][0].length-b[1][0].length).slice(0,n).map(x=>PLACE_STR(x[1]));}
-const AREA_KM=[5,10,15,25,50,100]; /* up to 100 km (Joseph, 5 Dec 2026) */
+/* Distance, like Hinge (Joseph Spanti, 18 Dec 2026): one smooth slider from 1 to 150 km in 1 km steps (was 5 to 100 in six stops). */
+const AREA_KM=Array.from({length:150},(_,i)=>i+1);
 const kmBetween=(a,b)=>{const t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h));};
 const onGcMap=ll=>!!ll&&ll[0]<=-27.93&&ll[0]>=-28.2&&ll[1]>=153.3&&ll[1]<=153.56;
 function inArea(g,name=me.area,km=+me.radius){const c=PLACE_LL[name],v=VENUE_LL[g.venue];if(!c)return true;if(!v)return onGcMap(c);return kmBetween(c,v)<=km;}
@@ -8748,7 +8757,8 @@ function chevron(){return '<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6
 function mapCard(g){const left=g.cap-g.in.length;return `<button class="mcard" data-open="${g.id}"><div class="mtext"><h3>${esc(g.title)}</h3><span class="mwhen">${DAYS[g.day%7]} · ${g.time} · ${priceText(g)}</span><span class="mby">${g.one?esc(g.venue)+' area · 1 on 1':esc(g.group||g.venue)+' · '+esc(g.venue)}</span>
   <span class="mgo">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${g.cancelled?' · <b style="color:var(--alert)">Off</b>':g.one&&left>0?'':left>0?` · <b>${left} left</b>`:' · Full'}</span></div><div class="mph">${ico(g.sport)}${pic(g)}</div></button>`;}
 /* Small game card: your reply (Going, Maybe, Waitlist) takes the right-hand spot; spots and price move to a quiet third line. */
-const HOSTING_TAG='<span class="tag host"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Hosting</span>';
+/* Hosting leads with the same tick as Playing (Joseph Spanti, 18 Dec 2026): the tick means 'yours', the word says how. Was a star. */
+const HOSTING_TAG='<span class="tag host">'+TICK+'Hosting</span>';
 /* Past games are a record, not an invitation: no RSVP, no spots left, and the one
    number an organiser actually wants afterwards is who turned up. */
 function pastRow(g){
@@ -9497,7 +9507,7 @@ const VIEWS={
         const $=id=>document.getElementById(id),map=$('arvMap'),img=map.querySelector('.armapimg'),ring=$('arvRing');
         let ri=Math.max(0,AREA_KM.indexOf(t.km));
         const count=()=>games.filter(g=>!isSched(g)&&!isPast(g)&&inArea(g,t.name,t.km)).length;
-        const paintMap=()=>{const ll=PLACE_LL[t.name],on=onGcMap(ll);map.classList.toggle('off',!on);if(on){arCenter(map,ll);arFit(map,t.km);}};
+        const paintMap=()=>{const ll=PLACE_LL[t.name],on=onGcMap(ll)||(!!map._g&&!!ll);map.classList.toggle('off',!on);if(on){arCenter(map,ll);arFit(map,t.km);}};
         const paint=fit=>{ri=(+$('arvRange').value||1)-1;t.km=AREA_KM[ri];arSliderPaint($('arvRange'),AREA_KM);
           if(fit)arFit(map,t.km);else{map._km=t.km;arPaint(map);}
           {const rd=$('arvRead'); if(rd)rd.textContent='Within '+t.km+' kilometres';}
@@ -11323,30 +11333,67 @@ function showInPreview(strip,i){
    and shrinks with it. The pin stays in the middle and the map moves under it. */
 const AR_PXKM=(()=>{const a=[-28.03,153.40],b=[-28.03,153.46],[ax]=mapXY(a),[bx]=mapXY(b);return Math.abs(bx-ax)/100*MAP_W/kmBetween(a,b);})();
 const AR_ZMIN=.3,AR_ZMAX=3;
-function arPaint(m){const img=m.querySelector('.armapimg');const z=m._z||1,o=m._o||[-18,96];
+function arPaint(m){if(m._g){const z=m._g.map.getZoom(),a=m.querySelector('[data-arz="in"]'),b=m.querySelector('[data-arz="out"]');if(a)a.disabled=z>=AR_GMAX;if(b)b.disabled=z<=AR_GMIN;return;}const img=m.querySelector('.armapimg');const z=m._z||1,o=m._o||[-18,96];
   if(img){img.style.translate='';img.style.transform=`translate(-50%,-50%) scale(${z.toFixed(3)}) translate(${o[0].toFixed(1)}px,${o[1].toFixed(1)}px)`;}
   const ring=m.querySelector('.arring');if(ring&&m._km)ring.style.setProperty('--ar',Math.round(2*m._km*AR_PXKM*z)+'px');
   const a=m.querySelector('[data-arz="in"]'),b=m.querySelector('[data-arz="out"]');
   if(a)a.disabled=z>=AR_ZMAX-.001;if(b)b.disabled=z<=AR_ZMIN+.001;}
-function arCenter(m,ll){if(!ll)return;const [px,py]=mapXY(ll);m._o=[-(px-50)/100*MAP_W,-(py-50)/100*MAP_H];arPaint(m);}
-function arFit(m,km){m._km=km;const s=Math.min(m.clientWidth||342,m.clientHeight||262)*.7;
+function arCenter(m,ll){if(!ll)return;m._ll=ll;if(m._g){arGPlace(m);return;}const [px,py]=mapXY(ll);m._o=[-(px-50)/100*MAP_W,-(py-50)/100*MAP_H];arPaint(m);}
+function arFit(m,km){m._km=km;if(m._g){arGPlace(m,true);return;}const s=Math.min(m.clientWidth||342,m.clientHeight||262)*.7;
   m._z=Math.max(AR_ZMIN,Math.min(AR_ZMAX,s/(2*km*AR_PXKM)));arPaint(m);}
-function arZoomBy(m,f){m._z=Math.max(AR_ZMIN,Math.min(AR_ZMAX,(m._z||1)*f));arPaint(m);}
+function arZoomBy(m,f){if(m._g){const g=m._g.map;g.setZoom(Math.max(AR_GMIN,Math.min(AR_GMAX,g.getZoom()+(f>1?1:-1))));return;}m._z=Math.max(AR_ZMIN,Math.min(AR_ZMAX,(m._z||1)*f));arPaint(m);}
+/* Area map on Google (Joseph Spanti, 18 Dec 2026, MAIN). The picture map only covered the Gold Coast,
+   so it could not zoom out and the 50 and 100 km circles ran off its edge. Once Google loads, a real map
+   takes its place: drag, pinch, zoom out as far as you like, the circle is drawn to scale, and the
+   slider zooms to fit it. Dragging still picks the nearest suburb, as before. Without Google, the
+   picture stays. */
+const AR_GMIN=3,AR_GMAX=18;
+function arGPlace(m,fit){const g=m._g;if(!g||!m._ll)return;const c=new g.G.LatLng(+m._ll[0],+m._ll[1]);
+  g.at=c;g.circle.setCenter(c);g.circle.setRadius((m._km||10)*1000);if(g.ov.getProjection())g.ov.draw();
+  if(fit)g.map.fitBounds(g.circle.getBounds(),16);else g.map.panTo(c);}
+function arGoogle(m){
+  if(!GMAP_KEY||window.__gmBad||m._g||!m.querySelector('.armapimg'))return;
+  loadGmaps().then(G=>{
+    if(!document.body.contains(m)||m._g)return;
+    const el=document.createElement('div');el.className='argmap';el.setAttribute('role','application');el.setAttribute('aria-label','Map of your area');
+    m.prepend(el);
+    const ll=m._ll||[-28.0545,153.4335],at=new G.LatLng(+ll[0],+ll[1]);
+    const map=new G.Map(el,{center:at,zoom:11,minZoom:AR_GMIN,maxZoom:AR_GMAX,disableDefaultUI:true,gestureHandling:'greedy',clickableIcons:false,keyboardShortcuts:false});
+    const circle=new G.Circle({map,center:at,radius:(m._km||10)*1000,strokeColor:'#287D6B',strokeWeight:2,strokeOpacity:1,fillColor:'#287D6B',fillOpacity:.14,clickable:false});
+    const dot=m.querySelector('.ardot');
+    class Pin extends G.OverlayView{
+      onAdd(){if(dot)this.getPanes().overlayLayer.appendChild(dot);}
+      draw(){const pr=this.getProjection();if(!pr||!dot||!m._g)return;const p=pr.fromLatLngToDivPixel(m._g.at);dot.style.left=p.x+'px';dot.style.top=p.y+'px';}
+      onRemove(){}}
+    const ov=new Pin();
+    G.event.addListenerOnce(map,'tilesloaded',()=>{
+      if(!document.body.contains(m))return;
+      m._g={G,map,circle,ov,at};ov.setMap(map);m.classList.add('glive');m.classList.remove('off');
+      arGPlace(m,true);arPaint(m);
+      map.addListener('zoom_changed',()=>arPaint(m));
+      /* Dragging the map picks the nearest suburb and moves the circle there, as the picture did. */
+      map.addListener('dragend',()=>{const c=map.getCenter();let best=null,bd=1e9;
+        AU_PLACES.forEach(p=>{const d=kmBetween([c.lat(),c.lng()],[p[3],p[4]]);if(d<bd){bd=d;best=p;}});
+        if(!best)return;m._ll=[best[3],best[4]];arGPlace(m);
+        m.dispatchEvent(new CustomEvent('armoved',{bubbles:true,detail:{name:best[0],sub:(best[1]==='QLD'?'Queensland':best[1])+(best[2]?' '+best[2]:'')}}));});
+    });
+  }).catch(()=>{});}
+
 function wireArMap(m,locate){
-  if(!m||m.dataset.arwired)return; m.dataset.arwired='1';
+  if(!m||m.dataset.arwired)return; m.dataset.arwired='1';arGoogle(m);
   m.addEventListener('click',e=>{const t=e.target.closest('[data-arz]');if(!t)return;
     e.preventDefault();e.stopPropagation();
     if(t.dataset.arz==='loc'){if(locate)locate();return;}
     arZoomBy(m,t.dataset.arz==='in'?1.6:1/1.6);haptic('tap');},true);
   let d0=null,z0=1;
   const gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-  m.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;d0=gap(e.touches);z0=m._z||1;},{passive:true});
-  m.addEventListener('touchmove',e=>{if(e.touches.length!==2||!d0)return;if(e.cancelable)e.preventDefault();
+  m.addEventListener('touchstart',e=>{if(m._g||e.touches.length!==2)return;d0=gap(e.touches);z0=m._z||1;},{passive:true});
+  m.addEventListener('touchmove',e=>{if(m._g||e.touches.length!==2||!d0)return;if(e.cancelable)e.preventDefault();
     m._z=Math.max(AR_ZMIN,Math.min(AR_ZMAX,z0*gap(e.touches)/d0));arPaint(m);},{passive:false});
   m.addEventListener('touchend',()=>{d0=null;},{passive:true});
-  m.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();arZoomBy(m,e.deltaY<0?1.1:1/1.1);},{passive:false});}
+  m.addEventListener('wheel',e=>{if(m._g||!e.ctrlKey)return;e.preventDefault();arZoomBy(m,e.deltaY<0?1.1:1/1.1);},{passive:false});}
 /* The distance slider under the map: shared by sign-up and Your area. */
-function arSliderHTML(id,steps,i,label){return `<div class="lvslider arslider"><span class="lvtrack" aria-hidden="true"></span><span class="lvdots" aria-hidden="true">${steps.map(()=>'<i></i>').join('')}</span>
+function arSliderHTML(id,steps,i,label){return `<div class="lvslider arslider${steps.length>12?' cont':''}"><span class="lvtrack" aria-hidden="true"></span><span class="lvdots" aria-hidden="true">${steps.length>12?'':steps.map(()=>'<i></i>').join('')}</span>
       <input class="lvrange" type="range" min="1" max="${steps.length}" step="1" value="${i+1}" id="${id}" aria-label="${label}" aria-valuetext="${steps[i]} kilometres"></div>
     <div class="lvends" aria-hidden="true"><span>${steps[0]} km</span><span>${steps[steps.length-1]} km</span></div>`;}
 function arSliderPaint(r,steps){const i=+r.value,box=r.closest('.arslider');r.setAttribute('aria-valuetext',steps[i-1]+' kilometres');
@@ -12106,7 +12153,7 @@ function obRender(){
      slider for the distance. The map asset only spans about 17km, so the ring is a
      proportional device rather than a surveyed overlay; the label carries the real
      number. A map SDK in the real build draws it to scale. */
-  if(key==='area'){const AR=[2,5,10,20,50,100],ai=Math.max(0,AR.indexOf(ob.radius)),where=ob.areas[0]||'your area';
+  if(key==='area'){const AR=AREA_KM,ai=Math.max(0,AR.indexOf(ob.radius)),where=ob.areas[0]||'your area';
   /* Ask for location as soon as this step opens (Joseph, 7 Dec 2026). If they say no, or the
      phone can't get a fix, the grey map and suburb search are the way in. */
   if(!ob.areas.length&&ob.loc==null&&!ob.locAsked){ob.locAsked=true;setTimeout(obAskLoc,450);}
@@ -12176,7 +12223,7 @@ function obRender(){
   /* Play area: centre on the suburb, draw the circle to scale, slider sets the distance. */
   const arMap=el.querySelector('#arMap');
   if(arMap&&arMap.querySelector('.armapimg')){
-    const AR=[2,5,10,20,50,100], lab=el.querySelector('#arLabel'), rng=el.querySelector('#arRange');
+    const AR=AREA_KM, lab=el.querySelector('#arLabel'), rng=el.querySelector('#arRange');
     const LL=Object.assign({'Coolangatta':[-28.1680,153.5360],'Surfers Paradise':[-28.0023,153.4145]},PLACE_LL,VENUE_LL);
     const where=()=>LL[ob.areas[0]]||LL['Burleigh Heads'];
     const paintAr=fit=>{const km=AR[(+rng.value||1)-1];ob.radius=km;arSliderPaint(rng,AR);
