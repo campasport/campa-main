@@ -2439,7 +2439,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .hmtip{position:sticky;top:8px;z-index:2;margin:8px 10px 0;text-align:center;font-size:12.5px;color:var(--text-secondary);background:rgba(255,255,255,.95);border-radius:999px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 /* 3D court view (Joseph Spanti, 17 Dec 2026). Soft geometry: grid ground, pale mint courts, your court darker. */
 .c3stage{position:relative;height:clamp(230px,calc(96dvh - 390px),440px);border-radius:var(--radius-xl);overflow:hidden;background:linear-gradient(#f7fbfa,#eef6f3);perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.c3cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.c3cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.45,.05,.25,1)}
 .c3ground{position:absolute;transform-style:preserve-3d;border-radius:18px;background-color:#f4f9f7;background-image:linear-gradient(rgba(25,69,61,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(25,69,61,.06) 1px,transparent 1px);background-size:20px 20px}
 .c3court{position:absolute;width:72px;height:156px;transform-style:preserve-3d;cursor:pointer}
 .c3court svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -2457,7 +2457,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .c3route{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .c3route path{fill:none;stroke:#2F6FED;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 10;opacity:0;transition:opacity .3s}.c3route path.on{opacity:1}
 .c3pin{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:opacity .4s}
-.c3bb{position:absolute;left:-22px;bottom:0;width:44px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.c3bb{position:absolute;left:-22px;bottom:0;width:44px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transition:transform 1.8s cubic-bezier(.45,.05,.25,1)}
 .c3av.avatar{width:32px;height:32px;font-size:11px;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(2,30,25,.25)}
 .c3av.you{background:var(--green-700);color:#fff}
 .c3nm{margin-top:3px;background:#fff;border-radius:999px;padding:0 6px;font-size:10px;font-weight:600;color:var(--green-700);box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:nowrap}
@@ -2469,7 +2469,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .c3ground.edit .c3pl{cursor:grab;touch-action:none}.c3av img{-webkit-user-drag:none;user-select:none;pointer-events:none}.c3pl.pick .c3av{box-shadow:0 0 0 3px var(--green-500),0 4px 10px rgba(2,30,25,.25)}.c3pl.lift{z-index:5;opacity:.9}.c3pl.lift .c3av{transform:scale(1.15)}
 .c3edit{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;justify-content:center;z-index:2}.c3stage.editing .c3way,.c3stage.editing .c3views{display:none}
 .c3ehint{pointer-events:none;z-index:3;position:absolute;top:10px;left:10px;right:10px;text-align:center;font-size:12.5px;color:var(--text-secondary);background:rgba(255,255,255,.92);border-radius:999px;padding:6px 10px}.c3ground.far .c3meet .c3nm{opacity:0}
-.c3walk{position:absolute;width:0;height:0;opacity:0}.c3walk.on{opacity:1}
+.c3walk{position:absolute;width:0;height:0;opacity:0}.c3route{display:none}.c3walk.on{opacity:1}
 .c3walk span{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#2F6FED;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,237,.18)}
 .c3views{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;justify-content:center}
 .c3views button{border:1px solid var(--border-secondary);background:rgba(255,255,255,.94);border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:13px;font-weight:600;color:var(--green-700)}
@@ -4378,6 +4378,49 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 /* Tick on the Hosting / Playing photo tag (18 Dec 2026), sized like the tags' ticks */
 .banner .price.mark .tick{width:12px;height:12px;stroke-width:1.5}
 .banner .price.mark{-webkit-backdrop-filter:none;backdrop-filter:none}/* solid tag: the frosted blur only thickened its tick */
+
+/* Court map, horizontal only (proposal, 18 Dec 2026) */
+.c3views{position:static;display:flex;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:14px;justify-content:stretch}
+.c3views button{flex:1;height:40px;min-height:0;border:0;border-radius:10px;background:none;font-size:14px;font-weight:500;color:var(--text-primary)}
+.c3views button[aria-pressed="true"]{background:var(--bg-brand-soft);color:var(--text-primary);box-shadow:inset 0 0 0 2px var(--bg-brand-solid);font-weight:600}
+.c3edit.c3way{position:static;transform:none;margin-top:12px;display:flex;justify-content:center}
+.c3edit.c3way .btn{width:100%}
+.c3tip{left:8px;right:8px;bottom:8px;padding:6px 12px}
+
+.c3ground:not(.far):not(.edit) .c3num{opacity:0}
+.c3ground.entry .c3meet .c3nm{opacity:1}
+/* Just the red dot at the entrance: the slide is already called The entry (18 Dec 2026). */
+.c3meet .c3nm{display:none}
+/* The venue slide has no numbers or names: at that size they can't be read (18 Dec 2026). */
+.c3ground .c3num,.c3ground .c3box b,.c3ground .c3lbl,.c3ground .c3meet{transition:opacity .4s}
+.c3ground.top .c3num,.c3ground.top .c3box b,.c3ground.top .c3lbl,.c3ground.top .c3meet{opacity:0}
+.c3ground .c3lbl{transition:opacity .4s}
+.c3car{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px}
+/* Matches the onboarding carousel (Joseph Spanti, 18 Dec 2026): 6px grey dots, the current one 18px wide in
+   green-600, filling over 5 seconds as it plays; a small pause on the left and play on the right. */
+.c3dots{display:flex;align-items:center;height:44px}
+.c3dots button{all:unset;cursor:pointer;height:44px;padding:0 3.5px;display:flex;align-items:center;justify-content:center}
+.c3dots button i{display:block;width:8px;height:8px;border-radius:999px;background:var(--grey-300);transition:width .25s,background .25s;overflow:hidden;position:relative}
+.c3dots button.on i{width:26px;background:var(--green-600)}
+.c3dots button.on.run i{background:var(--grey-300)}
+.c3dots button.on.run i::after{content:"";position:absolute;inset:0;background:var(--green-600);border-radius:inherit;transform-origin:0 50%;animation:c3fill 5s linear forwards}
+.c3ctl{all:unset;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--grey-400,#919392)}
+.c3ctl .i{width:20px;height:20px}
+.c3ctl.on{color:var(--green-600)}
+.c3ctl:focus-visible{outline:2px solid var(--focus);outline-offset:-6px;border-radius:50%}
+@keyframes c3fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.c3dots button:focus-visible i{outline:2px solid var(--focus);outline-offset:3px}
+
+.c3play:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.c3cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;margin:0;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.94);font:600 12px/18px var(--body);color:var(--text-primary);box-shadow:0 1px 3px rgba(0,0,0,.08);z-index:2;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.c3dots button.on.run i::after{animation:none;transform:none}}
+
+/* Your court: each player is a photo-and-name tag, like the host's court map (Joseph Spanti, 18 Dec 2026). */
+.c3ground:not(.far):not(.edit) .c3pl .c3bb{flex-direction:row;width:160px;left:-80px;justify-content:center;align-items:center;transform-origin:50% 100%}
+.c3ground:not(.far):not(.edit) .c3pl{transform:translateZ(6px)}
+.c3ground:not(.far):not(.edit) .c3pl .c3av{width:28px;height:28px;font-size:10px;position:relative;z-index:1;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.c3ground:not(.far):not(.edit) .c3pl .c3nm{margin:0 0 0 -14px;padding:0 10px 0 18px;height:28px;line-height:28px;font-size:12px;font-weight:600;color:var(--text-primary)}
+.c3ground:not(.far):not(.edit) .c3pl .c3stem,.c3ground:not(.far):not(.edit) .c3pl .c3sh{display:none}
 
 /* People filter (18 Dec 2026): the Home filter sheet's rules, for the People sheet. */
 #pfPop .popbody{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;overflow-x:hidden;overscroll-behavior-x:none}
@@ -7011,7 +7054,7 @@ function nightHTML(g){
   const rs=myRounds(g);const unit=g.sport==='golf'?'Group':g.sport==='bowls'?'Rink':'Court';
   let body='';
   if(rs){
-    body=rs.map(r=>r.court?`<div class="nround"><div class="ncourt"><small>${unit}</small><b>${r.court}</b></div><div class="nt"><b>${rs.length>1?'Round '+(r.ri+1)+' · ':''}${r.t}</b>${r.partner.length?`<span>With ${esc(andList(r.partner))}</span>`:''}${r.opp.length?`<span>Against ${esc(andList(r.opp))}</span>`:''}</div></div>`
+    body=rs.map(r=>r.court?`<div class="nround"><div class="ncourt"><small>${unit}</small><b>${r.court}</b></div><div class="nt"><b>${rs.length>1?'Round '+(r.ri+1)+' · ':''}${r.t}</b>${vsLine(r)?`<span>${esc(vsLine(r))}</span>`:''}</div></div>`
       :`<div class="nround"><div class="ncourt off"><small>Rest</small><b>–</b></div><div class="nt"><b>${rs.length>1?'Round '+(r.ri+1)+' · ':''}${r.t}</b><span>Sitting out this round. You're first on next round.</span></div></div>`).join('')
       +(rs.length>1?'<p class="nempty">New court-mates every round.</p>':'')
       +`<button type="button" class="btn btn-secondary btn-block nmapbtn" id="nightMap"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Show me on the court map</button>`;
@@ -7103,49 +7146,56 @@ function c3Html(g,r,plan,N){
   const cl=Gm.club,cd=108,chh=30;
   h+=`<div class="c3box" style="left:${cl.x}px;top:${cl.y+24}px;width:${cl.w}px;height:${cd}px"><i style="width:${cl.w}px;height:${cd}px;transform:translateZ(${chh}px)"></i><i class="s" style="top:${cd}px;width:${cl.w}px;height:${chh}px;transform-origin:0 0;transform:rotateX(90deg)"></i><i class="s2" style="left:${cl.w}px;width:${chh}px;height:${cd}px;transform-origin:0 0;transform:rotateY(-90deg)"></i><i class="s2" style="width:${chh}px;height:${cd}px;transform-origin:0 0;transform:rotateY(-90deg)"></i><b style="transform:translateZ(${chh+1}px)">Clubhouse</b></div>`;
   const cpx=Math.max(20,Math.min(Gm.W-320,cl.x+cl.w/2-150)),cpy=Gm.lastY+70;
-  h+=`<div class="c3park" style="left:${cpx}px;top:${cpy}px"></div><div class="c3lbl" style="left:${cpx}px;top:${cpy+92}px">${esc(L.bottom||'Car park')}</div>`;
+  h+=`<div class="c3park" style="left:${cpx}px;top:${cpy}px"></div>`;/* no Car park text: it squashes in the tilted entry view (Joseph Spanti, 18 Dec 2026) */
   const ccx=cl.x+cl.w/2,front=Gm.lastY+18;
-  h+=`<div class="c3pin c3meet" style="left:${ccx}px;top:${cl.y+cd+40}px"><div class="c3bb" data-c3bb><span class="c3mdot"></span><span class="c3nm">Meet here</span></div></div>`;
+  h+=`<div class="c3pin c3meet" style="left:${ccx}px;top:${cl.y+cd+88}px;transform:translateZ(2px)"><div class="c3bb" data-c3bb><span class="c3mdot"></span><span class="c3nm">Meet here</span></div></div>`;
   /* route: car park, up to the path in front of the courts, along to your court (or the clubhouse when sitting out) */
   const tx=me&&Gm.pos[me]?Gm.pos[me].x+cw/2:ccx,ty=me&&Gm.pos[me]?Gm.pos[me].y+ch-8:cl.y+cd+30;
   const pts=[[cpx+150,cpy+10],[cpx+150,front+26],[ccx,front+26],[ccx,front],[tx,front],[tx,ty]];
   h+=`<svg class="c3route" width="${Gm.W}" height="${Gm.H}"><path id="c3Path" d="${pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ')}"/></svg>`;
   /* players: faces on every court, shown only up close */
   Object.entries(Gm.pos).forEach(([c,p])=>{const cc=cs[+c-1];if(!cc)return;[cc.A,cc.B].forEach((sd,si)=>sd.slice(0,2).forEach((nm,k)=>{
-    const px=p.x+(k?52:20),py=p.y+(si?124:46);
+    const px=p.x+(k?42:12),py=p.y+(si?112:44);
     h+=`<div class="c3pin c3pl" data-c3pc="${c}" data-ri="${r.ri}" data-ci="${+c-1}" data-sd="${si?'B':'A'}" data-n="${esc(nm)}" style="left:${px}px;top:${py}px"><span class="c3sh"></span><div class="c3bb" data-c3bb><span class="avatar c3av${nm==='You'?' you':''}">${ini(nm)}${face(nm)}</span><span class="c3nm">${esc(pFirst(nm))}</span><span class="c3stem"></span></div></div>`;}));});
   h+=`<div class="c3walk" id="c3Walk" style="left:${pts[0][0]}px;top:${pts[0][1]}px"><span></span></div>`;
   return {html:h,Gm,L};}
 function c3Mount(g,r,plan,N,stage){
   const {html,Gm}=c3Html(g,r,plan,N);hmEdit=false;
   stage.innerHTML=`<div class="c3cam" id="c3Cam"><div class="c3ground" id="c3Ground" style="width:${Gm.W}px;height:${Gm.H}px;left:${-Gm.W/2}px;top:${-Gm.H/2}px">${html}</div></div>
-    <div class="c3views" role="group" aria-label="View">${[['top','Above'],['side','Side'],['arrive','Arrive'],['me','Court']].map(([k,l])=>`<button type="button" data-c3v="${k}">${l}</button>`).join('')}</div>
+    
     <div class="c3tip" id="c3Tip" hidden><b id="c3Tb"></b><span id="c3Ts"></span></div>`;
+  /* Horizontal only (Joseph Spanti, 18 Dec 2026, proposal): two flat views, Above and Court, in a short wide
+     stage sized to the venue; the view switch sits above the stage and Show me the way below it. */
+  stage.parentElement.querySelectorAll(':scope>.c3views').forEach(e=>e.remove());
   const cam=stage.querySelector('#c3Cam'),G=stage.querySelector('#c3Ground'),{cw,ch}=C3;
   const sw=()=>stage.clientWidth||340,fit=()=>sw()/Gm.W*.94;
+  stage.style.height=Math.max(176,Math.min(232,Math.round(Gm.H*fit()+12)))+'px';
   const me=r.court&&Gm.pos[r.court]?r.court:null,focusX=me?Gm.pos[me].x+cw/2:Gm.club.x+Gm.club.w/2,focusY=me?Gm.pos[me].y+ch/2:Gm.club.y+80;
   const near=(Gm.club.x+Gm.club.w/2+focusX)/2;
   const V={top:()=>({rx:0,rz:0,s:fit(),cx:Gm.W/2,cy:Gm.H/2}),side:()=>({rx:72,rz:0,s:Math.min(1,fit()*1.8),cx:near,cy:focusY+40}),
     arrive:()=>({rx:58,rz:-18,s:Math.min(1.1,fit()*2.1),cx:near,cy:focusY+80}),edit:()=>{const cs2=Object.entries(Gm.pos).filter(([c])=>+c<=(r.courts||0)).map(([,p])=>p);if(!cs2.length)return V.top();
       const x0=Math.min(...cs2.map(p=>p.x)),x1=Math.max(...cs2.map(p=>p.x))+cw,y0=Math.min(...cs2.map(p=>p.y)),y1=Math.max(...cs2.map(p=>p.y))+ch;
       return {rx:0,rz:0,s:Math.min(1.6,sw()/(x1-x0+40),((stage.clientHeight||300)-96)/(y1-y0+16)),cx:(x0+x1)/2,cy:(y0+y1)/2-6};},
-    me:()=>({rx:54,rz:-10,s:Math.min(sw()/(cw*3.4),(stage.clientHeight||300)/(ch*1.5)),cx:focusX,cy:focusY-14})};
+    /* The entry (18 Dec 2026): zoomed in on the car park, the way in and the clubhouse, half turned toward your court. */
+    /* Faces the entrance (18 Dec 2026): standing in the car park looking up at the clubhouse front. */
+    entry:()=>({rx:52,rz:0,s:Math.min(1.1,fit()*2.6),cx:Gm.club.x+Gm.club.w/2,cy:Gm.club.y+190}),
+    me:()=>({rx:32,rz:-90,s:Math.min(sw()/(ch*1.08),(stage.clientHeight||190)/(cw*1.3)),cx:focusX,cy:focusY})};
   let view='arrive',turn=0,focC=null;
-  const set=(k,cxO,cyO)=>{view=k;const v=V[k]();const cx=cxO??v.cx,cy=cyO??v.cy;
+  const set=(k,cxO,cyO)=>{if(k==='arrive'||k==='side')k='top';view=k;const v=V[k]();const cx=cxO??v.cx,cy=cyO??v.cy;
     cam.style.transform=`scale(${v.s}) rotateX(${v.rx}deg) rotateZ(${v.rz+turn}deg) translate(${Gm.W/2-cx}px,${Gm.H/2-cy}px)`;
-    G.querySelectorAll('[data-c3bb]').forEach(b=>b.style.transform=`rotateZ(${-(v.rz+turn)}deg) rotateX(${-v.rx}deg)`);
-    G.classList.toggle('far',k!=='me'&&k!=='edit');G.classList.toggle('edit',k==='edit');
+    G.querySelectorAll('[data-c3bb]').forEach(b=>b.style.transform=`rotateZ(${-(v.rz+turn)}deg) rotateX(${-v.rx}deg) scale(${k==='me'?Math.min(1,1/v.s):k==='entry'?Math.max(1,1.15/v.s):1})`);
+    G.classList.toggle('far',k!=='me'&&k!=='edit');G.classList.toggle('entry',k==='entry');G.classList.toggle('top',k==='top');G.classList.toggle('edit',k==='edit');
     /* Court view shows the faces on the one court you're looking at, not its neighbours (17 Dec 2026). */
     const foc=k==='me'?(cxO!=null?focC:(me||1)):null;G.querySelectorAll('.c3pl').forEach(p=>p.classList.toggle('foc',k==='edit'||+p.dataset.c3pc===foc));
-    stage.querySelectorAll('[data-c3v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c3v===k&&cxO==null)));};
-  stage.querySelectorAll('[data-c3v]').forEach(b=>b.onclick=()=>{turn=0;haptic('tap');set(b.dataset.c3v);});
+    };
+  
   G.addEventListener('click',e=>{if(view==='edit')return;const c=e.target.closest('[data-c3c]');if(!c)return;focC=+c.dataset.c3c;const p=Gm.pos[focC];turn=0;haptic('tap');set('me',p.x+cw/2,p.y+ch/2);
-    stage.querySelectorAll('[data-c3v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c3v==='me'&&+c.dataset.c3c===me)));});
+});
   /* drag sideways to turn */
-  let dx=null;stage.onpointerdown=e=>{if(view==='edit'||e.target.closest('button,[data-c3c]'))return;dx=e.clientX;cam.style.transition='none';};
-  stage.onpointermove=e=>{if(dx==null)return;turn+=(e.clientX-dx)*.35;dx=e.clientX;const v=V[view]();set(view);};
-  stage.onpointerup=stage.onpointercancel=()=>{if(dx==null)return;dx=null;cam.style.transition='';};
-  set('arrive');
+  let dx=null;stage.onpointerdown=e=>{if(view==='edit'||e.target.closest('button'))return;dx=e.clientX;dx0=0;};
+  let dx0=0;stage.onpointermove=e=>{if(dx==null)return;dx0=e.clientX-dx;};
+  stage.onpointerup=stage.onpointercancel=()=>{if(dx==null)return;const d=dx0;dx=null;dx0=0;cam.style.transition='';if(Math.abs(d)>40&&api.onSwipe)api.onSwipe(d<0?1:-1);};
+  set('top');
   /* Host editing (Joseph Spanti, 17 Dec 2026): the plan seen flat from above with every player on the game's
      courts. Drag a face onto another, or tap one then the other, to swap them. Undo from the toast. */
   let pick=null,drag=null;
@@ -7160,13 +7210,13 @@ function c3Mount(g,r,plan,N,stage){
   addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('lift');d.el.style.translate='';
     if(d.moved){d.el.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY);d.el.style.pointerEvents='';const to=t&&t.closest('.c3pl');if(to&&to!==d.el)doSwap(d.el,to);return;}
     if(pick&&pick!==d.el){const a=pick;pick=null;a.classList.remove('pick');doSwap(a,d.el);}else if(pick===d.el){pick=null;d.el.classList.remove('pick');}else{pick=d.el;d.el.classList.add('pick');haptic('tap');}});
-  return {opts,edit(on){turn=0;set(on?'edit':'arrive');},way(){const p=stage.querySelector('#c3Path'),w=stage.querySelector('#c3Walk'),tip=stage.querySelector('#c3Tip');if(!p)return;turn=0;set('arrive');
-    const L0=p.getTotalLength(),m=Math.round(L0*.15);p.classList.add('on');w.classList.add('on');tip.hidden=false;
+  const api={opts,view(k){turn=0;const t=stage.querySelector('#c3Tip'),p=stage.querySelector('#c3Path'),w=stage.querySelector('#c3Walk');if(t)t.hidden=true;if(p)p.classList.remove('on');if(w)w.classList.remove('on');stage.dataset.run=String(+(stage.dataset.run||0)+1);set(k);},edit(on){turn=0;set(on?'edit':'top');},way(){const p=stage.querySelector('#c3Path'),w=stage.querySelector('#c3Walk'),tip=stage.querySelector('#c3Tip');if(!p)return;turn=0;set('top');
+    const run=String(+(stage.dataset.run||0)+1);stage.dataset.run=run;const L0=p.getTotalLength(),m=Math.round(L0*.15);p.classList.add('on');w.classList.add('on');tip.hidden=false;
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,st=performance.now(),dur=reduce?1:5000;
-    const step=n=>{const t=Math.min(1,(n-st)/dur),q=p.getPointAtLength(t*L0);w.style.left=q.x+'px';w.style.top=q.y+'px';const left=Math.round((1-t)*m);
+    const step=n=>{if(stage.dataset.run!==run)return;const t=Math.min(1,(n-st)/dur),q=p.getPointAtLength(t*L0);w.style.left=q.x+'px';w.style.top=q.y+'px';const left=Math.round((1-t)*m);
       stage.querySelector('#c3Tb').textContent=me?(left>2?`Court ${me} · ${left} m`:`You're at court ${me}`):(left>2?`Clubhouse · ${left} m`:"You're at the clubhouse");
       stage.querySelector('#c3Ts').textContent=t<.3?'Head up from the car park':t<.6?'Past the clubhouse, the meet point':me&&left>2?`Court ${me} is ahead`:me?(r.partner.length?`${andList(r.partner.map(pFirst))} is on your side`:'This is your court'):'Wait here for the next round';
-      if(t<1)requestAnimationFrame(step);};requestAnimationFrame(step);}};}
+      if(t<1)requestAnimationFrame(step);else if(api.onWayDone)api.onWayDone();};requestAnimationFrame(step);}};return api;}
 
 
 /* Host court map (Joseph Spanti, 17 Dec 2026): hosts get a simple flat map, players keep the 3D view.
@@ -7228,6 +7278,8 @@ function hmWire(onSwap){const m=document.getElementById('hmMap');if(!m)return;
       if(hmPick&&hmPick!==p){const a=hmPick;hmPick=null;swap(a,p);}else if(hmPick===p){hmPick=null;p.classList.remove('pick');}else{hmPick=p;p.classList.add('pick');haptic('tap');}};
     addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);};});}
 
+/* Court line (Joseph Spanti, 18 Dec 2026): "You & Ella vs Kai & Ben", replacing "With Ella. Against Kai and Ben." */
+function vsLine(r){const a=['You'].concat(r.partner||[]).join(' & '),b=(r.opp||[]).join(' & ');return b?a+' vs '+b:(r.partner&&r.partner.length?a:'');}
 function openCourtMap(g,ri=0,edit=false){
   hmEdit=!!edit;hmPick=null;hmSnap=null;hmAiChip=null;openCourtMap._st=null;openCourtMap._sb=0;aiMoved=new Set();aiThread=[];
   /* Hosts see the map too, with every court in the game marked (Joseph, 6 Dec 2026). */
@@ -7269,7 +7321,7 @@ function openCourtMap(g,ri=0,edit=false){
     if(LAY)svg=drawLayout(r);
     document.getElementById('shareBody').innerHTML=`<p class="cmvenue" style="margin:0 0 12px;color:var(--text-secondary)">${esc(venueOf(g).name)} · ${longDate(g)}</p>
       ${rs.length>1?`<div class="cmrnd${rs.length>2?' more':''}"><div class="cmrrow" id="cmRounds" role="group" aria-label="Round">${rs.map(x=>`<button type="button" data-cmr="${x.ri}" aria-pressed="${x.ri===ri}" aria-label="Round ${x.ri+1}, ${x.t}">Round ${x.ri+1}<small>· ${esc(x.t)}</small></button>`).join('')}</div></div>`:''}
-      ${r.host?'':`<div class="cmsum"><div class="ncourt${r.court?'':' off'}"><small>${r.court?'Court':'Rest'}</small><b>${r.court||'–'}</b></div><div class="nt"><b>${r.court?esc(courtName(g,r.court-1)):'Sitting out'}${rs.length>1?' · Round '+(r.ri+1):''} · ${r.t}</b>${r.court?`<span>${r.partner.length?'With '+esc(andList(r.partner))+'. ':''}${r.opp.length?'Against '+esc(andList(r.opp))+'.':''}</span>`:`<span>You're first on next round.</span>`}</div></div>`}
+      ${r.host?'':`<div class="cmsum"><div class="ncourt${r.court?'':' off'}"><small>${r.court?'Court':'Rest'}</small><b>${r.court||'–'}</b></div><div class="nt"><b>${r.court?esc(courtName(g,r.court-1)):'Sitting out'}${rs.length>1?' · Round '+(r.ri+1):''} · ${r.t}</b>${r.court?`<span>${esc(vsLine(r))}</span>`:`<span>You're first on next round.</span>`}</div></div>`}
       ${r.host?hmHTML(g,r,plan,N):'<div class="c3stage" id="c3Stage"></div>'}${(()=>{if(!plan||r.host)return '';const bn=(plan.bench||[])[r.ri]||[];
         return bn.length?`<p class="cmbench">Sitting out: ${esc(andList(bn.map(pFirst)))}</p>`:'';})()}
       ${r.host?`<p class="hint cmhint" style="margin:12px 0 16px">${r.courts} court${r.courts===1?'':'s'} in round ${r.ri+1} at ${r.t}. ${g.courtsShared?'Everyone in the game sees this map with their own court highlighted.':'Players see this once you share the courts.'} ${isHost(g)&&plan===teamPlan?'Hold a player to move them. ':''}Levels, payments, check-in and notes are in Manage game › Player list.</p><div class="cmfoot${hmEdit?' row':''}">${hmEdit?`<button type="button" class="btn btn-secondary" id="hmCancel">Cancel</button><button type="button" class="btn btn-primary" id="hmSave">Save courts</button>`:isHost(g)&&plan===teamPlan?`<button type="button" class="btn btn-secondary btn-block hmbtn" id="hmEd">Move players</button>`:''}<button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button></div>`:`
@@ -7310,8 +7362,26 @@ function openCourtMap(g,ri=0,edit=false){
       const af=document.getElementById('hmAiForm');if(af)af.onsubmit=e=>{e.preventDefault();const i=document.getElementById('hmAiText');const t=i.value.trim();if(!t)return;i.value='';hmAiChip=null;ask(t);};}
     else{const st=document.getElementById('c3Stage');const c3=c3Mount(g,r,plan,N,st);
      const canEdit=r.host&&isHost(g)&&plan===teamPlan;
-     st.insertAdjacentHTML('beforeend',`<div class="c3edit c3way" style="left:10px;right:10px;transform:none">${canEdit?'<button type="button" class="btn btn-secondary btn-sm" id="c3Ed">Move players</button>':''}<button type="button" class="btn btn-secondary btn-sm" id="c3Way">Show me the way</button></div>`);
-     document.getElementById('c3Way').onclick=()=>{haptic('tap');c3.way();};
+     st.parentElement.querySelectorAll(':scope>.c3way,:scope>.c3car').forEach(e=>e.remove());
+     /* Carousel (Joseph Spanti, 18 Dec 2026, proposal): three slides, the venue, the entry, your court. It plays
+        on its own, moving on every 5 seconds and looping back to the start; pause sits left of the dots and play
+        right. Swipe the map or tap a dot to move yourself (the timer restarts from there). Show me the way is on
+        the back burner for now. Reduced motion: it starts paused. */
+     const SL=[['top','The venue'],['entry','The entry'],['me','Your court']],STEP=5000;
+     st.insertAdjacentHTML('beforeend',`<p class="c3cap" id="c3Cap" aria-live="polite"></p>`);
+     /* Rounded corners to match the app's line icons and chevrons (18 Dec 2026). */
+     const PAUSE='<rect x="6" y="5" width="4" height="14" rx="2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="2" fill="currentColor" stroke="none"/>',PLAY='<path d="M8.5 6.2v11.6a1 1 0 0 0 1.5.86l9.3-5.8a1 1 0 0 0 0-1.72L10 5.34a1 1 0 0 0-1.5.86z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+     st.insertAdjacentHTML('afterend',`<div class="c3car"><button type="button" class="c3ctl" id="c3Pause" aria-label="Pause"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true">${PAUSE}</svg></button><div class="c3dots" role="tablist" aria-label="Court map views">${SL.map(([k,l],i)=>`<button type="button" role="tab" data-c3s="${i}" aria-label="${l}"><i></i></button>`).join('')}</div><button type="button" class="c3ctl" id="c3Play" aria-label="Play"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true">${PLAY}</svg></button></div>`);
+     let si=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null;const capEl=document.getElementById('c3Cap');
+     const paint=()=>{document.querySelectorAll('[data-c3s]').forEach(b=>{const on=+b.dataset.c3s===si;b.setAttribute('aria-selected',on);b.classList.toggle('on',on);b.classList.remove('run');if(on&&playing){void b.offsetWidth;b.classList.add('run');}});
+       const pa=document.getElementById('c3Pause'),pl=document.getElementById('c3Play');pa.classList.toggle('on',!playing);pl.classList.toggle('on',playing);pa.setAttribute('aria-pressed',!playing);pl.setAttribute('aria-pressed',playing);};
+     const arm=()=>{clearTimeout(timer);if(playing)timer=setTimeout(()=>{if(!document.body.contains(st))return;go(si+1);},STEP);};
+     const go=i=>{si=(i+SL.length)%SL.length;capEl.textContent=SL[si][1];c3.view(SL[si][0]);paint();arm();};
+     c3.onSwipe=d=>{haptic('tap');go(si+d);};
+     document.querySelectorAll('[data-c3s]').forEach(b=>b.onclick=()=>{haptic('tap');go(+b.dataset.c3s);});
+     document.getElementById('c3Pause').onclick=()=>{haptic('tap');playing=false;clearTimeout(timer);paint();};
+     document.getElementById('c3Play').onclick=()=>{haptic('tap');if(playing)return;playing=true;go(si+1);};
+     go(0);
      if(canEdit){const ed=document.getElementById('c3Ed');
        const enter=()=>{st.classList.add('editing');c3.edit(true);st.insertAdjacentHTML('beforeend',`<p class="c3ehint" id="c3Eh">Drag or tap two players to swap them</p><div class="c3edit" id="c3Eb"><button type="button" class="btn btn-primary btn-sm" id="c3Done">Done moving</button></div>`);
          document.getElementById('c3Done').onclick=()=>{st.classList.remove('editing');document.getElementById('c3Eh').remove();document.getElementById('c3Eb').remove();c3.edit(false);};};
@@ -13688,6 +13758,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
   document.addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(all)),true);
   window.addEventListener('resize',all);})();
 </script>
+
 
 </body>
 </html>
