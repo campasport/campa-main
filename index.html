@@ -2189,8 +2189,10 @@ nav.tabs.mini button .badge{transform:scale(.85)}
 .nnote{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;margin-top:8px;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-lg);font:inherit;font-size:var(--text-sm);font-weight:600;text-align:left;color:var(--text-primary);cursor:pointer}
 .nnote svg.i{width:18px;height:18px;flex:none;color:var(--text-secondary)}
 .nnote span{flex:1}
+/* A sent note stays on one line: the label shortens before "Sent" wraps (Joseph, 18 Dec 2026). */
+.nnote>span:not(.nsent){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nnote .nsent{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:var(--text-xs);color:var(--text-secondary);font-weight:600}
-.nnote.sent{cursor:default}.nnote.sent .nsent{flex:none}
+.nnote.isdone{cursor:pointer}
 .nundo{flex:none;border:0;background:none;padding:8px 4px 8px 8px;margin:-8px -4px -8px 0;font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--fg-brand-secondary,#287D6B);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .nnote .nsent .tick{width:14px;height:14px}
 .nnote[aria-disabled="true"]{cursor:default;color:var(--text-secondary)}
@@ -4398,8 +4400,8 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 #pfPop .popfoot.fxfoot.one{display:block}
 .pnone .linkbtn{background:none;border:0;padding:0;color:var(--action);font:inherit;text-decoration:underline;cursor:pointer}
 .psearch{margin:4px 0 8px}
+.orgtxt .prole{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.orgtxt .prole b{display:inline;font:inherit;font-weight:600;color:var(--text-primary);margin:0}
 #pfBody [data-for].hidden,#pfBody .fxpill.hidden{display:none}
-#pfBody [data-pf="type"] .fxseg{grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
@@ -6326,12 +6328,18 @@ function pLine(n){const h=HOSTS[n],k=pKind(n);
   if(k==='coach')return `${pSportsOf(n).map(label).join(', ')} coach · $${pPrice(n)} a session`;
   if(k==='player'){const l=(h.look||[]);return l.includes('partner')?'Looking for a hitting partner':l.includes('team')?'Looking for a team to join':'Happy to sub';}
   const gr=hostGroups(n);return `Runs ${gr.map(g=>g.name).join(', ')||'games'}`;}
-function pMeta(n){const h=HOSTS[n],k=pKind(n),[a,b]=pLv(n),ic=pSportsOf(n).map(s=>ico(s,'i xs')).join('');
-  return `${ic} ${k==='host'?`${h.hosted||0} games hosted`:`Level ${a===b?a:a+' to '+b}`} · ${esc(h.area||'')}`;}
+/* Row lines, option A (Joseph, 18 Dec 2026): the name alone, then the role in bold with the
+   numbers people compare (cut off with … when out of room), then sports and area. */
+function pRole(n){const h=HOSTS[n],k=pKind(n),[a,b]=pLv(n);
+  if(k==='host')return `<b>Host</b> · ${h.hosted||0} games hosted · ${h.regulars||0} regulars`;
+  if(k==='coach')return `<b>Coach</b> · $${pPrice(n)} a session · Level ${a===b?a:a+' to '+b}`;
+  return `<b>Player</b> · ${esc(pLine(n))}`;}
+function pMeta(n){const h=HOSTS[n],k=pKind(n),[a]=pLv(n),ic=pSportsOf(n).map(s=>ico(s,'i xs')).join('');
+  return `${ic} ${k==='player'?`Level ${a} · `:''}${esc(h.area||'')}`;}
 function renderOrgs(){const el=document.getElementById('orgList');if(!el)return;
   /* Following first, then suggestions, while nothing narrows the list; once something does,
      one list in the chosen order. Rows stay put while you tap Follow. */
-  const card=n=>`<div class="orgcard"><button class="orgmain" data-view="host" data-host="${esc(n)}"><span class="avatar lg">${ini(n)}${face(n)}</span><span class="orgtxt"><b>${esc(n)}<em class="vtag">${P_KIND_LBL[pKind(n)]}</em></b><span>${esc(pLine(n))}</span><span class="orgmeta">${pMeta(n)}</span></span></button>${followBtn(n)}</div>`;
+  const card=n=>`<div class="orgcard"><button class="orgmain" data-view="host" data-host="${esc(n)}"><span class="avatar lg">${ini(n)}${face(n)}</span><span class="orgtxt"><b>${esc(n)}</b><span class="prole">${pRole(n)}</span><span class="orgmeta">${pMeta(n)}</span></span></button>${followBtn(n)}</div>`;
   const list=Object.keys(HOSTS).filter(pPass),narrow=pfOn()||pSport!=='all'||pQ||pf.sort!=='suggested';
   if(pf.sort!=='suggested')list.sort(pSorts[pf.sort]);
   if(!list.length)el.innerHTML=`<p class="hint notice pnone" role="status">No one matches${pQ?` “${esc(pQ)}”`:''}. Try another sport, a bigger distance, or <button type="button" class="linkbtn" data-pclear>clear the filters</button>.</p>`;
@@ -6353,7 +6361,7 @@ const pfPills=(f,opts,radio)=>`<div class="fxswipe" role="${radio?'radiogroup':'
 let pfOpen=['type','show'];
 function pfBuild(){const b=document.getElementById('pfBody');if(b.dataset.built)return;b.dataset.built='1';
   b.innerHTML=
-   pfSec('type','Type',pfSeg('type',[['all','All'],['player','Players'],['host','Hosts'],['coach','Coaches']]))+
+   pfSec('type','Type',`<div class="fxtiles four" role="radiogroup" aria-label="Type">${[['all','All','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],['player','Players','<circle cx="12" cy="5" r="2"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/>'],['host','Hosts','<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>'],['coach','Coaches','<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>']].map(([v,t,ic])=>`<button type="button" class="fxtile" data-pfr="type" data-v="${v}" role="radio">${PF_SVG(ic)}<span>${t}</span></button>`).join('')}</div>`)+
    pfSec('show','Show',pfSeg('show',[['all','Show all'],['following','Following'],['played','Played with']]))+
    pfSec('sort','Sort by',pfPills('sort',[['suggested','Suggested','<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9Z"/>'],['near','Closest','<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'],['active','Most active','<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'],['az','A to Z','<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M20 8h-5"/><path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"/><path d="M15 14h5l-5 6h5"/>']],1))+
    pfSec('loc','Location',`<button type="button" class="fxarea" data-parea>${PF_SVG('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>')}<span><b id="pfAreaName"></b> · your play area</span><span class="fxlink">Change</span></button><div id="pfKmWrap"></div><p class="fxsum" id="pfKmSum" role="status"></p>`)+
@@ -6946,8 +6954,8 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#or
 function nightNotes(g){const gear=GEAR[g.sport];const sent=g.sentNotes||{};
   /* A sent note can be taken back with Undo, as in TRIAL (Joseph, 18 Dec 2026). */
   const row=(k,label)=>{const done=sent[k];const ic=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${NOTE_IC[k]}</svg>`;
-    return done?`<div class="nnote sent">${ic}<span>${label}</span><span class="nsent">${TICK}Sent</span><button type="button" class="nundo" data-unnote="${k}" aria-label="Undo: ${label}">Undo</button></div>`
-      :`<button type="button" class="nnote${k==='out'?' out':''}" data-note="${k}">${ic}<span>${label}</span></button>`;};
+    /* One line: tap a sent note again to take it back; the toast says so (Joseph, 18 Dec 2026). */
+    return `<button type="button" class="nnote${k==='out'?' out':''}${done?' isdone':''}" data-note="${k}"${done?` aria-label="${label}, sent. Tap to take it back."`:''}>${ic}<span>${label}</span>${done?`<span class="nsent">${TICK}Sent</span>`:''}</button>`;};
   /* Running late joins the other things you tell the organiser, instead of sitting on its
      own under the title. One place to say anything about tonight (Joseph, 8 Dec 2026). */
   return `<div class="nnotes"><p class="nlab">Let the organiser know</p>
@@ -7018,7 +7026,7 @@ function sendNote(g,k){
 function unsendNote(g,k){
   const msg=g.sentNotes&&g.sentNotes[k];if(!msg)return;
   const c=ensureChat('game-'+g.id);const i=c.msgs.indexOf(msg);if(i>=0)c.msgs.splice(i,1);
-  delete g.sentNotes[k];toast('Note taken back. It\'s gone from the game chat.');renderDetail();
+  delete g.sentNotes[k];toast('Undone. Your note is gone from the game chat.');renderDetail();
 }
 /* Players on the court map (15 Dec 2026): every court shows who is on it, each round. */
 const pFirst=n=>n==='You'?'You':String(n).split(' ')[0];
@@ -7652,8 +7660,7 @@ function renderDetail(){setTimeout(fixHeads,0);
        if(da.scrollHeight<=lh*6+2){da.classList.remove('clamp');dm.classList.add('hidden');}else dm.classList.remove('hidden');});
      dm.onclick=()=>{const open=da.classList.toggle('clamp')===false;dm.textContent=open?'Show less':'Read more';dm.setAttribute('aria-expanded',open);};}}
   const nm=document.getElementById('nightMap'); if(nm) nm.addEventListener('click',()=>openCourtMap(g));
-  document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-disabled')==='true')return;sendNote(g,b.dataset.note);}));
-  document.querySelectorAll('[data-unnote]').forEach(b=>b.addEventListener('click',()=>unsendNote(g,b.dataset.unnote)));
+  document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.note;if(g.sentNotes&&g.sentNotes[k]){unsendNote(g,k);return;}sendNote(g,k);}));
   const sn=document.getElementById('sendNow'); if(sn) sn.addEventListener('click',()=>orgTool(g,'send'));
   document.querySelectorAll('[data-markpaid]').forEach(b=>b.addEventListener('click',()=>{const p=payOf(g),n=b.dataset.markpaid;p.paid=[...(p.paid||[]),n];p.pending=(p.pending||[]).filter(x=>x!==n);toast(`${n}'s payment confirmed. They're in.`);renderDetail();}));
   /* Confirmed a transfer by mistake (Joseph, 6 Dec 2026): tap Paid to undo. Only for transfers
