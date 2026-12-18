@@ -4493,6 +4493,16 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 #nfiltPop .popfoot.fxfoot{display:flex;align-items:center;justify-content:space-between;gap:16px}
 #nfiltDone{min-width:0;padding:0 24px}
 .fxtile[aria-pressed="true"]{background:var(--bg-brand-soft);border:2px solid var(--bg-brand-solid);font-weight:600}
+
+/* Host mark on game cards (19 Dec 2026): inside the photo, bottom left. Circle = person, rounded square = club. */
+.ecard .banner .hmark{position:absolute;left:10px;bottom:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:2.5px solid #fff;background:var(--bg-brand-solid);box-shadow:0 1px 4px rgba(2,30,24,.22);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ecard .banner .hmark.club{border-radius:12px}
+.ecard .banner .hmark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ecard .banner .hmark b{color:#fff;font:700 13px var(--display);font-variation-settings:'wdth' var(--wdth-title)}
+/* Venue cards (19 Dec 2026): the logo sits inside the photo, bottom left, like the club mark on game cards. */
+.vmark{left:10px;bottom:10px;width:44px;height:44px;border-radius:12px;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(2,30,24,.22);font-size:var(--text-sm)}
+.vmark img{border-radius:9px}
+.vbody{padding-top:12px}
 </style>
 </head>
 <body>
@@ -6256,9 +6266,17 @@ document.addEventListener('input',e=>{const q=e.target.closest&&e.target.closest
   wrap.querySelectorAll('.pkrow .cat').forEach(b=>{const m=!t||b.textContent.toLowerCase().includes(t);b.classList.toggle('hidden',!m);if(m)n++;});
   const row=wrap.querySelector('.pkrow');if(row)row.scrollLeft=0;const no=wrap.querySelector('.pknone');if(no)no.classList.toggle('hidden',n>0);});
 function obHide(k){return typeof ob!=='undefined'&&ob.sq&&!label(k).toLowerCase().includes(ob.sq.trim().toLowerCase())?' hidden':'';}
+/* Who runs it, on the photo (Joseph, 19 Dec 2026, options A and C): a person host is a
+   circle photo, a club or venue host is a rounded square logo, both inside the image at the
+   bottom left. Left off your own hosted games, you already know they're yours. */
+function hostMark(g){if(g.cancelled||isHost(g))return '';const n=hostOf(g);if(!n||n==='the host'||n==='You'||n===me.name)return '';
+  const H=(typeof HOSTS!=='undefined'&&HOSTS[n])||{};
+  if(H.venue)return `<span class="hmark club" aria-hidden="true">${H.logo?`<img src="${H.logo}" alt="" onerror="this.remove()">`:''}<b>${venueIni(n)}</b></span>`;
+  if(!FACES.includes(n))return '';
+  return `<span class="hmark" aria-hidden="true"><img src="img/av/${n.toLowerCase()}.webp" alt="" loading="lazy" onerror="this.remove()"></span>`;}
 function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button class="ecard${g.mine==='in'||g.mine==='offered'||isHost(g)?' mine':''}${g.mine==='in'&&iPending(g)?' pend':''}" data-open="${g.id}">
       <div class="banner b-default">
-        ${ico(g.sport)}${picCar(g)}
+        ${ico(g.sport)}${picCar(g)}${hostMark(g)}
         ${(()=>{const live=!g.cancelled&&!isSched(g),
           inn=live&&g.mine==='in'&&!iPending(g), hst=live&&isHost(g),
           /* One mark for "this one is yours", and the word says how. The tick is
