@@ -4402,6 +4402,16 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 .psearch{margin:4px 0 8px}
 .orgtxt .prole{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.orgtxt .prole b{display:inline;font:inherit;font-weight:600;color:var(--text-primary);margin:0}
 #pfBody [data-for].hidden,#pfBody .fxpill.hidden{display:none}
+/* "… See more" at the end of the last line, on the right, like Facebook (Joseph Spanti, 18 Dec 2026, MAIN and TRIAL).
+   Four lines show; the link sits over the end of line four with a fade behind it. Open, "See less" sits under the text. */
+.dawrap{position:relative}
+.dabout.clamp{display:block;-webkit-line-clamp:unset;max-height:calc(var(--dalh,24px)*4);overflow:hidden}
+.dmore{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;font-size:var(--text-md);line-height:var(--dalh,24px);color:var(--text-primary)}
+.dmore:not(.open){position:absolute;right:0;bottom:0;padding-left:40px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--bg-primary) 36px)}
+.dmore .dmtx{font-weight:600;color:var(--text-tertiary)}
+.dmore.open{display:block;margin:0 0 12px}.dmore.open .dmdots{display:none}
+.dmore.hidden{display:none}
+.dmore:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -7620,7 +7630,7 @@ function renderDetail(){setTimeout(fixHeads,0);
         const names=yes.length>1?yes.slice(0,-1).map(nm).join(', ')+' and '+nm(yes[yes.length-1]):nm(yes[0]);
         return `<div class="orgline cohost"><span class="avstack">${yes.map(n=>`<span class="avatar sm">${ini(n)}${face(n)}</span>`).join('')}</span><span class="orgtext"><span>Hosted by <b>${names.replace(/^you/,'You')}</b>${pend.length?`<small class="pendnote">${pend.map(esc).join(', ')} invited, waiting to confirm</small>`:''}</span><button class="link orggroup" data-group="${esc(g.group)}">${esc(g.group)}</button></span></div>`;}
       return o?`<div class="orgline${HOSTS[o]?' tappable':''}" ${HOSTS[o]?`data-view="host" data-host="${o}"`:''}><span class="avatar sm">${ini(o)}${face(o)}</span><span class="orgtext">${HOSTS[o]?`<button class="orgname" data-view="host" data-host="${o}">${g.one?'Posted':'Organised'} by <b>${o}</b></button>`:`<span>${o==='You'?(g.one?'You posted this game':'You organise this game'):`${g.one?'Posted':'Organised'} by <b>${o}</b>`}</span>`}<button class="link orggroup" data-group="${esc(g.group)}">${esc(g.group)}</button></span>${HOSTS[o]?`<button class="orgchev" data-view="host" data-host="${o}" aria-label="View ${o}'s profile">${chevron()}</button>`:''}</div>`:'';})()}
-    ${g.desc?`<p class="dbody dabout clamp" id="dAbout">${esc(g.desc)}</p><button type="button" class="link dmore hidden" id="dAboutMore" aria-expanded="false" aria-controls="dAbout">Read more</button>`:''}
+    ${g.desc?`<div class="dawrap"><p class="dbody dabout clamp" id="dAbout">${esc(g.desc.trim())}</p><button type="button" class="dmore hidden" id="dAboutMore" aria-expanded="false" aria-controls="dAbout"><span class="dmdots" aria-hidden="true">… </span><span class="dmtx">See more</span></button></div>`:''}
     <div class="drule"></div>
     ${g.poll?pollHTML(g)+'<div class="drule"></div>':''}
     <h2 class="dsec">Who's playing</h2>
@@ -7655,10 +7665,10 @@ function renderDetail(){setTimeout(fixHeads,0);
   /* Long descriptions (organisers paste their whole post) show four lines and a Read more
      (Joseph, 11 Dec 2026). The link only appears when the text is actually cut off. */
   {const da=document.getElementById('dAbout'),dm=document.getElementById('dAboutMore');
-   if(da&&dm){requestAnimationFrame(()=>{const lh=parseFloat(getComputedStyle(da).lineHeight)||24;
+   if(da&&dm){requestAnimationFrame(()=>{const lh=parseFloat(getComputedStyle(da).lineHeight)||24;da.parentElement.style.setProperty('--dalh',lh+'px');
        /* Hiding one or two lines behind a link is worse than showing them. */
        if(da.scrollHeight<=lh*6+2){da.classList.remove('clamp');dm.classList.add('hidden');}else dm.classList.remove('hidden');});
-     dm.onclick=()=>{const open=da.classList.toggle('clamp')===false;dm.textContent=open?'Show less':'Read more';dm.setAttribute('aria-expanded',open);};}}
+     dm.onclick=()=>{const open=da.classList.toggle('clamp')===false;dm.classList.toggle('open',open);dm.querySelector('.dmtx').textContent=open?'See less':'See more';dm.setAttribute('aria-expanded',open);};}}
   const nm=document.getElementById('nightMap'); if(nm) nm.addEventListener('click',()=>openCourtMap(g));
   document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.note;if(g.sentNotes&&g.sentNotes[k]){unsendNote(g,k);return;}sendNote(g,k);}));
   const sn=document.getElementById('sendNow'); if(sn) sn.addEventListener('click',()=>orgTool(g,'send'));
