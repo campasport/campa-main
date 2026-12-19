@@ -14,3 +14,7 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 - Stock picker shows photos only with Load more; onboarding and card covers use photos, not illustrations.
 - Home tabs slide fully out of view on scroll.
 - Cards: host photo and venue square 48px, price chip and save button 24px.
+- 224 more stock photos: 288 across 41 sports, all searchable in the picker.
+- Home filter has Hosted by: Anyone, Players or Clubs.
+- Swiping an alert shows Unread and Delete only. Save, and the Saved choice in the alerts filter, are gone.
+- Area map always fills its box with the pin on the right place. Areas past the edge of the map picture say "No map preview for this area yet".
