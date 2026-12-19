@@ -985,7 +985,7 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 .btn-block{display:flex;width:100%;margin-top:12px}
 .btn-block+.btn-block{margin-top:8px}
 .btn-md{height:var(--btn-md);padding:0 16px;font-size:var(--text-sm)}
-.btn-sm{height:var(--btn-sm);padding:0 16px;font-size:var(--text-sm);flex:0 0 auto}.btn-sm svg{width:15px;height:15px}
+.btn-sm{height:var(--btn-sm);padding:0 16px;font-size:var(--text-sm);flex:0 0 auto;font-weight:600}.btn-sm svg{width:15px;height:15px}
 .btn-primary{background:var(--action);color:var(--text-on-brand)}
 .btn-primary:hover{background:var(--action-hover)}
 .btn-secondary{background:var(--action-soft);color:var(--action)}
@@ -4671,6 +4671,15 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 .vcard .vclaimc b{color:var(--text-primary)}
 .bkpay{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:var(--bg-secondary)}
 .bkpay b{display:block;font:600 var(--text-md) var(--body);color:var(--text-primary)}.bkpay span{font-size:var(--text-xs);color:var(--text-tertiary)}
+
+/* Small pill buttons all semibold (Joseph Spanti, 19 Dec 2026, MAIN and TRIAL) */
+.btn.btn-sm,.lhbtn{font-weight:600}
+/* Top of the tab screens a touch tighter (Joseph Spanti, 19 Dec 2026, MAIN and TRIAL):
+   4px less above the tabs, under the tabs and above the sport tiles; Calendar's month bar 4px higher. */
+.homesticky .ttabs{margin-top:0!important;margin-bottom:12px!important}
+.homesticky .cats .cat{padding-top:8px!important}
+.calbar{margin-top:11px}
+
 </style>
 </head>
 <body>
@@ -7683,7 +7692,9 @@ function priceParts(g){const p=payOf(g);
    Hosts pick when replies close in New game. The game page shows the deadline, with a
    countdown in the last day, and once it passes nobody new can join or join the waitlist.
    People already in can still drop out, and the waitlist still fills their spot. */
-const cutoffOf=g=>g.cutoff==null?6:+g.cutoff;
+/* Replies close removed (Joseph Spanti, 19 Dec 2026, MAIN and TRIAL): players can join until the game starts;
+   the host cancels if numbers don't work out. No cutoff, so nothing closes early. */
+const cutoffOf=g=>0;
 const closeLeft=g=>hoursUntil(g)-cutoffOf(g);
 const repliesClosed=g=>cutoffOf(g)>0&&!isPast(g)&&!g.cancelled&&!g.one&&closeLeft(g)<=0;
 const WD3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -9673,10 +9684,9 @@ const VIEWS={
         </div>
         <p class="fnote hidden" id="repeatNote">Each week's invite goes out at 9am on the day you choose. Players can't see or reply to a week until then. You can edit or cancel any single week.</p>`}
         <div class="fgroup">
-          ${frow('lock','Replies close',`<select name="cutoff">${opts([['2','2 hours before'],['6','6 hours before'],['24','The day before'],['0','When it starts']],v.edit&&v.edit.cutoff!=null&&!isNaN(v.edit.cutoff)?String(v.edit.cutoff):'6')}</select>`)}
           ${frow('min','Needs at least',`<select name="minp">${opts([['0','No minimum'],['2','2 players'],['4','4 players'],['6','6 players'],['8','8 players'],['10','10 players']],v.edit&&v.edit.minp!=null&&!isNaN(v.edit.minp)?String(v.edit.minp):(RACKET[grp0.sport]?'4':'0'))}</select>`)}
         </div>
-        <p class="fnote">If the minimum isn't met when replies close, the game is cancelled and everyone is told and refunded.</p>
+        <p class="fnote">If the minimum isn't met 6 hours before it starts, the game is cancelled and everyone is told and refunded.</p>
         <div class="fgroup">
           <div class="frow frow-static" id="costRow">${FI('card')}<span class="fl">Cost</span><span class="fv" id="costVal">Free</span></div>
           <div class="fexp" id="costPanel"><div class="field" style="margin:0"><div class="costcards" role="radiogroup" aria-label="Cost">${[['free','Free','No payment needed.'],['paid','Paid','Set the price players pay, then choose how they pay you.']].map(([k,l,d],i)=>`<button type="button" role="radio" data-cost="${k}" aria-checked="${i===0}"><span class="cc-radio" aria-hidden="true"></span><span class="cc-txt"><b>${l}</b><small>${d}</small></span></button>`).join('')}</div>
@@ -9912,7 +9922,7 @@ const VIEWS={
         if(!isEdit&&ptGroup==='__new'){ptGroup=clean(document.getElementById('ptNGName').value);
           groups.push({name:ptGroup,sport:f.get('sport'),members:1,next:'No games yet',member:true,role:'Organiser',privacy:'Private',about:'New group.',organiser:'You'});}
         const grp=groups.find(x=>x.name===ptGroup)||{};
-        const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),place:(()=>{try{return JSON.parse(f.get('venuePlace')||'null');}catch(_){return null;}})(),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:clean(f.get('desc')),notes:(f.get('notes')||'').split('\n').map(clean).filter(Boolean),dur:+f.get('dur'),format:f.get('format'),cutoff:+f.get('cutoff'),minp:+f.get('minp')};
+        const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),place:(()=>{try{return JSON.parse(f.get('venuePlace')||'null');}catch(_){return null;}})(),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:clean(f.get('desc')),notes:(f.get('notes')||'').split('\n').map(clean).filter(Boolean),dur:+f.get('dur'),format:f.get('format'),cutoff:0,minp:+f.get('minp')};
         /* Level names, tournaments and memberships (15 Dec 2026). */
         {const lr=f.get('level')||'';if(lr.startsWith('g:')){base.glevel=lr.slice(2);base.level='All levels';}else base.glevel=undefined;
          if(f.get('etype')==='tour'){const fm=f.get('tfmt')||'rr';base.tour=isEdit&&v.edit.tour&&v.edit.tour.fmt===fm?v.edit.tour:{fmt:fm,sides:[],matches:[]};}else base.tour=undefined;
