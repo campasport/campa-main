@@ -4847,6 +4847,8 @@ details.vmore .vacts4{margin:0 0 12px}
 .vmark{left:12px;bottom:12px}
 .hmark.mine{background:var(--bg-brand-solid)}
 .hmark.mine b{color:#fff;font:700 14px var(--body)}
+/* Stock picker: photos only with Load more (Joseph Spanti, 19 Dec 2026) */
+.stmore{margin:14px 0 4px}.stmore span{font-weight:400;color:var(--text-tertiary);margin-left:6px}
 </style>
 </head>
 <body>
@@ -5306,9 +5308,10 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const dateLabel=off=>{const d=dayDate(off);return `${DAYS[(d.getDay()+6)%7]} ${d.getDate()} ${MON[d.getMonth()]}`;};
 /* No photo uploaded: show one of 5 illustrations for the sport, chosen by id so neighbouring cards differ. */
 const ILL_SPORTS=['tennis','padel','pickleball','badminton','basketball','football','afl','nrl','volleyball'];
-const illus=o=>{const key=String(o.id!=null?o.id:(o.name||o.title||''));let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
-  return `<img class="ph" src="img/ill/${o.sport}-${o.ill||(typeof o.id==='number'?o.id:h)%5+1}.webp" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()">`;};
-const pic=o=>(o&&Array.isArray(o.photos)&&o.photos.length)?`<figure class="pframe">${photoImg(o.photos[0])}</figure><span class="shade"></span>`:o&&o.photo?`<img class="ph loaded" src="${o.photo}" alt=""><span class="shade"></span>`:o&&o.img?`<img class="ph" src="img/ev/${o.img}.webp" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()"><span class="shade"></span>`:(o&&ILL_SPORTS.includes(o.sport)?illus(o):photo(o&&o.sport));
+/* No illustrations any more (Joseph Spanti, 19 Dec 2026): a card with no photo gets one of its sport's stock photos, picked by id so neighbouring cards differ. */
+const illus=o=>{const f=stockPick(o.sport,o.id!=null?o.id:(o.name||o.title||''));if(!f)return photo(o.sport);
+  return `<img class="ph" src="img/ev/${f}.webp" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()">`;};
+const pic=o=>(o&&Array.isArray(o.photos)&&o.photos.length)?`<figure class="pframe">${photoImg(o.photos[0])}</figure><span class="shade"></span>`:o&&o.photo?`<img class="ph loaded" src="${o.photo}" alt=""><span class="shade"></span>`:o&&o.img?`<img class="ph" src="img/ev/${o.img}.webp" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()"><span class="shade"></span>`:(o&&stockOf(o.sport).length?illus(o):photo(o&&o.sport));
 
 /* ===== Photos =====
    A photo is {src,w,px,py}: w is its width as a percentage of the banner frame,
@@ -5882,7 +5885,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pfc]');if(
   const redraw=msg=>{const w=document.getElementById('pfCover');if(w)w.innerHTML=pfCoverHTML();const pv=document.getElementById('pf-view');if(pv)pv.innerHTML=profilePreview();if(msg)toast(msg);};
   if(k==='reset'){me.cover=null;redraw('Back to your sport photo.');return;}
   if(k==='photo'){openPicker({max:1,existing:[],done:l=>{if(l&&l[0]){me.cover=l[0].src;redraw('Cover photo updated.');}}});return;}
-  openStock(Object.keys(me.levels)[0]||'tennis',0,n=>{const [kind,file]=String(n).split(':');me.cover=(kind==='ph'?'img/ev/':'img/ill/')+file+'.webp';redraw('Cover photo updated.');});});
+  openStock(Object.keys(me.levels)[0]||'tennis',0,n=>{const [kind,file]=String(n).split(':');me.cover='img/ev/'+file+'.webp';redraw('Cover photo updated.');});});
 function profilePreview(){
   const ks=Object.keys(me.levels);
   return `<p class="hint" style="margin:8px 0 12px">This is how organisers and players in your groups see you.</p>
@@ -9930,7 +9933,7 @@ const VIEWS={
         const coverBox=document.getElementById('coverBox'),coverFile=document.getElementById('coverFile');
         const own2=()=>!!(cover.photo||cover.img||(cover.photos&&cover.photos.length));
         const curSport=()=>{const sel=document.getElementById('gameSport');return (sel&&sel.value)||(groups.find(x=>x.name===grpSel.value)||{}).sport||'tennis';};
-        const drawCover=()=>{const sp=curSport(),hasIll=ILL_SPORTS.includes(sp);
+        const drawCover=()=>{const sp=curSport(),hasIll=stockOf(sp).length>0;
           /* One list of cover images. An uploaded photo and a stock illustration are the
              same kind of thing here, so both sit in cover.photos and both remove the same way. */
           if(!cover.photos){
@@ -9938,10 +9941,10 @@ const VIEWS={
                id in pic(). That image is derived, not stored, so seed the editor with the same one
                or Edit would open empty on a game that plainly has a picture. */
             const shown = v.edit && hasIll
-              ? [{src:'img/ill/'+sp+'-'+((typeof eid==='number'?eid:0)%5+1)+'.webp'}] : [];
+              ? [{src:'img/ev/'+stockPick(sp,typeof eid==='number'?eid:0)+'.webp'}] : [];
             cover.photos = cover.photo?[{src:cover.photo}]
                          : cover.img?[{src:'img/ev/'+cover.img+'.webp'}]
-                         : cover.ill?[{src:'img/ill/'+sp+'-'+cover.ill+'.webp'}]
+                         : cover.ill&&stockOf(sp).length?[{src:'img/ev/'+stockPick(sp,cover.ill)+'.webp'}]
                          : shown;
             cover.photo=null;cover.img=null;cover.ill=null;
           }
@@ -9981,7 +9984,7 @@ const VIEWS={
             openStock(sp,0,n=>{
               /* n is "<kind>:<file>", so illustrations and photographs can share one picker. */
               const [kind,file]=String(n).split(':');
-              cover.photos=(cover.photos||[]).concat([{src:(kind==='ph'?'img/ev/':'img/ill/')+file+'.webp'}]).slice(0,5);
+              cover.photos=(cover.photos||[]).concat([{src:'img/ev/'+file+'.webp'}]).slice(0,5);
               drawCover();toast('Stock image added.');});return;}
           if(t.dataset.ct==='photo'){
             openPicker({max:5,upload:()=>coverFile.click(),existing:cover.photos,done:list=>{
@@ -10208,8 +10211,7 @@ const VIEWS={
         sportSel.addEventListener('change',()=>{
           if(fromStock!=null){
             const i=photos.findIndex(pp=>pp.src===fromStock);
-            if(i>-1){const src='img/ill/'+sportSel.value+'-'+(fromStock.match(/-(\d)\.webp$/)||[,'1'])[1]+'.webp';
-              photos[i]={src};fromStock=src;}}
+            const nf=stockPick(sportSel.value,0);if(i>-1&&nf){const src='img/ev/'+nf+'.webp';photos[i]={src};fromStock=src;}}
           ngDraw();});
         document.getElementById('ngStrip').onclick=e=>{const r=e.target.closest('[data-ngrm]');if(!r)return;
           const gone=photos.splice(+r.dataset.ngrm,1)[0];
@@ -10223,9 +10225,9 @@ const VIEWS={
             openPicker({max:5,existing:photos,done:l=>{photos=l;ngDraw();}});return;}
           openStock(sportSel.value,0,n=>{
             const [kind,file]=String(n).split(':');
-            const src=(kind==='ph'?'img/ev/':'img/ill/')+file+'.webp';
+            const src='img/ev/'+file+'.webp';
             photos=photos.concat([{src}]).slice(0,5);
-            fromStock=kind==='ill'?src:null;
+            fromStock=null;
             ngDraw();toast('Stock image added.');});};
         ngDraw();
         document.getElementById('groupForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const name=clean(f.get('name'));const err=document.getElementById('formErr');
@@ -11002,7 +11004,7 @@ const VIEWS={
       document.getElementById('egRepos').onclick=()=>{
         if(photos.length){openCrop(photos,l=>{photos=l;draw();});return;}
         openStock(g.sport||'tennis',0,n=>{const [kind,file]=String(n).split(':');
-          photos=[{src:(kind==='ph'?'img/ev/':'img/ill/')+file+'.webp'}];draw();});};
+          photos=[{src:'img/ev/'+file+'.webp'}];draw();});};
       document.getElementById('egStrip').onclick=e=>{const r=e.target.closest('[data-egrm]');if(!r)return;photos.splice(+r.dataset.egrm,1);draw();};
       reorderStrip(document.getElementById('egStrip'),(from,to)=>{
         photos=moveItem(photos,from,to);draw();
@@ -12316,13 +12318,18 @@ const STOCK_TAGS={
   s20:'sunset jump spike net player',s21:'sunset silhouette beach sea group',s22:'sky net players blue day',s23:'block net jump players sky',
   s24:'jump player sky palm trees',s25:'net close up blue sky',g7:'indoor jump smash player night',g14:'indoor night players court',
   s26:'shuttlecock racquet park grass sunset outdoor',g5:'pitch field night lights goals',g12:'goal net sunset silhouette'};
+/* Joseph Spanti's stock folder (19 Dec 2026): 67 free-licence photos across 12 sports, in img/ev/st-*.webp.
+   They join each sport's photographs; tags are plain words for the picker search. */
+(function(){const A={"afl":["st-afl-1","st-afl-2","st-afl-3","st-afl-4"],"badminton":["st-badminton-1","st-badminton-2","st-badminton-3","st-badminton-4","st-badminton-5","st-badminton-6","st-badminton-7","st-badminton-8","st-badminton-9","st-badminton-10"],"baseball":["st-baseball-1","st-baseball-2","st-baseball-3","st-baseball-4","st-baseball-5","st-baseball-6"],"basketball":["st-basketball-1","st-basketball-2","st-basketball-3","st-basketball-4","st-basketball-5","st-basketball-6","st-basketball-7","st-basketball-8"],"beachvolley":["st-beachvolley-1","st-beachvolley-2","st-beachvolley-3","st-beachvolley-4","st-beachvolley-5","st-beachvolley-6"],"bootcamp":["st-bootcamp-1","st-bootcamp-2","st-bootcamp-3","st-bootcamp-4","st-bootcamp-5","st-bootcamp-6"],"climbing":["st-climbing-1","st-climbing-2","st-climbing-3","st-climbing-4","st-climbing-5","st-climbing-6"],"cricket":["st-cricket-1","st-cricket-2","st-cricket-3","st-cricket-4","st-cricket-5","st-cricket-6"],"cycling":["st-cycling-1","st-cycling-2","st-cycling-3","st-cycling-4","st-cycling-5"],"dodgeball":["st-dodgeball-1","st-dodgeball-2","st-dodgeball-3"],"futsal":["st-futsal-1"],"pooldarts":["st-pooldarts-1","st-pooldarts-2","st-pooldarts-3","st-pooldarts-4","st-pooldarts-5","st-pooldarts-6"]},T={"st-afl-1":"players running action stadium crowd day","st-afl-2":"stadium aerial oval empty grass","st-afl-3":"players running field dusk dark","st-afl-4":"players huddle team crowd action","st-badminton-1":"indoor jump smash player night court","st-badminton-2":"indoor jump player court stadium","st-badminton-3":"indoor lunge player green court","st-badminton-4":"indoor player smile racquet","st-badminton-5":"shuttlecock racquet close up dark","st-badminton-6":"shuttlecock close up court dark blue","st-badminton-7":"shuttlecocks pattern flat lay blue","st-badminton-8":"shuttlecock racquet close up light window","st-badminton-9":"outdoor friends social smile racquet park","st-badminton-10":"silhouette player mist minimal","st-baseball-1":"home plate dirt lines close up","st-baseball-2":"batter helmet bat action","st-baseball-3":"ball close up dirt sky palm trees","st-baseball-4":"ball grass close up","st-baseball-5":"aerial above field diamond green","st-baseball-6":"balls dirt close up","st-basketball-1":"ball court close up outdoor","st-basketball-2":"aerial above court red hoop","st-basketball-3":"outdoor court palm trees players sky","st-basketball-4":"outdoor players game black and white park","st-basketball-5":"outdoor player dribble bridge city","st-basketball-6":"hoop ball sky minimal white","st-basketball-7":"dribble legs ball black and white close up","st-basketball-8":"outdoor players black and white","st-beachvolley-1":"sunset silhouette net players beach","st-beachvolley-2":"aerial above sand court players minimal","st-beachvolley-3":"aerial above sand players shadow","st-beachvolley-4":"jump spike net players sky","st-beachvolley-5":"beach sea mountains players day","st-beachvolley-6":"serve player net sand day","st-bootcamp-1":"battle ropes outdoor city concrete","st-bootcamp-2":"battle ropes woman dark studio","st-bootcamp-3":"group class turf outdoor","st-bootcamp-4":"group class jump indoor","st-bootcamp-5":"battle ropes man dark gym","st-bootcamp-6":"kettlebells group outdoor","st-climbing-1":"climber wall holds colourful indoor","st-climbing-2":"climber wall holds colourful above","st-climbing-3":"climber overhang group indoor","st-climbing-4":"climber wall yellow holds","st-climbing-5":"climbing wall orange holds tall","st-climbing-6":"gym people wall indoor","st-cricket-1":"batter field trees day","st-cricket-2":"batter field trees day","st-cricket-3":"batter keeper field day","st-cricket-4":"batter keeper stumps net","st-cricket-5":"ball grass close up red","st-cricket-6":"sunset silhouette group friends bat","st-cycling-1":"road bikes coast riders day","st-cycling-2":"sunset riders road group","st-cycling-3":"silhouette rider minimal grey","st-cycling-4":"motion blur rider road","st-cycling-5":"road hills landscape rider sunset","st-dodgeball-1":"balls court indoor legs","st-dodgeball-2":"ball hand close up court","st-dodgeball-3":"group game indoor people","st-futsal-1":"night lights silhouette player smoke","st-pooldarts-1":"dartboard darts close up black and white","st-pooldarts-2":"sunset silhouette darts player","st-pooldarts-3":"dartboard bullseye close up","st-pooldarts-4":"dartboards bar silhouette","st-pooldarts-5":"dartboard player home","st-pooldarts-6":"dartboard darts yellow blue close up"};Object.keys(A).forEach(sp=>{STOCK_PH[sp]=(STOCK_PH[sp]||[]).concat(A[sp]);});Object.assign(STOCK_TAGS,T);})();
+const stockOf=sp=>STOCK_PH[sp]||[];
+function stockPick(sp,key){const L=stockOf(sp);if(!L.length)return null;let h=0;for(const ch of String(key))h=(h*31+ch.charCodeAt(0))>>>0;return L[(typeof key==='number'?key:h)%L.length];}
 function stockWords(kind,f,sport){return ((kind==='ill'?'illustration drawing art ':'photo photograph ')+sport+' '+(STOCK_TAGS[f]||'')).toLowerCase();}
 function stockFind(q){
   const words=q.toLowerCase().split(/[\s,]+/).filter(Boolean),ill=[],ph=[];
+  const LB=w=>(SPORT_LABEL[w]||label(w)||'').toLowerCase();
   const hit=(t)=>words.every(w=>t.split(' ').some(x=>x.startsWith(w)));
   Object.keys(STOCK_PH).forEach(sp=>{
-    [1,2,3,4,5].forEach(n=>{const f=sp+'-'+n;if(hit(stockWords('ill',f,sp))&&!ill.includes(f))ill.push(f);});
-    STOCK_PH[sp].forEach(f=>{if(hit(stockWords('ph',f,sp))&&!ph.includes(f))ph.push(f);});});
+    STOCK_PH[sp].forEach(f=>{if(hit(stockWords('ph',f,sp)+' '+LB(sp))&&!ph.includes(f))ph.push(f);});});
   return {ill,ph};
 }
 function stockTile(id,src,current){return `<button type="button" class="stile" data-st="${esc(id)}" aria-pressed="${id===current}" aria-label="Image ${esc(id.split(':')[1])}"><img src="${src}.webp" alt="" loading="lazy"></button>`;}
@@ -12616,13 +12623,20 @@ function openStock(sport,current,done,upload){
     `<div class="search withfilt stsearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="stq" type="search" placeholder="Search images, e.g. night, beach" aria-label="Search stock images" autocomplete="off"><button type="button" class="sclear" tabindex="-1" aria-label="Clear search"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>`+
     `<div id="stockGrid"></div>`;
   const grid=document.getElementById('stockGrid');
-  const show=(q)=>{
-    if(!q){grid.innerHTML=`<div class="stock2">`+stockCol('Illustrations',[1,2,3,4,5].map(n=>sport+'-'+n),current,'ill')+stockCol('Photographs',STOCK_PH[sport]||[],current,'ph')+`</div>`;}
-    else{const r=stockFind(q);grid.innerHTML=(r.ill.length||r.ph.length)
-      ?`<p class="stcount" role="status">${r.ill.length+r.ph.length} image${r.ill.length+r.ph.length===1?'':'s'}</p><div class="stgrid">`+
-        r.ill.map(f=>stockTile('ill:'+f,'img/ill/'+f,current)).join('')+r.ph.map(f=>stockTile('ph:'+f,'img/ev/'+f,current)).join('')+`</div>`
-      :`<p class="stnone" role="status">No images match “${esc(q)}”. Try another word, like court, night or sunset.</p>`;}
-    grid.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const n=b.dataset.st;closeShare();setTimeout(()=>done(n),180);});};
+  /* Photographs only, 12 at a time with Load more (Joseph Spanti, 19 Dec 2026). This sport first,
+     then every other sport's photos, so there is always more to browse. */
+  const PAGE=12;let list=[],shown=0,lastQ=null;
+  const tiles=fs=>fs.map(f=>stockTile('ph:'+f,'img/ev/'+f,current)).join('');
+  const wire=()=>grid.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const n=b.dataset.st;closeShare();setTimeout(()=>done(n),180);});
+  const foot=()=>{const m=grid.querySelector('.stmore');if(m)m.remove();if(shown<list.length){grid.insertAdjacentHTML('beforeend',`<button type="button" class="btn btn-secondary btn-block stmore">Load more <span>${list.length-shown} more</span></button>`);grid.querySelector('.stmore').onclick=more;}};
+  const more=()=>{const g=grid.querySelector('.stgrid');const next=list.slice(shown,shown+PAGE);shown+=next.length;g.insertAdjacentHTML('beforeend',tiles(next));wire();foot();};
+  const show=(q)=>{if(q===lastQ)return;lastQ=q;
+    if(!q){const own=stockOf(sport),rest=Object.keys(STOCK_PH).filter(x=>x!==sport).flatMap(x=>STOCK_PH[x]);list=[...own,...rest];}
+    else list=stockFind(q).ph;
+    shown=Math.min(PAGE,list.length);
+    grid.innerHTML=list.length?`<p class="stcount" role="status">${q?`${list.length} photo${list.length===1?'':'s'}`:`${esc(label(sport))} first · ${list.length} photos`}</p><div class="stgrid">${tiles(list.slice(0,shown))}</div>`
+      :`<p class="stnone" role="status">No photos match “${esc(q)}”. Try another word, like court, night or sunset.</p>`;
+    wire();foot();};
   show('');
   document.getElementById('stq').addEventListener('input',e=>show(e.target.value.trim()));
   const up=document.querySelector('#shareBody [data-stup]');
@@ -13114,11 +13128,12 @@ function obRender(){
       ['pickleball-3','Tap In. That\'s it.','Skip the group chat scroll.<br>One tap and your spot is saved.',['You\'re in','4 of 4 going']],
       ['basketball-2','Dropouts, sorted','Someone drops out and everyone<br>on the waitlist hears straight away.',['A spot just opened','Claim it']],
       ['volleyball-1','Organise, no chasing','Post once. Numbers, reminders,<br>payments and courts are handled.',['Courts by level','Paid $10']]];
-    const IMGS=['intro-1','intro-2','intro-3','intro-4'];
+    /* Photos, not illustrations (Joseph Spanti, 19 Dec 2026): calm aerial shots for the minimal look. */
+    const IMGS=['s6','s15','st-basketball-2','st-beachvolley-2'];
     h=`<div class="intro-brand">${WORDMARK}</div>
-    <div class="intro-track" id="introTrack" tabindex="0" role="group" aria-label="Intro slides, scroll to see each one">${SL.map(([img,t,d,c],i)=>`<section class="intro-slide" aria-roledescription="slide" aria-label="${i+1} of ${SL.length}"><div class="intro-art"><img class="intro-bg" src="img/ill/${IMGS[i]}.webp" alt=""><span class="intro-scrim"></span></div><div class="intro-panel"><h1${i===0?' id="onbTitle"':''}>${t}</h1><p class="lead">${d}</p></div></section>`).join('')}</div>
+    <div class="intro-track" id="introTrack" tabindex="0" role="group" aria-label="Intro slides, scroll to see each one">${SL.map(([img,t,d,c],i)=>`<section class="intro-slide" aria-roledescription="slide" aria-label="${i+1} of ${SL.length}"><div class="intro-art"><img class="intro-bg" src="img/ev/${IMGS[i]}.webp" alt=""><span class="intro-scrim"></span></div><div class="intro-panel"><h1${i===0?' id="onbTitle"':''}>${t}</h1><p class="lead">${d}</p></div></section>`).join('')}</div>
     <div class="intro-foot"><div class="intro-dots" aria-hidden="true">${SL.map((_,j)=>`<i class="${j===0?'on':''}" data-slide="${j}"></i>`).join('')}</div><button class="btn btn-primary btn-block" data-ob="next">Get started</button><button class="onb-skip" data-ob="login">I already have an account</button></div>`;}
-  if(key==='welcome') h=`<div class="intro-art"><img class="intro-bg" src="img/ill/intro-1.webp" alt=""><span class="intro-scrim"></span></div><div class="intro-brand">${WORDMARK}</div><div class="intro-panel wel"><h1 id="onbTitle">Let's get you in</h1><p class="lead">Sign up in a minute. We send a code<br>to check it’s you, then you set a password.</p>
+  if(key==='welcome') h=`<div class="intro-art"><img class="intro-bg" src="img/ev/s7.webp" alt=""><span class="intro-scrim"></span></div><div class="intro-brand">${WORDMARK}</div><div class="intro-panel wel"><h1 id="onbTitle">Let's get you in</h1><p class="lead">Sign up in a minute. We send a code<br>to check it’s you, then you set a password.</p>
     <div class="onb-foot"><button class="btn-social dark" data-ob="via" data-v="apple">${obIcon(OBI.apple)}Continue with Apple</button><button class="btn-social" data-ob="via" data-v="google">${obIcon(OBI.google)}Continue with Google</button><button class="btn-social" data-ob="via" data-v="email">${obIcon(OBI.mail)}Email me a code</button><button class="btn-social" data-ob="via" data-v="phone">${obIcon(OBI.phone)}Text me a code</button>
     <p class="onb-legal">Got a game link? Open it and reply without an account.</p></div>`;
   if(key==='signin') h=`<h1 id="onbTitle">Welcome back</h1><p class="lead">Sign in with your email and password.</p>
@@ -13303,7 +13318,7 @@ function obRender(){
   if(key==='invite') h=`<h1 id="onbTitle">Bring your players across</h1><p class="lead">Drop the link in your WhatsApp group. Players can reply In without making an account.</p>
     <div class="lpv" style="margin-bottom:16px"><div class="th">${ob.grpImg?`<img src="${esc(ob.grpImg)}" alt="">`:ico(document.getElementById('obGrpSport')?document.getElementById('obGrpSport').value:(ob.sports[0]||'tennis'))}</div><div class="main"><b>${esc(ob.grp||'Your group')}</b><span>${LINK_HOST}/j/${(ob.grp||'group').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,18)}</span></div></div>
     <div class="onb-foot"><button class="btn btn-secondary btn-block" data-ob="toast" data-v="Would open WhatsApp with the link.">${obIcon(OBI.wa)}Share to WhatsApp</button><button class="btn btn-secondary btn-block" data-ob="toast" data-v="Link copied.">${obIcon(OBI.link)}Copy link</button>${next('Continue')}</div>`;
-  if(key==='done'){const host=ob.role!=='player';const hs=ob.sports[0]||'tennis';h=`<div class="donehero"><img src="img/ill/${hs}-2.webp" alt="" onerror="this.src='img/ill/tennis-2.webp'"><span class="donetick">${obIcon(OBI.check)}</span></div><h1 id="onbTitle">You're all set${ob.name?', '+esc(ob.name.split(' ')[0]):''}</h1><p class="lead">${host?'Post your first game and the waitlist, reminders and courts are handled for you.':`We found games near you${ob.sports.length?' for '+ob.sports.slice(0,2).map(label).join(' and '):''}. Tap In on one to try it.`}</p>
+  if(key==='done'){const host=ob.role!=='player';const hs=ob.sports[0]||'tennis';h=`<div class="donehero"><img src="img/ev/${stockPick(hs,0)||'s6'}.webp" alt="" onerror="this.src='img/ev/s6.webp'"><span class="donetick">${obIcon(OBI.check)}</span></div><h1 id="onbTitle">You're all set${ob.name?', '+esc(ob.name.split(' ')[0]):''}</h1><p class="lead">${host?'Post your first game and the waitlist, reminders and courts are handled for you.':`We found games near you${ob.sports.length?' for '+ob.sports.slice(0,2).map(label).join(' and '):''}. Tap In on one to try it.`}</p>
     <div class="onb-foot"><button class="btn btn-primary btn-block" data-ob="finish" data-v="tour">Start using ${BRAND}</button></div>`;}
   const same=ob._last===key,st=el.scrollTop,act=document.activeElement,actSel=act&&act.dataset&&act.dataset.ob?`[data-ob="${act.dataset.ob}"]${act.dataset.v?`[data-v="${act.dataset.v}"]`:''}${act.dataset.k?`[data-k="${act.dataset.k}"]`:''}`:null;ob._last=key;
   el.className='onb'+(key==='done'?' center':'')+((key==='intro'||key==='welcome')?' fb':'');
@@ -13353,7 +13368,7 @@ function obRender(){
     ps.onclick=()=>{const sp=(el.querySelector('#obGrpSport')||{}).value||ob.sports[0]||'tennis';
       openStock(sp,null,n=>{const [kind,file]=String(n).split(':');
         /* append, not replace: picking a second stock image used to wipe the first */
-        obSetPics(obPics().concat([{src:(kind==='ph'?'img/ev/':'img/ill/')+file+'.webp'}]));
+        obSetPics(obPics().concat([{src:'img/ev/'+file+'.webp'}]));
         obRender();toast('Photo added.');});};
     pf.onchange=()=>{const files=[...(pf.files||[])];if(!files.length)return;
       const room=6-obPics().length;
@@ -14152,7 +14167,7 @@ function openGamePhotos(g){
   document.getElementById('gpTiles').onclick=e=>{const t=e.target.closest('[data-gp]');if(!t)return;
     if(t.dataset.gp==='stock'){closeShare();setTimeout(()=>openStock(g.sport,0,n=>{
       const [kind,file]=String(n).split(':');
-      g.photos=(g.photos||[]).concat([{src:(kind==='ph'?'img/ev/':'img/ill/')+file+'.webp'}]).slice(0,5);
+      g.photos=(g.photos||[]).concat([{src:'img/ev/'+file+'.webp'}]).slice(0,5);
       toast('Image added.');setTimeout(()=>openGamePhotos(g),180);}),180);return;}
     const f=gpFileInput();
     f.onchange=()=>{const file=f.files[0];f.value='';if(!file)return;
@@ -14469,7 +14484,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
   const q=location.search;
   if(/[?&](noonb|nosplash|screen=)/.test(q)){sp.classList.add('gone');return;}
   const t0=performance.now(),MIN=matchMedia('(prefers-reduced-motion: reduce)').matches?1400:4000,MAX=5000; /* 4s lets the logo animation finish (19 Dec 2026) */
-  const pics=['img/ill/intro-1.webp'].map(src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src;if(i.decode)i.decode().then(r,r);}));
+  const pics=['img/ev/s7.webp'].map(src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src;if(i.decode)i.decode().then(r,r);}));
   const ready=Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),...pics]);
   let done=false;
   const hide=()=>{if(done)return;done=true;const wait=Math.max(0,MIN-(performance.now()-t0));
