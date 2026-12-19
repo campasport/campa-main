@@ -4,6 +4,7 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- Sort and filter: the map is now a fixed picture, so a finger on it scrolls the sheet. The place field and distance slider still move it.
 - A game that has already started or finished no longer offers to turn on alerts.
 
 ## main-b8 · 20 Dec 2026
