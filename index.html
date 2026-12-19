@@ -4803,6 +4803,17 @@ details.vmore .vacts4{margin:0 0 12px}
 #detail .o1lk:focus-visible{outline:2px solid var(--focus);border-radius:4px}
 #detail .irow[data-field="time"] .o1wx{margin-left:auto;align-self:center;flex:none}
 #detail .o1wx .wxtag{position:static}
+/* Venue day change feedback (Joseph Spanti, 19 Dec 2026) */
+@keyframes vIn{from{opacity:0;transform:translateX(var(--vdx,24px))}to{opacity:1;transform:none}}
+@keyframes vPop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:none}}
+#vp-play.vswap>.vday,#vp-play.vswap>.vor,#vp-play.vswap>.vnone,#vp-play.vswap>.list>*,#vp-play.vswap>.vslots>*{animation:vIn .34s cubic-bezier(.2,.8,.2,1) both}
+#vp-play.vswap>.vor{animation-delay:.06s}
+#vp-play.vswap>.list>*:nth-child(2),#vp-play.vswap>.vslots>*:nth-child(2){animation-delay:.04s}
+#vp-play.vswap>.list>*:nth-child(3),#vp-play.vswap>.vslots>*:nth-child(3){animation-delay:.08s}
+#vp-play.vswap>.list>*:nth-child(n+4),#vp-play.vswap>.vslots>*:nth-child(n+4){animation-delay:.12s}
+#vp-play.vswap>.vslots>*:nth-child(n+7){animation-delay:.16s}
+#vSticky.vswap .wd[aria-pressed="true"],#vSticky.vswap .vpills button{animation:vPop .32s cubic-bezier(.3,1.4,.5,1) both}
+@media (prefers-reduced-motion:reduce){@keyframes vIn{from{opacity:0}to{opacity:1}}#vSticky.vswap .wd[aria-pressed="true"],#vSticky.vswap .vpills button{animation:none}}
 </style>
 </head>
 <body>
@@ -9632,12 +9643,16 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
     <div class="vsticky" id="vSticky">${wkStrip}${pills}</div>
     <div id="vp-play">${hire}${play}</div>`,
     after(){const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
+      /* Changing the day or week: the day's games and court times slide in from the side you moved to,
+         and the new day and the counts give a small pop, so it's clear the list has updated (Joseph Spanti, 19 Dec 2026). */
+      if(v._anim){const pl=document.getElementById('vp-play'),st=document.getElementById('vSticky');if(pl){pl.style.setProperty('--vdx',(v._anim*24)+'px');pl.classList.add('vswap');}
+        if(st)st.classList.add('vswap');v._anim=0;setTimeout(()=>{pl&&pl.classList.remove('vswap');st&&st.classList.remove('vswap');},900);}
       /* The week strip and filters stick under the top bar once they reach it (Joseph Spanti, 19 Dec 2026). */
       {const sc=document.getElementById('screen-sub'),st=document.getElementById('vSticky');if(sc&&st){const f=()=>{const hd=document.querySelector('#screen-sub .pagehead,#screen-sub .detail-head,#screen-sub header');const hh=hd?Math.round(hd.getBoundingClientRect().height):64;if(!st._t){st.style.top=hh+'px';const g=st.getBoundingClientRect().top;st._t=1;}const top=st.getBoundingClientRect().top,lim=(hd?hd.getBoundingClientRect().bottom:64)+1;st.classList.toggle('stuck',top<=lim);};if(sc._vstick)sc.removeEventListener('scroll',sc._vstick);sc._vstick=f;sc.addEventListener('scroll',f,{passive:true});f();
         /* Line the stuck strip up with the bottom of the top bar, whatever padding the page has. */
         const fix=()=>{const y=sc.scrollTop;sc.scrollTop=st.offsetTop+2000;const d=st.getBoundingClientRect().top-((hdEl()?hdEl().getBoundingClientRect().bottom:64));if(Math.abs(d)>0.5)st.style.top=(parseFloat(st.style.top)-d)+'px';sc.scrollTop=y;};const hdEl=()=>document.querySelector('#screen-sub .pagehead,#screen-sub .detail-head,#screen-sub header');if(sc.scrollHeight-sc.clientHeight>st.offsetTop)fix();}}
-      document.querySelectorAll('[data-vday]').forEach(b=>b.onclick=()=>{v.d=+b.dataset.vday;re();});
-      document.querySelectorAll('[data-vwk]').forEach(b=>b.onclick=()=>{v.wk=Math.max(0,Math.min(3,v.wk+ +b.dataset.vwk));v.d=v.wk===0?0:v.d;re();});
+      document.querySelectorAll('[data-vday]').forEach(b=>b.onclick=()=>{const nd=+b.dataset.vday;if(nd===v.d)return;v._anim=nd>v.d?1:-1;v.d=nd;re();});
+      document.querySelectorAll('[data-vwk]').forEach(b=>b.onclick=()=>{const w0=v.wk;v.wk=Math.max(0,Math.min(3,v.wk+ +b.dataset.vwk));if(v.wk===w0)return;v._anim=v.wk>w0?1:-1;v.d=v.wk===0?0:v.d;re();});
       document.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{v.f=b.dataset.vf;re();});
       document.querySelectorAll('[data-vslot]').forEach(b=>b.onclick=()=>{let court=1;for(let c=1;c<=ven.courts;c++)if(!slotTaken(ven,dayIdx,b.dataset.vslot,c)){court=c;break;}openBooking(ven,sp,dayIdx,court,60,b.dataset.vslot,rate);});
       document.querySelectorAll('[data-vgroup]').forEach(b=>b.onclick=()=>push({type:'group',name:b.dataset.vgroup}));
