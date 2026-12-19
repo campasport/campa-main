@@ -4776,8 +4776,6 @@ details.vmore .vacts4{margin:0 0 12px}
 .vmark{left:12px;bottom:12px}
 .hmark.mine{background:var(--bg-brand-solid)}
 .hmark.mine b{color:#fff;font:700 14px var(--body)}
-/* Venue page All / Games / Courts as standard tabs (Joseph Spanti, 19 Dec 2026, MAIN) */
-.vtabs{display:flex;gap:24px;margin:8px -16px 12px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
 </style>
 </head>
 <body>
@@ -9575,14 +9573,14 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const dayIdx=v.wk*7+v.d;const slots=bookable?venueSlots(ven,dayIdx):[];
   const dt=new Date(2026,10,9+dayIdx);const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const dayName=(v.wk===0&&v.d===0?'Today · ':'')+DAYS[v.d]+' '+dt.getDate()+' '+MON[dt.getMonth()];
-  const pills=`<div class="ttabs vtabs" data-nogap role="group" aria-label="Show">${[['all','All'],['games','Games'+(dayGames.length?' '+dayGames.length:'')],...(bookable?[['courts','Courts'+(slots.length?' '+slots.length:'')]]:[])].map(([k,l])=>`<button type="button" data-vf="${k}" aria-pressed="${v.f===k}">${l}</button>`).join('')}</div>`;
+  /* No All / Games / Courts switch (Joseph Spanti, 19 Dec 2026): the day reads games first, then court times. */
   const gamesHTML=dayGames.length?`<div class="list">${dayGames.map(venueRow).join('')}</div>`:`<p class="hint vnone">No games here on ${DAYS[v.d]} yet.</p>`;
   const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-vslot="${x.t}" aria-label="${x.t}, ${x.free} court${x.free===1?'':'s'} free"><b>${x.t}</b><span>${x.free} free</span></button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No courts free on ${DAYS[v.d]}.</p>`;
   const vg=venueGroups(ven);
   const play=`<h2 class="sec vday">${dayName}</h2>
-    ${v.f!=='courts'?gamesHTML:''}
-    ${bookable&&v.f!=='games'?`${v.f==='all'?'<h2 class="sec vor">Or book a court</h2>':''}${courtsHTML}`:''}
-    ${vg.length&&v.f==='all'?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div>${chevron()}</button>`).join('')}</div>`:''}`;
+    ${gamesHTML}
+    ${bookable?`<h2 class="sec vor">Or book a court</h2>${courtsHTML}`:''}
+    ${vg.length?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div>${chevron()}</button>`).join('')}</div>`:''}`;
   const actBtn=(k,l,on)=>`<button type="button" class="vabtn" data-vact="${k}"${k==='save'?` aria-pressed="${!!on}"`:''}><span class="vaic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg></span><span class="val">${l}</span></button>`;
   const about=`<div class="vmore vinfo">
     <button type="button" class="irow vtap" data-vact="dir" aria-label="${esc(venueStreet(ven))}. Directions">${DI.pin}<div class="it"><b>${esc(venueStreet(ven))}</b><span>Directions</span></div>${chevron()}</button>
@@ -9603,7 +9601,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       <p class="gline"><b>${esc(sports)}</b> · ${esc(ven.area)} · ${ven.km} km${hours?` · <span class="vopen">${hours}</span>`:''}</p>
 </div>
     <div id="vp-about">${about}</div>
-    <div class="vsticky" id="vSticky">${wkStrip}${pills}</div>
+    <div class="vsticky" id="vSticky">${wkStrip}</div>
     <div id="vp-play">${hire}${play}</div>`,
     after(){const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
       /* The week strip and filters stick under the top bar once they reach it (Joseph Spanti, 19 Dec 2026). */
