@@ -4837,6 +4837,16 @@ details.vmore .vacts4{margin:0 0 12px}
 .bkfilt .fxpills{display:flex;flex-wrap:wrap;gap:8px}
 .bkfoot{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 4px;background:var(--bg-primary);border-top:1px solid var(--line);margin:0 -16px;padding-left:16px;padding-right:16px}
 #bkFilt{position:relative}
+/* Wordmark a touch smaller and a touch heavier (Joseph Spanti, 19 Dec 2026, MAIN and TRIAL): a thin stroke in
+   the same colour thickens the outlined letters without changing the typeface. */
+.wordmark path{stroke:currentColor;stroke-width:40;stroke-linejoin:round;paint-order:stroke}
+.splash-name .wordmark{height:20.5px}
+.intro-brand .wordmark{height:16.5px}
+/* Card photo marks sit 12px from the edges, the same as the tag and save button (Joseph Spanti, 19 Dec 2026) */
+.ecard .banner .hmark,.hmark{left:12px;bottom:12px}
+.vmark{left:12px;bottom:12px}
+.hmark.mine{background:var(--bg-brand-solid)}
+.hmark.mine b{color:#fff;font:700 14px var(--body)}
 </style>
 </head>
 <body>
@@ -6620,7 +6630,10 @@ function obHide(k){return typeof ob!=='undefined'&&ob.sq&&!label(k).toLowerCase(
 /* Who runs it, on the photo (Joseph, 19 Dec 2026, options A and C): a person host is a
    circle photo, a club or venue host is a rounded square logo, both inside the image at the
    bottom left. Left off your own hosted games, you already know they're yours. */
-function hostMark(g){if(g.cancelled||isHost(g))return '';const n=hostOf(g);if(!n||n==='the host'||n==='You'||n===me.name)return '';
+function hostMark(g){if(g.cancelled)return '';const n=hostOf(g);
+  /* Your own games show you too (Joseph Spanti, 19 Dec 2026): your photo, or your initials until you add one. */
+  if(n==='You'||n===me.name||(isHost(g)&&(!n||n==='the host')))return `<span class="hmark mine" aria-hidden="true">${face('You')||`<b>${myIni()}</b>`}</span>`;
+  if(!n||n==='the host')return '';
   const H=(typeof HOSTS!=='undefined'&&HOSTS[n])||{};
   if(H.venue)return `<span class="hmark club" aria-hidden="true">${H.logo?`<img src="${H.logo}" alt="" onerror="this.remove()">`:''}<b>${venueIni(n)}</b></span>`;
   if(!FACES.includes(n))return '';
@@ -9653,14 +9666,14 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const dayIdx=v.wk*7+v.d;const slots=bookable?venueSlots(ven,dayIdx):[];
   const dt=new Date(2026,10,9+dayIdx);const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const dayName=(v.wk===0&&v.d===0?'Today · ':'')+DAYS[v.d]+' '+dt.getDate()+' '+MON[dt.getMonth()];
-  const pills=`<div class="vpills" role="group" aria-label="Show">${[['all','All'],['games','Games'+(dayGames.length?' '+dayGames.length:'')],...(bookable?[['courts','Courts'+(slots.length?' '+slots.length:'')]]:[])].map(([k,l])=>`<button type="button" class="fxpill${v.f===k?' on':''}" data-vf="${k}" aria-pressed="${v.f===k}">${l}</button>`).join('')}</div>`;
+  /* No All / Games / Courts switch (Joseph Spanti, 19 Dec 2026): the day reads games first, then court times. */
   const gamesHTML=dayGames.length?`<div class="list">${dayGames.map(venueRow).join('')}</div>`:`<p class="hint vnone">No games here on ${DAYS[v.d]} yet.</p>`;
   const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-vslot="${x.t}" aria-label="${x.t}, ${x.free} court${x.free===1?'':'s'} free"><b>${x.t}</b><span>${x.free} free</span></button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No courts free on ${DAYS[v.d]}.</p>`;
   const vg=venueGroups(ven);
   const play=`<h2 class="sec vday">${dayName}</h2>
-    ${v.f!=='courts'?gamesHTML:''}
-    ${bookable&&v.f!=='games'?`${v.f==='all'?'<h2 class="sec vor">Or book a court</h2>':''}${courtsHTML}`:''}
-    ${vg.length&&v.f==='all'?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div>${chevron()}</button>`).join('')}</div>`:''}`;
+    ${gamesHTML}
+    ${bookable?`<h2 class="sec vor">Or book a court</h2>${courtsHTML}`:''}
+    ${vg.length?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div>${chevron()}</button>`).join('')}</div>`:''}`;
   const actBtn=(k,l,on)=>`<button type="button" class="vabtn" data-vact="${k}"${k==='save'?` aria-pressed="${!!on}"`:''}><span class="vaic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg></span><span class="val">${l}</span></button>`;
   const about=`<div class="vmore vinfo">
     <button type="button" class="irow vtap" data-vact="dir" aria-label="${esc(venueStreet(ven))}. Directions">${DI.pin}<div class="it"><b>${esc(venueStreet(ven))}</b><span>Directions</span></div>${chevron()}</button>
@@ -9681,7 +9694,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       <p class="gline"><b>${esc(sports)}</b> · ${esc(ven.area)} · ${ven.km} km${hours?` · <span class="vopen">${hours}</span>`:''}</p>
 </div>
     <div id="vp-about">${about}</div>
-    <div class="vsticky" id="vSticky">${wkStrip}${pills}</div>
+    <div class="vsticky" id="vSticky">${wkStrip}</div>
     <div id="vp-play">${hire}${play}</div>`,
     after(){const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
       /* Changing the day or week: the day's games and court times slide in from the side you moved to,
