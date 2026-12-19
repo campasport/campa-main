@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b7 · 20 Dec 2026
+
 - Filter tiles have the same space above and below their content.
 - Filter Location is a field you type straight into, with matching places in a dropdown.
 - 1 on 1 game page leads with the person (photo, name, rating, area) instead of a sport photo.
