@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b9 · 20 Dec 2026
+
 - The court map no longer shows a Your court view when you are sitting that round out.
 - Chat on a group's page sits above the Join bar. It was hidden behind it for people who hadn't joined.
 - The Alerts badge goes down as soon as an alert is read, opened or deleted, and shows the real number instead of 9+. Every alert now has Read and Delete.
