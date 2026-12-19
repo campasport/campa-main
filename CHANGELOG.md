@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- New game and Edit game: Starts and Finishes, both in 15 minute steps, instead of How long. Moving the start keeps the length. 1 on 1 start times use the same steps.
+- Edit game now opens on the game's own start time. It always showed 6:00pm before.
 - Sort and filter: the map is now a fixed picture, so a finger on it scrolls the sheet. The place field and distance slider still move it.
 - A game that has already started or finished no longer offers to turn on alerts.
 
