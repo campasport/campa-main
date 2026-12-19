@@ -5921,7 +5921,7 @@ const msTile=m=>`<span class="ms${m.on?'':' off'}"><i>${MS_I[m.i]}</i><b>${m.t}<
 function msRow(){const M=milestones().filter(m=>m.on),g=M.filter(m=>m.k[0]==='g'&&+m.k.slice(1)).pop();return [...new Set([M.find(m=>m.k==='g1'),g,M.find(m=>m.k==='group'),M.find(m=>m.k==='early')])].filter(Boolean).map(msTile).join('');}
 function openMilestones(){const M=milestones(),nx=M.find(m=>m.left>0);shareOpener=document.activeElement;
   document.getElementById('shareTitle').textContent='Milestones';
-  document.getElementById('shareBody').innerHTML=`<p class="mssub">${M.filter(m=>m.on).length} earned${nx?` · next: ${nx.t}, ${nx.left} to go`:''}</p><div class="msgrid" role="list">${M.map(m=>msTile(m).replace('<span class="ms','<span role="listitem" aria-label="'+m.t+(m.on?', earned':', not yet')+'" class="ms')).join('')}</div>`;
+  document.getElementById('shareBody').innerHTML=`<p class="mssub">${M.filter(m=>m.on).length} earned${nx?` · next: ${nx.t}, ${nx.left} to go`:''}</p><div class="msgrid" role="list">${M.map(m=>msTile(m).replace('<span class="ms','<span role="listitem" aria-label="'+m.t+(m.d?', '+m.d:'')+(m.on?', earned':', not yet')+'" class="ms')).join('')}</div>`;
   document.getElementById('shareBg').classList.remove('hidden');const p=document.getElementById('sharePop');p.classList.remove('hidden');p.focus({preventScroll:true});if(typeof haptic==='function')haptic('tap');}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ms]'))openMilestones();});
 function profilePreview(){
