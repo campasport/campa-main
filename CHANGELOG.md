@@ -18,3 +18,5 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 - Home filter has Hosted by: Anyone, Players or Clubs.
 - Swiping an alert shows Unread and Delete only. Save, and the Saved choice in the alerts filter, are gone.
 - Area map always fills its box with the pin on the right place. Areas past the edge of the map picture say "No map preview for this area yet".
+- Hold a sport tile on Home to open the sports row editor. Tap and swipe work as before.
+- Your profile shows games played, week streak and players met, your reliability (only you and organisers see it), and milestones. The preview others see has stats and milestones only.
