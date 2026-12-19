@@ -8601,6 +8601,8 @@ const kmBetween=(a,b)=>{const t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1])
 const onGcMap=ll=>!!ll&&ll[0]<=-27.93&&ll[0]>=-28.2&&ll[1]>=153.3&&ll[1]<=153.56;
 function inArea(g,name=me.area,km=+me.radius){const c=PLACE_LL[name],v=VENUE_LL[g.venue];if(!c)return true;if(!v)return onGcMap(c);return kmBetween(c,v)<=km;}
 const mapXY=([la,lo])=>{const n=8192,x=(lo+180)/360*n,y=(1-Math.log(Math.tan(la*Math.PI/180)+1/Math.cos(la*Math.PI/180))/Math.PI)/2*n;return [((x-MAP_X0)*256)/MAP_W*100,((y-MAP_Y0)*256)/MAP_H*100];};
+/* Is this place on the map picture? Places past its edge (Currumbin, Tugun, Coolangatta) can't be marked on it. */
+const onPic=ll=>{if(!onGcMap(ll))return false;const [x,y]=mapXY(ll);return x>=1&&x<=99&&y>=1&&y<=98;};
 /* Copy the venue address from the game page (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL). */
 const VCOPY_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
   VCOPIED_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -10470,7 +10472,7 @@ const VIEWS={
         const $=id=>document.getElementById(id),map=$('arvMap'),img=map.querySelector('.armapimg'),ring=$('arvRing');
         let ri=Math.max(0,AREA_KM.indexOf(t.km));
         const count=()=>games.filter(g=>!isSched(g)&&!isPast(g)&&inArea(g,t.name,t.km)).length;
-        const paintMap=()=>{const ll=PLACE_LL[t.name],on=onGcMap(ll)||(!!map._g&&!!ll);map.classList.toggle('off',!on);if(on){arCenter(map,ll);arFit(map,t.km);}};
+        const paintMap=()=>{const ll=PLACE_LL[t.name],on=onPic(ll)||(!!map._g&&!!ll);map.classList.toggle('off',!on);if(on){arCenter(map,ll);arFit(map,t.km);}};
         const paint=fit=>{ri=(+$('arvRange').value||1)-1;t.km=AREA_KM[ri];arSliderPaint($('arvRange'),AREA_KM);
           if(fit)arFit(map,t.km);else{map._km=t.km;arPaint(map);}
           {const rd=$('arvRead'); if(rd)rd.textContent='Within '+t.km+' kilometres';}
@@ -12370,11 +12372,17 @@ function showInPreview(strip,i){
    and shrinks with it. The pin stays in the middle and the map moves under it. */
 const AR_PXKM=(()=>{const a=[-28.03,153.40],b=[-28.03,153.46],[ax]=mapXY(a),[bx]=mapXY(b);return Math.abs(bx-ax)/100*MAP_W/kmBetween(a,b);})();
 const AR_ZMIN=.3,AR_ZMAX=3;
-function arPaint(m){if(m._g){const z=m._g.map.getZoom(),a=m.querySelector('[data-arz="in"]'),b=m.querySelector('[data-arz="out"]');if(a)a.disabled=z>=AR_GMAX;if(b)b.disabled=z<=AR_GMIN;return;}const img=m.querySelector('.armapimg');const z=m._z||1,o=m._o||[-18,96];
+function arPaint(m){if(m._g){const z=m._g.map.getZoom(),a=m.querySelector('[data-arz="in"]'),b=m.querySelector('[data-arz="out"]');if(a)a.disabled=z>=AR_GMAX;if(b)b.disabled=z<=AR_GMIN;m.querySelectorAll('.arring,.ardot').forEach(n=>n.style.translate='');return;}
+  /* The picture always fills the box (Joseph Spanti, 19 Dec 2026). Near its edge (Burleigh Heads and south) the picture
+     stops and the pin moves off centre instead, so there's no pale strip and the pin still marks the right place. */
+  const img=m.querySelector('.armapimg'),bw=m.clientWidth||342,bh=m.clientHeight||262,zMin=Math.max(AR_ZMIN,bw/MAP_W,bh/MAP_H);
+  const z=Math.max(zMin,m._z||1),p=m._o||[-18,96],cl=(v,a)=>Math.max(-a,Math.min(a,v));
+  const o=[cl(p[0],(MAP_W-bw/z)/2),cl(p[1],(MAP_H-bh/z)/2)];
+  m.querySelectorAll('.arring,.ardot').forEach(n=>n.style.translate=`${((o[0]-p[0])*z).toFixed(1)}px ${((o[1]-p[1])*z).toFixed(1)}px`);
   if(img){img.style.translate='';img.style.transform=`translate(-50%,-50%) scale(${z.toFixed(3)}) translate(${o[0].toFixed(1)}px,${o[1].toFixed(1)}px)`;}
   const ring=m.querySelector('.arring');if(ring&&m._km)ring.style.setProperty('--ar',Math.round(2*m._km*AR_PXKM*z)+'px');
   const a=m.querySelector('[data-arz="in"]'),b=m.querySelector('[data-arz="out"]');
-  if(a)a.disabled=z>=AR_ZMAX-.001;if(b)b.disabled=z<=AR_ZMIN+.001;}
+  if(a)a.disabled=z>=AR_ZMAX-.001;if(b)b.disabled=z<=zMin+.001;}
 function arCenter(m,ll){if(!ll)return;m._ll=ll;if(m._g){arGPlace(m);return;}const [px,py]=mapXY(ll);m._o=[-(px-50)/100*MAP_W,-(py-50)/100*MAP_H];arPaint(m);}
 function arFit(m,km){m._km=km;if(m._g){arGPlace(m,true);return;}const s=Math.min(m.clientWidth||342,m.clientHeight||262)*.7;
   m._z=Math.max(AR_ZMIN,Math.min(AR_ZMAX,s/(2*km*AR_PXKM)));arPaint(m);}
@@ -12750,7 +12758,7 @@ var fxRange=(a,b)=>{if(!a&&b>=P_TOP)return 'Any price';if(!b)return 'Free';if(b>
    zoom buttons, back to your area, Edit to search, and the distance slider, all in place, applied live. */
 function fxMapPaint(){const m=document.getElementById('fxMap');if(!m||!m.clientWidth)return;
   const img=m.querySelector('.armapimg');if(img&&!img.getAttribute('src')){img.setAttribute('src',AREA_MAP_SRC);img.onerror=function(){this.onerror=null;this.src='img/map.webp';};}
-  if(!m._fx2){m._fx2=1;setTimeout(fxMapPaint,450);}fxWireLoc();const ll=PLACE_LL[me.area],km=+me.radius||15,on=onGcMap(ll)||(!!m._g&&!!ll);m.classList.toggle('off',!on);if(on){arCenter(m,ll);arFit(m,km);}}
+  if(!m._fx2){m._fx2=1;setTimeout(fxMapPaint,450);}fxWireLoc();const ll=PLACE_LL[me.area],km=+me.radius||15,on=onPic(ll)||(!!m._g&&!!ll);m.classList.toggle('off',!on);if(on){arCenter(m,ll);arFit(m,km);}}
 function fxAreaApply(name,sub){me.area=name;me.areaSub=sub||'';if(typeof setAreaLabel==='function')setAreaLabel(me.area);if(typeof syncMe==='function')syncMe();renderHome();fxPaint();}
 function fxLocLabel(){const ST={'Queensland':'QLD','New South Wales':'NSW','Victoria':'VIC','Western Australia':'WA','South Australia':'SA','Tasmania':'TAS','Australian Capital Territory':'ACT','Northern Territory':'NT'};
   const sub=(me.areaSub||'Queensland').trim(),st=Object.keys(ST).find(k=>sub.startsWith(k));return me.area+' \u00b7 '+(st?ST[st]:sub);}
