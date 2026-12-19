@@ -6403,7 +6403,7 @@ function renderVenues(){const el=document.getElementById('venueList');if(!el)ret
         <span class="vtop"><b>${esc(v.name)}</b><span class="vkm">${v.km} km</span></span>
         <span class="vmeta">${esc(sports)} \u00b7 ${esc(v.area)} \u00b7 ${v.courts} court${v.courts===1?'':'s'}${v.lights?' \u00b7 lights':''}</span>
         ${venueClaimed(v)&&venueRate(v)?`<span class="vmeta">from ${money(venueMember(v))}/hr${n?' \u00b7 '+n+' game'+(n===1?'':'s')+' on':''}</span>${(()=>{const sl=venueSlots(v,0);return sl.length?`<span class="vtimes">${sl.slice(0,4).map(x=>`<span>${x.t.replace(':00','').replace(/(am|pm)$/,'$1')}</span>`).join('')}${sl.length>4?'<span class="more">More</span>':''}</span>`:'';})()}`
-          :venueClaimed(v)?'':`<span class="vclaimc"><b>Run this venue?</b> Claim it to add your logo, prices and live booking.</span>`}
+          :''}
       </span></button>`;}).join('');}
 document.addEventListener('DOMContentLoaded',renderVenues);
 /* The group search field lives in the markup beside the sport chips so the filter wiring
@@ -9485,7 +9485,7 @@ function venueAct(ven,k){
 function openVenueMenu(ven){shareOpener=document.activeElement;const sv=venueSaved.has(ven.id);
   const opt=(k,l,danger)=>`<button type="button" class="sheetopt${danger?' danger':''}" data-vmo="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg>${l}</button>`;
   document.getElementById('shareTitle').textContent='Venue options';
-  document.getElementById('shareBody').innerHTML=opt('dir','Directions')+opt('call','Call')+opt('share','Share venue')+opt('save',sv?'Remove from saved':'Save venue')+(venueClaimed(ven)?'':opt('claim','Claim this venue'))+opt('report','Report venue',true);
+  document.getElementById('shareBody').innerHTML=opt('dir','Directions')+opt('call','Call')+opt('share','Share venue')+opt('save',sv?'Remove from saved':'Save venue')+opt('report','Report venue',true);
   document.querySelectorAll('#shareBody [data-vmo]').forEach(b=>b.onclick=()=>{const k=b.dataset.vmo;closeShare();setTimeout(()=>venueAct(ven,k),280);});
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');document.getElementById('shareClose').focus({preventScroll:true});}
 function openClaim(ven){shareOpener=document.activeElement;
@@ -9526,7 +9526,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
     ${VENUE_EMAIL[ven.id]?`<a class="irow vtap" href="mailto:${VENUE_EMAIL[ven.id]}" aria-label="Email ${esc(ven.name)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 5L2 7"/></svg><div class="it"><b>${VENUE_EMAIL[ven.id]}</b><span>Email ${esc(ven.name)}</span></div>${chevron()}</a>`:''}
     ${hours?`<div class="irow">${DI.clock}<div class="it"><b>${hours}</b><span>${ven.lights?'Courts have lights for evening play':'No lights, daytime play only'}</span></div></div>`:''}
     <div class="irow">${DI.level}<div class="it"><b>${ven.courts} court${ven.courts===1?'':'s'}</b><span>${esc(sports)}${ven.lights?' · lights':''}</span></div></div>
-    ${claimed?'':`<div class="vclaim"><b>Run this venue?</b> Claim it to add your logo, prices and live booking.<button type="button" class="btn btn-secondary btn-sm" data-vact="claim">Claim this venue</button></div>`}</div>`;
+</div>`;
   const hire=bookable?`<div class="memcard vhire"><div class="memtop"><b>Court hire</b></div>
       <div class="memprices"><div><b>${money(venueMember(ven))}</b><span>Members, per hour</span></div><div><b>${money(rate)}</b><span>Non-members, per hour</span></div></div>
       <button type="button" class="bookcta vmemcta" data-vlink><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="bt"><b>Member at ${esc(ven.name.split(' ')[0])}?</b><small>Link your ${esc(VENUE_SYS[ven.id])} account for member prices</small></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>`
