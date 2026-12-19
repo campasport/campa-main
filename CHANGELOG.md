@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b8 · 20 Dec 2026
+
 - Onboarding slides stay on screen for 8 seconds each, counted from when the opening screen has gone, so the first one is no longer cut short.
 
 ## main-b7 · 20 Dec 2026
