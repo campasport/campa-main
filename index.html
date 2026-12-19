@@ -4851,6 +4851,10 @@ details.vmore .vacts4{margin:0 0 12px}
 .stmore{margin:14px 0 4px}.stmore span{font-weight:400;color:var(--text-tertiary);margin-left:6px}
 /*sizes48*/.ecard .banner .hmark{width:48px;height:48px}.ecard .banner .hmark b{font-size:15px}.ecard .banner .hmark.club{border-radius:13px}.vmark{width:48px;height:48px;border-radius:13px}.vmark img{border-radius:10px}.ecard .banner .price{height:24px;padding:0 10px}.ecard .banner .savebtn{width:24px!important;height:24px!important}.ecard .banner .savebtn svg{width:14px;height:14px}/* No map picture here: hide the drag hint so it doesn't sit on the message (Joseph Spanti, 19 Dec 2026). */
 .armap.off .arhint{display:none}
+/* Hold a sport tile on Home to edit the row (Joseph Spanti, 19 Dec 2026) */
+#sportChips .cat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#sportChips .cat .ci{transition:transform .3s cubic-bezier(.2,.8,.2,1)}#sportChips .cat.holding .ci{transform:scale(.9)}
+@media (prefers-reduced-motion:reduce){#sportChips .cat.holding .ci{transform:none}}
 </style>
 </head>
 <body>
@@ -12855,7 +12859,12 @@ function fxOpenSports(){fxSpOpener=document.activeElement;const p=document.getEl
   ED.d=edCurrent();ED.start=JSON.stringify(ED.d);ED.added=null;
   p.classList.remove('hidden');fxPaintSports();document.getElementById('edRow').scrollLeft=0;p.querySelector('.fxpbody').scrollTop=0;
   document.getElementById('fxSpTitle').setAttribute('tabindex','-1');document.getElementById('fxSpTitle').focus({preventScroll:true});}
-function fxCloseSports(quiet){const p=document.getElementById('fxSports');if(!p||p.classList.contains('hidden'))return;p.classList.add('hidden');ED.added=null;if(!quiet){const b=document.getElementById('sportPickAll');if(b)b.focus({preventScroll:true});}}
+/* Holding a sport tile on Home opens this editor straight away (Joseph Spanti, 19 Dec 2026, option B).
+   Cancel or Done then goes back to Home, not to the filter behind it. */
+var edFromHome=false;
+function edOpenFromHome(){openFilt();fxOpenSports();edFromHome=true;}
+function fxCloseSports(quiet){const p=document.getElementById('fxSports');if(!p||p.classList.contains('hidden'))return;p.classList.add('hidden');ED.added=null;
+  const home=edFromHome;edFromHome=false;if(home&&!quiet){closeFilt();return;}if(!quiet){const b=document.getElementById('sportPickAll');if(b)b.focus({preventScroll:true});}}
 function edNudge(){const d=document.getElementById('fxSpDone');d.classList.remove('nudge');void d.offsetWidth;d.classList.add('nudge');
   toast('You have changes. Tap Done to save them, or Cancel.');if(typeof haptic==='function')haptic('warn');}
 function edCancel(){fxCloseSports();}
@@ -14567,13 +14576,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
     if(!st.on&&Math.hypot(e.clientX-st.x0,e.clientY-st.y0)>8){clearTimeout(st.t);st=null;}},true);
   document.addEventListener('pointerup',end,true);
   document.addEventListener('pointercancel',end,true);
-  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#edRow,#filtRow'))e.preventDefault();},true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#edRow,#filtRow,#sportChips'))e.preventDefault();},true);
   document.addEventListener('click',e=>{if(Date.now()-justDragged<350&&e.target.closest('#edRow')){e.stopPropagation();e.preventDefault();}},true);
   /* Holding a tile in the filter's row opens the editor too */
   let ht=null;document.addEventListener('pointerdown',e=>{const t=e.target.closest('#filtRow [data-edopen]');if(!t||e.button>0)return;
     const x0=e.clientX,y0=e.clientY;clearTimeout(ht);ht=setTimeout(()=>{ht=null;fxOpenSports();justDragged=Date.now();},450);
     const mv=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>8)stop();},stop=()=>{clearTimeout(ht);document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',stop,true);document.removeEventListener('pointercancel',stop,true);};
     document.addEventListener('pointermove',mv,true);document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);},true);
+  /* ...and so does holding one on Home. A tap still picks the sport and a swipe still scrolls the row. */
+  let hh=null,ate=false;document.addEventListener('pointerdown',e=>{ate=false;const t=e.target.closest('#sportChips .cat');if(!t||e.button>0)return;
+    const x0=e.clientX,y0=e.clientY;clearTimeout(hh);t.classList.add('holding');
+    hh=setTimeout(()=>{hh=null;ate=true;t.classList.remove('holding');if(typeof haptic==='function')haptic('tap');edOpenFromHome();},450);
+    const mv=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>8)stop();},stop=()=>{clearTimeout(hh);t.classList.remove('holding');if(ate)setTimeout(()=>{ate=false;},80);document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',stop,true);document.removeEventListener('pointercancel',stop,true);};
+    document.addEventListener('pointermove',mv,true);document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);},true);
+  document.addEventListener('click',e=>{if(ate){ate=false;e.stopPropagation();e.preventDefault();}},true);
 })();
 
 /* Filter section headers are labels now, so keep them out of the tab order (19 Dec 2026). */
