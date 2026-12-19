@@ -4593,6 +4593,7 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 #detail .seatline{margin:14px 0 0;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary)}
 #detail .seatline .snear{color:var(--text-brand-secondary,var(--bg-brand-solid));font-weight:600}
 #detail .seatline .seatwait{padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--text-brand-secondary,var(--bg-brand-solid));text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#detail .seat .avatar.smore{background:var(--grey-100);color:var(--text-secondary);font-weight:600}
 #detail .seatline .sfull{color:var(--text-primary);font-weight:600}
 </style>
 </head>
@@ -7850,8 +7851,13 @@ function seatsHTML(g,ranked){
   const open=Math.max(0,g.cap-g.in.length),full=!g.cancelled&&open===0;
   const canJoin=!g.cancelled&&!isPast(g)&&!isHost(g)&&!g.mine;
   const first=n=>n==='You'?'You':String(n).split(' ')[0];
-  const filled=ranked.map(n=>`<${n==='You'?'span':'button type="button"'} class="seat" ${n==='You'?'':`data-contact="${esc(n)}" aria-label="${esc(n)}, view player"`}><span class="avatar">${ini(n)}${face(n)}</span><b>${esc(first(n))}</b></${n==='You'?'span':'button'}>`);
-  const opens=Array.from({length:open},()=>canJoin?`<button type="button" class="seat open" data-seatjoin aria-label="Open spot, join this game"><span class="sring">+</span><b>Open</b></button>`:`<span class="seat open"><span class="sring">+</span><b>Open</b></span>`);
+  /* Big games (more than 10 spots, Joseph Spanti, 19 Dec 2026): at most 2 rows. Up to 8
+     players, a "+N More" circle, then one dashed "N open" circle that joins. */
+  const big=g.cap>10;
+  const shown=big?ranked.slice(0,ranked.length>9?8:9):ranked,moreN=ranked.length-shown.length;
+  const filled=shown.map(n=>`<${n==='You'?'span':'button type="button"'} class="seat" ${n==='You'?'':`data-contact="${esc(n)}" aria-label="${esc(n)}, view player"`}><span class="avatar">${ini(n)}${face(n)}</span><b>${esc(first(n))}</b></${n==='You'?'span':'button'}>`);
+  if(moreN>0)filled.push(`<button type="button" class="seat" data-seemore aria-label="${moreN} more players, show all"><span class="avatar smore">+${moreN}</span><b>More</b></button>`);
+  const opens=big?(open?[canJoin?`<button type="button" class="seat open" data-seatjoin aria-label="${open} open spots, join this game"><span class="sring">+</span><b>${open} open</b></button>`:`<span class="seat open"><span class="sring">+</span><b>${open} open</b></span>`]:[]):Array.from({length:open},()=>canJoin?`<button type="button" class="seat open" data-seatjoin aria-label="Open spot, join this game"><span class="sring">+</span><b>Open</b></button>`:`<span class="seat open"><span class="sring">+</span><b>Open</b></span>`);
   const vs=(g.cap===2||g.cap===4)&&RACKET[g.sport]&&!g.one?g.cap/2:0;
   const all=[...filled,...opens];if(vs)all.splice(vs,0,'<span class="seatvs" aria-hidden="true">vs</span>');
   const wl=g.wait.length?` · <button type="button" class="seatwait" id="seeWait">${g.wait.length} waiting</button>`:'';
@@ -7956,6 +7962,7 @@ function renderDetail(){setTimeout(fixHeads,0);
   const dp=document.getElementById('declinePay'); if(dp) dp.addEventListener('click',()=>{const p=payOf(g);const n=g.in.find(x=>(p.pending||[]).includes(x));if(!n)return;confirmBox(`Release ${n}'s spot?`,`${n} said they transferred but nothing has arrived. They will be told, and everyone on the waitlist is told the spot is free.`,'Release spot',()=>{g.in=g.in.filter(x=>x!==n);p.pending=p.pending.filter(x=>x!==n);offerNext(g);renderDetail();},true);});
   
   document.querySelectorAll('#detail [data-seatjoin]').forEach(b=>b.onclick=()=>{const a=document.querySelector('#rsvpBar .btn-primary');if(a)a.click();});
+  document.querySelectorAll('#detail [data-seemore]').forEach(b=>b.onclick=()=>{const lead=[org,g.lead].filter(Boolean);const r=rankPeople(g.in,lead);openPeopleSheet("Who's playing",[{label:'Organiser',items:r.filter(n=>lead.includes(n)).map(n=>({name:n,html:person(n,'in',true,1)}))},{label:'Going',items:r.filter(n=>!lead.includes(n)).map(n=>({name:n,html:person(n,'in',false,1)}))}]);});
   const sw=document.getElementById('seeWait');if(sw)sw.onclick=()=>openPeopleSheet('Waitlist',[{label:'In order',items:g.wait.map(n=>({name:n,html:person(n,'wait',false,1)}))}]);
   const sa=document.getElementById('seeAll');if(sa)sa.addEventListener('click',()=>{const lead=[org,g.lead].filter(Boolean);const r=rankPeople(g.in,lead);
     openPeopleSheet("Who's playing",[{label:'Organiser',items:r.filter(n=>lead.includes(n)).map(n=>({name:n,html:person(n,'in',true,1)}))},
