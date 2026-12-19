@@ -4,6 +4,12 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- The court map no longer shows a Your court view when you are sitting that round out.
+- Chat on a group's page sits above the Join bar. It was hidden behind it for people who hadn't joined.
+- The Alerts badge goes down as soon as an alert is read, opened or deleted, and shows the real number instead of 9+. Every alert now has Read and Delete.
+- Filter sheets can be folded again, one section at a time or all at once with the button at the top left. They start open.
+- Waitlist wording says everyone waiting is told when a spot opens, not that it goes to the next person.
+- Filter people says Edit, not Change, next to your area.
 - New game: switching between Group game and 1 on 1 changes only the form below, not the whole screen.
 - Photos match their sport everywhere: AFL, touch footy, padel and others no longer show another sport.
 - Tapping a sport on the map no longer opens Milestones.
