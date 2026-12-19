@@ -4,6 +4,9 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- Onboarding photos corrected: the tennis and basketball court lines on slide 1 and the court on slide 4 are drawn properly, the phone on slide 2 is squared up with the real game screen, and slide 3 is level.
+- In a phone browser, the strip behind the clock takes the colour of the top of the onboarding photo. It stays white everywhere else.
+
 ## main-b9 · 20 Dec 2026
 
 - The court map no longer shows a Your court view when you are sitting that round out.
