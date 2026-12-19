@@ -4855,6 +4855,17 @@ details.vmore .vacts4{margin:0 0 12px}
 #sportChips .cat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #sportChips .cat .ci{transition:transform .3s cubic-bezier(.2,.8,.2,1)}#sportChips .cat.holding .ci{transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){#sportChips .cat.holding .ci{transform:none}}
+/* Profile: reliability and milestones (Joseph Spanti, 19 Dec 2026) */
+.relcard{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:20px}
+.relcard .relnum{font-family:var(--display);font-size:var(--text-2xl,24px);line-height:32px;color:var(--text-brand);flex:none}
+.relcard div b{display:block;font-size:16px;line-height:24px;color:var(--text-primary)}.relcard div span{display:block;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.msrow,.msgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}.msgrid{gap:24px 8px;padding:8px 0 16px}
+.msrow{background:none;border:0;padding:8px 0;font:inherit;color:inherit;cursor:pointer;border-radius:12px}
+.ms{display:block;text-align:center}.ms i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 8px;border-radius:50%;background:var(--bg-brand-soft);box-shadow:inset 0 0 0 1.5px var(--green-500);color:var(--text-brand)}
+.ms i svg.i{width:24px;height:24px}.ms b{display:block;font-size:12px;line-height:16px;font-weight:600;color:var(--text-primary);text-wrap:balance}.ms small{display:block;font-size:12px;line-height:16px;color:var(--text-tertiary)}
+.ms.off i{background:none;box-shadow:inset 0 0 0 1.5px var(--grey-200);color:var(--text-tertiary)}.ms.off b{color:var(--text-tertiary)}
+.mssub{margin:0 0 16px;text-align:center;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.pstats.pvstats{margin:0 0 12px}.pcard-body .msrow{margin-top:4px}
 </style>
 </head>
 <body>
@@ -5892,14 +5903,37 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pfc]');if(
   if(k==='reset'){me.cover=null;redraw('Back to your sport photo.');return;}
   if(k==='photo'){openPicker({max:1,existing:[],done:l=>{if(l&&l[0]){me.cover=l[0].src;redraw('Cover photo updated.');}}});return;}
   openStock(Object.keys(me.levels)[0]||'tennis',0,n=>{const [kind,file]=String(n).split(':');me.cover='img/ev/'+file+'.webp';redraw('Cover photo updated.');});});
+/* Profile stats, reliability and milestones (Joseph Spanti, 19 Dec 2026, MAIN). Sample numbers, like the rest of MAIN.
+   Reliability is private: only you and the organisers of games you join see it, so it never shows in the preview.
+   Milestones come from your own play only: no scores, no leaderboards. */
+const ME_STATS={games:42,came:41,streak:6,met:31};
+const MS_I=(()=>{const i=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;return {
+  flag:i('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'),
+  star:i('<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z"/>'),
+  group:i('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  sun:i('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>'),
+  check:i('<path d="M20 6 9 17l-5-5"/>'),host:i('<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>')};})();
+function milestones(){const n=ME_STATS.games,G=(k,t)=>({k:'g'+k,i:k===1?'flag':'star',t,on:n>=k,left:k-n});
+  return [G(1,'First game'),G(10,'10 games'),G(25,'25 games'),G(50,'50 games'),{k:'group',i:'group',t:'Regular group',d:'10 games with one group',on:true},{k:'early',i:'sun',t:'Early bird',d:'5 games before 8am',on:true},
+    {k:'row',i:'check',t:'10 in a row',d:'Turned up every time',on:true},{k:'host',i:'host',t:'First time hosting',d:'Run your first game',on:false}];}
+const msTile=m=>`<span class="ms${m.on?'':' off'}"><i>${MS_I[m.i]}</i><b>${m.t}</b>${m.left>0?`<small>${m.left} to go</small>`:''}</span>`;
+/* The four on the profile: first game, your biggest games milestone, then two about how you play. */
+function msRow(){const M=milestones().filter(m=>m.on),g=M.filter(m=>m.k[0]==='g'&&+m.k.slice(1)).pop();return [...new Set([M.find(m=>m.k==='g1'),g,M.find(m=>m.k==='group'),M.find(m=>m.k==='early')])].filter(Boolean).map(msTile).join('');}
+function openMilestones(){const M=milestones(),nx=M.find(m=>m.left>0);shareOpener=document.activeElement;
+  document.getElementById('shareTitle').textContent='Milestones';
+  document.getElementById('shareBody').innerHTML=`<p class="mssub">${M.filter(m=>m.on).length} earned${nx?` · next: ${nx.t}, ${nx.left} to go`:''}</p><div class="msgrid" role="list">${M.map(m=>msTile(m).replace('<span class="ms','<span role="listitem" aria-label="'+m.t+(m.on?', earned':', not yet')+'" class="ms')).join('')}</div>`;
+  document.getElementById('shareBg').classList.remove('hidden');const p=document.getElementById('sharePop');p.classList.remove('hidden');p.focus({preventScroll:true});if(typeof haptic==='function')haptic('tap');}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ms]'))openMilestones();});
 function profilePreview(){
   const ks=Object.keys(me.levels);
   return `<p class="hint" style="margin:8px 0 12px">This is how organisers and players in your groups see you.</p>
   <div class="pcard"><div class="pcard-top">${me.cover?`<img class="ph loaded" src="${esc(me.cover)}" alt="" onerror="this.remove()"><span class="shade"></span>`:ks[0]?photo(ks[0]):''}<div class="pcard-name"><div class="avatar xl">${esc(me.name).slice(0,2).toUpperCase()}${face(me.name)}</div><div><b>${esc(me.name)}</b><span>${esc(me.area)}</span></div></div></div>
   <div class="pcard-body">
+   <div class="pstats pvstats"><div><b>${ME_STATS.games}</b><span>Games</span></div><div><b>${ME_STATS.met}</b><span>Players met</span></div><div><b>${ks.length}</b><span>${ks.length===1?'Sport':'Sports'}</span></div></div>
    ${me.bio?`<p class="pq">${esc(me.bio)}</p>`:''}
    <div class="pchips">${ks.map(k=>`<span class="pchip">${ico(k,'i sm')}${label(k)} <b>${lvlShow(me.levels[k],k)}</b></span>`).join('')}</div>
    <dl class="pfacts"><div><dt>Plays</dt><dd>${me.style}</dd></div><div><dt>Looking for</dt><dd>${me.goals.join(', ')||'Not set'}</dd></div></dl>
+   <h3 class="fh">Milestones</h3><button type="button" class="msrow" data-ms aria-label="Milestones. See all">${msRow()}</button>
   </div></div>`;
 }
 const VENUES=[
@@ -10568,7 +10602,6 @@ const VIEWS={
   profile(){
     const mine=Object.keys(me.levels), others=SPORTS.filter(x=>x!=='all'&&!(x in me.levels));
     const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], P=[['Morn','Morning'],['Day','Daytime'],['Eve','Evening']];
-    const memberOf=groups.filter(g=>g.member).length;
     return {title:'Your profile',html:`
       <div class="ttabs" role="tablist" aria-label="Profile"><button role="tab" data-pane="pf-edit" aria-selected="true" aria-controls="pf-edit">Edit</button><button role="tab" data-pane="pf-view" aria-selected="false" aria-controls="pf-view">Preview</button></div>
       <div class="tpane hidden" id="pf-view" role="tabpanel">${profilePreview()}</div>
@@ -10577,8 +10610,10 @@ const VIEWS={
         <button type="button" class="avatar xl addph" id="addPhoto" aria-label="Add a profile photo">${esc(me.name).slice(0,2).toUpperCase()}<span class="cam"><svg class="i sm" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span></button>
         <div><b class="pname">${esc(me.name)}</b><span>${esc(me.area)} · plays within ${me.radius} km</span><span>${me.style} player</span></div>
       </div>
-      <div class="pstats"><div><b>42</b><span>Games played</span></div><div><b>${memberOf}</b><span>Groups</span></div><div><b>${Object.keys(me.levels).length}</b><span>Sports</span></div></div>
-      <p class="hint" style="margin:8px 0 0">Your show-up rate is only visible to organisers of games you join.</p>
+      <div class="pstats"><div><b>${ME_STATS.games}</b><span>Games played</span></div><div><b>${ME_STATS.streak}</b><span>Week streak</span></div><div><b>${ME_STATS.met}</b><span>Players met</span></div></div>
+      <div class="relcard"><b class="relnum">${Math.round(ME_STATS.came/ME_STATS.games*100)}%</b><div><b>Reliable</b><span>You turned up to ${ME_STATS.came} of ${ME_STATS.games} games. Only you and organisers see this.</span></div></div>
+      <h2 class="sec">Milestones</h2>
+      <button type="button" class="msrow" data-ms aria-label="Milestones. See all">${msRow()}</button>
 
       <h2 class="sec">My sports and levels</h2>
       <div class="list">${mine.map(k=>{const i=me.info[k]||{};return `<button class="row" data-view="sport" data-sport="${k}"><div class="sicon">${ico(k)}</div><div class="main"><b>${label(k)}</b><span>${lvlName(me.levels[k],k)} · ${i.format||i.pos||'Any format'}${i.years?' · '+i.years:''}</span></div><span class="lvlbadge">${lvlShow(me.levels[k],k)}</span>${chevron()}</button>`;}).join('')||'<p class="hint notice">Add a sport so organisers can match you to the right games.</p>'}</div>
