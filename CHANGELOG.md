@@ -1,0 +1,16 @@
+# Changelog: MAIN
+
+One plain-English line per change. `/release` moves "Unreleased" under a build number and date.
+
+## Unreleased
+
+- Filter tiles have the same space above and below their content.
+- Filter Location is a field you type straight into, with matching places in a dropdown.
+- 1 on 1 game page leads with the person (photo, name, rating, area) instead of a sport photo.
+- Venue page: changing the day or week slides the day's games and court times in.
+- Calendar shows every game day by day, yours first, with a week strip that follows the scroll and a new filter.
+- Book a court uses the venue page's week strip and time tiles, with any court suggested by default.
+- Page titles no longer stay hidden after the first-visit loading screen.
+- Stock picker shows photos only with Load more; onboarding and card covers use photos, not illustrations.
+- Home tabs slide fully out of view on scroll.
+- Cards: host photo and venue square 48px, price chip and save button 24px.
