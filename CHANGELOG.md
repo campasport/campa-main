@@ -20,3 +20,4 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 - Area map always fills its box with the pin on the right place. Areas past the edge of the map picture say "No map preview for this area yet".
 - Hold a sport tile on Home to open the sports row editor. Tap and swipe work as before.
 - Your profile shows games played, week streak and players met, your reliability (only you and organisers see it), and milestones. The preview others see has stats and milestones only.
+- Sport names in the sports row editor never take more than two lines.

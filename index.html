@@ -369,7 +369,8 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 #fxSports .edlbl.add{margin-top:22px}
 #edRow{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;background:#eceeed;border-radius:16px;padding:14px 10px 10px;margin-bottom:4px}
 #edRow::-webkit-scrollbar{display:none}
-#edRow .cat{box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;flex:0 0 auto;font:500 12px/16px var(--body);color:var(--text-primary);text-align:center;cursor:grab;outline-offset:2px;border-radius:12px}
+/* No side padding, so long names get the full tile and stay within two lines (Joseph Spanti, 19 Dec 2026) */
+#edRow .cat{box-sizing:border-box;padding-left:0;padding-right:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;flex:0 0 auto;font:500 12px/16px var(--body);color:var(--text-primary);text-align:center;cursor:grab;outline-offset:2px;border-radius:12px}
 #edRow .cat .ci{position:relative;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--bg-brand-soft);border:1px solid var(--green-200,#91f1da);color:var(--text-brand)}
 #edRow .cat .ci svg.i{width:24px;height:24px;color:var(--text-brand);stroke:var(--text-brand)}
 #edRow .cat:not(.sdrag){animation:swob .28s ease-in-out infinite alternate}
