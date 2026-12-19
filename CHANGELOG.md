@@ -21,3 +21,4 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 - Hold a sport tile on Home to open the sports row editor. Tap and swipe work as before.
 - Your profile shows games played, week streak and players met, your reliability (only you and organisers see it), and milestones. The preview others see has stats and milestones only.
 - Sport names in the sports row editor never take more than two lines.
+- Onboarding has four new photos, one for each message: walking to the courts, tapping Pay & play, friends at the padel net, and coffee on the bench. The sign-up screen uses the first one.
