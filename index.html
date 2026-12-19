@@ -4218,6 +4218,15 @@ span.lhbtn{cursor:default}
    kept for screen titles, card and game titles, big numbers and the game page's own headings (.dsec).
    Extras inside a heading (See all, hints, counts, small notes) keep normal case. */
 h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-transform:none;letter-spacing:normal}
+/* Group game / 1 on 1 switch: only what's under it moves (Joseph Spanti, 20 Dec 2026, MAIN; TRIAL has no 1 on 1 posting) */
+#screen-sub:has(>#subBody.nswap){overflow-x:hidden}
+@keyframes nsIn{from{opacity:0;transform:translateX(var(--nsx,24px))}to{opacity:1;transform:none}}
+@keyframes nsFade{from{opacity:0}to{opacity:1}}
+@keyframes nsPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
+#subBody.nswap>.seg2~*{animation:nsIn .34s cubic-bezier(.2,.8,.2,1) both}
+#subBody.nswap>.seg2~.vfoot{animation-name:nsFade}
+#subBody.nswap>.seg2 button[aria-pressed="true"]{animation:nsPop .32s cubic-bezier(.3,1.4,.5,1) both}
+@media (prefers-reduced-motion:reduce){#subBody.nswap>.seg2~*{animation-name:nsFade}#subBody.nswap>.seg2 button[aria-pressed="true"]{animation:none}}
 /* 1 on 1 cards: the new card type, and the price on the right where the arrow was. */
 .onec .nm{font-size:16px;line-height:22px;font-weight:600}
 .onec .wh{font-size:14px;line-height:20px;font-weight:400;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
@@ -5043,7 +5052,7 @@ details.vmore .vacts4{margin:0 0 12px}
       <button class="toggle" data-view="levels" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-6M9 20V8M15 20v-9M21 20V4"/></svg><span>Sports and levels<small>Your level for each sport</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="oneinv" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>1 on 1 invites<small id="setOne">Off</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="ratings" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Linked ratings<small>UTR or Playtomic, optional</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-      <button class="toggle" data-view="wallet" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Payments and wallet<small>Cards, credit, passes and payouts</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="toggle" data-view="wallet" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Payments and wallet<small>Cards, credit and payouts</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="getpaid" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M12 3 3 8h18Z"/><path d="M9 21v-7M15 21v-7"/></svg><span>Get paid<small>How players pay you, payouts and PayID</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="hstats" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg><span>Hosting stats<small>Spots filled, regulars and busiest nights</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="toggle" data-view="starred" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 3.2a.6.6 0 0 1 1 0l2.3 4.6 5.1.75a.6.6 0 0 1 .33 1.02l-3.7 3.6.87 5.08a.6.6 0 0 1-.87.63L12 16.5l-4.56 2.4a.6.6 0 0 1-.87-.64l.87-5.07-3.7-3.6a.6.6 0 0 1 .34-1.03l5.1-.74z"/></svg><span>Starred messages<small>Messages you starred in group chats</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -9593,6 +9602,16 @@ function navFx(dir,change){
 /* Views that rise from the bottom (a modal on iPhone) rather than slide in from the side. */
 const NAV_UP=['map','location'];
 function push(v){navFx(NAV_UP.includes(v.type)?'up':'push',()=>{stack.push(v);route();});}
+/* Group game / 1 on 1 (Joseph Spanti, 20 Dec 2026, MAIN): the top bar and the switch stay exactly where
+   they are. Only the form under the switch changes, sliding in from the side you moved to, with a small pop on the
+   switch, like changing the date on a venue page. */
+function swapNew(type){const sc=document.getElementById('screen-sub'),y=sc.scrollTop,top=stack[stack.length-1];
+  if(!top||top.type===type)return;
+  stack[stack.length-1]={...top,type,seen:1};route();sc.scrollTop=y;
+  const b=document.getElementById('subBody');b.style.setProperty('--nsx',type==='lfg'?'24px':'-24px');
+  b.classList.remove('nswap');void b.offsetWidth;b.classList.add('nswap');
+  clearTimeout(swapNew.t);swapNew.t=setTimeout(()=>b.classList.remove('nswap'),420);
+  const on=b.querySelector('.seg2 button[aria-pressed="true"]');if(on)on.focus({preventScroll:true});}
 function pop(){{const t0=stack[stack.length-1];if(t0&&t0.type==='editcourts'&&teamEdit)leaveCourtEdit(false);}const top=stack[stack.length-1];navFx(top&&NAV_UP.includes(top.type)?'down':'pop',()=>{stack.pop();route();});}
 function route(){setTimeout(fixHeads,0);
   if(!stack.length){mapZoomLock(false);goTab(tab);return;}
@@ -9899,7 +9918,7 @@ const VIEWS={
     const d0=new Date(2026,10,9); const dates=[...Array(28)].map((_,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);return d;});
     const fmtOpts=k=>RACKET[k]?[['Doubles','Doubles'],['Singles','Singles'],['Mixed','Singles and doubles']]:[['Open play','Open play'],['Teams on the day','Teams picked on the day']];
     return {title:isEdit?'Edit game':'New game',html:`
-      ${isEdit||PILOT?'':`<div class="seg2" role="group" aria-label="What are you posting"><button type="button" aria-pressed="true">Group game</button><button type="button" aria-pressed="false" onclick="stack.pop();push({type:'lfg'})">1 on 1</button></div>`}
+      ${isEdit||PILOT?'':`<div class="seg2" role="group" aria-label="What are you posting"><button type="button" aria-pressed="true">Group game</button><button type="button" aria-pressed="false" onclick="swapNew('lfg')">1 on 1</button></div>`}
       <form id="gameForm" novalidate>
         <div class="field"><span id="coverLbl">Cover</span>
           <div class="coverpick" id="coverBox" aria-labelledby="coverLbl"></div>
@@ -13837,7 +13856,7 @@ VIEWS.lfg=function(){
   const AREAS=[...new Set(VENUES.map(x=>x.area).concat(Object.keys(VENUE_LL)))].sort();
   let di=5; const st={sport:'tennis',time:'09:00',area:'',lvl:'near'};
   return {title:'New game',html:`
-    <div class="seg2" role="group" aria-label="What are you posting"><button type="button" aria-pressed="false" onclick="stack.pop();push({type:'create-game'})">Group game</button><button type="button" aria-pressed="true">1 on 1</button></div>
+    <div class="seg2" role="group" aria-label="What are you posting"><button type="button" aria-pressed="false" onclick="swapNew('create-game')">Group game</button><button type="button" aria-pressed="true">1 on 1</button></div>
     <p style="margin:0 0 16px;color:var(--text-secondary)">Post a game for two. It shows with other games near you as 1/2 players, and the first person to tap In gets the spot.</p>
     <div class="fgroup">
       ${frow('sports','Sport',`<select id="lfSport">${sportOpts(st.sport)}</select>`)}

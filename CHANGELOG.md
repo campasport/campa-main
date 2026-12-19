@@ -4,6 +4,7 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- New game: switching between Group game and 1 on 1 changes only the form below, not the whole screen.
 - Photos match their sport everywhere: AFL, touch footy, padel and others no longer show another sport.
 - Tapping a sport on the map no longer opens Milestones.
 - The drop-out question says your spot opens up for someone else, not that it goes to the next person.
