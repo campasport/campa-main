@@ -4814,6 +4814,15 @@ details.vmore .vacts4{margin:0 0 12px}
 #vp-play.vswap>.vslots>*:nth-child(n+7){animation-delay:.16s}
 #vSticky.vswap .wd[aria-pressed="true"],#vSticky.vswap .vpills button{animation:vPop .32s cubic-bezier(.3,1.4,.5,1) both}
 @media (prefers-reduced-motion:reduce){@keyframes vIn{from{opacity:0}to{opacity:1}}#vSticky.vswap .wd[aria-pressed="true"],#vSticky.vswap .vpills button{animation:none}}
+
+/* Calendar (Joseph Spanti, 19 Dec 2026): today always has an outline, so you can find it whichever day is picked;
+   the week strip pins under This week; See more and empty days in the list. */
+.md.today,.wd.today{background:none!important;box-shadow:inset 0 0 0 1.5px var(--green-500)}
+.md.today[aria-pressed="true"],.wd.today[aria-pressed="true"]{background:var(--sel-bg)!important;box-shadow:inset 0 0 0 1.5px var(--sel-border)!important}
+.calsticky #calGrid{margin-top:4px}
+#calList .cmore{display:block;margin:2px 0 8px;padding:8px 0;font:600 14px/20px var(--body);color:var(--action)}
+#calList .cnone{margin:0 0 4px;font-size:14px;color:var(--text-tertiary)}
+#cfb-show .fxseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#cfb-show .fxseg .chip{min-width:0;padding-left:4px;padding-right:4px}
 </style>
 </head>
 <body>
@@ -5085,8 +5094,9 @@ details.vmore .vacts4{margin:0 0 12px}
     <div class="share-head"><h2 id="cfiltTitle">Filter calendar</h2><button class="icon-btn" id="cfiltClose" aria-label="Close"><svg class="i sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <!-- Same sheet as Home's filter, with only what helps your own schedule (Joseph, 18 Dec 2026). Its own settings: Home's filters never hide a game you're in. -->
     <div class="popbody" id="cfBody">
-      <section class="fx open" data-cf="show"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-show"><span class="fxl">Show</span><span class="fxv" id="cfvShow"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-show" role="group" aria-label="Show"><div class="fxseg" role="radiogroup" aria-label="Show"><button type="button" class="chip" data-cshow="all" role="radio">All</button><button type="button" class="chip" data-cshow="host" role="radio">Hosting</button><button type="button" class="chip" data-cshow="play" role="radio">Playing</button></div></div></section>
-      <section class="fx open" data-cf="sports"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-sports"><span class="fxl">Sports</span><span class="fxv" id="cfvSports"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-sports" role="group" aria-label="Sports"><div class="srow" id="cfSports" role="group" aria-label="Sports"></div><p class="srhint">Tap sports to show only those. None ticked shows every sport.</p></div></section>
+      <section class="fx open" data-cf="show"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-show"><span class="fxl">Show</span><span class="fxv" id="cfvShow"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-show" role="group" aria-label="Show"><div class="fxseg" role="radiogroup" aria-label="Show"><button type="button" class="chip" data-cshow="all" role="radio">All</button><button type="button" class="chip" data-cshow="mine" role="radio">Mine</button><button type="button" class="chip" data-cshow="host" role="radio">Hosting</button><button type="button" class="chip" data-cshow="play" role="radio">Playing</button></div></div></section>
+      <section class="fx open" data-cf="by"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-by"><span class="fxl">Hosted by</span><span class="fxv" id="cfvBy"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-by" role="group" aria-label="Hosted by"><div class="fxseg" role="radiogroup" aria-label="Hosted by"><button type="button" class="chip" data-cby="any" role="radio">Anyone</button><button type="button" class="chip" data-cby="players" role="radio">Players</button><button type="button" class="chip" data-cby="clubs" role="radio">Clubs</button></div></div></section>
+      <section class="fx open" data-cf="sports"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-sports"><span class="fxl">Sports</span><span class="fxv" id="cfvSports"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-sports" role="group" aria-label="Sports"><div class="srow" id="cfSports" role="group" aria-label="Sports"></div><p class="srhint">Your sports from Home. Tap to show only those; none ticked shows them all.</p></div></section>
     </div>
     <div class="popfoot fxfoot"><button type="button" class="fxclear" id="cfiltClear">Clear all</button><button class="btn btn-primary" id="cfiltDone">Show games</button></div>
   </div>
@@ -7245,7 +7255,7 @@ document.addEventListener('click',e=>{
     renderNeedsYou();sortLatest();nxPaint();return;}
   if(e.target.closest('#cfiltBtn')){openCFilt();return;}
   if(e.target.closest('#cfiltClose')||e.target.closest('#cfiltDone')||e.target.closest('#cfiltBg')){closeCFilt();return;}
-  if(e.target.closest('#cfiltClear')){calShow='all';calSp=[];renderCalendar();return;}
+  if(e.target.closest('#cfiltClear')){calShow='all';calSp=[];calBy='any';renderCalendar();return;}
 });
 function closeFilt(){if(typeof edOpenNow==='function'&&edOpenNow()&&edDirty()){edNudge();return;}fxCloseSports(true);document.getElementById('filtBg').classList.add('hidden');document.getElementById('filtPop').classList.add('hidden');if(filtOpener&&filtOpener.focus)filtOpener.focus();}
 
@@ -11190,23 +11200,29 @@ function showChat(key,keepFilter){
 }
 
 /* calendar */
-let calView='agenda', calSport='all', calSel=null, calShow='all', calSp=[];
+let calView='agenda', calSport='all', calSel=null, calShow='all', calSp=[], calBy='any', calMore=new Set();
 const BASE=new Date(2026,10,9); // Monday 9 Nov 2026 = TODAY
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const dayKey=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
 function cfPaint(){const $=id=>document.getElementById(id);if(!$('cfSports'))return;
-  const have=SPORTS.filter(x=>x!=='all'&&(calSp.includes(x)||games.some(g=>g.sport===x&&!g.cancelled)));
+  /* Sports: your own row from Home, in your order, not every sport (Joseph Spanti, 19 Dec 2026). */
+  const row=SP_ORD(SPORTS.filter(x=>x!=='all')).filter(x=>!shownSports.length||shownSports.includes(x));
+  const have=[...row,...calSp.filter(x=>!row.includes(x))].filter(x=>calSp.includes(x)||games.some(g=>g.sport===x&&!g.cancelled));
   $('cfSports').innerHTML=have.map(x=>{const on=calSp.includes(x);return `<button class="cat" type="button" data-cs="${x}" aria-pressed="${on}" aria-label="${label(x)}, ${on?'shown':'not picked'}"><span class="ci">${ico(x,'i sm')}<span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></span>${label(x)}</button>`;}).join('');
   document.querySelector('#cfBody [data-cf=sports]').classList.toggle('hidden',have.length<2);/* one sport only (TRIAL): nothing to pick */
   document.querySelectorAll('#cfBody [data-cshow]').forEach(b=>{const on=b.dataset.cshow===calShow;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
-  $('cfvShow').textContent={all:'All',host:'Hosting',play:'Playing'}[calShow];
+  $('cfvShow').textContent={all:'All',mine:'Mine',host:'Hosting',play:'Playing'}[calShow];
+  document.querySelectorAll('#cfBody [data-cby]').forEach(b=>{const on=b.dataset.cby===calBy;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
   $('cfvSports').textContent=calSp.length?calSp.map(label).join(', '):'All sports';
   const n=calGames().filter(g=>!isPast(g)).length;$('cfiltDone').textContent=n?`Show ${n} ${n===1?'game':'games'}`:'No games match';
-  const k=(calShow!=='all'?1:0)+(calSp.length?1:0);$('cfiltClear').disabled=!k;
+  const k=(calShow!=='all'?1:0)+(calSp.length?1:0)+(calBy!=='any'?1:0);$('cfiltClear').disabled=!k;
   const cb=$('cfiltBadge');if(cb){cb.classList.toggle('hidden',!k);cb.textContent=k||'';}
   const fb=$('cfiltBtn');if(fb)fb.setAttribute('aria-label',`Filter calendar${k?', '+k+' on':''}`);}
 function calGames(){
-  return games.filter(g=>(!calSp.length||calSp.includes(g.sport))&&(calShow==='all'||(calShow==='host'?isHost(g):g.mine==='in'))&&!g.cancelled);
+  const club=g=>{const n=hostOf(g),H=(typeof HOSTS!=='undefined'&&HOSTS[n])||{};return !!H.venue;};
+  return games.filter(g=>(!calSp.length||calSp.includes(g.sport))
+    &&(calShow==='all'||(calShow==='mine'?isYours(g):calShow==='host'?isHost(g):g.mine==='in'))
+    &&(calBy==='any'||(calBy==='clubs'?club(g):!club(g)))&&!g.cancelled);
 }
 // Sample games repeat weekly, so the month view shows a realistic schedule.
 /* Calendar dot: one per day that has games, whatever the number. Green if you're going or hosting that day, grey otherwise. */
@@ -11223,7 +11239,24 @@ function gamesOn(d){
 }
 let calWeek=0, calMonth=10;
 let groupJoinFx=null;
+/* Week view: the week strip stays pinned under "This week", and the day you're looking at in the list is the
+   one picked in the strip, as you scroll or when you tap a day (Joseph Spanti, 19 Dec 2026). */
+let calPin=null,calPinT=0,calPinY=null;
+function calSpy(){if(calView!=='agenda'||calSel)return;const sc=document.getElementById('tab-calendar'),st=sc&&sc.querySelector('.calsticky');if(!st||sc.classList.contains('hidden'))return;
+  const heads=[...document.querySelectorAll('#calList .dayhead[data-dayk]')];if(!heads.length)return;
+  if(calPin&&calPinY!=null&&Math.abs(sc.scrollTop-calPinY)>40)calPin=null;
+  let k=calPin;
+  if(!k){const lim=st.getBoundingClientRect().bottom+12;k=heads[0].dataset.dayk;for(const h of heads){if(h.getBoundingClientRect().top<=lim)k=h.dataset.dayk;else break;}
+    if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2&&sc.scrollTop>0){/* at the very bottom: the last day that's on screen */const vis=heads.filter(h=>h.getBoundingClientRect().top<sc.getBoundingClientRect().bottom-40);if(vis.length)k=vis[vis.length-1].dataset.dayk;}}
+  document.querySelectorAll('#calGrid .wd[data-cd]').forEach(b=>{const on=b.dataset.cd===k;if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',on);});}
+function calJump(k){const sc=document.getElementById('tab-calendar'),st=sc.querySelector('.calsticky'),h=document.querySelector(`#calList .dayhead[data-dayk="${k}"]`);if(!h)return;
+  calPin=k;calPinT=Date.now();calPinY=null;if(typeof haptic==='function')haptic('tap');
+  const y=sc.scrollTop+h.getBoundingClientRect().top-st.getBoundingClientRect().bottom-8;
+  sc.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});calSpy();
+  setTimeout(()=>{if(calPin===k)calPinY=sc.scrollTop;},700);}
 function renderCalendar(){
+  {const cg=document.getElementById('calGrid'),cs=document.querySelector('#tab-calendar .calsticky');
+   if(cg&&cs){if(calView==='agenda'&&cg.parentElement!==cs)cs.appendChild(cg);else if(calView!=='agenda'&&cg.parentElement===cs)cs.after(cg);}}
   const _cg=document.getElementById('calGrid'),_ph=_cg?_cg.offsetHeight:0,_pk=renderCalendar._k,_nk=calView+':'+(calView==='agenda'?calWeek:calMonth);
   document.getElementById('vAgenda').setAttribute('aria-pressed',String(calView==='agenda'));
   document.getElementById('vMonth').setAttribute('aria-pressed',String(calView==='month'));
@@ -11248,13 +11281,20 @@ function renderCalendar(){
   const daysToShow=calSel?[calSel]:calView==='agenda'?[...Array(7)].map((_,i)=>dayKey(new Date(2026,10,9+calWeek*7+i))):[...Array(new Date(2026,calMonth+1,0).getDate())].map((_,i)=>dayKey(new Date(2026,calMonth,i+1)));
   /* No My games / All games tabs: both are in the one list, yours first, under the same
      grey uppercase heads the rest of the app uses (Joseph, 8 Dec 2026). */
-  const block=pred=>{let out='';
-    for(const k of daysToShow){const [y,m,d]=k.split('-').map(Number);const dt=new Date(y,m,d);const gs=gamesOn(dt).filter(pred);
-      if(!gs.length) continue;
-      out+=`<p class="dayhead">${DAYS[(dt.getDay()+6)%7]} ${d} ${MONTHS[m].slice(0,3)}${k===dayKey(BASE)?' · Today':''}</p>`;
-      out+=gs.map(g=>`<div class="list calcard${g.mine||isHost(g)?' mine':''}${g.mine==='in'&&iPending(g)?' pend':''}">${gameCardSmall(g)}</div>`).join('');}
-    return out;};
-  const mineHtml=block(g=>isYours(g)), otherHtml=block(g=>!isYours(g));
+  /* Every game, day by day (Joseph Spanti, 19 Dec 2026): under each day your own games come first,
+     then up to 3 other games and "See N more". In the week view every day gets a heading, even an
+     empty one, so the list and the week strip line up and scrolling moves the day selection. */
+  const week=calView==='agenda'&&!calSel;
+  const dayBlock=k=>{const [y,m,d]=k.split('-').map(Number);const dt=new Date(y,m,d);const gs=gamesOn(dt);
+    if(!gs.length&&!week)return '';
+    const mine=gs.filter(g=>isYours(g)),oth=gs.filter(g=>!isYours(g)),cap=calMore.has(k)?oth.length:3;
+    const card=g=>`<div class="list calcard${g.mine||isHost(g)?' mine':''}${g.mine==='in'&&iPending(g)?' pend':''}">${gameCardSmall(g)}</div>`;
+    return `<p class="dayhead" data-dayk="${k}">${DAYS[(dt.getDay()+6)%7]} ${d} ${MONTHS[m].slice(0,3)}${k===dayKey(BASE)?' · Today':''}</p>`
+      +(gs.length?mine.map(card).join('')+oth.slice(0,cap).map(card).join('')
+        +(oth.length>cap?`<button type="button" class="link cmore" data-cmore="${k}">See ${oth.length-cap} more ${oth.length-cap===1?'game':'games'} on ${DAYS[(dt.getDay()+6)%7]}</button>`:'')
+        :'<p class="cnone">No games</p>');};
+  const anyDay=daysToShow.some(k=>{const [y,m,d]=k.split('-').map(Number);return gamesOn(new Date(y,m,d)).length;});
+  const daysHtml=anyDay?daysToShow.map(dayBlock).join(''):'';
   /* Calendar sync banner (Joseph, 17 Dec 2026, option B): one line under My games while sync is
      off, grey like an action, dark icon tile. Turn on opens the feed; the x hides it for good. */
   const syncBan=(!calSynced&&!calSyncOff)?`<div class="commprompt cpgrey" role="region" aria-label="Calendar sync">
@@ -11262,10 +11302,10 @@ function renderCalendar(){
     <span class="cptx">Add your games to your phone calendar</span>
     <button type="button" class="btn btn-secondary btn-sm" id="csOn">Turn on</button>
     <button type="button" class="cpx" id="csOff" aria-label="Not now"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>`:'';
-  if(mineHtml) html+='<h2 class="sec lbl">My games</h2>'+syncBan+mineHtml;
-  else html+=syncBan;
-  if(otherHtml) html+='<h2 class="sec lbl">All games</h2>'+otherHtml;
+  html+=syncBan+daysHtml;
   list.innerHTML=(html===syncBan?html+emptyState(EI.cal,'No games in this period','Try another week, or change the sport in the filter.'):html)||emptyState(EI.cal,'No games in this period','Try another week, or change the sport in the filter.');
+  {const sc=document.getElementById('tab-calendar');if(sc&&!sc._spy){sc._spy=1;sc.addEventListener('scroll',()=>requestAnimationFrame(calSpy),{passive:true});}}
+  requestAnimationFrame(calSpy);
   const pv=document.getElementById('calPrev'),nx=document.getElementById('calNext');
   if(pv)pv.onclick=()=>{if(calView==='agenda')calWeek=Math.max(-8,calWeek-1);else calMonth=Math.max(9,calMonth-1);calSel=null;renderCalendar();};
   if(nx)nx.onclick=()=>{if(calView==='agenda')calWeek=Math.min(7,calWeek+1);else calMonth=Math.min(11,calMonth+1);calSel=null;renderCalendar();};
@@ -11522,8 +11562,10 @@ document.addEventListener('click',e=>{
   const sg=e.target.closest('[data-sheetgame]'); if(sg){closeSheet();openGame(sg.dataset.sheetgame);return;}
   const cs=e.target.closest('[data-cs]'); if(cs){const x=cs.dataset.cs;calSp=calSp.includes(x)?calSp.filter(y=>y!==x):[...calSp,x];renderCalendar();return;}
   const csh=e.target.closest('[data-cshow]'); if(csh){calShow=csh.dataset.cshow;renderCalendar();return;}
+  const cby=e.target.closest('[data-cby]'); if(cby){calBy=cby.dataset.cby;renderCalendar();return;}
+  const cmo=e.target.closest('[data-cmore]'); if(cmo){calMore.add(cmo.dataset.cmore);renderCalendar();return;}
   const cfh=e.target.closest('#cfBody .fxh'); if(cfh){const sec=cfh.parentElement,on=!sec.classList.contains('open');sec.classList.toggle('open',on);cfh.setAttribute('aria-expanded',on);return;}
-  const cd=e.target.closest('[data-cd]'); if(cd){calSel=calSel===cd.dataset.cd?null:cd.dataset.cd;renderCalendar();return;}
+  const cd=e.target.closest('[data-cd]'); if(cd){if(calView==='agenda'){calJump(cd.dataset.cd);return;}calSel=calSel===cd.dataset.cd?null:cd.dataset.cd;renderCalendar();return;}
   const vw=e.target.closest('[data-view]'); if(vw&&vw.dataset.view==='offer'){openOffer(vw.dataset.offer);return;} if(vw){push({type:vw.dataset.view,offer:vw.dataset.offer,groupname:vw.dataset.groupname,sport:vw.dataset.sport,host:vw.dataset.host,venue:vw.dataset.venue});return;}
   const c=e.target.closest('.cat[data-s]'); if(c){sport=c.dataset.s;renderHome();return;}
   const w=e.target.closest('.time[data-w]'); if(w){when=w.dataset.w;renderHome();return;}
