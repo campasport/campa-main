@@ -4779,7 +4779,7 @@ details.vmore .vacts4{margin:0 0 12px}
 .ldrop{position:absolute;left:0;right:0;top:52px;z-index:30;max-height:290px;overflow-y:auto;overscroll-behavior:contain;background:var(--bg-primary);border-radius:16px;box-shadow:0 8px 28px rgba(2,30,25,.18),0 0 0 1px rgba(2,30,25,.06);padding:4px 0}
 .ldrop .r{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 16px;border-bottom:1px solid var(--line);font:400 15px/20px var(--body);color:var(--text-tertiary);white-space:nowrap;overflow:hidden}
 .ldrop .r:last-child{border-bottom:0}
-.ldrop .r b{font-weight:600;color:var(--text-strong);overflow:hidden;text-overflow:ellipsis}
+.ldrop .r .rt{min-width:0;overflow:hidden;text-overflow:ellipsis}.ldrop .r b{font-weight:600;color:var(--text-strong)}
 .ldrop .r svg{width:20px;height:20px;color:var(--text-brand);flex:none}
 .ldrop .r.me{color:var(--text-brand);font-weight:600}
 .ldrop .r:hover,.ldrop .r.act{background:var(--bg-secondary)}
@@ -12625,7 +12625,7 @@ function fxWireLoc(){const $=id=>document.getElementById(id),m=$('fxMap');if(!m|
   const close=()=>{dd.classList.add('hidden');dd.innerHTML='';inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');clr.classList.add('hidden');act=-1;inp.value=fxLocLabel();};
   const pick=(n,sb)=>{haptic('tap');fxAreaApply(n,sb);close();inp.blur();fxMapPaint();m.classList.remove('arpulse');void m.offsetWidth;m.classList.add('arpulse');};
   const row=(x,i)=>{const r=x.match(/^(.*) (QLD|NSW|VIC|WA|SA|TAS|ACT|NT)((?: \d{4})?)$/);const nm=r?r[1]:x,tail=r?r[2]+r[3]:'';
-    return `<button type="button" class="r" role="option" id="fxo${i}" data-fxa="${esc(x)}">${PIN}<b>${esc(nm)}</b>${tail?`<span>\u00b7 ${esc(tail)}</span>`:''}</button>`;};
+    return `<button type="button" class="r" role="option" id="fxo${i}" data-fxa="${esc(x)}">${PIN}<span class="rt"><b>${esc(nm)}</b>${tail?` \u00b7 ${esc(tail)}`:''}</span></button>`;};
   const suggest=()=>{const v=inp.value.trim(),q=v===fxLocLabel()?'':v,r=(q?searchPlaces(q):POP.filter(x=>parse(x).name!==me.area)).slice(0,q?6:4);
     dd.innerHTML=(q?'':`<button type="button" class="r me" role="option" id="fxome" data-fxme="1">${NAV}Use my current location</button>`)+(r.length?r.map(row).join(''):'<p class="none">No matches. Try a nearby suburb, city or postcode.</p>');
     dd.classList.remove('hidden');inp.setAttribute('aria-expanded','true');clr.classList.toggle('hidden',!q);act=-1;};
