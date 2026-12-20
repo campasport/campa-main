@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b29 · 20 Dec 2026
+
+- Sort and filter: the Location field always shows an x at the end. Tap it to empty the field and pick another place.
+
 ## main-b28 · 20 Dec 2026
 
 - Who's playing always lists the organiser first, even when they run the game without playing.
