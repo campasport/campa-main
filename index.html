@@ -9960,7 +9960,6 @@ const venueMember=ven=>Math.round(venueRate(ven)*0.8);
 const venueStreet=ven=>{const vo=VENUE_LOOK[ven.id]||{};return (vo.street)||(ven.area+', Gold Coast QLD');};
 function venueGamesOn(ven,wk,wd){return games.filter(g=>g.venue===ven.area&&ven.sports.includes(g.sport)&&!g.cancelled&&!isSched(g)&&g.day===wd&&((g.week||0)===wk||(g.series&&!g.seriesOf&&(g.week||0)<wk&&wk<8))&&!(wk===0&&isPast(g)));}
 function venueSlots(ven,day){return SLOTS.filter(t=>ven.lights||!/(7|8):00pm/.test(t)).map(t=>{let free=0;for(let c=1;c<=ven.courts;c++)if(!slotTaken(ven,day,t,c))free++;return {t,free};}).filter(x=>x.free>0);}
-function venueFreeToday(ven){return venueClaimed(ven)&&venueRate(ven)?venueSlots(ven,0).length:0;}
 function venueGroups(ven){const names=[...new Set(games.filter(g=>g.venue===ven.area&&ven.sports.includes(g.sport)&&!g.one&&g.group).map(g=>g.group))];return names.map(n=>groups.find(x=>x.name===n)).filter(Boolean);}
 function venueRow(g){const left=g.cap-g.in.length;
   return `<button class="row gcs vgrow" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${g.time} · ${g.one?'Open match':esc(label(g.sport))} · ${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span>
@@ -10022,7 +10021,9 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       <div class="memprices"><div><b>${money(venueMember(ven))}</b><span>Members, per hour</span></div><div><b>${money(rate)}</b><span>Non-members, per hour</span></div></div>
       <button type="button" class="bookcta vmemcta" data-vlink><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="bt"><b>Member at ${esc(ven.name.split(' ')[0])}?</b><small>Link your ${esc(VENUE_SYS[ven.id])} account for member prices</small></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>`
     :'';
-  const free=venueFreeToday(ven);
+  /* The bar follows the picked day: its free court times, said as today, tomorrow or the date, as on the
+     day's heading and a picked time (Joseph Spanti, 21 Dec 2026). */
+  const free=slots.length,dayWord=dayIdx===0?'today':dayIdx===1?'tomorrow':DAYS[v.d]+' '+dt.getDate()+' '+MON[dt.getMonth()];
   return {title:ven.name,action:menu,html:`
     <div class="gbanner hero-bleed vcollage vcar">${ico(sp)}${ims.length?picCar({photos:ims.slice(0,6).map(src=>({src}))}):''}
       <span class="vplogo">${lg?`<img src="${lg}" alt="${esc(ven.name)} logo">`:`<b>${venueIni(ven.name)}</b>`}</span></div>
@@ -10052,7 +10053,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       {const l=document.querySelector('[data-vlink]');if(l)l.onclick=()=>toast(`Would open ${VENUE_SYS[ven.id]} to link your membership.`);}
       {const m=document.getElementById('venueMenu');if(m)m.onclick=()=>openVenueMenu(ven);}
       {const jb=document.getElementById('joinBar');const idle=()=>{
-        jb.innerHTML=bookable?`<div class="rbar"><div class="rinfo"><b>From ${money(dealOf(ven)?Math.min(venueMember(ven),rate*(1-dealOf(ven).deal.pct)):venueMember(ven))}/hr</b><span class="nw">${free?free+' time'+(free===1?'':'s')+' free ':'Fully booked '}${dayIdx===0?'today':'on '+DAYS[v.d]}</span></div><div class="ract"><button class="btn btn-primary" id="vBook">Book a court</button></div></div>`
+        jb.innerHTML=bookable?`<div class="rbar"><div class="rinfo"><b>From ${money(dealOf(ven)?Math.min(venueMember(ven),rate*(1-dealOf(ven).deal.pct)):venueMember(ven))}/hr</b><span class="nw">${free?free+' time'+(free===1?'':'s')+' free ':'Fully booked '}${dayWord}</span></div><div class="ract"><button class="btn btn-primary" id="vBook">Book a court</button></div></div>`
           :`<div class="rbar"><div class="rinfo"><b>${claimed?'Free courts':'Public venue'}</b><span>${claimed?'No booking needed':'Host a game here'}</span></div><div class="ract"><button class="btn btn-primary" id="vHost">Host a game</button></div></div>`;
         jb.setAttribute('aria-label',bookable?'Book a court at '+ven.name:'Host a game at '+ven.name);jb.classList.remove('hidden');
         const bk=document.getElementById('vBook');if(bk)bk.onclick=()=>push({type:'courtbook',venue:ven.id,day:dayIdx});
