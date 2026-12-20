@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b34 · 21 Dec 2026
+
+- Choosing your sports, from Calendar and from Home: Cancel and Done no longer sit on the bottom edge. They have the same space around them as every other sheet.
+
 ## main-b33 · 21 Dec 2026
 
 - New game is one page again, in the same order as Edit game: title, when and where, spots and price, summary and key points, cover, then the rest. Type sits under Sport.

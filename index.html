@@ -383,7 +383,8 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .edbd.add{background:var(--bg-brand-solid)}
 #fxSpGrid .cat .ci{background:var(--bg-primary)!important;border:1px solid var(--grey-200)}
 #fxSpGrid .cat.ghost{opacity:.3;pointer-events:none;transition:opacity .4s}
-#fxSports .edfoot{display:flex;gap:12px}#fxSports .edfoot .btn{flex:1}
+/* Same 16px around the buttons as every other sheet (Joseph Spanti, 21 Dec 2026). */
+#fxSports .edfoot{display:flex;gap:12px;flex:none;margin:0 -16px;padding:16px;background:var(--bg-primary);box-shadow:inset 0 1px 0 var(--grey-100)}#fxSports .edfoot .btn{flex:1;margin:0}
 #fxSpDone.nudge{animation:arNudge .45s ease-in-out}
 @media (prefers-reduced-motion:reduce){#edRow .cat:not(.sdrag){animation:none}#fxSpDone.nudge{animation:none}}
 .sedit .cat:not(.sdrag){animation:swob .28s ease-in-out infinite alternate}
