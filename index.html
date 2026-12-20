@@ -5826,6 +5826,10 @@ const games=[
   {id:129,sport:'tennis',title:'Saturday morning hit',vibe:'social',desc:'Early sets before the heat. Levels 3.0 to 4.0.',day:5,week:1,time:'7:00am',venue:'Mermaid Beach',level:'3.0 to 4.0',cap:8,price:12,group:'Mermaid Beach Tennis',in:['Priya','Sam'],maybe:[],wait:[],mine:null},
 
   {id:140,sport:'pickleball',title:'Beginners clinic',vibe:'social',desc:'Half an hour of coaching, then games. Paddles provided.',day:1,week:2,time:'9:30am',venue:'Southport',level:'Beginner',cap:12,price:15,group:'Pickleball Social',in:['Ava'],maybe:[],wait:[],mine:null},
+  /* Golf lessons at Burleigh Driving Range (Joseph Spanti, 21 Dec 2026): real coaches and prices, one-to-one. */
+  {id:960,sport:'golf',title:'1 hour golf lesson with Grant',vibe:'social',desc:'One-to-one with Grant Garrison, PGA Golf Professional. All abilities. No clubs? Hire three at the counter for $10.',day:1,time:'7:00am',dur:60,venue:'Tallebudgera',place:{custom:true,name:'Burleigh Driving Range',street:'150 Tallebudgera Creek Road, Tallebudgera QLD 4228'},venueNote:'24 hitting bays, 10 of them covered. Food, coffee and a licensed bar on site.',level:'All levels',cap:1,price:130,group:'',poster:'Grant',in:[],maybe:[],wait:[],mine:null,photo:'img/ev/bdr-lesson.webp'},
+  {id:961,sport:'golf',title:'1 hour golf lesson with James',vibe:'social',desc:'One-to-one with James Deacon, PGA Community Coach. Clear fundamentals, better contact and more confidence. All abilities. Club hire $10 at the counter.',day:3,time:'4:30pm',dur:60,venue:'Tallebudgera',place:{custom:true,name:'Burleigh Driving Range',street:'150 Tallebudgera Creek Road, Tallebudgera QLD 4228'},venueNote:'24 hitting bays, 10 of them covered. Food, coffee and a licensed bar on site.',level:'All levels',cap:1,price:110,group:'',poster:'James',in:[],maybe:[],wait:[],mine:null,photo:'img/ev/bdr-lesson-2.webp'},
+  {id:962,sport:'golf',title:'30 minute golf lesson with Grant',vibe:'social',desc:'A short one-to-one with Grant Garrison to work on one part of your game. All abilities. Club hire $10 at the counter.',day:5,time:'8:00am',dur:30,venue:'Tallebudgera',place:{custom:true,name:'Burleigh Driving Range',street:'150 Tallebudgera Creek Road, Tallebudgera QLD 4228'},venueNote:'24 hitting bays, 10 of them covered. Food, coffee and a licensed bar on site.',level:'All levels',cap:1,price:70,group:'',poster:'Grant',in:[],maybe:[],wait:[],mine:null,photo:'img/ev/bdr-range.webp'},
   {id:141,img:'st-padel-17',sport:'padel',title:'Padel ladder night',vibe:'competitive',desc:'Winners move up a court, losers move down.',day:3,week:2,time:'7:00pm',venue:'Robina',level:'Intermediate',cap:8,price:18,group:'Padel Social',in:['Tom'],maybe:[],wait:[],mine:null},
   {id:142,sport:'tennis',title:'Mixed doubles social',vibe:'social',desc:'Partners drawn at random each round.',day:5,week:2,time:'8:00am',venue:'Burleigh Heads',level:'All levels',cap:12,price:12,group:'Tennis Social',in:['Sam','Jo'],maybe:[],wait:[],mine:null,img:'g17'},
   {id:143,sport:'basketball',title:'Sunday 3x3',vibe:'competitive',desc:'First to eleven, win stays on.',day:6,week:2,time:'9:00am',venue:'Palm Beach',level:'Intermediate',cap:12,price:0,group:'Hoops Night',in:['Alex'],maybe:[],wait:[],mine:null},
@@ -6225,6 +6229,8 @@ wallet.gp={app:'verified',bank:'0921',payid:null,remind:true,defApp:true,defBank
 const BANK_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M12 3 3 8h18Z"/><path d="M9 21v-7M15 21v-7"/></svg>';
 /* Two games take bank transfers as well as cards, so the per-game choice can be seen. */
 [7,44].forEach(id=>{if(PAY[id])PAY[id].bank=true;});
+/* Golf lessons at Burleigh Driving Range: Pure Impact Golf's real prices (21 Dec 2026). */
+PAY[960]={mode:'fixed',amt:130,paid:[],pending:[]};PAY[961]={mode:'fixed',amt:110,paid:[],pending:[]};PAY[962]={mode:'fixed',amt:70,paid:[],pending:[]};
 /* A failed charge when a spot opens is shown from a demo alert (see simulateDecline). */
 wallet.declineNext=false;
 /* Thu pickleball mixer gets 8 players, so Edit courts can be tried on an upcoming game. */
@@ -6669,7 +6675,7 @@ function matchWhen(g){
   return thisWeek&&g.day>=5;
 }
 // 12 of 16 people have a photo (75%). Liam, Noah, Grace and You show initials, as in a real app where not everyone adds one.
-const FACES=['Sam','Jo','Priya','Tom','Alex','Mia','Kai','Lou','Ben','Ava','Zoe','Ella'];
+const FACES=['Sam','Jo','Priya','Tom','Alex','Mia','Kai','Lou','Ben','Ava','Zoe','Ella','Grant','James'];
 const ME_PHOTO='';
 /* Venues and clubs show their logo, not a face (Joseph, 5 Dec 2026). */
 const face=n=>(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].logo)?`<img class="face logo" src="${HOSTS[n].logo}" alt="" onerror="this.remove()">`:(n==='You'||n===me.name)?'':FACES.includes(n)?`<img class="face" src="img/av/${n.toLowerCase()}.webp" alt="" loading="lazy" onerror="this.remove()">`:'';
@@ -7044,6 +7050,11 @@ function followBtn(n){const on=following.has(n);return `<button type="button" cl
 Object.assign(HOSTS,{
   Lou:{kind:'coach',area:'Burleigh Heads',since:'2021',hosted:0,regulars:14,fill:0,sports:['tennis'],lv:[1,4],tod:['am','eve'],price:70,sess:['private','small'],acc:true,bio:'Accredited tennis coach. Private lessons and small groups for beginners to intermediate players.'},
   Rafa:{kind:'coach',area:'Robina',since:'2023',hosted:0,regulars:20,fill:0,sports:['padel'],lv:[1,3],tod:['eve'],price:45,sess:['small','clinic'],acc:true,bio:'Padel coach at Robina. Evening clinics and small groups, racquets to lend.'},
+  /* Golf lessons (Joseph Spanti, 21 Dec 2026, MAIN): a real example. Pure Impact Golf's coaches at
+     Burleigh Driving Range, with their real prices and photos from burleighdrivingrange.com.au and
+     pureimpactgolf.online. No made-up stats: no games run, regulars or ratings shown for them. */
+  Grant:{kind:'coach',role:'Coach',cover:'img/ev/bdr-lesson.webp',area:'Tallebudgera',sports:['golf'],lv:[1,5],tod:['am','pm','eve'],price:130,sess:['private','small'],acc:true,bio:'PGA Golf Professional, coaching since 1984, and still plays off a plus handicap. Private and group lessons at Burleigh Driving Range with Pure Impact Golf. 30 minutes $70, 1 hour $130, or four 1-hour lessons for $470.'},
+  James:{kind:'coach',role:'Coach',cover:'img/ev/bdr-lesson-2.webp',area:'Tallebudgera',sports:['golf'],lv:[1,5],tod:['am','pm','eve'],price:110,sess:['private','small'],acc:true,bio:'PGA Community Coach with Pure Impact Golf at Burleigh Driving Range. Clear fundamentals, better contact and more confidence. 30 minutes $60, 1 hour $110, or four 1-hour lessons for $400.'},
   Grace:{kind:'coach',area:'Southport',since:'2024',hosted:0,regulars:11,fill:0,sports:['pickleball'],lv:[1,2],tod:['am'],price:25,sess:['clinic'],acc:false,bio:'Friendly pickleball clinics for new players. Paddles provided.'},
   Ella:{kind:'player',area:'Broadbeach',since:'2025',hosted:0,regulars:0,fill:0,sports:['tennis'],lv:[3,3],tod:['eve'],look:['partner'],bio:'Looking for a regular hitting partner after work.'},
   Zoe:{kind:'player',area:'Southport',since:'2025',hosted:0,regulars:0,fill:0,sports:['basketball'],lv:[2,2],tod:['pm','eve'],look:['sub'],bio:'Happy to fill in when a team is short.'},
@@ -8814,7 +8825,7 @@ function rsvpFx(g){
 /* Where each venue sits on the map. Two venues in one suburb need their own spot. */
 const VENUE_AT={v9:[-28.0905,153.3765],v10:[-28.0985,153.4395],v11:[-27.9815,153.4005],v12:[-28.0095,153.3465],v13:[-28.1255,153.4585]};
 const COURT_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 9h18M3 15h18"/></svg>';
-const VENUE_LL={'Burleigh Heads':[-28.0905,153.4495],'Robina':[-28.0775,153.3855],'Southport':[-27.9685,153.4065],'Palm Beach':[-28.1135,153.4655],'Miami':[-28.0705,153.4405],'Broadbeach':[-28.0282,153.4334],'Nerang':[-27.9965,153.3385],'Mermaid Beach':[-28.0475,153.4385],'Burleigh Waters':[-28.0835,153.4185],'Carrara':[-28.02,153.37],'Helensvale':[-27.92,153.33]};
+const VENUE_LL={'Tallebudgera':[-28.1246,153.4307],'Burleigh Heads':[-28.0905,153.4495],'Robina':[-28.0775,153.3855],'Southport':[-27.9685,153.4065],'Palm Beach':[-28.1135,153.4655],'Miami':[-28.0705,153.4405],'Broadbeach':[-28.0282,153.4334],'Nerang':[-27.9965,153.3385],'Mermaid Beach':[-28.0475,153.4385],'Burleigh Waters':[-28.0835,153.4185],'Carrara':[-28.02,153.37],'Helensvale':[-27.92,153.33]};
 const MAP_W=990,MAP_H=1254,MAP_X0=7584+197/256,MAP_Y0=4758+186/256;
 /* Google Maps, same as TRIAL (Joseph, 16 Dec 2026): real Google map images on the game page,
    Getting there, the Home map and the area pickers. Same key as TRIAL. Google only answers on
@@ -11112,7 +11123,7 @@ const VIEWS={
       <div class="hmerow"><span class="hme${h.venue?' isvenue':''}"><span class="avatar">${ini(n)}${face(n)}</span></span><span id="hostFollow">${followBtn(n)}</span></div>
       <div class="hsum">
         <h1 class="gtitle">${esc(n)}</h1>
-        <p class="gline"><b>${h.venue?'Venue':h.role||'Organiser'}</b> · ${esc(h.area)} · ${[...new Set((gr.length?gr:hin).flatMap(x=>gSports(x).map(label)))].join(', ')||'No groups yet'}${h.since?` · ${h.venue?'Hosting since':'Since'} ${h.since}`:''}</p>
+        <p class="gline"><b>${h.venue?'Venue':h.role||'Organiser'}</b> · ${esc(h.area)} · ${[...new Set((gr.length?gr:hin).flatMap(x=>gSports(x).map(label)))].join(', ')||pSportsOf(n).map(label).join(', ')||'No groups yet'}${h.since?` · ${h.venue?'Hosting since':'Since'} ${h.since}`:''}</p>
       </div>
       ${h.hosted!=null?`<div class="pstats">${(r=>r?`<div class="prate"><b>${CARD_STAR}${r.avg.toFixed(1)}</b><span>${r.n} ratings</span></div>`:`<div class="prate"><b>New</b><span>Not rated yet</span></div>`)(hostRating(n))}<div><b>${h.hosted}</b><span>Games run</span></div><div><b>${h.regulars}</b><span>Regulars</span></div></div>
       <div class="drule" style="margin:16px 0"></div>`:''}
@@ -11120,7 +11131,7 @@ const VIEWS={
       
       <h2 class="sec">Upcoming games</h2>
       ${gs.map(ecard).join('')||emptyState(EI.cal,'No games right now','This organiser has nothing scheduled. Follow them to hear when they post.')}
-      <h2 class="sec">${gr.length?`Groups ${esc(n)} runs`:`Groups ${esc(n)} hosts in`}</h2>
+      ${(gr.length||hin.length)?`<h2 class="sec">${gr.length?`Groups ${esc(n)} runs`:`Groups ${esc(n)} hosts in`}</h2>`:''}
       <div class="list">${(gr.length?gr:hin).map(g=>`<button class="row" ${g.invite?'data-go="groups"':`data-group="${esc(g.name)}"`}><div class="gthumb lg">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${mem(g.members)} · ${g.privacy}</span></div>${chevron()}</button>`).join('')}</div>
       <div style="height:16px"></div>`};},
   getpaid(v){const st=v.step||'choose',gp=wallet.gp;v.m=v.m||(gp.defApp?'app':'bank');
