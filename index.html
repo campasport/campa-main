@@ -14164,20 +14164,20 @@ const TOUR_STEPS=[
    cta:'Next',
    before(){stack=[];goTab('notifications');}},
   {sel:'#tabs [data-tab="groups"]', t:'Community: the people behind the games',
-   b:'Your groups sit at the top, with all groups near you underneath. Each group has its members, its games and a group chat, and communities hold several groups. Hosts lists the people and venues who run games, so you can follow them.',
+   b:'Your groups sit at the top, with all groups near you underneath. Each group has its members, its games and a group chat, and communities hold several groups. People lists the people and venues who run games, so you can follow them.',
    cta:'Next',
    before(){stack=[];goTab('groups');}},
   {sel:'#tabs [data-tab="calendar"]', t:'Calendar shows the weeks ahead',
-   b:'The games you are in, day by day. Turn on calendar sync and they appear on your phone too.',
+   b:'Every game, day by day, with yours first. Turn on calendar sync and the games you are in appear on your phone too.',
    cta:'Next',
    before(){stack=[];goTab('calendar');}},
   /* Paying and dropping out (from TRIAL, 15 Dec 2026), before Settings. */
   {sel:'#rsvpBar', t:'Paying for a game',
-   b:"Pay by card in the app, or by PayID: send the amount, then tap I've sent it. The organiser ticks you off once it arrives.",
+   b:"Tap Pay & play, then choose card, Apple Pay, Google Pay or PayID, whichever the game takes. With PayID, send the amount and tap I've sent it. The organiser ticks you off once it arrives.",
    cta:'Next',
    before(){tourShut();stack=[];goTab('home');const g=games.find(x=>!isPast(x)&&!x.cancelled&&!isHost(x)&&x.mine!=='in'&&payOf(x).mode==='fixed'&&x.in.length<x.cap&&!guestsLocked(x)&&!repliesClosed(x)&&!isSched(x));if(g)openGame(g.id);}},
   {sel:'#rsvpBar', t:"If you can't make it",
-   b:"Tap Can't make it. Drop out 24 hours or more before and you keep what you paid as credit. Inside 24 hours it isn't refunded, unless your spot is filled from the waitlist.",
+   b:"Tap Can't make it. Drop out 24 hours or more before and choose full Campa credit, or the game price back on your card. Inside 24 hours there's no credit or refund.",
    cta:'Next',
    before(){tourShut();stack=[];goTab('home');const g=games.find(x=>!isPast(x)&&!x.cancelled&&!isHost(x)&&x.mine==='in'&&payOf(x).mode!=='free')||games.find(x=>!isPast(x)&&!x.cancelled&&!isHost(x)&&x.mine==='in');if(g)openGame(g.id);}},
   {sel:'#tabs [data-tab="settings"]', t:'Settings is where you change things',
@@ -14191,8 +14191,8 @@ const TOUR_STEPS=[
    before(){stack=[];goTab('home');}},
   /* The hosting strip in Alerts was retired when Hosting became a tab on Home, so this step
      points at that tab (14 Dec 2026). */
-  {host:true, sel:'#tab-groups .ttabs [data-pane="g-hosts"]', t:'Players find you under Hosts',
-   b:'Community › Hosts lists the people and venues who run games. When someone follows you, your new games reach them first.',
+  {host:true, sel:'#tab-groups .ttabs [data-pane="g-hosts"]', t:'Players find you under People',
+   b:'Community › People lists the people and venues who run games. When someone follows you, your new games reach them first.',
    cta:'Next',
    before(){stack=[];goTab('groups');const b=document.querySelector('#tab-groups .ttabs [data-pane="g-hosts"]');if(b)b.click();}},
   {host:true, t:'This is your hosting hub',
@@ -14282,7 +14282,10 @@ function tourGo(i){
       card.querySelector('#tourNext2').onclick=()=>tourGo(i+1);}}
   requestAnimationFrame(tourPlace);
   /* Scrolling into view can land a beat later on iPhone: measure again once it settles. */
-  [150,400,800].forEach(ms=>setTimeout(()=>{if(tourAt===i)tourPlace();},ms));
+  /* A game page can jump back to its top after it opens, so bring the target back if it did. */
+  [150,400,800].forEach(ms=>setTimeout(()=>{if(tourAt!==i)return;const t=tourEl(st);
+    if(t&&!t.closest('#tabs')){const f=(document.querySelector('.phone')||document.body).getBoundingClientRect(),q=t.getBoundingClientRect();if(q.top<f.top||q.top>f.bottom-80)t.scrollIntoView({block:'center',behavior:'auto'});}
+    tourPlace();},ms));
 }
 function tourPlace(){
   if(tourAt<0)return;

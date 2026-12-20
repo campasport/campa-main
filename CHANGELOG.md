@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b21 · 20 Dec 2026
+
+- Walkthrough: the calendar, paying, dropping out and People cards match the app again, and the Share courts and Player list cards highlight the right part.
+
 ## main-b20 · 20 Dec 2026
 
 - Opening screen: the new CAMPA logo with the TM, the tagline under it and Loading with three moving dots at the bottom. Plain green for now, ready for a photo. The onboarding screens use the new CAMPA lettering too.
