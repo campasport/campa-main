@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b35 · 21 Dec 2026
+
+- Busy buttons (Saving, Posting, Paying, Joining and the rest) end in three moving dots, like the opening screen's Loading, instead of a still "…" or a spinner.
+
 ## main-b34 · 21 Dec 2026
 
 - Choosing your sports, from Calendar and from Home: Cancel and Done no longer sit on the bottom edge. They have the same space around them as every other sheet.
