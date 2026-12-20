@@ -4,6 +4,12 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b33 · 21 Dec 2026
+
+- New game is one page again, in the same order as Edit game: title, when and where, spots and price, summary and key points, cover, then the rest. Type sits under Sport.
+- Key points appear by themselves when the host leaves the Summary box, with a note saying what happened and Undo. Points the host has changed are never replaced.
+- Price per player opens on a tap. The separate Notes field is gone: old notes show as key points.
+
 ## main-b32 · 21 Dec 2026
 
 - Game page: Things to know is now short points with ticks. Anything that doesn't suit a tick sits above them as a short summary with no tick.

@@ -4747,11 +4747,15 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 #detail .ksum .dabout{margin:0;font-size:var(--text-sm);line-height:var(--lh-sm)}
 #detail .ksum .dmore{font-size:var(--text-sm);line-height:var(--lh-sm)}
 /* New game: the host checks the summary and points (Joseph Spanti, 21 Dec 2026, MAIN) */
-#gameForm .gstep h2{outline:none;margin:0 0 4px;font-size:20px;line-height:26px}
-#gameForm .gstep .lead{margin:0 0 20px;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary)}
-#gameForm .gstep textarea[name=desc]{min-height:220px}
-#gameForm .gstep .field .hint{margin:8px 0 0}
-#gameForm .kpsum{min-height:0;resize:none;overflow:hidden;background:var(--bg-secondary);border-color:var(--border-secondary)}
+/* Summary and key points on New game and Edit game (Joseph Spanti, 21 Dec 2026) */
+.kpsum{min-height:0!important;resize:none!important;overflow:hidden}
+.hint.kphow{margin:-8px 0 20px}
+.kphead{margin-bottom:8px}
+.kpnote{display:flex;align-items:flex-start;gap:12px;background:var(--bg-brand-soft);border-radius:12px;padding:12px 4px 12px 16px;margin:0 0 12px;font-size:var(--text-sm);line-height:20px;color:var(--text-brand)}
+.kpnote.hidden{display:none}
+.kpnote span{flex:1}
+.kpnote button{flex:none;min-width:56px;min-height:44px;margin:-12px 0;border:0;background:none;font:inherit;font-weight:700;color:var(--text-brand);cursor:pointer}
+.kpempty{margin:0;padding:20px 16px;text-align:center;font-size:var(--text-sm);line-height:20px;color:var(--text-tertiary);border-bottom:1px solid var(--border-secondary)}
 .kplist{border:1px solid var(--border-secondary);border-radius:var(--radius-2xl,20px);background:var(--bg-secondary);overflow:hidden;margin:0 0 20px}
 .kprow{display:flex;align-items:flex-start;gap:12px;padding:0 4px 0 16px;border-bottom:1px solid var(--border-secondary)}
 .kprow>svg{flex:0 0 auto;width:16px;height:16px;margin-top:17px;color:var(--green-500)}
@@ -6419,6 +6423,42 @@ function keyPoints(text){const sum=[],pts=[],tidy=x=>{x=x.replace(/^[-*•·]\s*
     else{const t=tidy(x).replace(/[.;,]+$/,'');if(t&&!pts.includes(t))pts.push(t);}}
   return {sum:sum.join(' '),pts};}
 function knowOf(g){return g.points?{sum:(g.sum||'').trim(),pts:g.points||[]}:keyPoints(g.desc);}
+/* The summary box and the key points under it, shared by New game and Edit game (Joseph Spanti, 21 Dec 2026, MAIN
+   and TRIAL). The host writes in the box. When they leave it, the sentences that suit a tick move down into the
+   list and the rest stays as the summary. Points already in the list are never replaced, and Undo puts it all back.
+   It waits a moment after the box is left, so the form never jumps out from under a tap. */
+function kpHTML(){return `<label class="field"><span>Summary <em>Optional</em></span><textarea class="kpsum" id="kpSum" maxlength="1500" aria-describedby="kpHow" placeholder="Pace, level, what to bring, when to arrive"></textarea></label>
+        <p class="hint kphow" id="kpHow">Write it in your own words. When you finish, Campa moves the main points into a list below for you to check.</p>
+        <div class="field kphead"><span id="kpLbl">Key points</span></div><div class="kpnote hidden" id="kpNote" role="status"></div>
+        <div class="kplist" id="kpList" role="group" aria-labelledby="kpLbl"><p class="kpempty">Your key points will show here</p><button type="button" class="kpadd">+ Add a point</button></div>`;}
+function kpWire(k0,changed){const L=document.getElementById('kpList'),S=document.getElementById('kpSum'),N=document.getElementById('kpNote'),E=L.querySelector('.kpempty'),A=L.querySelector('.kpadd');
+  let done=String(k0.sum||'').trim(),off=false,back=null,timer=0;
+  const grow=t=>{t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+(t.offsetHeight-t.clientHeight)+'px';};
+  const row=x=>{const d=document.createElement('div');d.className='kprow';
+    d.innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><textarea rows="1" maxlength="140" aria-label="Key point" placeholder="Type a short point">${esc(x)}</textarea><button type="button" aria-label="Remove this point"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`;return d;};
+  const cells=()=>[...L.querySelectorAll('.kprow textarea')];
+  const fit=()=>{E.classList.toggle('hidden',cells().length>0);S.rows=cells().length||S.value?2:4;[S,...cells()].forEach(grow);};
+  const tell=()=>{fit();if(changed)changed();};
+  const draw=(sum,pts)=>{S.value=sum;L.querySelectorAll('.kprow').forEach(r=>r.remove());pts.forEach(p=>A.before(row(p)));fit();};
+  const note=(txt,btn,act)=>{N.innerHTML=`<span>${txt}</span><button type="button">${btn}</button>`;N.classList.remove('hidden');N.querySelector('button').onclick=act;};
+  const read=()=>({sum:clean(S.value).replace(/\s+/g,' '),pts:cells().map(t=>clean(t.value.replace(/\s+/g,' '))).filter(Boolean)});
+  const add=after=>{const r=row('');after?after.after(r):A.before(r);fit();r.querySelector('textarea').focus();};
+  const undo=()=>{draw(back.sum,back.pts);off=true;note('Your words are back as you wrote them.','Redo',()=>{off=false;done='';sort();});tell();};
+  /* True when it moved something, so Post and Save can stop and let the host check it first. */
+  const sort=()=>{clearTimeout(timer);const txt=clean(S.value);if(off||!txt||txt===done)return false;
+    const k=keyPoints(txt);if(!k.pts.length){done=txt;return false;}
+    const had=read().pts,low=had.map(p=>p.toLowerCase()),more=k.pts.filter(p=>!low.includes(p.toLowerCase()));
+    back={sum:S.value,pts:cells().map(t=>t.value)};S.value=done=k.sum;
+    const gap=cells().find(t=>!t.value.trim()),at=gap?gap.parentElement:A;more.forEach(p=>at.before(row(p)));
+    note(!had.length?'Campa made these from what you wrote. Tap one to change it, or x to remove it.':more.length?`Campa added ${more.length===1?'a point':more.length+' points'} from what you wrote. Tap one to change it, or x to remove it.`:'That is already in your key points.','Undo',undo);
+    tell();return true;};
+  S.addEventListener('input',()=>grow(S));
+  S.addEventListener('blur',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(document.body.contains(S)&&document.activeElement!==S)sort();},300);});
+  L.addEventListener('input',e=>grow(e.target));
+  L.onclick=e=>{if(e.target.closest('.kpadd')){add();return;}const b=e.target.closest('.kprow button');if(b){b.parentElement.remove();tell();}};
+  L.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('textarea')){e.preventDefault();add(e.target.closest('.kprow'));}};
+  draw(k0.sum||'',k0.pts||[]);
+  return {read,fit,check(){if(!sort())return false;try{document.getElementById('kpLbl').scrollIntoView({block:'start',behavior:'smooth'});}catch(_){}return true;}};}
 function goodToKnow(g){const grp=groups.find(x=>x.name===g.group);const gr=(grp&&grp.rules)||[];const notes=g.notes||NOTES[g.id]||[];
   const k=knowOf(g),pts=k.pts.concat(gr.filter(r=>!k.pts.includes(r)));
   const ds=k.sum?`<div class="dawrap ksum"><p class="dbody dabout clamp" id="dAbout">${esc(k.sum)}</p><button type="button" class="dmore hidden" id="dAboutMore" aria-expanded="false" aria-controls="dAbout"><span class="dmtx">See more</span></button></div>`:'';
@@ -9802,7 +9842,7 @@ function swapNew(type){const sc=document.getElementById('screen-sub'),y=sc.scrol
   b.classList.remove('nswap');void b.offsetWidth;b.classList.add('nswap');
   clearTimeout(swapNew.t);swapNew.t=setTimeout(()=>b.classList.remove('nswap'),420);
   const on=b.querySelector('.seg2 button[aria-pressed="true"]');if(on)on.focus({preventScroll:true});}
-function pop(){{const t1=stack[stack.length-1];if(t1&&t1.type==='create-game'&&t1.stepBack&&t1.stepBack())return;}{const t0=stack[stack.length-1];if(t0&&t0.type==='editcourts'&&teamEdit)leaveCourtEdit(false);}const top=stack[stack.length-1];navFx(top&&NAV_UP.includes(top.type)?'down':'pop',()=>{stack.pop();route();});}
+function pop(){{const t0=stack[stack.length-1];if(t0&&t0.type==='editcourts'&&teamEdit)leaveCourtEdit(false);}const top=stack[stack.length-1];navFx(top&&NAV_UP.includes(top.type)?'down':'pop',()=>{stack.pop();route();});}
 function route(){setTimeout(fixHeads,0);
   if(!stack.length){mapZoomLock(false);goTab(tab);return;}
   const v=stack[stack.length-1];
@@ -10116,32 +10156,17 @@ const VIEWS={
     const pre=v.groupname||pool[0].name; const grp0=groups.find(g=>g.name===pre)||{};
     const d0=new Date(2026,10,9); const dates=[...Array(28)].map((_,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);return d;});
     const fmtOpts=k=>RACKET[k]?[['Doubles','Doubles'],['Singles','Singles'],['Mixed','Singles and doubles']]:[['Open play','Open play'],['Teams on the day','Teams picked on the day']];
-    /* Three steps for a new game (Joseph Spanti, 21 Dec 2026): the title and one message, then the points Campa made
-       from it, then the rest. Editing shows the points straight away, on one page. */
-    const k0=v.edit?knowOf(v.edit):{sum:'',pts:[]};
-    const titleField=`<label class="field req"><span>Game title</span><input name="title" aria-required="true" autocomplete="off" placeholder="e.g. Wednesday doubles" value="${esc(v.dTitle!=null?v.dTitle:v.edit?v.edit.title:'')}"></label>`;
-    const pointsBox=`<label class="field"><span>Summary <em>Optional</em></span><textarea class="kpsum" id="kpSum" rows="1" maxlength="300" placeholder="Anything that isn't a short point"></textarea></label>
-        <div class="field" style="margin-bottom:8px"><span id="kpLbl">Key points</span></div><div class="kplist" id="kpList" role="group" aria-labelledby="kpLbl"></div>`;
+    /* One page, the same order for New game and Edit game in MAIN and TRIAL (Joseph Spanti, 21 Dec 2026): title, when
+       and where, spots and price, the summary with its key points, the cover, then everything else. */
+    const k0=v.dKnow||(v.edit?(k=>({sum:k.sum,pts:k.pts.concat([v.edit.notes,NOTES[v.edit.id]].find(Array.isArray)||[])}))(knowOf(v.edit)):{sum:'',pts:[]});
     return {title:isEdit?'Edit game':'New game',html:`
       ${isEdit||PILOT?'':`<div class="seg2" id="gSeg" role="group" aria-label="What are you posting"><button type="button" aria-pressed="true">Group game</button><button type="button" aria-pressed="false" onclick="swapNew('lfg')">1 on 1</button></div>`}
       <form id="gameForm" novalidate>
-        ${isEdit?'':`<div class="gstep" id="gs1">${titleField}
-          <label class="field"><span>What should players know?</span><textarea name="desc" maxlength="1500" placeholder="Pace, level, what to bring, when to arrive">${esc(v.dDesc!=null?v.dDesc:v.edit?v.edit.desc||'':'')}</textarea><small class="hint" style="display:block">Write it however you like. Campa turns it into short points.</small></label>
-          <button type="button" class="btn btn-primary btn-block" data-gnext>Next</button></div>
-        <div class="gstep hidden" id="gs2"><h2 tabindex="-1">Here’s how players will see it</h2><p class="lead">Tap anything to change it.</p>${pointsBox}
-          <button type="button" class="btn btn-primary btn-block" data-gnext>Next</button></div>`}
-        <div id="gs3"${isEdit?'':' class="hidden"'}>
-        <div class="field"><span id="coverLbl">Cover</span>
-          <div class="coverpick" id="coverBox" aria-labelledby="coverLbl"></div>
-          <p class="hint" id="coverCount" style="margin:8px 0 0"></p>
-          <div class="pickstrip" id="coverStrip" style="margin-top:8px"></div>
-          <div class="cvbtns" id="coverTiles"></div>
-          <input type="file" id="coverFile" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
-          <small class="hint" id="coverHint"></small></div>
-        
-        ${isEdit?titleField+pointsBox:''}
+        <label class="field req"><span>Game title</span><input name="title" aria-required="true" autocomplete="off" placeholder="e.g. Wednesday doubles" value="${esc(v.dTitle!=null?v.dTitle:v.edit?v.edit.title:'')}"></label>
         <div class="fgroup">
           ${frow('sports','Sport',`<select name="sport" id="gameSport">${sportOpts(v.edit?v.edit.sport:((groups.find(g=>g.name===pre)||{}).sport||'tennis'))}</select>`)}
+          ${frow('star','Type',`<select name="etype" id="etypeSel">${opts([['game','Game'],['tour','Tournament']],v.edit&&v.edit.tour?'tour':'game')}</select>`)}
+          <div id="tourMore" class="${v.edit&&v.edit.tour?'':'hidden'}">${frow('grid','Tournament',`<select name="tfmt">${opts(Object.entries(TOUR_FMT),v.edit&&v.edit.tour?v.edit.tour.fmt:'rr')}</select>`)}</div>
           ${isEdit?frow('users','Group',`<select name="group">${opts(pool.map(g=>[g.name,g.name]),pre)}</select>`):`
           <label class="frow" id="ptGroupRow">${FI('users')}<span class="fl" id="ptGroupLbl">Group</span><select name="group" id="ptGroup">${opts(pool.map(g=>[g.name,g.name]).concat([['__new','+ New group']]),pre)}</select></label>
           <div class="ptnew hidden" id="ptNewGroup"><label class="field req"><span>New group name</span><input id="ptNGName" maxlength="40" autocomplete="off" aria-required="true" placeholder="e.g. Runaway Bay Social"></label><p class="hint" style="margin:-4px 0 0">Created when you post, with you as organiser. You can add a photo and invite people after.</p></div>`}
@@ -10153,10 +10178,38 @@ const VIEWS={
         </div>
         <p class="fnote"><span id="sportNote">${label(grp0.sport||'tennis')} game. Format and level options follow it.</span> · <button type="button" class="link" data-view="book">No court yet?</button></p>
         <div class="fgroup">
-          ${frow('star','Type',`<select name="etype" id="etypeSel">${opts([['game','Game'],['tour','Tournament']],v.edit&&v.edit.tour?'tour':'game')}</select>`)}
-          <div id="tourMore" class="${v.edit&&v.edit.tour?'':'hidden'}">${frow('grid','Tournament',`<select name="tfmt">${opts(Object.entries(TOUR_FMT),v.edit&&v.edit.tour?v.edit.tour.fmt:'rr')}</select>`)}</div>
-          ${frow('grid','Format',`<select name="format" id="fmtSel">${opts(fmtOpts(grp0.sport||'tennis'),v.edit?v.edit.format:undefined)}</select>`)}
           ${frow('people','Spots',`<input name="cap" type="number" min="2" max="40" inputmode="numeric" value="${v.edit?v.edit.cap:(RACKET[grp0.sport]?4:10)}">`)}
+          <button type="button" class="frow" id="costRow" aria-expanded="false" aria-controls="costBox">${FI('card')}<span class="fl">Price per player</span><span class="fv" id="costVal">Free</span>${chevron()}</button>
+          <div id="costBox" class="hidden"><div class="fexp" id="costPanel"><div class="field" style="margin:0"><div class="costcards" role="radiogroup" aria-label="Price">${[['free','Free','No payment needed.'],['paid','Paid','Set the price players pay, then choose how they pay you.']].map(([k,l,d],i)=>`<button type="button" role="radio" data-cost="${k}" aria-checked="${i===0}"><span class="cc-radio" aria-hidden="true"></span><span class="cc-txt"><b>${l}</b><small>${d}</small></span></button>`).join('')}</div></div></div>
+          <div id="costMore" class="hidden">
+          <p class="fsub">How players pay <span class="fsubnote">(choose one or both)</span></p>
+          <div class="paychecks" role="group" aria-label="How players pay">
+            <label class="pcheck"><span class="sicon">${FI('card')}</span><span class="ctxt"><b>In-app payment</b><small>Card, Apple Pay or Google Pay when they join. Players add a small service fee.</small></span><input type="checkbox" id="pcApp"></label>
+            <label class="pcheck"><span class="sicon">${BANK_I}</span><span class="ctxt"><b>Bank transfer</b><small>To your PayID. You tick people off. Players add the same service fee, which comes off your next payout.</small></span><input type="checkbox" id="pcBank"></label>
+          </div>
+          <p class="err hidden" id="payErr" role="alert">Choose how players pay.</p>
+          <p class="hint" style="margin:0 0 16px">With both ticked, each player picks how to pay when they join.</p>
+          <div class="row2"><label class="field" style="flex:1"><span>Players pay (AUD)</span><input name="amt" type="number" min="0" step="0.5" value="10" inputmode="decimal"></label>
+          <label class="field" style="flex:1" id="splitRow"><span>Or split a total</span><input name="total" type="number" min="0" step="1" placeholder="e.g. 60" inputmode="decimal"></label></div>
+          <div class="takehome" id="takeHome"></div>
+          <p class="hint" id="costHint" style="margin:-4px 0 16px"></p>
+          <div id="refBox"><p class="fsub">If a player drops out</p>
+          <label class="field"><span>Refunds for drop-outs</span><select name="refAs" id="refAs">${opts([['choice','Yes: full Campa credit, or card less fees'],['none','No refunds']],'choice')}</select></label>
+          <div id="refMore"><label class="field"><span>Full refund up to</span><select name="refHrs">${opts([['12','12 hours before'],['24','24 hours before'],['48','48 hours before']],'24')}</select></label>
+          <label class="field"><span>After that</span><select name="refLate">${opts([['fill','Only if their spot is filled'],['none','No refund']],'fill')}</select></label></div>
+          <p class="hint" style="margin:-4px 0 16px">Players see this before they pay and again if they drop out. If you cancel the game, everyone is refunded in full.</p></div>
+          </div></div>
+        </div>
+        ${kpHTML()}
+        <div class="field"><span id="coverLbl">Cover</span>
+          <div class="coverpick" id="coverBox" aria-labelledby="coverLbl"></div>
+          <p class="hint" id="coverCount" style="margin:8px 0 0"></p>
+          <div class="pickstrip" id="coverStrip" style="margin-top:8px"></div>
+          <div class="cvbtns" id="coverTiles"></div>
+          <input type="file" id="coverFile" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
+          <small class="hint" id="coverHint"></small></div>
+        <div class="fgroup">
+          ${frow('grid','Format',`<select name="format" id="fmtSel">${opts(fmtOpts(grp0.sport||'tennis'),v.edit?v.edit.format:undefined)}</select>`)}
           ${frow('level','Level',`<select name="level" id="lvlSel">${lvlOptsFor(grp0,v.edit)}</select>`)}
           ${frow('vibe','Vibe',`<div class="seg2 vibeseg" role="radiogroup" aria-label="Vibe">${VIBES.map(([k,t,d])=>`<button type="button" role="radio" data-vibe="${k}" aria-checked="${(v.edit?vibeOf(v.edit):'mixed')===k}">${t}</button>`).join('')}</div><input type="hidden" name="vibe" value="${v.edit?vibeOf(v.edit):'mixed'}"><small class="hint vibehint">${vibeDesc(v.edit?vibeOf(v.edit):'mixed')}</small>`)}
         </div>
@@ -10179,67 +10232,15 @@ const VIEWS={
           ${frow('min','Needs at least',`<select name="minp">${opts([['0','No minimum'],['2','2 players'],['4','4 players'],['6','6 players'],['8','8 players'],['10','10 players']],v.edit&&v.edit.minp!=null&&!isNaN(v.edit.minp)?String(v.edit.minp):(RACKET[grp0.sport]?'4':'0'))}</select>`)}
         </div>
         <p class="fnote">If the minimum isn't met 2 hours before it starts, the game is cancelled and everyone is told and refunded.</p>
-        <div class="fgroup">
-          <div class="frow frow-static" id="costRow">${FI('card')}<span class="fl">Cost</span><span class="fv" id="costVal">Free</span></div>
-          <div class="fexp" id="costPanel"><div class="field" style="margin:0"><div class="costcards" role="radiogroup" aria-label="Cost">${[['free','Free','No payment needed.'],['paid','Paid','Set the price players pay, then choose how they pay you.']].map(([k,l,d],i)=>`<button type="button" role="radio" data-cost="${k}" aria-checked="${i===0}"><span class="cc-radio" aria-hidden="true"></span><span class="cc-txt"><b>${l}</b><small>${d}</small></span></button>`).join('')}</div>
-        </div>
-        </div>
-          <div id="costMore" class="hidden">
-          <p class="fsub">How players pay <span class="fsubnote">(choose one or both)</span></p>
-          <div class="paychecks" role="group" aria-label="How players pay">
-            <label class="pcheck"><span class="sicon">${FI('card')}</span><span class="ctxt"><b>In-app payment</b><small>Card, Apple Pay or Google Pay when they join. Players add a small service fee.</small></span><input type="checkbox" id="pcApp"></label>
-            <label class="pcheck"><span class="sicon">${BANK_I}</span><span class="ctxt"><b>Bank transfer</b><small>To your PayID. You tick people off. Players add the same service fee, which comes off your next payout.</small></span><input type="checkbox" id="pcBank"></label>
-          </div>
-          <p class="err hidden" id="payErr" role="alert">Choose how players pay.</p>
-          <p class="hint" style="margin:0 0 16px">With both ticked, each player picks how to pay when they join.</p>
-          <div class="row2"><label class="field" style="flex:1"><span>Players pay (AUD)</span><input name="amt" type="number" min="0" step="0.5" value="10" inputmode="decimal"></label>
-          <label class="field" style="flex:1" id="splitRow"><span>Or split a total</span><input name="total" type="number" min="0" step="1" placeholder="e.g. 60" inputmode="decimal"></label></div>
-          <div class="takehome" id="takeHome"></div>
-          <p class="hint" id="costHint" style="margin:-4px 0 16px"></p>
-          <div id="refBox"><p class="fsub">If a player drops out</p>
-          <label class="field"><span>Refunds for drop-outs</span><select name="refAs" id="refAs">${opts([['choice','Yes: full Campa credit, or card less fees'],['none','No refunds']],'choice')}</select></label>
-          <div id="refMore"><label class="field"><span>Full refund up to</span><select name="refHrs">${opts([['12','12 hours before'],['24','24 hours before'],['48','48 hours before']],'24')}</select></label>
-          <label class="field"><span>After that</span><select name="refLate">${opts([['fill','Only if their spot is filled'],['none','No refund']],'fill')}</select></label></div>
-          <p class="hint" style="margin:-4px 0 16px">Players see this before they pay and again if they drop out. If you cancel the game, everyone is refunded in full.</p></div>
-        </div>
-        </div>
-        <div class="fgroup ftitle"><textarea name="notes" aria-label="Notes for this game" placeholder="Notes for this game (optional), one per line, e.g. Courts 3 and 4 this week">${v.edit&&Array.isArray(v.edit.notes)?esc(v.edit.notes.join('\n')):''}</textarea></div>
         <p class="fnote">Your group rules show on the game automatically.</p>
         <p class="err hidden" id="formErr" role="alert"></p>
         ${isEdit?'':'<div class="vfoot">'}<button class="btn btn-primary btn-block${isEdit?' sr-only':''}" type="submit"${isEdit?' tabindex="-1" aria-hidden="true"':''}>${isEdit?'Save changes':'Post game'}</button>${isEdit?'':'</div><i class="vsent" aria-hidden="true"></i>'}
         <p class="hint" style="margin-top:12px">${isEdit?'Players who replied are told what changed.':'Members get one notification. Next you can share the link to your WhatsApp group.'}</p>
-        </div>
       </form>`,
       after(){let cost='free', costBank=false, paidOn=false, di=v.edit?v.edit.day:2, repeat=false;
-        /* The summary and points, and the steps between them. */
-        const kpL=document.getElementById('kpList'),kpS=document.getElementById('kpSum');
-        const kpGrow=t=>{t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+(t.offsetHeight-t.clientHeight)+'px';};
-        const kpRow=x=>{const d=document.createElement('div');d.className='kprow';
-          d.innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><textarea rows="1" maxlength="140" aria-label="Key point" placeholder="Type a short point">${esc(x)}</textarea><button type="button" aria-label="Remove this point"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`;return d;};
-        const kpDraw=k=>{kpS.value=k.sum;kpL.innerHTML='<button type="button" class="kpadd">+ Add a point</button>';k.pts.forEach(p=>kpL.lastElementChild.before(kpRow(p)));kpFit();};
-        const kpFit=()=>[kpS,...kpL.querySelectorAll('textarea')].forEach(kpGrow);
-        const kpRead=()=>({sum:clean(kpS.value),pts:[...kpL.querySelectorAll('textarea')].map(t=>clean(t.value.replace(/\s+/g,' '))).filter(Boolean)});
-        const kpChanged=()=>document.getElementById('gameForm').dispatchEvent(new Event('input'));
-        const kpAdd=after=>{const r=kpRow('');after?after.after(r):kpL.lastElementChild.before(r);const t=r.querySelector('textarea');kpGrow(t);t.focus();};
-        kpL.onclick=e=>{if(e.target.closest('.kpadd')){kpAdd();return;}const b=e.target.closest('.kprow button');if(b){b.parentElement.remove();kpChanged();}};
-        kpL.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();kpAdd(e.target.closest('.kprow'));}};
-        kpL.addEventListener('input',e=>kpGrow(e.target));kpS.addEventListener('input',()=>kpGrow(kpS));
-        kpDraw(k0);
-        let gstep=isEdit?3:1,sorted=v.edit?clean(v.edit.desc):null;v.stepBack=null;
-        if(!isEdit){const F=document.getElementById('gameForm').elements;
-          const go=n=>{gstep=n;[1,2,3].forEach(i=>document.getElementById('gs'+i).classList.toggle('hidden',i!==n));
-            const sg=document.getElementById('gSeg');if(sg)sg.classList.toggle('hidden',n!==1);
-            document.getElementById('screen-sub').scrollTop=0;if(n===2){kpFit();document.querySelector('#gs2 h2').focus({preventScroll:true});}markFoots();};
-          v.gnext=()=>{
-            if(gstep===1){const title=clean(F.title.value),msg=clean(F.desc.value);
-              if(!title){fieldError(F.title,'Give the game a title, like "Saturday social doubles".');return;}
-              v.dTitle=F.title.value;v.dDesc=F.desc.value;
-              /* Sorted again only when the message changed, so the host's own edits aren't lost by going back. */
-              if(msg!==sorted){sorted=msg;kpDraw(keyPoints(msg));}
-              go(msg?2:3);return;}
-            go(3);};
-          v.stepBack=()=>{if(gstep===1)return false;go(gstep===3&&sorted?2:1);return true;};
-          document.querySelectorAll('#gameForm [data-gnext]').forEach(b=>b.onclick=v.gnext);}
+        const K=kpWire(k0,()=>document.getElementById('gameForm').dispatchEvent(new Event('input')));
+        /* What was typed is still there after a look at another screen, such as No court yet. */
+        if(!isEdit){const GF=document.getElementById('gameForm'),keep=()=>{v.dTitle=GF.elements.title.value;v.dKnow=K.read();};GF.addEventListener('input',keep);}
         const grpSel=document.querySelector('#gameForm [name=group]');
         /* A game always lives in a group (Joseph, 5 Dec 2026). "+ New group" creates one when you post. */
         const ptDraw=()=>{const ng=document.getElementById('ptNewGroup');if(ng)ng.classList.toggle('hidden',grpSel.value!=='__new');};
@@ -10342,7 +10343,8 @@ const VIEWS={
         dateRow.onclick=()=>toggleExp(dateRow,dateCal);
         const rs=document.getElementById('repeatSel');
         if(rs)rs.onchange=()=>{const on=rs.value!=='none';repeat=on;document.getElementById('repeatMore').classList.toggle('hidden',!on);document.getElementById('repeatNote').classList.toggle('hidden',!on);};
-        /* Cost stays open (Joseph, 11 Dec 2026): payments are shown at all times. */
+        /* The price sits next to Spots and opens on a tap (Joseph Spanti, 21 Dec 2026, replaces always open). */
+        const costRow=document.getElementById('costRow'),showCost=open=>toggleExp(costRow,document.getElementById('costBox'),open);costRow.onclick=()=>showCost();
         /* Hosts: you plus any organisers or session leads of the group. Each one added is asked to confirm. */
         let hosts=v.edit&&v.edit.hosts?v.edit.hosts.map(h=>Object.assign({},h)):[];
         const hostsVal=document.getElementById('hostsVal');
@@ -10363,7 +10365,7 @@ const VIEWS={
         const syncCost=()=>{const app=document.getElementById('pcApp'),bank=document.getElementById('pcBank');
           cost=!paidOn?'free':app.checked?'fixed':'venue';costBank=paidOn&&app.checked&&bank.checked;
           document.getElementById('costMore').classList.toggle('hidden',cost==='free');document.getElementById('splitRow').classList.toggle('hidden',cost==='venue'&&bank.checked);document.getElementById('refBox').classList.toggle('hidden',cost!=='fixed');updTH();
-          document.getElementById('costVal').textContent=cost==='free'?'Free':(!app.checked&&!bank.checked)?'Choose how':(cost==='venue'?'Bank transfer':costBank?'In-app or transfer':'In-app')+(+amtEl.value?' · '+money(+amtEl.value):'');document.getElementById('payErr').classList.add('hidden');
+          document.getElementById('costVal').textContent=cost==='free'?'Free':(!app.checked&&!bank.checked)?'Choose how':+amtEl.value?money(+amtEl.value):'Set a price';document.getElementById('payErr').classList.add('hidden');
           document.getElementById('costHint').textContent=cost==='venue'?'Players count as In once you confirm their transfer. Unconfirmed spots are released after 24 hours.':cost==='fixed'?(costBank?'Card payers are In straight away; bank transfers count once you confirm them.':'Players pay when they join, so nobody counts as In until they have paid.')+' Splitting a total just sets the per-player price.':'';};
         document.querySelectorAll('[data-cost]').forEach(b=>b.onclick=()=>{paidOn=b.dataset.cost!=='free';document.querySelectorAll('[data-cost]').forEach(x=>x.setAttribute('aria-checked',x===b));syncCost();});
         ['pcApp','pcBank'].forEach(id=>{const el=document.getElementById(id);el.onchange=()=>{if(id==='pcApp'&&el.checked&&wallet.gp.app!=='verified'){el.checked=false;toast('Set up payouts in Settings, Get paid, before taking card payments.');}syncCost();};});
@@ -10392,7 +10394,7 @@ const VIEWS={
           const gform=document.getElementById('gameForm'),bar=document.getElementById('editBar');
           const snap=()=>{const f=new FormData(gform),o={};
             for(const [k,val] of f.entries())o[k]=val;
-            o.__know=JSON.stringify(kpRead());
+            o.__know=JSON.stringify(K.read());
             /* Cover images count as a change too, not just the fields. */
             o.__cover=JSON.stringify(cover.photos||[]);
             return JSON.stringify(o);};
@@ -10419,21 +10421,23 @@ const VIEWS={
              to report in separately. */
           gameCoverChanged=sync;
         }
-        document.getElementById('gameForm').onsubmit=e=>{e.preventDefault();if(gstep<3){v.gnext();return;}const f=new FormData(e.target);const know=kpRead();
+        document.getElementById('gameForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
         const title=clean(f.get('title')); const err=document.getElementById('formErr');
         if(!title){fieldError(e.target.elements.title,'Give the game a title, like "Saturday social doubles".');return;}
+        /* Points Campa has only just made are shown before anything is posted or saved. */
+        if(K.check())return;const know=K.read();
         if(!isEdit&&grpSel.value==='__new'&&!document.getElementById('ptGroupRow').closest('.hidden')){const nm=clean(document.getElementById('ptNGName').value);
           if(nm.length<2){fieldError(document.getElementById('ptNGName'),'Name the new group.');return;}
           if(groups.some(g=>g.name.toLowerCase()===nm.toLowerCase())){fieldError(document.getElementById('ptNGName'),'You already have a group with that name.');return;}}
-        if(paidOn&&!document.getElementById('pcApp').checked&&!document.getElementById('pcBank').checked){const pe=document.getElementById('payErr');pe.classList.remove('hidden');haptic('error');try{pe.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){}return;}
-        if(cost==='fixed'&&!(+f.get('amt')>0)){fieldError(e.target.elements.amt,'Set a price above $0, or choose Free.');return;}
-        if(cost==='venue'&&!(+f.get('amt')>0)){fieldError(e.target.elements.amt,'Set the amount players transfer, or choose Free.');return;}
+        if(paidOn&&!document.getElementById('pcApp').checked&&!document.getElementById('pcBank').checked){showCost(true);const pe=document.getElementById('payErr');pe.classList.remove('hidden');haptic('error');try{pe.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){}return;}
+        if(cost==='fixed'&&!(+f.get('amt')>0)){showCost(true);fieldError(e.target.elements.amt,'Set a price above $0, or choose Free.');return;}
+        if(cost==='venue'&&!(+f.get('amt')>0)){showCost(true);fieldError(e.target.elements.amt,'Set the amount players transfer, or choose Free.');return;}
         if(isEdit){const n=v.edit.in.length,cap=+f.get('cap');
           if(cap&&cap<n){fieldError(e.target.elements.cap,`${n} people are already in. Set at least ${n} spots, or ask someone to drop out first.`);return;}
           const pp=PAY[v.edit.id]||{mode:'free'},others=[...(pp.paid||[]),...(pp.pending||[])].filter(x=>x!=='You');
           const was=pp.mode==='split'?'fixed':pp.mode,wasAmt=pp.mode==='split'?dueOf(v.edit):pp.amt||0;
           if(others.length&&(cost!==was||Math.abs((+f.get('amt')||0)-wasAmt)>0.001)){
-            const el=cost==='free'?document.getElementById('costRow'):e.target.elements.amt;
+            const el=cost==='free'?costRow:e.target.elements.amt;showCost(true);
             fieldError(el,`${others.length} player${others.length===1?' has':'s have'} already paid, so the cost can't change now. Cancel the game to refund everyone, then post it again.`);return;}}
         {const sb=isEdit?(document.getElementById('gfSave')||e.target.querySelector('[type=submit]')):e.target.querySelector('[type=submit]');
          if(!sb.classList.contains('is-loading')){busy(sb,isEdit?'Saving…':'Posting…',()=>{btnDone(sb,isEdit?'Saved':'Posted',()=>{sb.dataset.go='1';e.target.requestSubmit();},600);},700);return;}
@@ -10444,7 +10448,7 @@ const VIEWS={
         if(!isEdit&&ptGroup==='__new'){ptGroup=clean(document.getElementById('ptNGName').value);
           groups.push({name:ptGroup,sport:f.get('sport'),members:1,next:'No games yet',member:true,role:'Organiser',privacy:'Private',about:'New group.',organiser:'You'});}
         const grp=groups.find(x=>x.name===ptGroup)||{};
-        const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),place:(()=>{try{return JSON.parse(f.get('venuePlace')||'null');}catch(_){return null;}})(),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:isEdit?[know.sum,...know.pts.map(p=>/[.!?]$/.test(p)?p:p+'.')].filter(Boolean).join(' '):clean(f.get('desc')),sum:know.sum,points:know.pts,notes:(f.get('notes')||'').split('\n').map(clean).filter(Boolean),dur:+f.get('dur'),format:f.get('format'),cutoff:0,minp:+f.get('minp')};
+        const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),place:(()=>{try{return JSON.parse(f.get('venuePlace')||'null');}catch(_){return null;}})(),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:[know.sum,...know.pts.map(p=>/[.!?]$/.test(p)?p:p+'.')].filter(Boolean).join(' '),sum:know.sum,points:know.pts,notes:isEdit&&v.edit.notes&&!Array.isArray(v.edit.notes)?v.edit.notes:[],dur:+f.get('dur'),format:f.get('format'),cutoff:0,minp:+f.get('minp')};
         /* Level names, tournaments and memberships (15 Dec 2026). */
         {const lr=f.get('level')||'';if(lr.startsWith('g:')){base.glevel=lr.slice(2);base.level='All levels';}else base.glevel=undefined;
          if(f.get('etype')==='tour'){const fm=f.get('tfmt')||'rr';base.tour=isEdit&&v.edit.tour&&v.edit.tour.fmt===fm?v.edit.tour:{fmt:fm,sides:[],matches:[]};}else base.tour=undefined;
@@ -13324,7 +13328,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-moregames]
    Manager review). All in MAIN only. ===== */
 function lvlOptsFor(grp,ed){const gl=glevels(grp);if(!gl)return opts(levelOpts(grp.sport||'tennis'),ed?ed.level:'All levels');
   return opts([['All levels','All levels'],...gl.map(x=>['g:'+x.name,`${x.name} (${lvlName(x.lv)})`])],ed&&ed.glevel?'g:'+ed.glevel:'All levels');}
-function mjoinNote(grp){const m=grp&&grp.membership;if(!m||!m.on)return '';return `On paid games members pay ${money(m.member)} and guests pay the price you set below (usually ${money(m.guest)}). Members first lets guests join ${m.firstHrs>=24?m.firstHrs/24+' day'+(m.firstHrs>=48?'s':''):m.firstHrs+' hours'} before the start.`;}
+function mjoinNote(grp){const m=grp&&grp.membership;if(!m||!m.on)return '';return `On paid games members pay ${money(m.member)} and guests pay the price you set above (usually ${money(m.guest)}). Members first lets guests join ${m.firstHrs>=24?m.firstHrs/24+' day'+(m.firstHrs>=48?'s':''):m.firstHrs+' hours'} before the start.`;}
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.id)return;
   if(t.id==='etypeSel'){const m=document.getElementById('tourMore');if(m)m.classList.toggle('hidden',t.value!=='tour');}
   if(t.id==='ptGroup'){const grp=groups.find(x=>x.name===t.value)||{};const ls=document.getElementById('lvlSel');if(ls)ls.innerHTML=lvlOptsFor(grp,null);
