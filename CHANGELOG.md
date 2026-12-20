@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- Golf lessons: a real example at Burleigh Driving Range, Tallebudgera. Coaches Grant and James from Pure Impact Golf are under Community › People, and three one-to-one lessons show under Golf on Home, at their real prices ($130 and $110 an hour, $70 for 30 minutes), with photos from their websites. Coach pages show their sport instead of "No groups yet", and no empty groups heading.
+
 ## main-b41 · 21 Dec 2026
 
 - Opening screen: the logo is 15% smaller, so there is more sky between it and the faces, and Loading is 14px.
