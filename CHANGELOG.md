@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b23 · 20 Dec 2026
+
+- Opening screen: a photo of friends in a huddle, seen from below, behind a light green layer. The logo is smaller, so it sits in the open sky.
+
 ## main-b22 · 20 Dec 2026
 
 - Booking a court: tap a time to select it, the bar at the bottom shows the price, day and time, and Book opens the full breakdown with Apple Pay, Google Pay or card. The same on the venue page and in Book a court.
