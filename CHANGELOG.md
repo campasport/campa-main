@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- Sort and filter: Other games no longer lists games you're in or hosting, and the map now follows My games and Other games too.
+
 ## main-b10 · 20 Dec 2026
 
 - Onboarding photos corrected: the tennis and basketball court lines on slide 1 and the court on slide 4 are drawn properly, the phone on slide 2 is squared up with the real game screen, and slide 3 is level.
