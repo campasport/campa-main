@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b14 · 20 Dec 2026
+
+- Calendar filter: Sports works exactly like Home's sports row. Your sports show in green, and tapping or holding one, or Edit, opens the same editor to add, remove and reorder. The calendar keeps its own list.
+
 ## main-b13 · 20 Dec 2026
 
 - Home: your next game is back in My games. It was left out of the list.

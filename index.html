@@ -361,7 +361,7 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .gpins .pin{white-space:nowrap;width:max-content}
 
 /* Reordering sports (19 Dec 2026): the held tile lifts, the rest wobble while you drag */
-#filtRow .cat,#edRow .cat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#filtRow .cat,#cfSports .cat,#edRow .cat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* Sports row editor (Joseph Spanti, 19 Dec 2026): one place to edit the row. Your row on top
    (drag to reorder, minus to remove), sports to add below (plus), Cancel and Done. */
 #fxSports .edlbl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:14px 0 6px;font:600 12px/16px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
@@ -4348,9 +4348,9 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 .fxv small{font-weight:400;color:var(--text-tertiary);font-size:14px}
 .fxchev{color:var(--action);flex:0 0 auto;transition:transform .2s}
 .fxh[aria-expanded="true"] .fxchev{transform:rotate(180deg)}
-.fx[data-fx="sports"] .fxh{align-items:center}
-.fx[data-fx="sports"] .fxh .fxl{display:flex;flex-direction:column;gap:4px}
-.fx[data-fx="sports"] .fxv{display:none}
+:is(.fx[data-fx="sports"],.fx[data-cf="sports"]) .fxh{align-items:center}
+:is(.fx[data-fx="sports"],.fx[data-cf="sports"]) .fxh .fxl{display:flex;flex-direction:column;gap:4px}
+:is(.fx[data-fx="sports"],.fx[data-cf="sports"]) .fxv{display:none}
 .fxsportsum{font:400 14px/20px var(--body);letter-spacing:0;text-transform:none;color:var(--text-tertiary)}
 .fxsportsum b{font-weight:600;color:var(--text-primary);font-size:15px}
 .fxb{padding:0 0 20px}
@@ -4630,9 +4630,9 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 #cfBody .srow .cat:focus-visible .ci,.fxgrid .cat:focus-visible .ci{outline:2px solid var(--focus);outline-offset:2px}
 #cfiltPop .popfoot.fxfoot{display:flex;align-items:center;justify-content:space-between;gap:16px}
 #cfiltPop .popfoot.fxfoot.one{display:block}
-#cfBody .srhint{margin:6px 0 0;font-size:var(--text-xs);color:var(--text-tertiary)}
 /* Two short sections: the sheet fits its content instead of standing at Home's full height. */
 #cfiltPop{height:auto!important;min-height:0!important}
+#cfiltPop:has(>#fxSports:not(.hidden)){height:92%!important}/* room for the sports editor, as on Home */
 #cfBody>.fx:has(+.fx.hidden:last-child){border-bottom:0}
 /* Host mark on game cards (19 Dec 2026): inside the photo, bottom left. Circle = person, rounded square = club. */
 .ecard .banner .hmark{position:absolute;left:10px;bottom:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:2.5px solid #fff;background:var(--bg-brand-solid);box-shadow:0 1px 4px rgba(2,30,24,.22);overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -5175,7 +5175,7 @@ details.vmore .vacts4{margin:0 0 12px}
     <div class="popbody" id="cfBody">
       <section class="fx open" data-cf="show"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-show"><span class="fxl">Show</span><span class="fxv" id="cfvShow"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-show" role="group" aria-label="Show"><div class="fxseg" role="radiogroup" aria-label="Show"><button type="button" class="chip" data-cshow="all" role="radio">All</button><button type="button" class="chip" data-cshow="mine" role="radio">Mine</button><button type="button" class="chip" data-cshow="host" role="radio">Hosting</button><button type="button" class="chip" data-cshow="play" role="radio">Playing</button></div></div></section>
       <section class="fx open" data-cf="by"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-by"><span class="fxl">Hosted by</span><span class="fxv" id="cfvBy"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-by" role="group" aria-label="Hosted by"><div class="fxseg" role="radiogroup" aria-label="Hosted by"><button type="button" class="chip" data-cby="any" role="radio">Anyone</button><button type="button" class="chip" data-cby="players" role="radio">Players</button><button type="button" class="chip" data-cby="clubs" role="radio">Clubs</button></div></div></section>
-      <section class="fx open" data-cf="sports"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-sports"><span class="fxl">Sports</span><span class="fxv" id="cfvSports"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-sports" role="group" aria-label="Sports"><div class="srow" id="cfSports" role="group" aria-label="Sports"></div><p class="srhint">Your sports from Home. Tap to show only those; none ticked shows them all.</p></div></section>
+      <section class="fx open" data-cf="sports"><button type="button" class="fxh" aria-expanded="true" aria-controls="cfb-sports"><span class="fxl">Sports</span><span class="fxv" id="cfvSports"></span><svg class="i sm fxchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fxb" id="cfb-sports" role="group" aria-label="Sports"><div class="srow" id="cfSports" role="group" aria-label="Sports"></div><div class="fxhelp"><p class="srhint">Sports in your calendar, in order. Hold one to edit.</p><button type="button" class="fxlink" id="cfSpEdit">Edit</button></div></div></section>
     </div>
     <div class="popfoot fxfoot"><button type="button" class="fxclear" id="cfiltClear">Clear all</button><button class="btn btn-primary" id="cfiltDone">Show games</button></div>
   </div>
@@ -7362,7 +7362,7 @@ function closeNFilt(){document.getElementById('nfiltBg').classList.add('hidden')
 function setNFilt(v){nFilt=v;document.querySelectorAll('#nfKind [data-nf]').forEach(b=>{const on=b.dataset.nf===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
   applyNoteFilter();}
 function openCFilt(){cfiltOpener=document.activeElement;renderCalendar();document.getElementById('cfiltBg').classList.remove('hidden');document.getElementById('cfiltPop').classList.remove('hidden');document.getElementById('cfiltClose').focus({preventScroll:true});}
-function closeCFilt(){document.getElementById('cfiltBg').classList.add('hidden');document.getElementById('cfiltPop').classList.add('hidden');if(cfiltOpener&&cfiltOpener.focus)cfiltOpener.focus();}
+function closeCFilt(){if(ED.cal&&edOpenNow()){if(edDirty()){edNudge();return;}fxCloseSports(true);}document.getElementById('cfiltBg').classList.add('hidden');document.getElementById('cfiltPop').classList.add('hidden');if(cfiltOpener&&cfiltOpener.focus)cfiltOpener.focus();}
 document.addEventListener('click',e=>{
   if(e.target.closest('#nfiltBtn')){openNFilt();return;}
   if(e.target.closest('#nfiltClose')||e.target.closest('#nfiltDone')||e.target.closest('#nfiltBg')){closeNFilt();return;}
@@ -11383,16 +11383,22 @@ const cfVis=()=>[...document.querySelectorAll('#cfBody .fx:not(.hidden)')].map(s
 function cfSync(){document.querySelectorAll('#cfBody .fx').forEach(s=>{const on=cfOpen.includes(s.dataset.cf);s.classList.toggle('open',on);s.querySelector('.fxh').setAttribute('aria-expanded',on);});
   const any=cfVis().some(k=>!cfOpen.includes(k));document.getElementById('cfAll').setAttribute('aria-label',any?'Expand all':'Collapse all');document.getElementById('cfAllIc').innerHTML=any?FX_UP:FX_DN;document.getElementById('cfAll').style.visibility=cfVis().length>1?'':'hidden';/* one section: its own heading folds it */}
 function cfFold(list){cfOpen=list;try{localStorage.setItem('campa.calFilterFold',JSON.stringify(cfOpen));}catch(e){}cfSync();}
+let calOrd=null;
+const calAllSp=()=>calOrd||SP_ORD(SPORTS.filter(x=>x!=='all'));
+/* "Your 3 sports · AFL, Padel and 1 more", on Home's filter and the calendar's. */
+function spSum(on,all){const names=on.slice(0,2).map(label).join(', '),more=on.length-2;
+  return `<span class="fxsportsum"><b>${on.length===all.length?'All '+all.length+' sports':'Your '+on.length+' sport'+(on.length===1?'':'s')}</b>${on.length?' · '+esc(names)+(more>0?` and ${more} more`:''):''}</span>`;}
 function cfPaint(){const $=id=>document.getElementById(id);if(!$('cfSports'))return;
-  /* Sports: your own row from Home, in your order, not every sport (Joseph Spanti, 19 Dec 2026). */
-  const row=SP_ORD(SPORTS.filter(x=>x!=='all')).filter(x=>!shownSports.length||shownSports.includes(x));
-  const have=[...row,...calSp.filter(x=>!row.includes(x))].filter(x=>calSp.includes(x)||games.some(g=>g.sport===x&&!g.cancelled));
-  $('cfSports').innerHTML=have.map(x=>{const on=calSp.includes(x);return `<button class="cat" type="button" data-cs="${x}" aria-pressed="${on}" aria-label="${label(x)}, ${on?'shown':'not picked'}"><span class="ci">${ico(x,'i sm')}<span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></span>${label(x)}</button>`;}).join('');
-  document.querySelector('#cfBody [data-cf=sports]').classList.toggle('hidden',have.length<2);/* one sport only (TRIAL): nothing to pick */
+  /* Sports: works exactly like Home's sports row, with the same editor, but the calendar keeps its own list
+     (Joseph Spanti, 20 Dec 2026). calSp is the list in order; empty means every sport. */
+  const all=calAllSp(),onS=calSp.length?calSp:all;
+  $('cfSports').innerHTML=onS.map(x=>`<button class="cat" type="button" data-edcal="${x}" aria-pressed="true" aria-label="${label(x)}. Edit your calendar sports"><span class="ci">${ico(x,'i sm')}</span>${label(x)}</button>`).join('');
+  document.querySelector('#cfBody [data-cf=sports] .fxl').innerHTML='Sports'+spSum(onS,all);
+  document.querySelector('#cfBody [data-cf=sports]').classList.toggle('hidden',all.length<2);/* one sport only: nothing to pick */
   document.querySelectorAll('#cfBody [data-cshow]').forEach(b=>{const on=b.dataset.cshow===calShow;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
   $('cfvShow').textContent={all:'All',mine:'Mine',host:'Hosting',play:'Playing'}[calShow];
   document.querySelectorAll('#cfBody [data-cby]').forEach(b=>{const on=b.dataset.cby===calBy;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
-  cfSync();$('cfvBy').textContent={any:'Anyone',players:'Players',clubs:'Clubs'}[calBy];$('cfvSports').textContent=calSp.length?calSp.map(label).join(', '):'All sports';
+  cfSync();$('cfvBy').textContent={any:'Anyone',players:'Players',clubs:'Clubs'}[calBy];
   const n=calGames().filter(g=>!isPast(g)).length;$('cfiltDone').textContent=n?`Show ${n} ${n===1?'game':'games'}`:'No games match';
   const k=(calShow!=='all'?1:0)+(calSp.length?1:0)+(calBy!=='any'?1:0);$('cfiltClear').disabled=!k;
   const cb=$('cfiltBadge');if(cb){cb.classList.toggle('hidden',!k);cb.textContent=k||'';}
@@ -11738,7 +11744,6 @@ document.addEventListener('click',e=>{
   const ck=e.target.closest('[data-chatkey]'); if(ck){showChat(ck.dataset.chatkey);return;}
   const sc=e.target.closest('[data-sheetchat]'); if(sc){showChat(sc.dataset.sheetchat);return;}
   const sg=e.target.closest('[data-sheetgame]'); if(sg){closeSheet();openGame(sg.dataset.sheetgame);return;}
-  const cs=e.target.closest('[data-cs]'); if(cs){const x=cs.dataset.cs;calSp=calSp.includes(x)?calSp.filter(y=>y!==x):[...calSp,x];renderCalendar();return;}
   const csh=e.target.closest('[data-cshow]'); if(csh){calShow=csh.dataset.cshow;renderCalendar();return;}
   const cby=e.target.closest('[data-cby]'); if(cby){calBy=cby.dataset.cby;renderCalendar();return;}
   const cmo=e.target.closest('[data-cmore]'); if(cmo){calMore.add(cmo.dataset.cmore);renderCalendar();return;}
@@ -12847,6 +12852,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#sportPickBtn')){document.getElementById('sportPickBg').classList.remove('hidden');document.getElementById('sportPickPop').classList.remove('hidden');document.getElementById('sportPickClose').focus({preventScroll:true});return;}
   if(e.target.closest('#sportPickClose')||e.target.closest('#sportPickDone')||e.target.closest('#sportPickBg')){document.getElementById('sportPickBg').classList.add('hidden');document.getElementById('sportPickPop').classList.add('hidden');const b=document.getElementById('sportPickBtn');if(b)b.focus();return;}
   if(e.target.closest('#sportPickAll')||e.target.closest('[data-edopen]')){fxOpenSports();return;}
+  if(e.target.closest('#cfSpEdit')||e.target.closest('[data-edcal]')){fxOpenSports(true);return;}
   const ss=e.target.closest('[data-showsport]');
   if(ss){const x=ss.dataset.showsport;
     if(!shownSports.length)shownSports=SPORTS.filter(y=>y!=='all');
@@ -12931,8 +12937,7 @@ function fxPaint(){if(!window.FX_READY)return;
     vibe:vib.length?vib.join(', '):'Any',
     only:(()=>{const o=[['spots','Has spots'],['tr','Near public transport'],['fr','Friends going'],['fol','Hosts you follow'],['sv','Saved']].filter(v=>filt[v[0]]).map(v=>v[1]);return !o.length?'Any':o.length===1?o[0]:o[0]+' +'+(o.length-1);})()};
   document.querySelectorAll('[data-fxv]').forEach(e=>{e.innerHTML=V[e.dataset.fxv]||'';});
-  {const l=document.querySelector('.fx[data-fx="sports"] .fxl');const names=onS.slice(0,2).map(label).join(', '),more=onS.length-2;
-   l.innerHTML=`Sports row<span class="fxsportsum"><b>${onS.length===all.length?'All '+all.length+' sports':'Your '+onS.length+' sport'+(onS.length===1?'':'s')}</b>${onS.length?' · '+esc(names)+(more>0?` and ${more} more`:''):''}</span>`;}
+  {const l=document.querySelector('.fx[data-fx="sports"] .fxl');l.innerHTML='Sports row'+spSum(onS,all);}
   /* games */
   document.querySelectorAll('#fxBody [data-who]').forEach(b=>{const on=b.dataset.who===filt.who;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
   document.querySelectorAll('#fxBody [data-hby]').forEach(b=>{const on=b.dataset.hby===filt.by;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
@@ -12961,9 +12966,9 @@ function fxPaint(){if(!window.FX_READY)return;
   if(!$('fxSports').classList.contains('hidden'))fxPaintSports();
   fxSyncOpen();}
 /* Sports row editor. ED.d is the draft row; nothing reaches Home until Done. */
-const ED={d:[],start:'',added:null};
+const ED={d:[],start:'',added:null,cal:false};/* cal: opened from the calendar's filter */
 const edAll=()=>SP_ORD(SPORTS.filter(x=>x!=='all'));
-const edCurrent=()=>{const all=edAll();return shownSports.length?all.filter(x=>shownSports.includes(x)):all;};
+const edCurrent=()=>{if(ED.cal)return (calSp.length?calSp:calAllSp()).slice();const all=edAll();return shownSports.length?all.filter(x=>shownSports.includes(x)):all;};
 const edDirty=()=>JSON.stringify(ED.d)!==ED.start;
 const edOpenNow=()=>{const p=document.getElementById('fxSports');return !!p&&!p.classList.contains('hidden');};
 const ED_MINUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',ED_PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>';
@@ -12976,7 +12981,9 @@ function fxPaintSports(){const $=id=>document.getElementById(id),q=($('fxSpQ').v
   $('fxSpGrid').innerHTML=list.length?list.map(x=>x===ED.added?`<div class="cat ghost" aria-hidden="true"><span class="ci">${ico(x,'i sm')}</span>${esc(label(x))}</div>`:`<button class="cat" type="button" data-edadd="${x}" aria-pressed="false" aria-label="Add ${esc(label(x))} to your row"><span class="ci">${ico(x,'i sm')}<span class="edbd add" aria-hidden="true">${ED_PLUS}</span></span>${esc(label(x))}</button>`).join(''):`<p class="fxsum" style="grid-column:1/-1">${rest.length?'No sports match. Try another word.':'Every sport is on your row.'}</p>`;
   const n=SPORTS.filter(x=>x!=='all'&&!ED.d.includes(x)).length;$('fxSpCount').textContent=n+' more';}
 var fxSpOpener=null;
-function fxOpenSports(){fxSpOpener=document.activeElement;const p=document.getElementById('fxSports');document.getElementById('fxSpQ').value='';
+function fxOpenSports(cal){fxSpOpener=document.activeElement;const p=document.getElementById('fxSports');
+  ED.cal=cal===true;const host=document.getElementById(ED.cal?'cfiltPop':'filtPop');if(p.parentElement!==host)host.appendChild(p);
+  document.getElementById('fxSpTitle').textContent=ED.cal?'Your calendar sports':'Your sports row';document.getElementById('fxSpQ').value='';
   ED.d=edCurrent();ED.start=JSON.stringify(ED.d);ED.added=null;
   p.classList.remove('hidden');fxPaintSports();document.getElementById('edRow').scrollLeft=0;p.querySelector('.fxpbody').scrollTop=0;
   document.getElementById('fxSpTitle').setAttribute('tabindex','-1');document.getElementById('fxSpTitle').focus({preventScroll:true});}
@@ -12985,11 +12992,14 @@ function fxOpenSports(){fxSpOpener=document.activeElement;const p=document.getEl
 var edFromHome=false;
 function edOpenFromHome(){openFilt();fxOpenSports();edFromHome=true;}
 function fxCloseSports(quiet){const p=document.getElementById('fxSports');if(!p||p.classList.contains('hidden'))return;p.classList.add('hidden');ED.added=null;
-  const home=edFromHome;edFromHome=false;if(home&&!quiet){closeFilt();return;}if(!quiet){const b=document.getElementById('sportPickAll');if(b)b.focus({preventScroll:true});}}
+  const home=edFromHome;edFromHome=false;if(home&&!quiet){closeFilt();return;}if(!quiet){const b=document.getElementById(ED.cal?'cfSpEdit':'sportPickAll');if(b)b.focus({preventScroll:true});}}
 function edNudge(){const d=document.getElementById('fxSpDone');d.classList.remove('nudge');void d.offsetWidth;d.classList.add('nudge');
   toast('You have changes. Tap Done to save them, or Cancel.');if(typeof haptic==='function')haptic('warn');}
 function edCancel(){fxCloseSports();}
-function edDone(){const changed=edDirty();if(changed){const all=edAll();sportOrder=ED.d.concat(all.filter(x=>!ED.d.includes(x)));
+function edDone(){const changed=edDirty();
+  if(ED.cal){if(changed){const all=calAllSp();calOrd=ED.d.concat(all.filter(x=>!ED.d.includes(x)));calSp=ED.d.length===all.length?[]:ED.d.slice();}
+    fxCloseSports();if(changed){renderCalendar();if(typeof haptic==='function')haptic('success');toast('Calendar sports saved.');}return;}
+  if(changed){const all=edAll();sportOrder=ED.d.concat(all.filter(x=>!ED.d.includes(x)));
     shownSports=ED.d.length===all.length?[]:ED.d.slice();}
   fxCloseSports();if(changed){renderHome();if(typeof haptic==='function')haptic('success');toast('Sports row saved. Home shows your sports in this order.');}}
 function edMove(x,to){const i=ED.d.indexOf(x);if(i<0||to<0||to>=ED.d.length||to===i)return;ED.d.splice(i,1);ED.d.splice(to,0,x);}
@@ -14716,11 +14726,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
     if(!st.on&&Math.hypot(e.clientX-st.x0,e.clientY-st.y0)>8){clearTimeout(st.t);st=null;}},true);
   document.addEventListener('pointerup',end,true);
   document.addEventListener('pointercancel',end,true);
-  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#edRow,#filtRow,#sportChips'))e.preventDefault();},true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#edRow,#filtRow,#cfSports,#sportChips'))e.preventDefault();},true);
   document.addEventListener('click',e=>{if(Date.now()-justDragged<350&&e.target.closest('#edRow')){e.stopPropagation();e.preventDefault();}},true);
   /* Holding a tile in the filter's row opens the editor too */
-  let ht=null;document.addEventListener('pointerdown',e=>{const t=e.target.closest('#filtRow [data-edopen]');if(!t||e.button>0)return;
-    const x0=e.clientX,y0=e.clientY;clearTimeout(ht);ht=setTimeout(()=>{ht=null;fxOpenSports();justDragged=Date.now();},450);
+  let ht=null;document.addEventListener('pointerdown',e=>{const t=e.target.closest('#filtRow [data-edopen],#cfSports [data-edcal]');if(!t||e.button>0)return;
+    const x0=e.clientX,y0=e.clientY;clearTimeout(ht);ht=setTimeout(()=>{ht=null;fxOpenSports(!!t.dataset.edcal);justDragged=Date.now();},450);
     const mv=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>8)stop();},stop=()=>{clearTimeout(ht);document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',stop,true);document.removeEventListener('pointercancel',stop,true);};
     document.addEventListener('pointermove',mv,true);document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);},true);
   /* ...and so does holding one on Home. A tap still picks the sport and a swipe still scrolls the row. */
