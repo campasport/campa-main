@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b38 · 21 Dec 2026
+
+- Venue page: the bar at the bottom follows the day picked in the week strip. It counts that day's free court times and says today, tomorrow or the date, for example "10 times free Wed 11 Nov".
+
 ## main-b37 · 21 Dec 2026
 
 - Calendar: tapping Calendar in the bottom menu while you're on it goes back to this week.
