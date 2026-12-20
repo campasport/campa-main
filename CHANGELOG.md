@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b17 · 20 Dec 2026
+
+- Venue offers: Mermaid's advert and its Promotions ticket now open the venue at its court times, with the offer pinned at the top. The lower price shows on each time and comes off in Campa's checkout, with no code.
+
 ## main-b16 · 20 Dec 2026
 
 - Home: a small sponsored strip at the top, and a venue offer card in among the games. Each opens its offer ticket, with a button to the website or the venue page.
