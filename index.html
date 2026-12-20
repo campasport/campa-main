@@ -6765,14 +6765,17 @@ function cardRate(g){const r=hostRating(hostOf(g));return r?`<span class="rate" 
 function cardLevel(g){
   return `<span class="vn">${esc(g.venue)}${sortBy==='near'&&kmText(g)?' '+kmText(g):''}</span> · `+esc(bandText(g))
     +(g.membersOnly&&memOf(g)?' · Members':'')+(g.tour?`<span class="fmt"> · ${TOUR_FMT[g.tour.fmt]}</span>`:'');}
-function gameMatches(g){return !isSched(g)&&!isPast(g)&&inArea(g)&&(sport==='all'||g.sport===sport)&&matchWhen(g)&&passFilt(g)&&(!query||(g.title+g.venue+g.group).toLowerCase().includes(query));}
+/* My games / Other games in Sort and filter (Joseph Spanti, 20 Dec 2026). Yours = you're in it, waiting, offered a
+   spot or hosting it. A cancelled game of yours is still yours, so it never turns up under Other games. The map uses this too. */
+const yoursForFilter=g=>['in','wait','maybe','offered'].includes(g.mine)||isHost(g);
+const whoPass=g=>filt.who==='all'||yoursForFilter(g)===(filt.who==='mine');
+function gameMatches(g){return whoPass(g)&&!isSched(g)&&!isPast(g)&&inArea(g)&&(sport==='all'||g.sport===sport)&&matchWhen(g)&&passFilt(g)&&(!query||(g.title+g.venue+g.group).toLowerCase().includes(query));}
 let mapRefresh=null;
 function renderList(){
   const nx=games.filter(g=>g.mine==='in'&&!g.cancelled&&!isPast(g)).sort((a,b)=>a.day-b.day)[0];
   /* My games sits directly above, so repeating those games here was showing each one twice
-     (Joseph, 8 Dec 2026). They come back when My games is hidden. */
-  const mineShown=filt.who!=='other';
-  const list=games.filter(g=>!isSched(g)&&!isPast(g)&&!(mineShown&&isYours(g))&&inArea(g)&&(sport==='all'||g.sport===sport)&&matchWhen(g)&&passFilt(g)&&(!query||(g.title+g.venue+g.group).toLowerCase().includes(query)))
+     (Joseph, 8 Dec 2026). Other games leaves them out as well, cancelled ones included (20 Dec 2026). */
+  const list=games.filter(g=>!isSched(g)&&!isPast(g)&&!(filt.who==='other'?yoursForFilter(g):isYours(g))&&inArea(g)&&(sport==='all'||g.sport===sport)&&matchWhen(g)&&passFilt(g)&&(!query||(g.title+g.venue+g.group).toLowerCase().includes(query)))
     .sort((a,b)=>(a.cancelled?1:0)-(b.cancelled?1:0)||SORTS[sortBy](a,b));
   /* The tab already says Discover, so the heading only earns its line once a
      filter narrows the list and the reader needs telling what they are seeing. */
