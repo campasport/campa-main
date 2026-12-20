@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b47 · 21 Dec 2026
+
+- Golf coaches show as first name and last initial, Grant G. and James D., as every other name does.
+- Burleigh Driving Range is under Home › Venues: 24 hitting bays (10 covered), open 6:30am to 8pm, its phone number, and its real prices ($13 for 60 balls, $18 for 100, $10 club hire). It's walk-in, so there's no booking and it isn't in Book a court. The golf lessons open its page.
+
 ## main-b46 · 21 Dec 2026
 
 - Sign in has a Back button next to Sign in, the same as the sign up steps, so you can go back to the start.
