@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b44 · 21 Dec 2026
+
+- Booking a Topgolf bay for a group: up to 5 friends can join and each pays back $10, since a bay holds 6.
+
 ## main-b43 · 21 Dec 2026
 
 - New venue: Topgolf Gold Coast in Oxenford, with 90 bays to book from $60 an hour. Its page and booking say bays, not courts.

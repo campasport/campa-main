@@ -6101,7 +6101,7 @@ const VENUES=[
   /* Topgolf Gold Coast (Joseph Spanti, 21 Dec 2026): a real venue, with its real address, phone, 90 bays and
      $60 an hour per bay (its before-5pm price, Dec 2026). Bays, not courts; afternoon and evening times only,
      since it opens at 11:30am on weekdays. Its own photo, no logo. */
-  {id:'v14',name:'Topgolf Gold Coast',area:'Oxenford',sports:['golf'],courts:90,unit:'bay',rate:{golf:60},km:24.6,lights:true,
+  {id:'v14',name:'Topgolf Gold Coast',area:'Oxenford',sports:['golf'],courts:90,unit:'bay',rate:{golf:60},km:24.6,lights:true,perUnit:6,
    times:['4:00pm','5:00pm','6:00pm','7:00pm','8:00pm'],hours:'Open 11:30am to late, 10am at weekends',lightsNote:'Floodlit for night play'}
 ];
 /* What a venue calls its spaces: courts, or bays at a driving range. */
@@ -12455,7 +12455,7 @@ function slotPicker(o){
 function openBooking(ven,sp,day,court,dur,time,price){
   const full=price,off=dealOff(ven,day,time,dur,price),dl=off?dealOf(ven):null;price=Math.round((price-off)*100)/100;
   payOpener=document.activeElement;
-  const my=groups.filter(g=>g.member);const def=my.find(g=>g.sport===sp)||my[0];const cap={tennis:4,padel:4,pickleball:4,badminton:4,basketball:10,football:10,volleyball:8}[sp]||4;
+  const my=groups.filter(g=>g.member);const def=my.find(g=>g.sport===sp)||my[0];const cap=ven.perUnit||{tennis:4,padel:4,pickleball:4,badminton:4,basketball:10,football:10,volleyball:8}[sp]||4;/* a Topgolf bay holds 6 */
   document.getElementById('payTitle').textContent='Confirm booking';
   const b=document.getElementById('payBody');
   b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${esc(ven.name)}</b></div><div><span>When</span><b>${(d=>`${DAYS[day%7]} ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}`)(new Date(2026,10,9+day))}, ${time} · ${dur/60} hr</b></div><div><span>${vUC(ven)}</span>${(()=>{const fc=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>c===court||!slotTaken(ven,day,time,c));return fc.length>1?`<select id="bCourt" class="bkcourt" aria-label="${vUC(ven)}">${fc.map(c=>`<option value="${c}"${c===court?' selected':''}>${vUC(ven)} ${c}</option>`).join('')}</select>`:`<b>${vUC(ven)} ${court}</b>`;})()}</div></div>
