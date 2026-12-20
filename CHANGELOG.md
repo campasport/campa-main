@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- Opening screen: the new CAMPA logo with the TM, the tagline under it and Loading with three moving dots at the bottom. Plain green for now, ready for a photo. The onboarding screens use the new CAMPA lettering too.
+
 ## main-b16 · 20 Dec 2026
 
 - Home: a small sponsored strip at the top, and a venue offer card in among the games. Each opens its offer ticket, with a button to the website or the venue page.
