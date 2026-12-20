@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b46 · 21 Dec 2026
+
+- Sign in has a Back button next to Sign in, the same as the sign up steps, so you can go back to the start.
+
 ## main-b45 · 21 Dec 2026
 
 - Sports are listed tennis, padel and pickleball first, then by how many Australians play them, instead of A to Z.

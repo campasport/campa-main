@@ -13623,7 +13623,7 @@ function obRender(){
     <label class="field req"><span>Password</span><input id="obPw" type="password" value="tennis-on-sunday" autocomplete="current-password" aria-required="true"></label>
     <label class="pwshow"><input type="checkbox" data-pwshow> Show password</label>
     <button class="link" style="align-self:flex-start;margin-top:8px" data-ob="usecode">Forgot it, or never set one? Email me a code</button>
-    <div class="onb-foot"><button class="onb-skip" data-ob="signup">New to Campa? Sign up</button><div class="onb-nav solo"><button class="btn btn-primary" data-ob="next">Sign in${obIcon('<path d="m9 18 6-6-6-6"/>')}</button></div></div>`;
+    <div class="onb-foot"><button class="onb-skip" data-ob="signup">New to Campa? Sign up</button><div class="onb-nav"><button class="btn btn-secondary" data-ob="back">${obIcon(OBI.back)}Back</button><button class="btn btn-primary" data-ob="next">Sign in${obIcon('<path d="m9 18 6-6-6-6"/>')}</button></div></div>`;
   if(key==='pw') h=`<h1 id="onbTitle">${ob.returning?'Set a new password':'Create a password'}</h1><p class="lead">Next time, sign in with your email and this password. If you forget it, we email you a code.</p>
     <label class="field req"><span>Password</span><input id="obPw" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" aria-describedby="obPwHint" aria-required="true"></label>
     <label class="pwshow"><input type="checkbox" data-pwshow> Show password</label>
@@ -14136,7 +14136,7 @@ document.getElementById('onb').addEventListener('click',e=>{const b=e.target.clo
   /* Demo shortcut: an existing account goes straight into the app as the sample
      member, with no sign-up steps and no tour. */
   else if(a==='login'){/* Signing in now asks for email and password (13 Dec 2026). Back returns to the screen they came from (20 Dec 2026). */ob.fromWel=obSteps()[ob.step]==='welcome';ob.returning=true;ob.useCode=false;ob.via='email';ob.step=obSteps().indexOf('signin');obRender();}
-  /* Sign in has a sign up link in place of Back (Joseph Spanti, 20 Dec 2026). */
+  /* Sign in has a sign up link above Back and Sign in, the same as the sign up steps (Joseph Spanti, 21 Dec 2026). */
   else if(a==='signup'){ob.returning=false;ob.useCode=false;ob.fromWel=false;ob.step=obSteps().indexOf('welcome');obRender();}
   else if(a==='usecode'){ob.useCode=true;ob.step=obSteps().indexOf('code');obRender();toast('Code sent to joe@example.com.');}
   else if(a==='back'){obSave();ob.lvg=null;const to=obSteps()[Math.max(0,ob.step-1)];if(to==='intro'){const wel=ob.returning&&ob.fromWel;ob.returning=false;ob.useCode=false;ob.fromWel=false;if(wel){ob.step=obSteps().indexOf('welcome');obRender();return;}}if(to==='signin')ob.useCode=false;ob.step=Math.max(0,obSteps().indexOf(to));obRender();}
