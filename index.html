@@ -2572,6 +2572,11 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .intro-foot .onb-skip{display:block;width:100%;text-align:center}
 .onb-body:has(.intro-panel.wel) .intro-art{flex:0 0 33.333%;min-height:0}
 .intro-panel.wel h1{margin-top:auto}
+/* Back to the photos, level with the wordmark (Joseph Spanti, 20 Dec 2026). */
+.onb.fb .wel-back{position:absolute;top:16px;left:16px;z-index:7}
+/* On a short phone the photo gives way, so the words are never cut off. */
+.onb-body:has(.intro-panel.wel) .intro-art{flex-shrink:1}
+.intro-panel.wel{flex-shrink:0}
 .intro-panel.wel .onb-foot{margin-top:0;padding-top:20px}
 .intro-panel h1{font-family:var(--display);font-size:var(--text-title);line-height:1.18;margin:0 0 8px;color:var(--text-strong)}
 .intro-panel .lead{font-size:var(--text-md);color:var(--text-secondary);margin:0 0 18px;line-height:1.45;max-width:none}
@@ -13252,8 +13257,8 @@ function obRender(){
     h=`<div class="intro-brand">${WORDMARK}</div>
     <div class="intro-track" id="introTrack" tabindex="0" role="group" aria-label="Intro slides, scroll to see each one">${SL.map(([img,t,d,c],i)=>`<section class="intro-slide" aria-roledescription="slide" aria-label="${i+1} of ${SL.length}"><div class="intro-art"><img class="intro-bg" src="img/onb/${IMGS[i]}.webp?v=2" alt=""><span class="intro-scrim"></span></div><div class="intro-panel"><h1${i===0?' id="onbTitle"':''}>${t}</h1><p class="lead">${d}</p></div></section>`).join('')}</div>
     <div class="intro-foot"><div class="intro-dots" aria-hidden="true">${SL.map((_,j)=>`<i class="${j===0?'on':''}" data-slide="${j}"></i>`).join('')}</div><button class="btn btn-primary btn-block" data-ob="next">Get started</button><button class="onb-skip" data-ob="login">I already have an account</button></div>`;}
-  if(key==='welcome') h=`<div class="intro-art"><img class="intro-bg" src="img/onb/1.webp?v=2" alt=""><span class="intro-scrim"></span></div><div class="intro-brand">${WORDMARK}</div><div class="intro-panel wel"><h1 id="onbTitle">Let's get you in</h1><p class="lead">Sign up in a minute. We send a code<br>to check it’s you, then you set a password.</p>
-    <div class="onb-foot"><button class="btn-social dark" data-ob="via" data-v="apple">${obIcon(OBI.apple)}Continue with Apple</button><button class="btn-social" data-ob="via" data-v="google">${obIcon(OBI.google)}Continue with Google</button><button class="btn-social" data-ob="via" data-v="email">${obIcon(OBI.mail)}Email me a code</button><button class="btn-social" data-ob="via" data-v="phone">${obIcon(OBI.phone)}Text me a code</button>
+  if(key==='welcome') h=`<div class="intro-art"><img class="intro-bg" src="img/onb/1.webp?v=2" alt=""><span class="intro-scrim"></span></div><button class="icon-btn wel-back" data-ob="back" aria-label="Back">${obIcon(OBI.back)}</button><div class="intro-brand">${WORDMARK}</div><div class="intro-panel wel"><h1 id="onbTitle">Let's get you in</h1><p class="lead">Sign up in a minute. We send a code<br>to check it’s you, then you set a password.</p>
+    <div class="onb-foot"><button class="btn-social dark" data-ob="via" data-v="apple">${obIcon(OBI.apple)}Continue with Apple</button><button class="btn-social" data-ob="via" data-v="google">${obIcon(OBI.google)}Continue with Google</button><button class="btn-social" data-ob="via" data-v="email">${obIcon(OBI.mail)}Email me a code</button><button class="btn-social" data-ob="via" data-v="phone">${obIcon(OBI.phone)}Text me a code</button><button class="onb-skip" data-ob="login">I already have an account</button>
     <p class="onb-legal">Got a game link? Open it and reply without an account.</p></div>`;
   if(key==='signin') h=`<h1 id="onbTitle">Welcome back</h1><p class="lead">Sign in with your email and password.</p>
     <label class="field req"><span>Email</span><input id="obSiEmail" type="email" value="joe@example.com" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true"></label>
@@ -13772,9 +13777,9 @@ document.getElementById('onb').addEventListener('click',e=>{const b=e.target.clo
   else if(a==='next'){ob.lvg=null;obNext();}
   /* Demo shortcut: an existing account goes straight into the app as the sample
      member, with no sign-up steps and no tour. */
-  else if(a==='login'){/* Signing in now asks for email and password (13 Dec 2026). */ob.returning=true;ob.useCode=false;ob.via='email';ob.step=obSteps().indexOf('signin');obRender();}
+  else if(a==='login'){/* Signing in now asks for email and password (13 Dec 2026). Back returns to the screen they came from (20 Dec 2026). */ob.fromWel=obSteps()[ob.step]==='welcome';ob.returning=true;ob.useCode=false;ob.via='email';ob.step=obSteps().indexOf('signin');obRender();}
   else if(a==='usecode'){ob.useCode=true;ob.step=obSteps().indexOf('code');obRender();toast('Code sent to joe@example.com.');}
-  else if(a==='back'){obSave();ob.lvg=null;const to=obSteps()[Math.max(0,ob.step-1)];if(to==='intro'){ob.returning=false;ob.useCode=false;}if(to==='signin')ob.useCode=false;ob.step=Math.max(0,obSteps().indexOf(to));obRender();}
+  else if(a==='back'){obSave();ob.lvg=null;const to=obSteps()[Math.max(0,ob.step-1)];if(to==='intro'){const wel=ob.returning&&ob.fromWel;ob.returning=false;ob.useCode=false;ob.fromWel=false;if(wel){ob.step=obSteps().indexOf('welcome');obRender();return;}}if(to==='signin')ob.useCode=false;ob.step=Math.max(0,obSteps().indexOf(to));obRender();}
   else if(a==='sportother'){const q=(document.getElementById('obSportQ')||{}).value||'';openCustomSport(k=>{if(k){if(!ob.sports.includes(k))ob.sports=[...ob.sports,k];obRender();}},q,b);}
   else if(a==='sport'){ob.sports=ob.sports.includes(v)?ob.sports.filter(x=>x!==v):[...ob.sports,v];obRender();}
   else if(a==='lv'){ob.levels[b.dataset.k]=v;obRender();}
