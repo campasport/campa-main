@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b13 · 20 Dec 2026
+
 - Home: your next game is back in My games. It was left out of the list.
 
 ## main-b12 · 20 Dec 2026

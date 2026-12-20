@@ -20,9 +20,8 @@ Start:
 - Plain language, Australian English, no em dashes. Keep replies short, with one next step.
 
 What Joseph's words mean:
-- "Release to sandbox": merge the finished change into `dev` and push `dev`. It shows on https://campa-main-dev.pages.dev a minute or two later. Nothing goes live.
-- "Make it go live", "release it to the live site" or "release it to the live app": put it live, with the steps below.
-- The sandbox is optional for MAIN.
+- He asks for a change: build it, check it, and put it live with the steps below. He doesn't have to say "go live" (20 Dec 2026). No sandbox step.
+- "Release to sandbox": only then, merge into `dev` and push `dev`, and stop. It shows on https://campa-main-dev.pages.dev a minute or two later.
 
 Checking: keep it light. One quick look at what changed at 390x844 in Chrome, with the console checked for errors. Say Safari wasn't checked.
 
