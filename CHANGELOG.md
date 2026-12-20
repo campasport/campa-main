@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b37 · 21 Dec 2026
+
+- Calendar: tapping Calendar in the bottom menu while you're on it goes back to this week.
+
 ## main-b36 · 21 Dec 2026
 
 - Sign-up: tapping Terms of Use or Privacy Policy now opens the document, on top of the sign-up screen, without ticking the box. The Privacy Policy link on the 1 on 1 reply opens it too.
