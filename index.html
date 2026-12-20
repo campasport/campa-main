@@ -5734,9 +5734,13 @@ const label=s=>SPORT_LABEL[s]||s[0].toUpperCase()+s.slice(1);
    The rest sort by the label on screen, so a 21-item picker is predictable to scan
    and a sport added later lands in the right place on its own. */
 /* Fully A to Z (Joseph, 6 Dec 2026), launch sports included. */
-const SPORTS=['all',...['tennis','padel','pickleball','badminton','squash','tabletennis','basketball','football','futsal','afl','nrl','rugby','touch','netball','cricket','hockey','volleyball','golf','bowls','climbing','running',
-  /* 5 Dec 2026: every common social sport on the coast, so nobody has to pick "close enough". */
-  'surfing','swimming','sup','cycling','hiking','trailrun','beachvolley','baseball','ultimate','dodgeball','waterpolo','lacrosse','handball','yoga','bootcamp','roundnet','tenpin','pooldarts','discgolf','croquet'].sort((a,b)=>label(a).localeCompare(label(b)))];
+/* Sport order (Joseph Spanti, 21 Dec 2026): tennis, padel and pickleball first, then the rest by how many
+   Australians play them (AusPlay), not A to Z, which put AFL first. */
+const SPORTS=['all',
+  'tennis','padel','pickleball','running','swimming','cycling','hiking','bootcamp','yoga','football','golf','basketball',
+  'netball','cricket','afl','surfing','touch','volleyball','beachvolley','trailrun','badminton','squash','tabletennis','hockey',
+  'futsal','rugby','nrl','bowls','climbing','sup','tenpin','waterpolo','ultimate','baseball','discgolf','roundnet',
+  'dodgeball','handball','lacrosse','pooldarts','croquet'];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const gameDate=g=>{const d=new Date(2026,10,9+(g.day||0)+7*(g.week||0));return d;};
@@ -9465,7 +9469,7 @@ function addCustomSport(name){name=String(name||'').trim().replace(/\s+/g,' ').s
   const hit=SPORTS.find(k=>k!=='all'&&label(k).toLowerCase()===name.toLowerCase());if(hit)return hit;
   const key='c_'+name.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,20);if(!SPORTS.includes(key)){
   SPORT_LABEL[key]=name;SPORT_ICON[key]=SPORT_ICON.custom;NO_TEAMS[key]=1;CUSTOM_SPORTS[key]=1;
-  const rest=SPORTS.splice(1);rest.push(key);rest.sort((a,b)=>label(a).localeCompare(label(b)));SPORTS.push(...rest);}
+  SPORTS.push(key);}/* your own sports go at the end */
   return key;}
 /* Add your own sport: a bottom sheet with the name box and a sticky Add button, used by
    sign-up, Edit profile and every sport dropdown (Joseph, 5 Dec 2026). */

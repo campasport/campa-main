@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b45 · 21 Dec 2026
+
+- Sports are listed tennis, padel and pickleball first, then by how many Australians play them, instead of A to Z.
+
 ## main-b44 · 21 Dec 2026
 
 - Booking a Topgolf bay for a group: up to 5 friends can join and each pays back $10, since a bay holds 6.
