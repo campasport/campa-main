@@ -7,6 +7,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 - Onboarding photos corrected: the tennis and basketball court lines on slide 1 and the court on slide 4 are drawn properly, the phone on slide 2 is squared up with the real game screen, and slide 3 is level.
 - In a phone browser, the strip behind the clock takes the colour of the top of the onboarding photo. It stays white everywhere else.
 - Sign-up screen has a Back button and an I already have an account link, and Back from sign in returns to where you came from. On small phones the photo shrinks so nothing is cut off.
+- Games by different organisers no longer share a photo: eight games have a new one. Sunday dink and drill shows four friends holding coloured pickleballs.
+- Home map: a light band sweeps across the grey while the map loads, and keeps moving while Google's map starts up. It starts as soon as you tap Map.
 
 ## main-b9 · 20 Dec 2026
 

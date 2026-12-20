@@ -4574,10 +4574,14 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 /* Map skeleton (18 Dec 2026, TRIAL) */
 .mapskel{position:absolute;inset:0;z-index:7;background:var(--bg-primary);overflow:hidden;transition:opacity .3s ease}
 .mapskel.gone{opacity:0;pointer-events:none}
-.mapskel .msk-bg{position:absolute;inset:0;border-radius:0}
-.mapskel .msk-pin{position:absolute;width:84px;height:34px;border-radius:999px;transform:translate(-50%,-50%);background:linear-gradient(90deg,var(--grey-200),var(--grey-100),var(--grey-200));background-size:200% 100%}
-.mapskel .msk-dot{position:absolute;left:50%;top:48%;width:14px;height:14px;border-radius:50%;background:var(--grey-300);transform:translate(-50%,-50%);box-shadow:0 0 0 8px var(--grey-100)}
-@media (prefers-reduced-motion:reduce){.mapskel{transition:none}}
+.mapskel .msk-bg{position:absolute;inset:0;border-radius:0;background:var(--grey-100);animation:none}
+/* One light band sweeps over the whole map (Joseph Spanti, 20 Dec 2026). It moves with transform, not
+   background-position, so it keeps going while Google's map is starting up and the page is busy. */
+.mapskel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 15%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 85%);transform:translateX(-100%);will-change:transform;animation:mapsweep 1.2s linear infinite}
+@keyframes mapsweep{to{transform:translateX(100%)}}
+.mapskel .msk-pin{position:absolute;width:84px;height:34px;border-radius:999px;transform:translate(-50%,-50%);background:var(--grey-200);animation:none}
+.mapskel .msk-dot{position:absolute;left:50%;top:48%;width:14px;height:14px;border-radius:50%;background:var(--grey-300);transform:translate(-50%,-50%);box-shadow:0 0 0 8px var(--grey-50)}
+@media (prefers-reduced-motion:reduce){.mapskel{transition:none}.mapskel::after{display:none}}
 /* Google's Home map fades in over the picture map once drawn (18 Dec 2026) */
 .mapwrap .gmap{opacity:0;transition:opacity .35s ease}.mapwrap .gmap.gin{opacity:1}
 @media (prefers-reduced-motion:reduce){.mapwrap .gmap{transition:none}}
@@ -5653,6 +5657,7 @@ const LEVEL={Sam:3,Jo:2,Priya:4,Tom:3,Alex:2,Mia:4,Kai:3,Lou:2,Ben:2,Ava:2,Zoe:3
 /* The switch in Settings writes #pilot or #full, so the hash wins. A link opened with ?pilot
    used to stay in Pilot view whatever the switch said: Full vision looked dead. */
 const PILOT=false; // Pilot view removed 24 Nov 2026 at Joseph's request: the prototype always shows the full version.
+/* Games by different organisers never share a photo (Joseph Spanti, 20 Dec 2026). One organiser can reuse theirs. */
 const games=[
   /* ---- Finished games ----
      week:-1 and -2 put these behind the prototype's frozen clock (Mon 9 Nov, 9am).
@@ -5665,9 +5670,9 @@ const games=[
   {id:805,sport:'basketball',title:'Monday full court',vibe:'comp',desc:'Five-on-five, first to eleven.',day:0,week:-1,time:'7:30pm',venue:'Palm Beach',level:'3.0 to 4.0',cap:10,group:'Hoops Night',in:['Liam','Noah','Kai','Ben','You','Sam','Alex','Lou','Zoe','Ava'],maybe:[],wait:[],mine:'in',attended:['Liam','Noah','Kai','Ben','You','Sam','Alex','Lou'],img:'g4'},
   {id:806,sport:'tennis',title:'Sunday social',vibe:'social',desc:'Rained out in the end.',day:6,week:-2,time:'9:00am',venue:'Burleigh Heads',level:'All levels',cap:8,group:'Tennis Social',in:['Sam','Jo','You','Mia'],maybe:[],wait:[],mine:'in',cancelled:true,img:'g1'},
 
-  {id:901,one:true,venueOpen:true,poster:'Priya',sport:'tennis',title:'Singles hit, looking for 1',vibe:'social',desc:'Social singles, an hour or so. Happy to book a court once we match.',day:5,time:'9:00am',venue:'Robina',level:'3.5 to 4.5',cap:2,group:'',in:['Priya'],maybe:[],wait:[],mine:null,img:'g8'},
+  {id:901,one:true,venueOpen:true,poster:'Priya',sport:'tennis',title:'Singles hit, looking for 1',vibe:'social',desc:'Social singles, an hour or so. Happy to book a court once we match.',day:5,time:'9:00am',venue:'Robina',level:'3.5 to 4.5',cap:2,group:'',in:['Priya'],maybe:[],wait:[],mine:null,img:'st-tennis-10'},
   {id:902,one:true,venueOpen:true,poster:'Tom',sport:'tennis',title:'After-work hit, looking for 1',vibe:'social',desc:'Rally and a set if we feel like it. I can bring balls.',day:3,time:'6:00pm',venue:'Burleigh Heads',level:'3.0 to 4.0',cap:2,group:'',in:['Tom'],maybe:[],wait:[],mine:null},
-  {id:903,one:true,venueOpen:true,poster:'Mia',sport:'pickleball',title:'Pickleball singles, looking for 1',vibe:'social',desc:'Early game before work. Any level welcome.',day:4,time:'7:00am',venue:'Broadbeach',level:'All levels',cap:2,group:'',in:['Mia'],maybe:[],wait:[],mine:null,img:'g9'},
+  {id:903,one:true,venueOpen:true,poster:'Mia',sport:'pickleball',title:'Pickleball singles, looking for 1',vibe:'social',desc:'Early game before work. Any level welcome.',day:4,time:'7:00am',venue:'Broadbeach',level:'All levels',cap:2,group:'',in:['Mia'],maybe:[],wait:[],mine:null,img:'st-pickleball-11'},
   {id:904,one:true,venueOpen:true,poster:'Kai',sport:'tennis',title:'Weekend hit, looking for 1',vibe:'social',desc:'New to the Gold Coast and keen to meet people to play with.',day:6,time:'4:00pm',venue:'Miami',level:'3.0 to 4.0',cap:2,group:'',in:['Kai'],maybe:[],wait:[],mine:null},
   {id:1,img:'g1',series:true,venueNote:'Courts 3 and 4. Park and enter via Matilda Street.',desc:'Relaxed social doubles, we rotate partners every set so everyone mixes.',sport:'tennis',title:'Sat doubles',vibe:'social',day:5,time:'8:00am',venue:'Burleigh Heads',level:'3.0 to 4.0',cap:4,group:'Tennis Social',in:['Sam','Jo'],maybe:['Lou'],wait:[],mine:null},
   {id:8,img:'g8',series:true,desc:'Midweek hit under lights. Rallies, serves and a few tiebreak sets.',sport:'tennis',title:'Wed night hit',vibe:'social',day:2,time:'6:30pm',venue:'Burleigh Heads',level:'3.5 to 4.5',cap:4,group:'Tennis Social',in:['Sam','Priya','Liam'],maybe:[],wait:[],mine:null},
@@ -5677,7 +5682,7 @@ const games=[
      community, groups and games, to show how a venue would use the app. */
   {id:41,img:'s11',series:true,desc:'Run by the venue. Mixed levels, new partner every round, rackets to borrow at the desk.',sport:'padel',title:'Friday night padel mixer',vibe:'social',day:4,time:'6:30pm',venue:'Robina',level:'All levels',cap:16,group:'Padel Social',in:['Ella','Noah','Grace','Liam','Zoe','Ava','Jo','Lou','Kai','Ben','Mia'],maybe:[],wait:[],mine:null},
   {id:42,series:true,desc:'Never played? One hour with a coach, then a friendly match. Racket and balls included.',sport:'padel',title:'Beginner padel clinic',vibe:'social',day:5,time:'9:00am',venue:'Robina',level:'2.0 to 3.0',cap:8,group:'Padel Beginners',in:['Grace','Lou','Zoe'],maybe:[],wait:[],mine:null},
-  {id:43,img:'g10',desc:'Four teams, three rounds, prizes from the café. Sign up as a pair or on your own.',sport:'padel',title:'Sunday Americano cup',vibe:'competitive',day:6,time:'2:00pm',venue:'Robina',level:'3.0 to 4.0',cap:16,group:'Padel Social',in:['Tom','Mia','Noah','Sam','Ella','Ava','Ben','Kai','Liam'],maybe:[],wait:[],mine:null},
+  {id:43,img:'st-padel-11',desc:'Four teams, three rounds, prizes from the café. Sign up as a pair or on your own.',sport:'padel',title:'Sunday Americano cup',vibe:'competitive',day:6,time:'2:00pm',venue:'Robina',level:'3.0 to 4.0',cap:16,group:'Padel Social',in:['Tom','Mia','Noah','Sam','Ella','Ava','Ben','Kai','Liam'],maybe:[],wait:[],mine:null},
   {id:44,img:'s13',series:true,desc:'Run by the venue. Pickleball on the two converted courts, paddles at the desk.',sport:'pickleball',title:'Wednesday pickleball social',vibe:'social',day:2,time:'7:00pm',venue:'Robina',level:'All levels',cap:8,group:'Padel Social',in:['Lou','Grace','Noah','Ava'],maybe:[],wait:[],mine:null},
   {id:17,series:true,desc:'Americano format, new partner every round. Paddles to borrow.',sport:'padel',title:'Padel Americano night',vibe:'social',day:4,time:'7:00pm',venue:'Robina',level:'2.5 to 3.5',cap:8,group:'Thursday Padel',in:['Tom','Mia','Kai','Ella','Noah'],maybe:[],wait:[],mine:null},
   {id:18,series:true,desc:'Beginner-friendly round robin. We teach the kitchen rule.',sport:'pickleball',title:'Pickleball for beginners',vibe:'social',day:1,time:'9:30am',venue:'Southport',level:'2.0 to 3.0',cap:12,group:'Pickleball Social',in:['Priya','Ben','Grace','Lou'],maybe:[],wait:[],mine:null},
@@ -5690,7 +5695,7 @@ const games=[
   {id:2,img:'g2',series:true,desc:'Twilight padel under lights. Intermediate pace, bring your own racket if you have one.',sport:'padel',title:'Tue twilight padel',vibe:'social',day:1,time:'6:00pm',venue:'Robina',level:'2.5 to 3.5',cap:4,group:'Thursday Padel',in:['Priya','Tom','Alex','Mia'],maybe:[],wait:['Kai'],mine:null,cancelled:true,cancelReason:'Courts unavailable'},
   {id:10,img:'g10',series:true,desc:'Our regular Thursday session. Two courts, winners stay on.',sport:'padel',title:'Thursday padel night',vibe:'social',day:3,time:'7:30pm',venue:'Robina',level:'3.0 to 3.5',cap:8,group:'Thursday Padel',in:['Tom','Mia','Noah','Sam','Ella','Ava'],maybe:['Ben'],wait:[],mine:null},
   {id:3,img:'g3',series:true,desc:'Weeknight mixer for all levels. Paddles to borrow, first-timers very welcome.',sport:'pickleball',title:'Thu pickleball mixer',vibe:'social',day:3,time:'7:00pm',venue:'Southport',level:'All levels',cap:8,group:'Pickleball Social',in:['Ben','Ava','Grace','Priya','You'],maybe:[],wait:[],mine:'in'},
-  {id:9,img:'g9',series:true,desc:'Slow-paced Sunday dinking session. Great for practising soft game.',sport:'pickleball',title:'Sunday dink and drill',vibe:'social',day:6,time:'8:00am',venue:'Southport',level:'2.5 to 3.5',cap:8,group:'Pickleball Social',in:['You','Lou','Ella'],maybe:['Jo'],wait:[],mine:'in'},
+  {id:9,img:'st-pickleball-14',series:true,desc:'Slow-paced Sunday dinking session. Great for practising soft game.',sport:'pickleball',title:'Sunday dink and drill',vibe:'social',day:6,time:'8:00am',venue:'Southport',level:'2.5 to 3.5',cap:8,group:'Pickleball Social',in:['You','Lou','Ella'],maybe:['Jo'],wait:[],mine:'in'},
   {id:4,img:'g4',series:true,desc:'Pick-up basketball at the beach courts. Teams picked on the day.',sport:'basketball',title:'Sunday pick-up',vibe:'social',day:6,time:'9:00am',venue:'Palm Beach',level:'Social',cap:10,group:'Hoops Night',in:['Tom','Alex','Sam','Jo','Ben','Mia','Lou'],maybe:['Ava'],wait:[],mine:null},
   {id:11,img:'g11',series:true,desc:'Fast 3 on 3 games to 21. Winners stay on, everyone gets plenty of court time.',sport:'basketball',title:'Wednesday 3x3',vibe:'comp',day:2,time:'6:00pm',venue:'Palm Beach',level:'Intermediate',cap:9,group:'Hoops Night',in:['Alex','Kai','Ben','Tom','Liam','Noah','Mia','Zoe','Ava'],maybe:[],wait:['Priya'],mine:null},
   {id:5,img:'g5',series:true,desc:'Casual 5-a-side on grass. Bring a light and a dark shirt.',sport:'football',title:'Friday 5-a-side',vibe:'comp',day:4,time:'6:30pm',venue:'Miami',level:'Social',cap:10,group:'Weekend Mixed Sports',in:['Kai','Ben','Tom','Sam','Alex','Jo'],maybe:[],wait:[],mine:null},
@@ -5705,7 +5710,7 @@ const games=[
   {id:150,sport:'tennis',title:'Sunday social doubles',vibe:'social',desc:'Doubles on the lakeside courts. Partners rotate each round.',day:6,week:0,time:'8:00am',venue:'Burleigh Waters',level:'3.0 to 4.0',cap:8,price:12,group:'Tennis Social',in:['You','Kai','Alex','Mia','Ben','Tom','Ella','Sam'],maybe:[],wait:[],mine:'in',img:'g17'},
   {id:120,sport:'tennis',title:'Tuesday night rally',vibe:'social',desc:'Doubles rotation under lights. Levels 3.0 to 4.0, balls provided.',day:1,week:1,time:'7:00pm',venue:'Burleigh Heads',level:'3.0 to 4.0',cap:8,price:12,group:'Tennis Social',in:['Sam','Jo','Priya'],maybe:[],wait:[],mine:null},
   {id:121,sport:'pickleball',title:'Midweek dinks',vibe:'social',desc:'Round robin, partners rotate every eight points.',day:2,week:1,time:'9:30am',venue:'Southport',level:'All levels',cap:12,price:8,group:'Pickleball Social',in:['Mia','Tom','Ava'],maybe:[],wait:[],mine:null},
-  {id:122,sport:'padel',title:'Padel under lights',vibe:'competitive',desc:'Two courts booked. Intermediate and up, we keep score.',day:3,week:1,time:'8:00pm',venue:'Robina',level:'Intermediate',cap:8,price:18,group:'Thursday Padel',in:['Tom','Kai'],maybe:[],wait:[],mine:null},
+  {id:122,img:'st-padel-9',sport:'padel',title:'Padel under lights',vibe:'competitive',desc:'Two courts booked. Intermediate and up, we keep score.',day:3,week:1,time:'8:00pm',venue:'Robina',level:'Intermediate',cap:8,price:18,group:'Thursday Padel',in:['Tom','Kai'],maybe:[],wait:[],mine:null},
   {id:123,sport:'basketball',title:'Friday run',vibe:'social',desc:'Full court, teams made on the night. Bring a light and dark shirt.',day:4,week:1,time:'6:00pm',venue:'Palm Beach',level:'All levels',cap:10,price:0,group:'Hoops Night',in:['Alex','Ben'],maybe:[],wait:[],mine:null},
   {id:124,sport:'volleyball',title:'Sunset beach volley',vibe:'social',desc:'Four-a-side on the sand. Beginners welcome.',day:5,week:1,time:'5:00pm',venue:'Broadbeach',level:'All levels',cap:16,price:6,group:'Beach Volleyball Social',in:['Mia','Jo','Ava','Kai'],maybe:[],wait:[],mine:null},
   {id:125,sport:'afl',title:'Kick-to-kick and drills',vibe:'social',desc:'Handball drills then a short game. No contact.',day:6,week:1,time:'8:00am',venue:'Miami',level:'All levels',cap:18,price:5,group:'Weekend Mixed Sports',in:['Ben','Alex'],maybe:[],wait:[],mine:null},
@@ -5715,7 +5720,7 @@ const games=[
   {id:129,sport:'tennis',title:'Saturday morning hit',vibe:'social',desc:'Early sets before the heat. Levels 3.0 to 4.0.',day:5,week:1,time:'7:00am',venue:'Mermaid Beach',level:'3.0 to 4.0',cap:8,price:12,group:'Mermaid Beach Tennis',in:['Priya','Sam'],maybe:[],wait:[],mine:null},
 
   {id:140,sport:'pickleball',title:'Beginners clinic',vibe:'social',desc:'Half an hour of coaching, then games. Paddles provided.',day:1,week:2,time:'9:30am',venue:'Southport',level:'Beginner',cap:12,price:15,group:'Pickleball Social',in:['Ava'],maybe:[],wait:[],mine:null},
-  {id:141,sport:'padel',title:'Padel ladder night',vibe:'competitive',desc:'Winners move up a court, losers move down.',day:3,week:2,time:'7:00pm',venue:'Robina',level:'Intermediate',cap:8,price:18,group:'Padel Social',in:['Tom'],maybe:[],wait:[],mine:null},
+  {id:141,img:'st-padel-17',sport:'padel',title:'Padel ladder night',vibe:'competitive',desc:'Winners move up a court, losers move down.',day:3,week:2,time:'7:00pm',venue:'Robina',level:'Intermediate',cap:8,price:18,group:'Padel Social',in:['Tom'],maybe:[],wait:[],mine:null},
   {id:142,sport:'tennis',title:'Mixed doubles social',vibe:'social',desc:'Partners drawn at random each round.',day:5,week:2,time:'8:00am',venue:'Burleigh Heads',level:'All levels',cap:12,price:12,group:'Tennis Social',in:['Sam','Jo'],maybe:[],wait:[],mine:null,img:'g17'},
   {id:143,sport:'basketball',title:'Sunday 3x3',vibe:'competitive',desc:'First to eleven, win stays on.',day:6,week:2,time:'9:00am',venue:'Palm Beach',level:'Intermediate',cap:12,price:0,group:'Hoops Night',in:['Alex'],maybe:[],wait:[],mine:null},
   {id:144,sport:'volleyball',title:'Sand doubles',vibe:'competitive',desc:'Two-a-side, best of three sets.',day:6,week:2,time:'7:00am',venue:'Broadbeach',level:'Advanced',cap:8,price:6,group:'Beach Volleyball Social',in:['Mia','Kai'],maybe:[],wait:[],mine:null},
@@ -6136,8 +6141,8 @@ function seedDemo15(){const G=n=>groups.find(x=>x.name===n),GM=id=>games.find(x=
  games.forEach(x=>{const m=memOf(x),p=payOf(x);if(m&&p.mode!=='free'&&p.mode!=='split'){p.amt=m.guest;p.memberAmt=m.member;}});
  [[150,'Social B'],[142,'Social A'],[3,'Silver']].forEach(([id,n])=>{const g=GM(id);if(g)g.glevel=n;});
  /* Twilight Tennis: You are not a member, so these show the members-only and members-first locks. */
- games.push({id:152,sport:'tennis',title:'Members doubles',vibe:'social',desc:'Saturday doubles for Twilight members. Four courts, balls provided.',day:5,week:1,time:'7:00am',venue:'Mermaid Beach',level:'3.0 to 4.0',cap:16,group:'Twilight Tennis',in:['Mia','Sam','Jo','Liam','Grace','Noah'],maybe:[],wait:[],mine:null,img:'g15',membersOnly:true},
-   {id:153,sport:'tennis',title:'Tuesday night comp',vibe:'competitive',desc:'Set-play doubles under lights. Members book first, guests from the day before.',day:1,week:1,time:'6:30pm',venue:'Mermaid Beach',level:'3.5 and up',cap:12,group:'Twilight Tennis',in:['Mia','Liam','Priya','Tom'],maybe:[],wait:[],mine:null,img:'g8',memberFirst:48});
+ games.push({id:152,sport:'tennis',title:'Members doubles',vibe:'social',desc:'Saturday doubles for Twilight members. Four courts, balls provided.',day:5,week:1,time:'7:00am',venue:'Mermaid Beach',level:'3.0 to 4.0',cap:16,group:'Twilight Tennis',in:['Mia','Sam','Jo','Liam','Grace','Noah'],maybe:[],wait:[],mine:null,img:'st-tennis-20',membersOnly:true},
+   {id:153,sport:'tennis',title:'Tuesday night comp',vibe:'competitive',desc:'Set-play doubles under lights. Members book first, guests from the day before.',day:1,week:1,time:'6:30pm',venue:'Mermaid Beach',level:'3.5 and up',cap:12,group:'Twilight Tennis',in:['Mia','Liam','Priya','Tom'],maybe:[],wait:[],mine:null,img:'st-tennis-19',memberFirst:48});
  PAY[152]={mode:'fixed',amt:18,memberAmt:14,paid:['Mia','Sam','Jo','Liam','Grace','Noah'],pending:[]};PAY[153]={mode:'fixed',amt:18,memberAmt:14,paid:['Mia','Liam','Priya','Tom'],pending:[]};
  /* Share courts: two games already shared; Thursday padel is still being set, so its players see Courts coming soon. */
  [14,150].forEach(id=>{const g=GM(id);if(g)g.courtsShared=true;});
@@ -9673,7 +9678,8 @@ function route(){setTimeout(fixHeads,0);
    if(!sc._subBound){sc._subBound=1;sc.addEventListener('scroll',()=>sc._subSync(),{passive:true});}
    ht.classList.add('titlehid');
    sc._subSync();requestAnimationFrame(sc._subSync);setTimeout(sc._subSync,60);setTimeout(sc._subSync,300);setTimeout(sc._subSync,900);}/* 900: after the first-visit skeleton */
-  if(!v.seen&&!['addcard','location','profile','trash','contactset','follows','starred'].includes(v.type)){v.seen=1;skeleton('screen-sub',document.querySelector('#subBody .hero-bleed')?'screen-sub-hero':null);}
+  /* The map has its own skeleton. Hiding it behind this one for 0.6s made Safari start its shimmer up to 3s late (20 Dec 2026). */
+  if(!v.seen&&!['map','addcard','location','profile','trash','contactset','follows','starred'].includes(v.type)){v.seen=1;skeleton('screen-sub',document.querySelector('#subBody .hero-bleed')?'screen-sub-hero':null);}
 }
 function chevron(){return '<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';}
 function mapCard(g){const left=g.cap-g.in.length;return `<button class="mcard" data-open="${g.id}"><div class="mtext"><h3>${esc(g.title)}</h3><span class="mwhen">${DAYS[g.day%7]} · ${g.time} · ${priceText(g)}</span><span class="mby">${g.one?esc(g.venue)+' area · 1 on 1':esc(g.group||g.venue)+' · '+esc(g.venue)}</span>
@@ -12404,8 +12410,8 @@ const STOCK_PH={
   tennis:['g1','g8','g15','g16','g17','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'],
   padel:['g10','g2','s11'],
   /* g9 (two paddles and balls lying on court) is too close to g3 to offer as a
-     separate choice in the picker. It stays as the cover for the Sunday dink game
-     and the Palm Beach group, where it is seen on its own. */
+     separate choice in the picker. It stays as the cover for the Palm Beach
+     group, where it is seen on its own. */
   pickleball:['g3','s13','s14','s15'],
   basketball:['g4','g11','s16','s17'],
   volleyball:['g6','g13','s18','s19','s20','s21','s22','s23','s24','s25'],
