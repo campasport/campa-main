@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b10 · 20 Dec 2026
+
 - Onboarding photos corrected: the tennis and basketball court lines on slide 1 and the court on slide 4 are drawn properly, the phone on slide 2 is squared up with the real game screen, and slide 3 is level.
 - In a phone browser, the strip behind the clock takes the colour of the top of the onboarding photo. It stays white everywhere else.
 - Sign-up screen has a Back button and an I already have an account link, and Back from sign in returns to where you came from. On small phones the photo shrinks so nothing is cut off.
