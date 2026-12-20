@@ -14788,7 +14788,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
 })();
 </script>
 <script>
-/* Splash timing (Joseph Spanti, 20 Dec 2026): at least 4s so the logo animation finishes, then until the
+/* Splash timing (Joseph Spanti, 20 Dec 2026): at least 6s, then until the
    screen after it has fully loaded: fonts, its photos and, for a signed-in TRIAL player, the live games.
    Never more than 10s, so a bad connection can't leave anyone stuck here. */
 (function(){
@@ -14800,7 +14800,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
   if(SPLASH_PHOTO){const i=new Image();i.onload=()=>{const b=document.getElementById('splashBg');b.style.backgroundImage=`url("${SPLASH_PHOTO}")`;b.classList.add('on');};i.src=SPLASH_PHOTO;}
   const q=location.search;
   if(/[?&](noonb|nosplash|screen=)/.test(q)){sp.classList.add('gone');return;}
-  const t0=performance.now(),MIN=matchMedia('(prefers-reduced-motion: reduce)').matches?1400:4000,MAX=10000;
+  const t0=performance.now(),MIN=matchMedia('(prefers-reduced-motion: reduce)').matches?1400:6000,MAX=10000;
   let done=false,full=false;
   /* The photos the next screen needs: every onboarding slide, or whatever is on screen and just below it. */
   const onb=document.getElementById('onb'),pause=ms=>new Promise(r=>setTimeout(r,ms));

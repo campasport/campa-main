@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b27 · 20 Dec 2026
+
+- Opening screen: stays at least 6 seconds, up from 4.
+
 ## main-b26 · 20 Dec 2026
 
 - Walkthrough: Paying for a game highlights the real Pay & play button, then shows an example payment pop-up that can't be tapped.
