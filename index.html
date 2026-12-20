@@ -6225,7 +6225,7 @@ wallet.declineNext=false;
  [[20,24],[12,24]].forEach(([id,c])=>{const g=games.find(x=>x.id===id);if(g)g.cutoff=c;});}
 /* Demo alert: a spot opens in a full game you are waiting for (claim it, 14 Dec 2026). */
 {const g=games.find(x=>x.id===14),l=document.getElementById('nList');
- if(g&&l)l.insertAdjacentHTML('afterbegin',`<button class="row nurgent" data-kind="game" data-open="14" data-declined="14" role="status" data-imp="1"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div><div class="main"><b>A spot just opened</b><span>${g.title} \u00b7 first to claim it plays</span></div><span class="ntime">now</span><span class="unreaddot" aria-label="Unread"></span></button>`);}
+ if(g&&l)l.insertAdjacentHTML('afterbegin',`<button class="row nurgent" data-kind="game" data-open="14" data-declined="14" role="status" data-imp="1"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div><div class="main"><b>A spot just opened</b><span>${esc(g.title)} \u00b7 first to claim it plays</span></div><span class="ntime">now</span><span class="unreaddot" aria-label="Unread"></span></button>`);}
 /* Demo data for Share courts, players on the court map, See more, memberships, level names
    and tournaments (Joseph, 15 Dec 2026). Sample people and venues only. Runs once the whole
    script has loaded, since it uses helpers defined further down. */
@@ -6253,7 +6253,7 @@ function seedDemo15(){const G=n=>groups.find(x=>x.name===n),GM=id=>games.find(x=
  const g151=GM(151);g151.tour={fmt:'ko',sides:[],matches:[]};makeDraw(g151);{const m=g151.tour.matches[0];m.sa=6;m.sb=4;koAdvance(g151);}
 /* Alert for a player when the host shares courts (15 Dec 2026). */
 {const g=games.find(x=>x.id===150),l=document.getElementById('nList');
- if(g&&l)l.insertAdjacentHTML('afterbegin',`<button class="row" data-kind="game" data-open="150" data-imp="1"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg></div><div class="main"><b>Courts are up for ${dayWord(g)}</b><span>${g.title} · see your court and who you're playing</span></div><span class="ntime">5m</span><span class="unreaddot" aria-label="Unread"></span></button>`);}}
+ if(g&&l)l.insertAdjacentHTML('afterbegin',`<button class="row" data-kind="game" data-open="150" data-imp="1"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg></div><div class="main"><b>Courts are up for ${dayWord(g)}</b><span>${esc(g.title)} · see your court and who you're playing</span></div><span class="ntime">5m</span><span class="unreaddot" aria-label="Unread"></span></button>`);}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-declined]');if(b)simulateDecline(+b.dataset.declined);},true);
 const takeHome=a=>Math.max(0,Math.round((a-hostFee(a))*100)/100);
 const payOf=g=>PAY[g.id]||(PAY[g.id]={mode:'free'});
@@ -6587,10 +6587,10 @@ function swipeActs(w){const row=w.querySelector('.swipe-row')||w.lastElementChil
   a.style.width=(unread?80:160)+'px';}
 /* Trash: swipe a row left (or tab to it) to restore it to the Alerts list. */
 const TRASH_SRC=new Map();let trashSeq=0;
-function trashRowHtml(icon,title,sub,tid){return `<div class="swipe tsw"${tid?` data-tid="${tid}"`:''}><div class="swipe-acts" style="width:88px"><button type="button" class="sa sa-save" style="width:88px;flex-basis:88px" data-restore><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Restore</button></div><div class="row swipe-row" style="cursor:default">${icon}<div class="main"><b>${title}</b><span>${sub}</span></div></div></div>`;}
+function trashRowHtml(icon,title,sub,tid){return `<div class="swipe tsw"${tid?` data-tid="${tid}"`:''}><div class="swipe-acts" style="width:88px"><button type="button" class="sa sa-save" style="width:88px;flex-basis:88px" data-restore><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Restore</button></div><div class="row swipe-row" style="cursor:default">${icon}<div class="main"><b>${esc(title)}</b><span>${esc(sub)}</span></div></div></div>`;}
 function restoreNote(tw){const src=TRASH_SRC.get(tw.dataset.tid),list=document.getElementById('nList');
   if(src){TRASH_SRC.delete(tw.dataset.tid);src.style.opacity='';src.style.transition='';const r=src.querySelector('.swipe-row');if(r){r.style.transform='';if(r.dataset.nkey){NSEEN[r.dataset.nkey]=1;nSeenSave();}if(r.dataset.nid&&window.__campaAlertGone)window.__campaAlertGone(r.dataset.nid,false);}src.classList.remove('open');list.insertBefore(src,list.firstElementChild);}
-  else{const ic=tw.querySelector('.sicon,.avatar'),b=tw.querySelector('.main b'),sp=tw.querySelector('.main span');addNote(`<button class="row" data-kind="game">${ic?ic.outerHTML:''}<div class="main"><b>${b.textContent}</b><span>${sp.textContent.split(' · ')[0]}</span></div></button>`);const d=list.querySelector('.swipe .unreaddot');if(d&&d.closest('.swipe')===list.querySelector('.swipe')){d.remove();swipeActs(list.querySelector('.swipe'));}}
+  else{const ic=tw.querySelector('.sicon,.avatar'),b=tw.querySelector('.main b'),sp=tw.querySelector('.main span');addNote(`<button class="row" data-kind="game">${ic?ic.outerHTML:''}<div class="main"><b>${esc(b.textContent)}</b><span>${esc(sp.textContent.split(' · ')[0])}</span></div></button>`);const d=list.querySelector('.swipe .unreaddot');if(d&&d.closest('.swipe')===list.querySelector('.swipe')){d.remove();swipeActs(list.querySelector('.swipe'));}}
   tw.remove();const t=TRASH_EL.querySelector('#trashList');if(t&&!t.children.length)t.outerHTML=`<div id="trashList">${emptyState(EI.search,'Trash is empty','Deleted alerts show here for 30 days.')}</div>`;
   updateNBadge();if(typeof applyNoteFilter==='function')applyNoteFilter();toast('Restored to Alerts.');}
 function initTrashSwipe(){const t0=TRASH_EL.querySelector('#trashList');if(t0)[...t0.children].filter(r=>r.classList.contains('row')).forEach(r=>{const ic=r.querySelector('.sicon'),b=r.querySelector('.main b'),sp=r.querySelector('.main span');r.outerHTML=trashRowHtml(ic?ic.outerHTML:'',b.textContent,sp.textContent);});
@@ -6663,7 +6663,7 @@ const ME_PHOTO='';
 /* Venues and clubs show their logo, not a face (Joseph, 5 Dec 2026). */
 const face=n=>(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].logo)?`<img class="face logo" src="${HOSTS[n].logo}" alt="" onerror="this.remove()">`:(n==='You'||n===me.name)?'':FACES.includes(n)?`<img class="face" src="img/av/${n.toLowerCase()}.webp" alt="" loading="lazy" onerror="this.remove()">`:'';
 const myIni=()=>{const w=String(me.name||'').trim().split(/\s+/).filter(Boolean);return w.length>1?(w[0][0]+w[w.length-1][0]).toUpperCase():(w[0]||'JS').slice(0,2).toUpperCase();};
-const ini=n=>n==='You'||n===me.name?myIni():(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].venue)?String(n).split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase():String(n).slice(0,2).toUpperCase();
+const ini=n=>esc(n==='You'||n===me.name?myIni():(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].venue)?String(n).split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase():String(n).slice(0,2).toUpperCase());
 function avStack(names){return '<span class="stack">'+names.slice(0,3).map(n=>`<span title="${esc(n)}">${ini(n)}${face(n)}</span>`).join('')+'</span>';}
 function renderChips(){
   {const tm=document.getElementById('times');if(tm)tm.innerHTML=TIMES.map(([k,l])=>`<button type="button" class="fxpill time" data-w="${k}" role="radio" aria-checked="${k===when}" aria-pressed="${k===when}">${FX_WHEN[k]||l}</button>`).join('');}
@@ -6832,7 +6832,7 @@ function onecard(g){
     + '<span class="mn">'
       + '<span class="nm">'+esc(who)+' · '+what+'</span>'
       + sub
-      + '<span class="wh">'+DAYS[g.day%7]+' · '+g.time+' · '+g.venue+'</span>'
+      + '<span class="wh">'+DAYS[g.day%7]+' · '+g.time+' · '+esc(g.venue)+'</span>'
     + '</span>'
     + '<span class="oprice">'+price+'</span>'
     + '</button>';
@@ -6920,7 +6920,7 @@ function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button 
           const st1=st&&st!==HOSTING_TAG?st.replace(HOSTING_TAG,''):st;
           return (mark?`<span class="price mark">${TICK}${mark}</span>`:st1?`<span class="on tl">${st1}</span>`:pr)+saveBtn(g);})()}
       </div>
-      <h3>${g.title}</h3>
+      <h3>${esc(g.title)}</h3>
       <div class="when">${longDate(g)} · ${g.time} · ${cardRate(g)}<span class="cprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
       <div class="lvl">${cardLevel(g)}</div>
       <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span class="${spotsCls(g)}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}</div>
@@ -6977,7 +6977,7 @@ function renderList(){
        (filtCount()||query||sport!=='all')?'Try a different day or sport, or clear your filters.':'Nothing is on yet. Start one and invite your group.',
        ((filtCount()||query||sport!=='all')?`<button class="btn btn-secondary btn-md" id="gameClear">Clear search and filters</button>`:'')+`<button class="btn btn-primary btn-md" data-view="create-game">Create a game</button>`);
   if(query){const gs=groups.filter(g=>g.name.toLowerCase().includes(query)||g.sport.includes(query));
-    if(gs.length) el.innerHTML+='<h2 class="sec">Groups</h2><div class="list">'+gs.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}<span class="gsport">${ico(g.sport,'i sm')}</span></div><div class="main"><b>${g.name}</b><span>${g.member?'Member':'Not joined'} · ${mem(g.members)}</span></div></button>`).join('')+'</div>';}
+    if(gs.length) el.innerHTML+='<h2 class="sec">Groups</h2><div class="list">'+gs.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}<span class="gsport">${ico(g.sport,'i sm')}</span></div><div class="main"><b>${esc(g.name)}</b><span>${g.member?'Member':'Not joined'} · ${mem(g.members)}</span></div></button>`).join('')+'</div>';}
   if(mapRefresh&&document.getElementById('mapInner'))mapRefresh();
 }
 const invites=[{group:'Mermaid Beach Tennis',img:'grp-mermaid',sport:'tennis',from:'Priya',members:11,about:'Early Saturday hit at Mermaid Beach courts.'}];
@@ -7172,7 +7172,7 @@ document.getElementById('tab-groups').addEventListener('click',e=>{
 document.getElementById('pQ').addEventListener('input',e=>{pQ=e.target.value.trim();renderOrgs();});
 
 function renderInvites(){const el=document.getElementById('invList');if(!el)return;
-  el.innerHTML=invites.length?invites.map((v,i)=>`<div class="invcard"><div class="gph">${ico(v.sport)}${picCar(v)}</div><div style="padding:12px 16px"><b>${v.group}</b><span class="invfrom"><span class="avatar xs">${face(v.from)}</span>${v.from} invited you · ${mem(v.members)}</span><div class="pick two" style="margin-top:12px"><button type="button" data-inv="${i}" data-a="no">Decline</button><button type="button" data-inv="${i}" data-a="yes" aria-pressed="true">Join</button></div></div></div>`).join(''):emptyState(EI.users,'No invites right now','When someone invites you to their group, it shows up here.');
+  el.innerHTML=invites.length?invites.map((v,i)=>`<div class="invcard"><div class="gph">${ico(v.sport)}${picCar(v)}</div><div style="padding:12px 16px"><b>${esc(v.group)}</b><span class="invfrom"><span class="avatar xs">${face(v.from)}</span>${esc(v.from)} invited you · ${mem(v.members)}</span><div class="pick two" style="margin-top:12px"><button type="button" data-inv="${i}" data-a="no">Decline</button><button type="button" data-inv="${i}" data-a="yes" aria-pressed="true">Join</button></div></div></div>`).join(''):emptyState(EI.users,'No invites right now','When someone invites you to their group, it shows up here.');
   const d=document.querySelector('#tab-groups .tdot'); if(d){d.textContent=invites.length;d.classList.toggle('hidden',!invites.length);}if(typeof updateMsgBadge==='function'&&document.getElementById('chatFab'))updateMsgBadge();}
 /* ---- Your games ----
    Filters appear only once the list is actually hard to scan: 8 or more upcoming
@@ -7430,10 +7430,10 @@ function openCreateMenu(){
   document.addEventListener('pointerdown',()=>{if(swallow&&!dragging)setTimeout(()=>{if(!dragging)swallow=false;},0);},true);
 })();
 function renderGroups(){
-  document.getElementById('groupRow').innerHTML=groups.filter(g=>g.member).map(g=>`<button class="gcard" data-group="${esc(g.name)}"><div class="gph">${ico(g.sport)}${pic(g)}</div><div class="gtxt"><b>${g.name}</b><span>Next: ${g.next}</span></div></button>`).join('');
+  document.getElementById('groupRow').innerHTML=groups.filter(g=>g.member).map(g=>`<button class="gcard" data-group="${esc(g.name)}"><div class="gph">${ico(g.sport)}${pic(g)}</div><div class="gtxt"><b>${esc(g.name)}</b><span>Next: ${g.next}</span></div></button>`).join('');
   const mine=groups.filter(g=>g.member&&gPass(g)).sort(GSORTS[gSortBy]),disc=groups.filter(g=>!g.member&&gPass(g)).sort(GSORTS[gSortBy]);
   document.getElementById('groupList').innerHTML=!groups.some(g=>g.member)?emptyState(EI.users,'No groups yet','Groups you join will show up here.','<button class="btn btn-secondary btn-md" data-allgroups>See all groups</button>'):mine.length?myGroupsHTML(mine):gEmpty();
-  document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${g.name}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gUpcoming(g)}</span></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`).join(''):gEmpty();
+  document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gUpcoming(g)}</span></div><svg class="i chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`).join(''):gEmpty();
   renderCommExtras();
   const have=['all',...SPORTS.filter(x=>x!=='all'&&groups.some(g=>gSports(g).includes(x)))];
   document.getElementById('gSports').innerHTML=have.map(x=>`<button class="cat" data-gs="${x}" aria-pressed="${x===gSport}"><span class="ci">${ico(x,'i sm')}</span>${x==='all'?'All groups':label(x)}</button>`).join('');
@@ -7656,14 +7656,14 @@ function openPeopleSheet(title,sections){pplOpener=document.activeElement;pplSec
   document.getElementById('pplBg').classList.remove('hidden');document.getElementById('pplPop').classList.remove('hidden');document.getElementById('pplClose').focus({preventScroll:true});}
 function closePeopleSheet(){document.getElementById('pplBg').classList.add('hidden');document.getElementById('pplPop').classList.add('hidden');if(pplOpener&&pplOpener.focus)pplOpener.focus();}
 function seeAllBtn(total,id){return total>PEOPLE_MAX?`<button class="link more" id="${id}">See all ${total}</button>`:'';}
-function memberRow(g,n){return `<div class="row" style="cursor:default"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${n==='You'?'You':n}</b><span>${n===g.organiser?'Organiser':'Player'}${LEVEL[n]!=null?' · '+lvlName(LEVEL[n]):''}</span></div></div>`;}
+function memberRow(g,n){return `<div class="row" style="cursor:default"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${n==='You'?'You':esc(n)}</b><span>${n===g.organiser?'Organiser':'Player'}${LEVEL[n]!=null?' · '+lvlName(LEVEL[n]):''}</span></div></div>`;}
 /* Lists that already sit under a Going or Waitlist heading leave the status tag out (Joseph Spanti, 17 Dec 2026). */
 function person(name,status,host,noTag){
   const tag=noTag?'':status==='in'?'<span class="tag in">'+TICK+'Going</span>':status==='maybe'?'<span class="tag maybe">Maybe</span>':`<span class="tag wait">Waitlist</span>`;
   /* One badge per player. Organiser takes precedence over First game. */
   const badges=host?'<span class="badge-s role">Organiser</span>':(name==='Ben'||name==='Ava'?'<span class="badge-s new">First game</span>':'');
   const me=name==='You';
-  return `<${me?'div':'button type="button"'} class="row${me?'':' prow'}" ${me?'style="cursor:default"':`data-contact="${esc(name)}" aria-label="${esc(name)}, view player"`}><div class="avatar sm">${ini(name)}${face(name)}</div><div class="main"><b>${name}</b><span class="plvl"><span>${lvlName(LEVEL[name])}</span></span></div><span class="rowtags">${badges}${tag}</span></${me?'div':'button'}>`;
+  return `<${me?'div':'button type="button"'} class="row${me?'':' prow'}" ${me?'style="cursor:default"':`data-contact="${esc(name)}" aria-label="${esc(name)}, view player"`}><div class="avatar sm">${ini(name)}${face(name)}</div><div class="main"><b>${esc(name)}</b><span class="plvl"><span>${lvlName(LEVEL[name])}</span></span></div><span class="rowtags">${badges}${tag}</span></${me?'div':'button'}>`;
 }
 
 /* ---- Your night ----
@@ -8521,9 +8521,9 @@ function renderDetail(){setTimeout(fixHeads,0);
   /* Confirmed a transfer by mistake (Joseph, 6 Dec 2026): tap Paid to undo. Only for transfers
      the organiser confirms by hand; card payments are refunds, not undo. */
   document.querySelectorAll('[data-unpaid]').forEach(b=>b.addEventListener('click',()=>{const p=payOf(g),n=b.dataset.unpaid;
-    confirmBox(`Undo ${n}'s payment?`,`${n} goes back to waiting for you to confirm their transfer. They keep their spot for now, and nothing is sent to them.`,'Undo payment',()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast(`${n} marked as not paid yet.`);renderDetail();});}));
+    confirmBox(`Undo ${n}'s payment?`,`${esc(n)} goes back to waiting for you to confirm their transfer. They keep their spot for now, and nothing is sent to them.`,'Undo payment',()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast(`${n} marked as not paid yet.`);renderDetail();});}));
   const ptr=document.querySelector('#detail [data-payto]'); if(ptr) ptr.addEventListener('click',()=>{orgTool(g,'hosts');const pn=document.getElementById('otPanel');if(pn&&pn.innerHTML.trim())pn.scrollIntoView({behavior:'smooth',block:'center'});});
-  const dp=document.getElementById('declinePay'); if(dp) dp.addEventListener('click',()=>{const p=payOf(g);const n=g.in.find(x=>(p.pending||[]).includes(x));if(!n)return;confirmBox(`Release ${n}'s spot?`,`${n} said they transferred but nothing has arrived. They will be told, and everyone on the waitlist is told the spot is free.`,'Release spot',()=>{g.in=g.in.filter(x=>x!==n);p.pending=p.pending.filter(x=>x!==n);offerNext(g);renderDetail();},true);});
+  const dp=document.getElementById('declinePay'); if(dp) dp.addEventListener('click',()=>{const p=payOf(g);const n=g.in.find(x=>(p.pending||[]).includes(x));if(!n)return;confirmBox(`Release ${n}'s spot?`,`${esc(n)} said they transferred but nothing has arrived. They will be told, and everyone on the waitlist is told the spot is free.`,'Release spot',()=>{g.in=g.in.filter(x=>x!==n);p.pending=p.pending.filter(x=>x!==n);offerNext(g);renderDetail();},true);});
   
   document.querySelectorAll('#detail [data-seatjoin]').forEach(b=>b.onclick=()=>{const a=document.querySelector('#rsvpBar .btn-primary');if(a)a.click();});
   document.querySelectorAll('#detail [data-seemore]').forEach(b=>b.onclick=()=>{const lead=[org,g.lead].filter(Boolean);const r=rankPeople(g.in,lead);openPeopleSheet("Who's playing",[{label:'Organiser',items:orgRows(g,lead)},{label:'Going',items:r.filter(n=>!orgNames(g,lead).includes(n)).map(n=>({name:n,html:person(n,'in',false,1)}))}]);});
@@ -9335,7 +9335,7 @@ function hostPayments(g){const p=payOf(g),each=dueOf(g);
   <div class="lhcard lhplist"><div class="lhhead">Players · <span class="lhcount">${payers.length}</span></div>${payers.map(n=>{const ok=(p.paid||[]).includes(n),nm=n==='You'?'You':n;
     const tag=ok?(venue?`<button type="button" class="lhbtn paid" data-unpaid="${esc(n)}" aria-label="${esc(nm)} paid. Tap to undo">${LH_TK}Paid</button>`:`<span class="lhbtn paid">${LH_TK}Paid</span>`):`<button type="button" class="lhbtn conf" data-markpaid="${esc(n)}">Confirm</button>`;
     return `<div class="lhtx lhrow" data-q="${esc(nm.toLowerCase())}"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${esc(nm)}</b><span><b class="lhmoney">${money(each)}</b> · ${ok?(venue?'Bank transfer':'Card'):'Bank transfer'}</span></div>${tag}<button type="button" class="lhkeb" data-lhkeb="${esc(n)}" aria-label="More for ${esc(nm)}">${LH_I.kebab}</button></div>`;}).join('')}<p class="lhempty lhnone hidden">No player matches that.</p></div>
-  ${pend.length?`<button class="btn btn-secondary btn-block" id="declinePay" style="margin-top:12px">Not received? Release ${pend[0]}'s spot</button>`:''}
+  ${pend.length?`<button class="btn btn-secondary btn-block" id="declinePay" style="margin-top:12px">Not received? Release ${esc(pend[0])}'s spot</button>`:''}
   <p class="hint" style="margin:12px 0 0">${venue?'Players only count as In once you confirm their transfer. Unconfirmed spots are released after 24 hours.':`Card payments go to your bank every Monday. You get your full ${money(each)} per player; players pay the ${money(svcFee(each))} service fee.${p.bank?` Bank transfers include the service fee, which comes off your next payout.`:''}`}</p>`;}
 const LH_TK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 const LH_I=(()=>{const i=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;return {
@@ -9381,7 +9381,7 @@ function orgTool(g,k){
   if(k==='pay'){const p=payOf(g);
     if(p.mode==='free'){panel.innerHTML=`<div class="otbox"><b>Payments</b><p>This game is free. There is nothing to collect.</p></div>`;return;}
     const rows=paidSplit(g);
-    panel.innerHTML=`<div class="otbox"><b>Payments</b><p>${payCount(g)||'No players yet'}, ${money(dueOf(g))} per player. Tick anyone who has paid you by bank transfer.</p><div class="list">${rows.map(r=>`<label class="row" style="cursor:${r.paid?'default':'pointer'}"><input type="checkbox" data-pp="${esc(r.n)}" ${r.paid?'checked disabled':''} style="width:20px;height:20px;accent-color:var(--action)"><div class="avatar sm">${ini(r.n)}${face(r.n)}</div><div class="main"><b>${r.n==='You'?'You':r.n}</b><span>${r.paid?'Paid':'Not paid yet'}</span></div></label>`).join('')}</div>${rows.some(r=>!r.paid)?'<button class="btn btn-primary btn-block" id="ppSave">Confirm payments</button>':''}</div>`;
+    panel.innerHTML=`<div class="otbox"><b>Payments</b><p>${payCount(g)||'No players yet'}, ${money(dueOf(g))} per player. Tick anyone who has paid you by bank transfer.</p><div class="list">${rows.map(r=>`<label class="row" style="cursor:${r.paid?'default':'pointer'}"><input type="checkbox" data-pp="${esc(r.n)}" ${r.paid?'checked disabled':''} style="width:20px;height:20px;accent-color:var(--action)"><div class="avatar sm">${ini(r.n)}${face(r.n)}</div><div class="main"><b>${r.n==='You'?'You':esc(r.n)}</b><span>${r.paid?'Paid':'Not paid yet'}</span></div></label>`).join('')}</div>${rows.some(r=>!r.paid)?'<button class="btn btn-primary btn-block" id="ppSave">Confirm payments</button>':''}</div>`;
     const sv=document.getElementById('ppSave');
     if(sv)sv.onclick=()=>{const ch=[...panel.querySelectorAll('[data-pp]:checked:not(:disabled)')].map(x=>x.dataset.pp);
       if(!ch.length){toast('Tick the people who have paid first.');return;}
@@ -9406,7 +9406,7 @@ function orgTool(g,k){
   if(k==='cancel'){openCancelSheet(g);return;}
   if(k==='msg'){panel.innerHTML=`<div class="otbox"><b>Message everyone who is In</b><p>Goes to ${g.in.length} player${g.in.length===1?'':'s'} as a game-thread message and a notification.</p><textarea id="otText" class="otta" placeholder="e.g. Courts 3 and 4 tonight, bring a light shirt">Courts 3 and 4 tonight. Bring a light and a dark shirt.</textarea><button class="btn btn-primary btn-block" id="otSend">Send</button></div>`;
     document.getElementById('otSend').onclick=()=>{const t=document.getElementById('otText').value.trim();if(!t)return;const c=ensureChat('game-'+g.id);c.msgs.push({who:'You',text:t});panel.innerHTML='';toast(`Sent to ${g.in.length} players.`);};return;}
-  if(k==='nudge'){const nr=g.noreply||[];confirmBox(`Remind ${nr.length} ${nr.length===1?'person':'people'} who ${nr.length===1?"hasn't":"haven't"} replied?`,`${nr.join(', ')} ${nr.length===1?'gets':'get'} one notification: "${esc(g.title)} has ${Math.max(0,g.cap-g.in.length)} spot${g.cap-g.in.length===1?'':'s'} left. Are you in?"`,'Send reminder',()=>toast(`Reminder sent to ${nr.length} player${nr.length===1?'':'s'}.`));return;}
+  if(k==='nudge'){const nr=g.noreply||[];confirmBox(`Remind ${nr.length} ${nr.length===1?'person':'people'} who ${nr.length===1?"hasn't":"haven't"} replied?`,`${esc(nr.join(', '))} ${nr.length===1?'gets':'get'} one notification: "${esc(g.title)} has ${Math.max(0,g.cap-g.in.length)} spot${g.cap-g.in.length===1?'':'s'} left. Are you in?"`,'Send reminder',()=>toast(`Reminder sent to ${nr.length} player${nr.length===1?'':'s'}.`));return;}
   if(k==='guest'){panel.innerHTML=`<div class="otbox"><b>Add a guest</b><p>For someone who replied on WhatsApp or is not on ${BRAND} yet. They take a spot like anyone else.</p><label class="field req"><span>Name</span><input id="gName" placeholder="e.g. Dave" autocomplete="off" aria-required="true"></label>${payOf(g).mode!=='free'?`<div class="toggle" style="padding:0 0 12px"><span>They have paid you directly</span><button type="button" class="switch" role="switch" aria-checked="true" id="gPaid"></button></div>`:''}<button class="btn btn-primary btn-block" id="gAdd">Add to the game</button></div>`;
     document.getElementById('gAdd').onclick=()=>{const n=document.getElementById('gName').value.trim();if(!n)return;if(g.in.length<g.cap){g.in.push(n);const p=payOf(g);if(p.mode!=='free'){const pd=document.getElementById('gPaid').getAttribute('aria-checked')==='true';if(pd)p.paid=(p.paid||[]).concat(n);else p.pending=(p.pending||[]).concat(n);}toast(`${n} added. ${g.cap-g.in.length} spot${g.cap-g.in.length===1?'':'s'} left.`);}else{g.wait.push(n);toast(`Full. ${n} added to the waitlist.`);}renderDetail();};return;}
   if(k==='attend'){g.noshow=g.noshow||[];panel.innerHTML=`<div class="otbox"><b>Who turned up?</b><p>Tick anyone who did not show. This feeds show-up rates, which only organisers see.</p><div class="list">${g.in.map(n=>`<label class="row" style="cursor:pointer"><input type="checkbox" data-ns="${esc(n)}" ${g.noshow.includes(n)?'checked':''} style="width:20px;height:20px;accent-color:var(--alert)"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${n==='You'?'You':n}</b><span>${g.noshow.includes(n)?'No show':'Played'}</span></div></label>`).join('')}</div><button class="btn btn-primary btn-block" id="nsSave">Save attendance</button></div>`;
@@ -9794,8 +9794,9 @@ function buildTeams(){
   teamPick=null; paintTeams();
 }
 
-function lastMsg(g){const c=chats[chatKey('game-'+g.id)];if(!c||!c.msgs.length)return '<span style="color:var(--text-tertiary)">No messages yet. Say hi.</span>';const m=c.msgs[c.msgs.length-1];return `<span class="who">${m.who}:</span> ${m.text}`;}
-const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function lastMsg(g){const c=chats[chatKey('game-'+g.id)];if(!c||!c.msgs.length)return '<span style="color:var(--text-tertiary)">No messages yet. Say hi.</span>';const m=c.msgs[c.msgs.length-1];return `<span class="who">${esc(m.who)}:</span> ${esc(m.text)}`;}
+/* A function, not a const, so it can be used before this line (ini() runs early). */
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 /* iOS-style navigation: a pushed screen slides in from the right over the old one,
    which drifts left and dims; Back reverses it. The old screen is a frozen copy taken
    just before the change, so this works even when the same screen element is reused
@@ -9926,7 +9927,7 @@ function pastRow(g){
       <span class="gcs-sub"><span>${g.cancelled?'Cancelled':who}</span></span></div>
     ${chevron()}</button>`;
 }
-function gameCardSmall(g){const t=yoursTag(g);return `<button class="row gcs" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b>${g.title}</b><span>${DAYS[g.day%7]} ${g.time} · ${g.venue}</span><span class="gcs-sub">${t?`<span class="gcs-tag">${t}</span>`:''}<span>${t?priceText(g):spotsText(g)+' · '+priceText(g)}</span></span></div>${chevron()}</button>`;}
+function gameCardSmall(g){const t=yoursTag(g);return `<button class="row gcs" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span class="gcs-sub">${t?`<span class="gcs-tag">${t}</span>`:''}<span>${t?priceText(g):spotsText(g)+' · '+priceText(g)}</span></span></div>${chevron()}</button>`;}
 /* Start and finish times in 15 minute steps (Joseph Spanti, 20 Dec 2026). Lists, not time boxes, because the
    iPhone's own time picker ignores steps. The finish list stores the length in minutes, so moving the start
    keeps the length and moves the finish with it. */
@@ -9938,7 +9939,7 @@ const lenText=m=>{const h=Math.floor(m/60),q=m%60;return !h?`${q} min`:q===30?`$
 function startOpts(sel){const a=[];for(let m=300;m<1440;m+=15)a.push(m);const s=min24(sel);if(!a.includes(s)){a.push(s);a.sort((x,y)=>x-y);}return opts(a.map(m=>[t24(m),t12(m)]),sel);}
 function finishOpts(start,len){const a=[];for(let m=30;m<=360;m+=15)a.push(m);if(!a.includes(+len)){a.push(+len);a.sort((x,y)=>x-y);}const s=min24(start);return opts(a.map(m=>[m,`${t12(s+m)} (${lenText(m)})`]),len);}
 document.addEventListener('change',e=>{if(e.target.id!=='gfStart')return;const f=document.getElementById('gfFinish');if(f)f.innerHTML=finishOpts(e.target.value,+f.value);});
-function opts(arr,sel){return arr.map(([v,l])=>`<option value="${v}"${v==sel?' selected':''}>${l}</option>`).join('');}
+function opts(arr,sel){return arr.map(([v,l])=>`<option value="${esc(v)}"${v==sel?' selected':''}>${esc(l)}</option>`).join('');}
 
 /* ---- Venue page (Joseph Spanti, 19 Dec 2026, MAIN) ----
    Built from the group page: photo collage with the venue logo inside it at the bottom
@@ -10025,7 +10026,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const free=venueFreeToday(ven);
   return {title:ven.name,action:menu,html:`
     <div class="gbanner hero-bleed vcollage vcar">${ico(sp)}${ims.length?picCar({photos:ims.slice(0,6).map(src=>({src}))}):''}
-      <span class="vplogo">${lg?`<img src="${lg}" alt="${esc(ven.name)} logo">`:`<b>${venueIni(ven.name)}</b>`}</span></div>
+      <span class="vplogo">${lg?`<img src="${lg}" alt="${esc(ven.name)} logo">`:`<b>${esc(venueIni(ven.name))}</b>`}</span></div>
     <div class="gsum"><h1 class="gtitle">${esc(ven.name)}</h1>
       <p class="gline"><b>${esc(sports)}</b> · ${esc(ven.area)} · ${ven.km} km${hours?` · <span class="vopen">${hours}</span>`:''}</p>
 </div>
@@ -10116,7 +10117,7 @@ const VIEWS={
         const past=games.filter(x=>x.group===g.name&&isPast(x)).sort((a,b)=>gameDate(b)-gameDate(a));
         if(!past.length)return emptyState(EI.cal,'No games yet','Finished games collect here, so you can look back at who played.');
         return `<h2 class="sec" style="margin-top:8px">Past games</h2>`+past.map(x=>pastRow(x)).join('');})()}</div>
-      <div class="tpane hidden" id="gp-mem" role="tabpanel">${!g.member&&g.privacy==='Private'?`<p class="hint notice">Members are only shown to people in this group. ${g.organiser} is the organiser.</p>`:`<h2 class="sec" style="margin-top:8px">Members ${seeAllBtn(memberList(g).length,'memAll')}</h2><div class="list">${rankPeople(memberList(g),[g.organiser]).slice(0,PEOPLE_MAX).map(n=>memberRow(g,n)).join('')}</div><p class="hint" style="margin:12px 0 0">${mem(g.members)}. Organisers, you and people you play with are shown first.</p>`}</div>
+      <div class="tpane hidden" id="gp-mem" role="tabpanel">${!g.member&&g.privacy==='Private'?`<p class="hint notice">Members are only shown to people in this group. ${esc(g.organiser)} is the organiser.</p>`:`<h2 class="sec" style="margin-top:8px">Members ${seeAllBtn(memberList(g).length,'memAll')}</h2><div class="list">${rankPeople(memberList(g),[g.organiser]).slice(0,PEOPLE_MAX).map(n=>memberRow(g,n)).join('')}</div><p class="hint" style="margin:12px 0 0">${mem(g.members)}. Organisers, you and people you play with are shown first.</p>`}</div>
       <div class="tpane hidden" id="gp-about" role="tabpanel">
       ${g.about?`<p style="font-size:var(--text-sm);margin:0 0 8px">${esc(g.about)}</p>`:''}
       ${(g.rules||[]).length?`<h2 class="sec">Group rules ${g.role==='Organiser'?'<button class="link more" data-rules-edit>Edit</button>':''}</h2>${rulesList(g.rules)}<p class="hint" style="margin-top:12px">These show on every game in this group.</p>`:''}
@@ -10126,7 +10127,7 @@ const VIEWS={
         <div class="toggle"><span>Chat messages<small>Off means you still see them in the app</small></span><button type="button" class="switch" role="switch" aria-checked="${g.sport==='tennis'}" aria-label="Chat messages"></button></div>
         <div class="toggle"><span>Pinned messages<small>When an organiser pins something. Always on.</small></span><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Pinned messages" disabled style="opacity:.6"></button></div>
       </div>`:''}
-      <p class="rule">Organiser: ${g.organiser==='You'?'you':HOSTS[g.organiser]?`<button class="link" data-view="host" data-host="${esc(g.organiser)}">${g.organiser}</button>`:g.organiser}${g.role==='Organiser'?' · You organise this group':''}</p>
+      <p class="rule">Organiser: ${g.organiser==='You'?'you':HOSTS[g.organiser]?`<button class="link" data-view="host" data-host="${esc(g.organiser)}">${esc(g.organiser)}</button>`:esc(g.organiser)}${g.role==='Organiser'?' · You organise this group':''}</p>
       </div>
       <div style="height:80px"></div>`,
       after(){
@@ -10854,7 +10855,7 @@ const VIEWS={
   },
   share(v){
     const g=games.find(x=>x.id===v.id);if(!g)return gone();
-    return {title:'Share game',html:`<p style="margin:0 0 12px"><b>${g.title}</b><br><span class="hint" style="margin:0">${DAYS[g.day%7]} ${g.time} · ${g.venue}</span></p>
+    return {title:'Share game',html:`<p style="margin:0 0 12px"><b>${esc(g.title)}</b><br><span class="hint" style="margin:0">${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span></p>
       <button class="sheetopt" data-act="Link copied.">${'<svg class="i" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'}Copy link</button>
       <button class="sheetopt" data-act="Would open WhatsApp with the link.">${'<svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'}WhatsApp</button>
       <button class="sheetopt" data-act="Would open Messages with the link.">${'<svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'}Messages</button>
@@ -11186,7 +11187,7 @@ const VIEWS={
         ${wallet.card?'':`<p class="hint notice">No card saved. You can still pay with ${PHONE_PAY.name}, or add a card when you join a paid game.</p>`}
         <button class="btn btn-secondary btn-block" data-view="addcard">${wallet.card?'Replace card':'Add a card'}</button>
         ${PASSES_ON?`<h2 class="sec">Group passes</h2>
-        <div class="list">${Object.entries(wallet.passes).map(([n,v])=>`<div class="row" style="cursor:default"><div class="sicon">${ico('tennis')}</div><div class="main"><b>${n}</b><span>${v.left} of ${v.of} games left</span><div class="minibar"><i style="width:${v.left/v.of*100}%"></i></div></div></div>`).join('')}</div>`:''}
+        <div class="list">${Object.entries(wallet.passes).map(([n,v])=>`<div class="row" style="cursor:default"><div class="sicon">${ico('tennis')}</div><div class="main"><b>${esc(n)}</b><span>${v.left} of ${v.of} games left</span><div class="minibar"><i style="width:${v.left/v.of*100}%"></i></div></div></div>`).join('')}</div>`:''}
         <h2 class="sec">History</h2>
         <div class="list">${wallet.history.map(h=>`<div class="row" style="cursor:default"><div class="main"><b>${esc(h.t)}</b><span>${h.d}</span></div><div class="end"><strong style="color:${h.a>0?'var(--green-500)':'var(--green-900)'}">${h.a>0?'+':h.a<0?'−':''}${money(Math.abs(h.a))}</strong></div></div>`).join('')}</div>
       </div>
@@ -11198,7 +11199,7 @@ const VIEWS={
       <div class="previewnote">Venue names and prices are placeholders.</div>
       <div class="pkwrap" style="margin-top:12px">${sportPickerHTML({pool:SPORTS.filter(x=>x!=='all'),selected:[bookSport],attr:'data-bs',hint:'',label:'Sport'})}</div>
       <h2 class="sec">${vs.length?`${vs.length} venue${vs.length===1?'':'s'} near ${esc(me.area)}`:`No ${label(bookSport)} venues near ${esc(me.area)} yet`}</h2>
-      <div class="list">${vs.map(v=>{const r=v.rate[bookSport];return `<button class="row" data-view="court" data-venue="${v.id}"><div class="sicon">${ico(bookSport)}</div><div class="main"><b>${v.name}</b><span>${v.area} · ${v.km} km · ${v.courts} courts${v.lights?' · lights':''}</span></div><div class="end"><strong>${r?money(r):'Free'}</strong>${r?'per hour':'public court'}</div></button>`;}).join('')||'<p class="hint notice">No venues for this sport yet.</p>'}</div>`,
+      <div class="list">${vs.map(v=>{const r=v.rate[bookSport];return `<button class="row" data-view="court" data-venue="${v.id}"><div class="sicon">${ico(bookSport)}</div><div class="main"><b>${esc(v.name)}</b><span>${esc(v.area)} · ${v.km} km · ${v.courts} courts${v.lights?' · lights':''}</span></div><div class="end"><strong>${r?money(r):'Free'}</strong>${r?'per hour':'public court'}</div></button>`;}).join('')||'<p class="hint notice">No venues for this sport yet.</p>'}</div>`,
       after(){document.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{bookSport=b.dataset.bs;route();});}};},
   court(v){return venueView(v);},
   savedvenues(){const vs=VENUES.filter(x=>venueSaved.has(x.id));return {title:'Saved venues',html:vs.length?`<div class="list">${vs.map(v=>{const im=VENUE_IMG[v.id]||'g1';const src=im.indexOf('/')>-1?im:`img/ev/${im}.webp`;return `<button class="row" data-view="court" data-venue="${v.id}"><div class="gthumb"><img class="ph loaded" src="${src}" alt="" onerror="this.remove()"></div><div class="main"><b>${esc(v.name)}</b><span>${esc(v.sports.map(label).join(' · '))} · ${esc(v.area)} · ${v.km} km</span></div>${chevron()}</button>`;}).join('')}</div>`
@@ -11239,7 +11240,7 @@ const VIEWS={
         ${g.group?`<p class="gkicker">${esc(g.group)}</p>`:''}
         <h1 class="dtitle" style="margin-top:4px">${esc(g.title)}</h1>
         <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${longDate(g)} · ${g.time}</div>
-        <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${g.venue}</div>
+        <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${esc(g.venue)}</div>
         <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg><span>${priceText(g,true)}</span></div>
         <div class="bar" style="background:var(--bg-tertiary)"><div style="width:${Math.min(100,g.in.length/g.cap*100)}%"></div></div>
         <div class="bar-label"><span>${g.in.length} of ${g.cap} in</span><span>${spotsText(g)}</span></div>
@@ -11263,7 +11264,7 @@ const VIEWS={
         document.getElementById('guestForm').onsubmit=e=>{e.preventDefault();const n=document.getElementById('guestName').value.trim();if(!n){toast('Add your first name.');return;}
           if(left>0){g.in.push(n);if(p.mode==='fixed'||p.mode==='split')p.paid=(p.paid||[]).concat(n);if(p.mode==='venue')p.pending=(p.pending||[]).concat(n);}else g.wait.push(n);
           const rem=Math.max(0,g.cap-g.in.length);
-          document.getElementById('guestDone').innerHTML=`<div class="hero" style="margin-top:16px"><div class="eyebrow">${left>0?"You're going":"On the waitlist"}</div><div class="big">${esc(g.title)}</div><div class="sub">${longDate(g)} ${g.time} · ${g.venue}. We will text you if anything changes.</div>${left>0&&rem>0?`<div class="sub" style="margin-top:14px"><b>${rem} ${rem===1?'spot':'spots'} left.</b> Know someone who would make up the numbers?</div><button class="btn btn-secondary btn-block" id="guestInv">Invite a mate</button>`:''}<button class="btn btn-ghost on-dark btn-block" id="guestUp">Get the app to see your games and chat</button><button class="btn btn-ghost on-dark btn-block" id="guestNo">Not now</button></div>`;
+          document.getElementById('guestDone').innerHTML=`<div class="hero" style="margin-top:16px"><div class="eyebrow">${left>0?"You're going":"On the waitlist"}</div><div class="big">${esc(g.title)}</div><div class="sub">${longDate(g)} ${g.time} · ${esc(g.venue)}. We will text you if anything changes.</div>${left>0&&rem>0?`<div class="sub" style="margin-top:14px"><b>${rem} ${rem===1?'spot':'spots'} left.</b> Know someone who would make up the numbers?</div><button class="btn btn-secondary btn-block" id="guestInv">Invite a mate</button>`:''}<button class="btn btn-ghost on-dark btn-block" id="guestUp">Get the app to see your games and chat</button><button class="btn btn-ghost on-dark btn-block" id="guestNo">Not now</button></div>`;
           document.getElementById('guestForm').classList.add('hidden');toast(left>0?`${n} is in. The organiser has been told.`:`${n} added to the waitlist.`);
           const gi=document.getElementById('guestInv');if(gi)gi.onclick=()=>openShare({type:'game',id:g.id});
           document.getElementById('guestUp').onclick=()=>toast('Would create an account with your name and number already filled in.');document.getElementById('guestNo').onclick=()=>{stack.pop();route();};};
@@ -11404,7 +11405,7 @@ const VIEWS={
         <div id="pLookWrap"${me.listed?'':' hidden'}><h3 class="fh">I'm looking for</h3><div class="fxswipe" role="group" aria-label="I'm looking for">${Object.entries(P_LOOK).map(([k,t])=>`<button type="button" class="fxpill" data-mylook="${k}" aria-pressed="${(me.look||[]).includes(k)}">${t}</button>`).join('')}</div></div>
       </div>
       <h2 class="sec">Blocked</h2>
-      <div class="list" id="blockList">${me.blocked.map(n=>`<div class="row"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${n}</b></div><button class="btn btn-secondary btn-sm" data-unblock="${esc(n)}">Unblock</button></div>`).join('')||'<p class="hint notice">No one blocked.</p>'}</div>
+      <div class="list" id="blockList">${me.blocked.map(n=>`<div class="row"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${esc(n)}</b></div><button class="btn btn-secondary btn-sm" data-unblock="${esc(n)}">Unblock</button></div>`).join('')||'<p class="hint notice">No one blocked.</p>'}</div>
       <button class="btn btn-secondary btn-block" id="dl">Download my data</button>
       <button class="btn btn-danger btn-block" id="del">Delete account</button>`,
       after(){document.querySelectorAll('[data-unblock]').forEach(b=>b.onclick=()=>{me.blocked=me.blocked.filter(n=>n!==b.dataset.unblock);toast('Unblocked.');route();});
@@ -12272,7 +12273,7 @@ function closeMsgMenu(){const mm=document.getElementById('msgMenu');mm.classList
     if(k==='star'){m.star=!m.star;toast(m.star?'Starred. Find it in Settings, Starred messages.':'Unstarred.');}
     if(k==='pin'){const isPin=c.pinned&&c.pinned.text===m.text&&c.pinned.who===m.who;if(isPin){delete c.pinned;toast('Unpinned.');}else{c.pinned={who:m.who,text:m.text,by:'You'};toast('Pinned. Everyone in the group gets a notification.');}}
     if(k==='report'){openReport('message',null);return;}
-    if(k==='del'){confirmBox('Delete this message?',m.who==='You'?'It will be removed for everyone in the group.':`You organise this group, so you can remove ${m.who}'s message for everyone.`,'Delete',()=>{m.deleted=true;if(c.pinned&&c.pinned.text===m.text)delete c.pinned;showChat(sheetKey);toast('Message deleted.');});return;}
+    if(k==='del'){confirmBox('Delete this message?',m.who==='You'?'It will be removed for everyone in the group.':`You organise this group, so you can remove ${esc(m.who)}'s message for everyone.`,'Delete',()=>{m.deleted=true;if(c.pinned&&c.pinned.text===m.text)delete c.pinned;showChat(sheetKey);toast('Message deleted.');});return;}
     showChat(sheetKey);});
   mm.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeMsgMenu();}});
   document.getElementById('sheet').addEventListener('click',e=>{if(e.target.closest('#replyX')){replyTo=null;renderReplyBar();}});
@@ -12324,16 +12325,16 @@ function openPay(g,mode){
     show2();document.getElementById('payOk').onclick=closePay;return;}
   if(p.mode==='venue'){t.textContent='Pay the organiser';const grp=groups.find(x=>x.name===g.group)||{};const org=grp.organiser||'the organiser';
     if(!grp.member){b.innerHTML=`<p style="font-size:var(--text-sm);margin:0 0 16px">This game is paid by bank transfer to the organiser. For everyone's safety, payment details are only shown to members of <b>${esc(g.group)}</b>.</p><button class="btn btn-primary btn-block" id="payGo" data-group="${esc(g.group)}">Open the group to join</button>`;document.getElementById('payGo').onclick=()=>{closePay();push({type:'group',name:g.group});};show2();return;}
-    b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${g.venue}</span><span>Spot held for 24 hours</span></div></div>
+    b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span>Spot held for 24 hours</span></div></div>
       <div class="paylines"><div><span>Game</span><b>${money(p.amt)}</b></div><div><span>Service fee<button type="button" class="feeinfo" aria-label="What is the service fee?" data-feeinfo>?</button></span><b>${money(svcFee(p.amt))}</b></div><div class="tot"><span>Total</span><b>${money(p.amt+svcFee(p.amt))}</b></div></div>
-      <div class="bankbox"><div><span>Amount</span><b>${money(p.amt+svcFee(p.amt))}</b></div><div><span>PayID</span><b>${org.toLowerCase().replace(/[^a-z0-9]+/g,'')}.${g.group.toLowerCase().split(' ')[0]}@payid.example</b></div><div><span>Reference</span><b>CU${1000+g.id}</b></div></div>
+      <div class="bankbox"><div><span>Amount</span><b>${money(p.amt+svcFee(p.amt))}</b></div><div><span>PayID</span><b>${esc(org.toLowerCase().replace(/[^a-z0-9]+/g,''))}.${esc(g.group.toLowerCase().split(' ')[0])}@payid.example</b></div><div><span>Reference</span><b>CU${1000+g.id}</b></div></div>
       <button class="btn btn-primary btn-block" id="payGo">I've sent ${money(p.amt+svcFee(p.amt))}</button>
-      <p class="hint">You show as Payment pending until ${org==='You'?'you confirm':org+' confirms'} it. If it is not confirmed within 24 hours, the spot opens up and everyone waiting is told.</p>`;
+      <p class="hint">You show as Payment pending until ${org==='You'?'you confirm':esc(org)+' confirms'} it. If it is not confirmed within 24 hours, the spot opens up and everyone waiting is told.</p>`;
     document.getElementById('payGo').onclick=e=>{const pb=e.currentTarget;busy(pb,'Holding your spot…',()=>{p.pending=[...(p.pending||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';btnDone(pb,'Spot held',()=>{closePay();render();toast(`Spot held. ${org} will confirm your transfer.`);});},700);};
     show2();return;}
   const total=paidOf(g);
   t.textContent='Join and pay';
-  b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${g.venue}</span><span>Spot held while you pay</span></div></div>
+  b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span>Spot held while you pay</span></div></div>
     ${creditFor(g)>0?`<button type="button" class="lcredit" role="switch" id="payCr" aria-checked="true"><span class="pmic">$</span><span class="pmt"><b>Use my Campa credit</b><small id="payCrSub"></small>${creditSplit(g)?`<span class="lcsplit">${creditSplit(g)}</span>`:''}</span><span class="lsw" aria-hidden="true"><i></i></span></button>`:''}
     <p class="fsub" id="payRestHead" hidden></p>
     <div class="paymethods" id="payMethods" role="radiogroup" aria-label="Pay with">
@@ -12425,7 +12426,7 @@ function openBooking(ven,sp,day,court,dur,time,price){
   const my=groups.filter(g=>g.member);const def=my.find(g=>g.sport===sp)||my[0];const cap={tennis:4,padel:4,pickleball:4,badminton:4,basketball:10,football:10,volleyball:8}[sp]||4;
   document.getElementById('payTitle').textContent='Confirm booking';
   const b=document.getElementById('payBody');
-  b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${ven.name}</b></div><div><span>When</span><b>${(d=>`${DAYS[day%7]} ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}`)(new Date(2026,10,9+day))}, ${time} · ${dur/60} hr</b></div><div><span>Court</span>${(()=>{const fc=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>c===court||!slotTaken(ven,day,time,c));return fc.length>1?`<select id="bCourt" class="bkcourt" aria-label="Court">${fc.map(c=>`<option value="${c}"${c===court?' selected':''}>Court ${c}</option>`).join('')}</select>`:`<b>Court ${court}</b>`;})()}</div></div>
+  b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${esc(ven.name)}</b></div><div><span>When</span><b>${(d=>`${DAYS[day%7]} ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}`)(new Date(2026,10,9+day))}, ${time} · ${dur/60} hr</b></div><div><span>Court</span>${(()=>{const fc=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>c===court||!slotTaken(ven,day,time,c));return fc.length>1?`<select id="bCourt" class="bkcourt" aria-label="Court">${fc.map(c=>`<option value="${c}"${c===court?' selected':''}>Court ${c}</option>`).join('')}</select>`:`<b>Court ${court}</b>`;})()}</div></div>
     <div class="toggle" style="padding:8px 0"><span>Open spare spots<small>${price?`Up to ${cap-1} players join and pay you back ${money(Math.round(price/cap*100)/100)} each`:`Up to ${cap-1} players can join you`}</small></span><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Open spare spots" id="bPost"></button></div>
     <label class="field" id="bGroupRow" style="margin-top:8px"><span>Group</span><select id="bGroup">${opts(my.map(g=>[g.name,g.name]),def&&def.name)}</select></label>
     ${price?`<p class="fsub" style="margin-top:16px">Pay with</p><div class="paymethods" role="radiogroup" aria-label="Pay with">
@@ -14212,7 +14213,7 @@ function renderNeedsYou(){const el=document.getElementById('needsYou');if(!el)re
     const count=it.bar?`${it.bar[0]} of ${it.bar[1]} in, ${it.x.toLowerCase()}`:it.x;
     return `<button class="row nyrow" data-ny="1" data-nkey="${esc(keyOf(it))}" data-kind="game" data-role="host" data-imp="${imps[it.t]||3}" data-open="${g.id}">
       <span class="sicon ny-${it.i||'users'}">${nyIcon(it.i)}</span>
-      <span class="main"><b>${it.t}</b><span>${esc(count)} \u00b7 ${esc(g.title)}</span></span>
+      <span class="main"><b>${esc(it.t)}</b><span>${esc(count)} \u00b7 ${esc(g.title)}</span></span>
       <span class="ntime nwhen" data-t="">${esc(pl)} ${esc(g.time)}</span>
       ${nDot(keyOf(it),'Needs you')}
     </button>`;}).join('');
@@ -14287,7 +14288,7 @@ VIEWS.oneinv=function(){
     <div class="otbox"><b>What other players see</b><p>Nothing until you join their game. You are not listed anywhere, and your phone number is never shown. Add or change sports in Sports and levels.</p></div>`,
     after(){document.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>{const k=b.dataset.one;me.oneOn[k]=!me.oneOn[k];setTimeout(()=>b.setAttribute('aria-checked',me.oneOn[k]),0);oneSummary();
       toast(me.oneOn[k]?`You are open to ${label(k).toLowerCase()} 1 on 1 invites.`:`${label(k)} 1 on 1 invites are off.`);
-      const d=ONE_DEMO[k];if(me.oneOn[k]&&d&&!d[2]){d[2]=1;const g=games.find(x=>x.id===d[0]);if(g&&g.in.length<g.cap)setTimeout(()=>addNote(`<button class="row" data-kind="game" data-ctx="1 on 1 invite" data-open="${g.id}"><div class="avatar">${ini(d[1])}${face(d[1])}</div><div class="main"><b>${d[1]} is looking for a ${label(k).toLowerCase()} 1 on 1</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)} area · level ${esc(g.level)}</span></div></button>`),3500);}});}};
+      const d=ONE_DEMO[k];if(me.oneOn[k]&&d&&!d[2]){d[2]=1;const g=games.find(x=>x.id===d[0]);if(g&&g.in.length<g.cap)setTimeout(()=>addNote(`<button class="row" data-kind="game" data-ctx="1 on 1 invite" data-open="${g.id}"><div class="avatar">${ini(d[1])}${face(d[1])}</div><div class="main"><b>${esc(d[1])} is looking for a ${label(k).toLowerCase()} 1 on 1</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)} area · level ${esc(g.level)}</span></div></button>`),3500);}});}};
 };
 /* Prototype view switch and pilot clean-up of demo alerts that point at sports or groups outside the pilot. */
 (function(){const seg=document.getElementById('modeSeg');if(seg){seg.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.mode==='pilot')===PILOT);b.onclick=()=>{if((b.dataset.mode==='pilot')===PILOT)return;location.hash=b.dataset.mode==='full'?'full':'pilot';location.reload();};});
