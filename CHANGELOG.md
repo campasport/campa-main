@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b15 · 20 Dec 2026
+
+- 1 on 1 cards: even-looking space each side and the same gap above as other cards.
+
 ## main-b14 · 20 Dec 2026
 
 - Calendar filter: Sports works exactly like Home's sports row. Your sports show in green, and tapping or holding one, or Edit, opens the same editor to add, remove and reorder. The calendar keeps its own list.
