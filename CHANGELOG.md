@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b30 · 20 Dec 2026
+
+- Game page: a long description is cut to 4 lines with See more again. It had been showing in full.
+
 ## main-b29 · 20 Dec 2026
 
 - Sort and filter: the Location field always shows an x at the end. Tap it to empty the field and pick another place.
