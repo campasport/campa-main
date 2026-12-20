@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- Home: your next game is back in My games. It was left out of the list.
+
 ## main-b12 · 20 Dec 2026
 
 - Calendar, venue and booking week strips: today is always filled light green, and the day you pick has an outline. Today no longer shows on other weeks or months.
