@@ -2047,13 +2047,14 @@ h2.sec + .hint{margin-top:0!important}
 .adcard .adtx b{display:block;font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);font-weight:700;font-size:var(--text-xl);line-height:1.2;color:var(--text-primary);margin-bottom:4px}
 .adcard .adgo{flex:none;border:1px solid var(--border-primary);border-radius:99px;background:var(--bg-primary);color:var(--text-brand);font:600 14px/20px var(--body);padding:8px 16px}
 .adstrip:focus-visible,.adcard:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-/* A venue's offer, pinned above the week on its page and in Book a court (Joseph Spanti, 20 Dec 2026). */
-.dealbar{display:flex;align-items:center;gap:12px;background:var(--bg-brand-solid);color:var(--text-on-brand);border-radius:var(--radius-xl);padding:8px 12px;margin:0 0 12px}
-.vsticky:has(>.dealbar){padding-top:12px}
+/* A venue's offer, joined to the bottom of the top bar so it stays the whole time you're in that venue:
+   its page and Book a court (Joseph Spanti, 20 Dec 2026). */
+.dealbar{display:flex;align-items:center;gap:12px;background:var(--bg-brand-solid);color:var(--text-on-brand);padding:8px 16px;flex:0 0 calc(100% + 32px);margin:0 -16px -12px;text-align:left}
+.detail-head:has(>.dealbar){flex-wrap:wrap}
 .dealbar .i{flex:none;width:20px;height:20px;stroke:currentColor;color:var(--text-on-brand)}
 .dealbar b{display:block;font:600 14px/20px var(--body)}.dealbar small{display:block;font:400 13px/18px var(--body);color:var(--text-on-brand)}
 .dealbar.in{animation:dealIn .45s .15s cubic-bezier(.2,.9,.25,1.1) both}
-@keyframes dealIn{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@keyframes dealIn{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){.dealbar.in{animation:none}}
 .vslot em{font:600 13px/18px var(--body);color:var(--text-brand)}.vslot em s{font-weight:400;color:var(--text-tertiary)}
 .bankbox .dealrow span,.bankbox .dealrow b{color:var(--text-brand)}
@@ -6638,6 +6639,8 @@ function dealOff(ven,day,time,dur,price){const o=dealOf(ven);if(!o||!price||day%
   const mins=d.end?Math.min(dur,(d.end-h)*60):dur;return Math.round(price*mins/dur*d.pct*100)/100;}
 function dealBar(ven,day,arrive){const o=dealOf(ven);if(!o)return '';const used=dealUsed(ven,day);
   return `<div class="dealbar${arrive?' in':''}" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span><b>${esc(o.big)}</b><small>${used?'Used this week. One booking a week.':esc(o.deal.when)+', taken off when you pay'}</small></span></div>`;}
+/* Sits in the top bar. route() takes it away when you leave the venue. */
+function pinDeal(h){const hd=document.querySelector('#screen-sub .detail-head');if(hd&&h)hd.insertAdjacentHTML('beforeend',h);}
 const dealTile=(price,off)=>off?`<em>${money(price-off)} <s>${money(price)}</s></em>`:'';
 /* From an advert or Promotions: straight to the venue's court times, on the first day the offer runs. */
 function openDeal(i){const o=OFFERS[i],ven=o&&VENUES.find(x=>x.name===o.venue);if(!ven||!o.deal)return openOffer(i);
@@ -9724,6 +9727,7 @@ function route(){setTimeout(fixHeads,0);
   const view=VIEWS[v.type](v);
   document.getElementById('subTitle').textContent=view.title;
   document.getElementById('subAct').innerHTML=view.action||'';
+  document.querySelectorAll('#screen-sub .detail-head .dealbar').forEach(x=>x.remove());
   document.getElementById('subBody').innerHTML=view.html;
   document.getElementById('screen-sub').scrollTop=0;
   document.getElementById('screen-sub').classList.toggle('mapmode',v.type==='map');
@@ -9871,9 +9875,9 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       <p class="gline"><b>${esc(sports)}</b> · ${esc(ven.area)} · ${ven.km} km${hours?` · <span class="vopen">${hours}</span>`:''}</p>
 </div>
     <div id="vp-about">${about}</div>
-    <div class="vsticky" id="vSticky">${bookable?dealBar(ven,dayIdx,v._land):''}${wkStrip}</div>
+    <div class="vsticky" id="vSticky">${wkStrip}</div>
     <div id="vp-play">${v.deal?play+hire:hire+play}</div>`,
-    after(){const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
+    after(){if(bookable)pinDeal(dealBar(ven,dayIdx,v._land));const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
       /* Changing the day or week: the day's games and court times slide in from the side you moved to,
          and the new day and the counts give a small pop, so it's clear the list has updated (Joseph Spanti, 19 Dec 2026). */
       if(v._anim){const pl=document.getElementById('vp-play'),st=document.getElementById('vSticky');if(pl){pl.style.setProperty('--vdx',(v._anim*24)+'px');pl.classList.add('vswap');}
@@ -11022,12 +11026,12 @@ const VIEWS={
     const summ=`${v.court?'Court '+v.court:'Any court'} · ${v.dur===60?'1 hour':v.dur===90?'1.5 hours':'2 hours'}${rate?' · '+money(price):' · Free'}`;
     const nf=(v.court?1:0)+(v.dur!==60?1:0)+(v.tod!=='any'?1:0);
     return {title:ven.name,action:`<button class="icon-btn" id="bkFilt" aria-label="Filter times${nf?', '+nf+' on':''}" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>${nf?`<span class="badge">${nf}</span>`:''}</button>`,html:`
-      <div class="vsticky bksticky">${rate?dealBar(ven,v.day):''}${strip}</div>
+      <div class="vsticky bksticky">${strip}</div>
       <div id="bkPlay"><div class="bkhead"><h2 class="sec vday">${v.day===0?'Today · ':''}${DAYS[dd]} ${dt.getDate()} ${MON[dt.getMonth()]}</h2><span>${summ}</span></div>
       ${times.length?`<div class="vslots">${times.map(x=>`<button type="button" class="vslot" data-bslot="${x.t}" aria-label="${x.t}, ${v.court?'free':x.free+' court'+(x.free===1?'':'s')+' free'}"><b>${x.t}</b><span>${v.court?'Free':x.free+' free'}</span>${dealTile(price,dealOff(ven,v.day,x.t,v.dur,price))}</button>`).join('')}</div>
         <p class="hint" style="margin-top:12px">Tap a time to pick your court and pay.${ven.lights?'':' No lights here, so daytime only.'}</p>`
         :`<p class="hint vnone">No free ${v.court?'times on Court '+v.court:'courts'}${v.tod!=='any'?' at that time of day':''} on ${DAYS[dd]}. Try another day${nf?' or change the filter':''}.</p>`}</div>`,
-      after(){const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
+      after(){if(rate)pinDeal(dealBar(ven,v.day));const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
         const anim=dir=>{const pl=document.getElementById('bkPlay');if(pl&&dir){pl.style.setProperty('--vdx',(dir*24)+'px');pl.classList.add('vswap');setTimeout(()=>pl.classList.remove('vswap'),900);}};
         if(v._anim){anim(v._anim);v._anim=0;}
         document.querySelectorAll('[data-bday]').forEach(b=>b.onclick=()=>{const n=+b.dataset.bday;if(n===v.day)return;v._anim=n>v.day?1:-1;v.day=n;re();});

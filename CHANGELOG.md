@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b18 · 20 Dec 2026
+
+- Venue offers: the offer bar stays under the top bar the whole time you're in that venue, including Book a court.
+
 ## main-b17 · 20 Dec 2026
 
 - Venue offers: Mermaid's advert and its Promotions ticket now open the venue at its court times, with the offer pinned at the top. The lower price shows on each time and comes off in Campa's checkout, with no code.
