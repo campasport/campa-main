@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b41 · 21 Dec 2026
+
+- Opening screen: the logo is 15% smaller, so there is more sky between it and the faces, and Loading is 14px.
+
 ## main-b40 · 21 Dec 2026
 
 - Opening screen: the huddle photo shows from the first moment, first as a quick low-quality copy, then sharp as soon as it arrives. No more plain green at the start on a slow connection. The 6 seconds now count from opening the app.
