@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- Opening screen: the new CAMPA logo with the TM, the tagline under it and Loading with three moving dots at the bottom. Plain green for now, ready for a photo. The onboarding screens use the new CAMPA lettering too.
+
 ## main-b17 · 20 Dec 2026
 
 - Venue offers: Mermaid's advert and its Promotions ticket now open the venue at its court times, with the offer pinned at the top. The lower price shows on each time and comes off in Campa's checkout, with no code.
