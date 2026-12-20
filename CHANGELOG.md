@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b11 · 20 Dec 2026
+
 - Sort and filter: Other games no longer lists games you're in or hosting, and the map now follows My games and Other games too.
 
 ## main-b10 · 20 Dec 2026
