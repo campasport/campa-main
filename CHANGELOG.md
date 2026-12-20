@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b25 · 20 Dec 2026
+
+- Walkthrough: clearer wording for joining a group or coming along for one game, and the highlight on a bottom tab no longer touches the next tab's name.
+
 ## main-b24 · 20 Dec 2026
 
 - Opening screen: stays until the next screen has fully loaded, including its photos. At least 4 seconds, and never more than 10.
