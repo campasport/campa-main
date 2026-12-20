@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b19 · 20 Dec 2026
+
+- Venue offers: the offer bar is light green with dark text.
+
 ## main-b18 · 20 Dec 2026
 
 - Venue offers: the offer bar stays under the top bar the whole time you're in that venue, including Book a court.
