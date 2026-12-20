@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b16 · 20 Dec 2026
+
+- Home: a small sponsored strip at the top, and a venue offer card in among the games. Each opens its offer ticket, with a button to the website or the venue page.
+- Promotions and the privacy page no longer say there is no advertising.
+
 ## main-b15 · 20 Dec 2026
 
 - 1 on 1 cards: even-looking space each side and the same gap above as other cards.

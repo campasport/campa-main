@@ -2031,6 +2031,22 @@ h2.sec + .hint{margin-top:0!important}
 .fgroup.ftitle:focus-within{border-color:var(--action);box-shadow:0 0 0 4px rgba(61,125,107,.16)}
 .fgroup.ftitle.invalid:focus-within{border-color:var(--danger);box-shadow:0 0 0 4px rgba(194,65,45,.15)}
 #gameForm .coverpick + input + .hint{margin-bottom:16px}
+/* Adverts on Home (Joseph Spanti, 20 Dec 2026): a small sponsored strip at the top, and a venue's offer as a card
+   in among the games. Always labelled. Both open the offer ticket. */
+.adstrip{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;cursor:pointer;background:var(--bg-secondary);border-radius:var(--radius-3xl);padding:8px;margin:var(--space-group) 0}
+.adstrip .adth{flex:none;width:64px;height:64px;border-radius:var(--radius-xl);overflow:hidden}
+.adstrip img,.adcard .adim img{display:block;width:100%;height:100%;object-fit:cover}
+.adstrip .adtx,.adcard .adtx{display:block;min-width:0;flex:1}
+.adstrip small{display:block;font:500 12px/16px var(--body);color:var(--text-tertiary)}
+.adstrip b{display:block;font:600 16px/22px var(--body);color:var(--text-primary)}
+.adstrip .adby,.adcard .adby{display:block;font:400 14px/20px var(--body);color:var(--text-secondary)}
+.adcard{display:block;width:100%;border:0;text-align:left;cursor:pointer;background:var(--bg-secondary);border-radius:var(--radius-3xl);padding:8px 8px 16px;margin:var(--space-group) 0 0}
+.adcard .adim{display:block;position:relative;aspect-ratio:364/154;border-radius:var(--radius-xl);overflow:hidden}
+.adcard .adlb{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--text-primary);font:600 12px/16px var(--body);border-radius:var(--radius-sm);padding:4px 8px}
+.adcard .adrow{display:flex;align-items:center;gap:12px;padding:12px 8px 0}
+.adcard .adtx b{display:block;font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);font-weight:700;font-size:var(--text-xl);line-height:1.2;color:var(--text-primary);margin-bottom:4px}
+.adcard .adgo{flex:none;border:1px solid var(--border-primary);border-radius:99px;background:var(--bg-primary);color:var(--text-brand);font:600 14px/20px var(--body);padding:8px 16px}
+.adstrip:focus-visible,.adcard:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 /* Your games on Home */
 .wkhead{font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary);margin:var(--space-group) 0 var(--space-label)}
 #myGames{margin-top:0}
@@ -4934,6 +4950,7 @@ details.vmore .vacts4{margin:0 0 12px}
     </div>
     </div>
     <div class="tpane" id="h-games" role="tabpanel"><h2 class="sr-only">Games</h2>
+    <div id="adTop"></div>
     <h2 class="sec lbl" id="mineTitle">My games</h2>
     <div id="myGames"></div>
     <h2 class="sec lbl" id="listTitle">All games</h2>
@@ -4949,7 +4966,7 @@ details.vmore .vacts4{margin:0 0 12px}
     <div id="venueList"></div>
     </div>
     <div class="tpane hidden" id="h-promo" role="tabpanel"><h2 class="sr-only">Promotions</h2>
-    <p class="hint" style="margin:2px 0 12px">Offers come only from venues and clubs that opt in. No third-party advertising.</p>
+    <p class="hint" style="margin:2px 0 12px">Offers from venues and clubs that opt in. Ads from other businesses are always marked Sponsored.</p>
     <div id="offerList"></div>
     </div>
   </section>
@@ -6591,6 +6608,15 @@ const OFFERS=[
   {venue:'Southport Pickle Courts',short:'Southport Pickle',sport:'pickleball',img:'st-pickleball-9',price:'5th free',when:'Loyalty · Rolling',by:'Play four sessions, the fifth is on us.',big:'Fifth session free',sub:'Four paid sessions in a rolling month',code:'CAMPA5',terms:'Tracked on your Campa account. Sessions expire after 60 days.'},
   {venue:'Palm Beach Parklands',short:'Palm Beach courts',sport:'basketball',img:'st-basketball-3',price:'Free lights',when:'Court lights · Evenings',by:'Lights on until 9pm at no charge for Campa groups.',big:'Lights on us',sub:'Evening court lights until 9pm',code:'CAMPALIT',terms:'Groups of six or more. Book the slot through Campa.'}
 ];
+/* The sponsored strip at the top of Home. A made-up business, for the prototype. */
+const HOME_AD={venue:'Baseline Racquet Co.',ad:true,sports:['tennis','badminton','squash'],src:'img/ev/st-tennis-2.webp',line:'15% off restrings for Campa players',big:'15% off restrings',sub:'Any racquet, any string',code:'CAMPA15',ends:'Ends 31 Dec'};
+const HOME_OFFER={i:OFFERS.findIndex(o=>o.venue==='Mermaid Racquet Club'),after:3,sports:['tennis','padel'],src:'img/ev/st-padel-12.webp',line:'Half-price courts before 11am, weekdays'};
+/* Shown with All games or a sport it suits, never while searching. */
+const adFits=a=>!query&&(sport==='all'||a.sports.includes(sport));
+function renderAdTop(){const el=document.getElementById('adTop');if(!el)return;const a=HOME_AD;
+  el.innerHTML=adFits(a)?`<button type="button" class="adstrip" data-view="offer" data-offer="ad"><span class="adth"><img src="${a.src}" alt=""></span><span class="adtx"><small>Sponsored</small><b>${esc(a.venue)}</b><span class="adby">${esc(a.line)}</span></span></button>`:'';}
+function adCard(){const a=HOME_OFFER,o=OFFERS[a.i];if(!o||!adFits(a))return '';
+  return `<button type="button" class="adcard" data-view="offer" data-offer="${a.i}"><span class="adim"><img src="${a.src}" alt="" loading="lazy"><span class="adlb">Venue offer</span></span><span class="adrow"><span class="adtx"><b>${esc(o.venue)}</b><span class="adby">${esc(a.line)}</span></span><span class="adgo">See offer</span></span></button>`;}
 const offerLogo=o=>o.logo?`<span class="vlogo"><img src="${o.logo}" alt=""></span>`:`<span class="vlogo vini">${esc(o.venue.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span>`;
 /* Club offers as tickets (Joseph, 7 Dec 2026, board 34): the Venues tab lists ticket stubs,
    and tapping one opens the full ticket with the code. */
@@ -6801,7 +6827,7 @@ function renderList(){
   if(areaEmpty){el.innerHTML=emptyState(EI.search,`No games near ${esc(me.area)} yet`,
     `Nothing is running in your area right now. Widen your search or change your location to find active games.`,
     `<button class="btn btn-primary btn-md" data-view="location">Edit area</button>`);return;}
-  el.innerHTML=list.length?list.map(g=>{let h='';if(sortBy==='date'&&!query){const w=wkKey(g);if(w!==lw){h=`<p class="wkhead">${wkLabel(w)}</p>`;lw=w;}}return h+ecard(g);}).join('')
+  el.innerHTML=list.length?list.map((g,i)=>{let h=i===HOME_OFFER.after?adCard():'';if(sortBy==='date'&&!query){const w=wkKey(g);if(w!==lw){h+=`<p class="wkhead">${wkLabel(w)}</p>`;lw=w;}}return h+ecard(g);}).join('')
     :emptyState(EI.search,`No ${sport==='all'?'':label(sport).toLowerCase()+' '}games found`,
        (filtCount()||query||sport!=='all')?'Try a different day or sport, or clear your filters.':'Nothing is on yet. Start one and invite your group.',
        ((filtCount()||query||sport!=='all')?`<button class="btn btn-secondary btn-md" id="gameClear">Clear search and filters</button>`:'')+`<button class="btn btn-primary btn-md" data-view="create-game">Create a game</button>`);
@@ -7274,7 +7300,7 @@ function renderGroups(){
 let gfiltOpener=null;
 function openGfilt(){gfiltOpener=document.activeElement;renderGroups();document.getElementById('gfiltBg').classList.remove('hidden');document.getElementById('gfiltPop').classList.remove('hidden');document.getElementById('gfiltClose').focus({preventScroll:true});}
 function closeGfilt(){document.getElementById('gfiltBg').classList.add('hidden');document.getElementById('gfiltPop').classList.add('hidden');if(gfiltOpener&&gfiltOpener.focus)gfiltOpener.focus();}
-function renderHome(){renderChips();renderWeek();renderMyGames();renderList();renderFilt();renderSaved();renderPlayed();renderWho();}
+function renderHome(){renderAdTop();renderChips();renderWeek();renderMyGames();renderList();renderFilt();renderSaved();renderPlayed();renderWho();}
 /* The Games tab holds both lists. filt.who decides which of the two sections is on show:
    all (both), mine (yours only), other (everything else). The headings go with them, so
    a hidden section never leaves its title behind. Set from the Sort and filter sheet. */
@@ -10672,14 +10698,15 @@ const VIEWS={
       <button class="btn btn-primary btn-block" data-act="Would open the advertiser's website.">Visit website</button>
       <p class="hint" style="margin-top:12px">Ads are labelled Sponsored and never appear inside your games or chats.</p>`,
       after(){document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>toast(b.dataset.act));}};},
-  offer(v){const o=OFFERS[+(v&&v.offer)||0];return {title:'Club offer',html:`<div class="tk">
-      <div class="tk-top"><div class="tk-head">${tkLogo(o)}<span class="tk-club"><b>${esc(o.venue)}</b><span>Club offer for ${BRAND} players</span></span></div>
+  offer(v){const o=v&&v.offer==='ad'?HOME_AD:OFFERS[+(v&&v.offer)||0],vn=VENUES.find(x=>x.name===o.venue);return {title:o.ad?'Sponsored offer':'Club offer',html:`<div class="tk">
+      <div class="tk-top"><div class="tk-head">${tkLogo(o)}<span class="tk-club"><b>${esc(o.venue)}</b><span>${o.ad?'Sponsored':'Club'} offer for ${BRAND} players</span></span></div>
         <div class="tk-big">${esc(o.big)}</div><div class="tk-sub">${esc(o.sub)}</div></div>
       <div class="tk-cut" aria-hidden="true"><i class="tk-notch l"></i><i class="tk-notch r"></i></div>
       <div class="tk-stub"><div class="tk-lab">Code</div>
         <div class="tk-code"><b class="codeval">${o.code}</b><button type="button" class="codecopy tk-copy" data-copy="${o.code}"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
-        <div class="tk-meta"><span>Show this at the desk or use the code when booking</span><b>${esc(o.ends)}</b></div></div></div>
-      <p class="hint" style="margin-top:4px">Offers come only from clubs that opt in. Hide offers any time in Settings.</p>`};},
+        <div class="tk-meta"><span>${o.ad?'Show this in store or use the code online':'Show this at the desk or use the code when booking'}</span><b>${esc(o.ends)}</b></div></div></div>
+      ${o.ad?`<button type="button" class="btn btn-primary" style="width:100%;margin:16px 0 12px" data-adsite="${esc(o.venue)}">Visit website</button>`:vn?`<button type="button" class="btn btn-primary" style="width:100%;margin:16px 0 12px" data-offvenue="${vn.id}">View venue</button>`:''}
+      <p class="hint" style="margin-top:4px">${o.ad?`${esc(o.venue)} paid to appear here.`:'Offers come only from clubs that opt in. Hide offers any time in Settings.'}</p>`};},
   profile(){
     const mine=Object.keys(me.levels), others=SPORTS.filter(x=>x!=='all'&&!(x in me.levels));
     const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], P=[['Morn','Morning'],['Day','Daytime'],['Eve','Evening']];
@@ -11754,6 +11781,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#cfAll')){cfFold(cfVis().some(k=>!cfOpen.includes(k))?CF_KEYS.slice():[]);return;}
   const cfh=e.target.closest('#cfBody .fxh'); if(cfh){const k=cfh.parentElement.dataset.cf;cfFold(cfOpen.includes(k)?cfOpen.filter(x=>x!==k):cfOpen.concat(k));return;}
   const cd=e.target.closest('[data-cd]'); if(cd){if(calView==='agenda'){calJump(cd.dataset.cd);return;}calSel=calSel===cd.dataset.cd?null:cd.dataset.cd;renderCalendar();return;}
+  const as=e.target.closest('[data-adsite]'); if(as){toast('Would open '+as.dataset.adsite+'\u2019s website.');return;}
+  const ov=e.target.closest('[data-offvenue]'); if(ov){closeShare();push({type:'court',venue:ov.dataset.offvenue});return;}
   const vw=e.target.closest('[data-view]'); if(vw&&vw.dataset.view==='offer'){openOffer(vw.dataset.offer);return;} if(vw){push({type:vw.dataset.view,offer:vw.dataset.offer,groupname:vw.dataset.groupname,sport:vw.dataset.sport,host:vw.dataset.host,venue:vw.dataset.venue});return;}
   const c=e.target.closest('.cat[data-s]'); if(c){sport=c.dataset.s;renderHome();return;}
   const w=e.target.closest('.time[data-w]'); if(w){when=w.dataset.w;renderHome();return;}
@@ -12259,7 +12288,7 @@ const DOCS={
     <h3>What other people see</h3>
     <p>Players in a game see your name, your level and that you are in. Your contact details are never shown to other players.</p>
     <h3>What we never do</h3>
-    <p>We do not sell your data. We do not run ads. We do not read your messages, and we do not keep message contents in our logs.</p>
+    <p>We do not sell your data. We do not read your messages, and we do not keep message contents in our logs.</p>
     <h3>Location</h3>
     <p>If you share your location, it is used once to find suburbs near you and is not stored or shown to anyone.</p>
     <h3>Notifications</h3>
