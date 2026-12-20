@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b22 · 20 Dec 2026
+
+- Booking a court: tap a time to select it, the bar at the bottom shows the price, day and time, and Book opens the full breakdown with Apple Pay, Google Pay or card. The same on the venue page and in Book a court.
+- A booked court keeps its real length on the game page (a 1 hour booking used to say 1.5 hours).
+
 ## main-b21 · 20 Dec 2026
 
 - Walkthrough: the calendar, paying, dropping out and People cards match the app again, and the Share courts and Player list cards highlight the right part.

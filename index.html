@@ -2057,7 +2057,10 @@ h2.sec + .hint{margin-top:0!important}
 @keyframes dealIn{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){.dealbar.in{animation:none}}
 .vslot em{font:600 13px/18px var(--body);color:var(--text-brand)}.vslot em s{font-weight:400;color:var(--text-tertiary)}
-.bankbox .dealrow span,.bankbox .dealrow b{color:var(--text-brand)}
+.paylines .dealrow span,.paylines .dealrow b{color:var(--text-brand)}
+/* A picked court time (Joseph Spanti, 20 Dec 2026): tap to pick, the bar below updates, Book opens the payment. */
+.vslot[aria-pressed="true"]{border-color:var(--green-500);box-shadow:inset 0 0 0 1px var(--green-500);background:var(--green-50)}
+.rinfo .nw{white-space:nowrap}.rinfo b s{font-weight:400;color:var(--text-tertiary)}
 /* Your games on Home */
 .wkhead{font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary);margin:var(--space-group) 0 var(--space-label)}
 #myGames{margin-top:0}
@@ -9843,7 +9846,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const dayName=(v.wk===0&&v.d===0?'Today · ':'')+DAYS[v.d]+' '+dt.getDate()+' '+MON[dt.getMonth()];
   /* No All / Games / Courts switch (Joseph Spanti, 19 Dec 2026): the day reads games first, then court times. */
   const gamesHTML=dayGames.length?`<div class="list">${dayGames.map(venueRow).join('')}</div>`:`<p class="hint vnone">No games here on ${DAYS[v.d]} yet.</p>`;
-  const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-vslot="${x.t}" aria-label="${x.t}, ${x.free} court${x.free===1?'':'s'} free"><b>${x.t}</b><span>${x.free} free</span>${dealTile(rate,dealOff(ven,dayIdx,x.t,60,rate))}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No courts free on ${DAYS[v.d]}.</p>`;
+  const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${x.free} court${x.free===1?'':'s'} free"><b>${x.t}</b><span>${x.free} free</span>${dealTile(rate,dealOff(ven,dayIdx,x.t,60,rate))}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No courts free on ${DAYS[v.d]}.</p>`;
   const vg=venueGroups(ven);
   const play=`<h2 class="sec vday">${dayName}</h2>
     ${v.deal&&bookable?`${courtsHTML}<h2 class="sec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}
@@ -9886,17 +9889,17 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       document.querySelectorAll('[data-vday]').forEach(b=>b.onclick=()=>{const nd=+b.dataset.vday;if(nd===v.d)return;v._anim=nd>v.d?1:-1;v.d=nd;re();});
       document.querySelectorAll('[data-vwk]').forEach(b=>b.onclick=()=>{const w0=v.wk;v.wk=Math.max(0,Math.min(3,v.wk+ +b.dataset.vwk));if(v.wk===w0)return;v._anim=v.wk>w0?1:-1;v.d=v.wk===0?0:v.d;re();});
       document.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{v.f=b.dataset.vf;re();});
-      document.querySelectorAll('[data-vslot]').forEach(b=>b.onclick=()=>{let court=1;for(let c=1;c<=ven.courts;c++)if(!slotTaken(ven,dayIdx,b.dataset.vslot,c)){court=c;break;}openBooking(ven,sp,dayIdx,court,60,b.dataset.vslot,rate);});
       document.querySelectorAll('[data-vgroup]').forEach(b=>b.onclick=()=>push({type:'group',name:b.dataset.vgroup}));
       document.querySelectorAll('[data-vact]').forEach(b=>b.onclick=()=>venueAct(ven,b.dataset.vact));
       {const l=document.querySelector('[data-vlink]');if(l)l.onclick=()=>toast(`Would open ${VENUE_SYS[ven.id]} to link your membership.`);}
       {const m=document.getElementById('venueMenu');if(m)m.onclick=()=>openVenueMenu(ven);}
-      {const jb=document.getElementById('joinBar');if(jb){
-        jb.innerHTML=bookable?`<div class="rbar"><div class="rinfo"><b>From ${money(dealOf(ven)?Math.min(venueMember(ven),rate*(1-dealOf(ven).deal.pct)):venueMember(ven))}/hr</b><span>${free?free+' time'+(free===1?'':'s')+' free today':'Fully booked today'}</span></div><div class="ract"><button class="btn btn-primary" id="vBook">Book a court</button></div></div>`
+      {const jb=document.getElementById('joinBar');const idle=()=>{
+        jb.innerHTML=bookable?`<div class="rbar"><div class="rinfo"><b>From ${money(dealOf(ven)?Math.min(venueMember(ven),rate*(1-dealOf(ven).deal.pct)):venueMember(ven))}/hr</b><span class="nw">${free?free+' time'+(free===1?'':'s')+' free ':'Fully booked '}${dayIdx===0?'today':'on '+DAYS[v.d]}</span></div><div class="ract"><button class="btn btn-primary" id="vBook">Book a court</button></div></div>`
           :`<div class="rbar"><div class="rinfo"><b>${claimed?'Free courts':'Public venue'}</b><span>${claimed?'No booking needed':'Host a game here'}</span></div><div class="ract"><button class="btn btn-primary" id="vHost">Host a game</button></div></div>`;
         jb.setAttribute('aria-label',bookable?'Book a court at '+ven.name:'Host a game at '+ven.name);jb.classList.remove('hidden');
         const bk=document.getElementById('vBook');if(bk)bk.onclick=()=>push({type:'courtbook',venue:ven.id,day:dayIdx});
-        const hg=document.getElementById('vHost');if(hg)hg.onclick=()=>push({type:'create-game'});}}}};}
+        const hg=document.getElementById('vHost');if(hg)hg.onclick=()=>push({type:'create-game'});};
+        if(jb){if(bookable)slotPicker({ven,sp,day:dayIdx,dur:60,price:rate,court:0,idle,get:()=>v.pick&&v.pick.d===dayIdx?v.pick.t:'',set:t=>{v.pick=t?{d:dayIdx,t}:null;}});else idle();}}}};}
 const VIEWS={
   starred(){const all=Object.entries(chats).flatMap(([k,c])=>c.msgs.filter(m=>m.star&&!m.deleted).map(m=>({k,c,m})));
     return {title:'Starred messages',html:all.length?`<div class="list">${all.map(({k,c,m})=>`<button class="row" data-chat="${esc(k)}" data-mjump="${c.msgs.indexOf(m)}"><div class="avatar">${ini(m.who)}${face(m.who)}</div><div class="main"><b>${esc(m.who)} · ${esc(c.title)}</b><span>${esc(m.text)}</span></div></button>`).join('')}</div>`
@@ -11022,15 +11025,15 @@ const VIEWS={
     return {title:ven.name,action:`<button class="icon-btn" id="bkFilt" aria-label="Filter times${nf?', '+nf+' on':''}" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>${nf?`<span class="badge">${nf}</span>`:''}</button>`,html:`
       <div class="vsticky bksticky">${strip}</div>
       <div id="bkPlay"><div class="bkhead"><h2 class="sec vday">${v.day===0?'Today · ':''}${DAYS[dd]} ${dt.getDate()} ${MON[dt.getMonth()]}</h2><span>${summ}</span></div>
-      ${times.length?`<div class="vslots">${times.map(x=>`<button type="button" class="vslot" data-bslot="${x.t}" aria-label="${x.t}, ${v.court?'free':x.free+' court'+(x.free===1?'':'s')+' free'}"><b>${x.t}</b><span>${v.court?'Free':x.free+' free'}</span>${dealTile(price,dealOff(ven,v.day,x.t,v.dur,price))}</button>`).join('')}</div>
-        <p class="hint" style="margin-top:12px">Tap a time to pick your court and pay.${ven.lights?'':' No lights here, so daytime only.'}</p>`
+      ${times.length?`<div class="vslots">${times.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${v.court?'free':x.free+' court'+(x.free===1?'':'s')+' free'}"><b>${x.t}</b><span>${v.court?'Free':x.free+' free'}</span>${dealTile(price,dealOff(ven,v.day,x.t,v.dur,price))}</button>`).join('')}</div>
+        <p class="hint" style="margin-top:12px">Tap a time, then Book to pick your court and pay.${ven.lights?'':' No lights here, so daytime only.'}</p>`
         :`<p class="hint vnone">No free ${v.court?'times on Court '+v.court:'courts'}${v.tod!=='any'?' at that time of day':''} on ${DAYS[dd]}. Try another day${nf?' or change the filter':''}.</p>`}</div>`,
       after(){if(rate)pinDeal(dealBar(ven,v.day));const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
         const anim=dir=>{const pl=document.getElementById('bkPlay');if(pl&&dir){pl.style.setProperty('--vdx',(dir*24)+'px');pl.classList.add('vswap');setTimeout(()=>pl.classList.remove('vswap'),900);}};
         if(v._anim){anim(v._anim);v._anim=0;}
         document.querySelectorAll('[data-bday]').forEach(b=>b.onclick=()=>{const n=+b.dataset.bday;if(n===v.day)return;v._anim=n>v.day?1:-1;v.day=n;re();});
         document.querySelectorAll('[data-bwk]').forEach(b=>b.onclick=()=>{const n=Math.max(0,Math.min(7,wk+ +b.dataset.bwk));if(n===wk)return;v._anim=n>wk?1:-1;v.day=n*7+(n===0?0:dd);re();});
-        document.querySelectorAll('[data-bslot]').forEach(b=>b.onclick=()=>{const t=b.dataset.bslot;let c=v.court;if(!c){for(let i=1;i<=ven.courts;i++)if(!slotTaken(ven,v.day,t,i)){c=i;break;}}openBooking(ven,sp,v.day,c,v.dur,t,price);});
+        slotPicker({ven,sp,day:v.day,dur:v.dur,price,court:v.court,idle:jb=>{jb.classList.add('hidden');jb.innerHTML='';},get:()=>v.pick&&v.pick.d===v.day?v.pick.t:'',set:t=>{v.pick=t?{d:v.day,t}:null;}});
         const f=document.getElementById('bkFilt');if(f)f.onclick=()=>openBookFilter(ven,v,()=>{v._anim=0;re();});}};},
   guest(v){const g=games.find(x=>x.id===v.id);if(!g)return gone();const grp=groups.find(x=>x.name===g.group)||{};const p=payOf(g);const left=g.cap-g.in.length;
     const showNames=grp.privacy!=='Private';
@@ -12202,29 +12205,57 @@ function openPay(g,mode){
   show2();
   function show2(){document.getElementById('payBg').classList.remove('hidden');document.getElementById('payPop').classList.remove('hidden');document.getElementById('payPop').focus({preventScroll:true});}
 }
+/* Court times: tap one to pick it, tap again to let it go. pick() gives the picked time or ''. idle() draws the bar with
+   nothing picked. Used by the venue page and Book a court (Joseph Spanti, 20 Dec 2026). */
+function slotPicker(o){
+  const jb=document.getElementById('joinBar'),tiles=[...document.querySelectorAll('.vslot')];if(!jb)return;
+  if(!tiles.some(b=>b.dataset.slot===o.get()))o.set(''); /* a new day, or a time that has gone, starts fresh */
+  const draw=()=>{const t=o.get(),on=tiles.find(b=>b.dataset.slot===t);
+    tiles.forEach(b=>b.setAttribute('aria-pressed',String(b===on)));
+    if(!on){o.idle(jb);return;}
+    const off=dealOff(o.ven,o.day,t,o.dur,o.price),dt=new Date(2026,10,9+o.day),mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];
+    jb.innerHTML=`<div class="rbar"><div class="rinfo" role="status"><b>${o.price?`${money(Math.round((o.price-off)*100)/100)}${off?` <s>${money(o.price)}</s>`:''}`:'Free'}</b><span class="nw">${DAYS[o.day%7]} ${dt.getDate()} ${mo}, ${t}</span></div><div class="ract"><button type="button" class="btn btn-primary" id="slotBook">Book</button></div></div>`;
+    jb.setAttribute('aria-label','Book '+t+' at '+o.ven.name);jb.classList.remove('hidden');
+    document.getElementById('slotBook').onclick=()=>{let c=o.court;if(!c){c=1;for(let i=1;i<=o.ven.courts;i++)if(!slotTaken(o.ven,o.day,t,i)){c=i;break;}}openBooking(o.ven,o.sp,o.day,c,o.dur,t,o.price);};};
+  tiles.forEach(b=>b.onclick=()=>{o.set(o.get()===b.dataset.slot?'':b.dataset.slot);haptic('tap');draw();});
+  draw();
+}
 function openBooking(ven,sp,day,court,dur,time,price){
   const full=price,off=dealOff(ven,day,time,dur,price),dl=off?dealOf(ven):null;price=Math.round((price-off)*100)/100;
   payOpener=document.activeElement;
   const my=groups.filter(g=>g.member);const def=my.find(g=>g.sport===sp)||my[0];const cap={tennis:4,padel:4,pickleball:4,badminton:4,basketball:10,football:10,volleyball:8}[sp]||4;
   document.getElementById('payTitle').textContent='Confirm booking';
   const b=document.getElementById('payBody');
-  b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${ven.name}</b></div><div><span>When</span><b>${DAYS[day%7]} ${time} · ${dur/60} hr</b></div><div><span>Court</span>${(()=>{const fc=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>c===court||!slotTaken(ven,day,time,c));return fc.length>1?`<select id="bCourt" class="bkcourt" aria-label="Court">${fc.map(c=>`<option value="${c}"${c===court?' selected':''}>Court ${c}</option>`).join('')}</select>`:`<b>Court ${court}</b>`;})()}</div><div><span>Court hire</span><b>${full?money(full):'Free'}</b></div>${off?`<div class="dealrow"><span>${esc(dl.big)}</span><b>\u2212${money(off)}</b></div>`:''}</div>
-    <div class="bkpay"><div><b>You pay ${price?money(price):'nothing'}</b><span>${price?'The whole court, now':'Free public court'}</span></div>${price?`<div><b>${money(Math.round(price/cap*100)/100)} each</b><span>Players who join pay you back</span></div>`:''}</div>
+  b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${ven.name}</b></div><div><span>When</span><b>${(d=>`${DAYS[day%7]} ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}`)(new Date(2026,10,9+day))}, ${time} · ${dur/60} hr</b></div><div><span>Court</span>${(()=>{const fc=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>c===court||!slotTaken(ven,day,time,c));return fc.length>1?`<select id="bCourt" class="bkcourt" aria-label="Court">${fc.map(c=>`<option value="${c}"${c===court?' selected':''}>Court ${c}</option>`).join('')}</select>`:`<b>Court ${court}</b>`;})()}</div></div>
     <div class="toggle" style="padding:8px 0"><span>Open spare spots<small>${price?`Up to ${cap-1} players join and pay you back ${money(Math.round(price/cap*100)/100)} each`:`Up to ${cap-1} players can join you`}</small></span><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Open spare spots" id="bPost"></button></div>
     <label class="field" id="bGroupRow" style="margin-top:8px"><span>Group</span><select id="bGroup">${opts(my.map(g=>[g.name,g.name]),def&&def.name)}</select></label>
-    <button class="btn btn-primary btn-block" id="bGo">${price?`Pay ${money(price/cap+FEE)} and book`:'Book court'}</button>
-    <p class="hint">Free cancellation up to 24 hours before. Players who join pay their share before they count as In, and it goes back to you.</p>`;
+    ${price?`<p class="fsub" style="margin-top:16px">Pay with</p><div class="paymethods" role="radiogroup" aria-label="Pay with">
+      <button type="button" role="radio" data-bpm="apple" aria-checked="true"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><span class="pmt"><b>${PHONE_PAY.name}</b><small>${PHONE_PAY.sub}</small></span></button>
+      <button type="button" role="radio" data-bpm="card" aria-checked="false"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span><span class="pmt"><b>${wallet.card||'Debit or credit card'}</b><small>${wallet.card?'Saved card':'Add a new card'}</small></span></button>
+    </div><div id="bCard" class="hidden">${cardFields(true)}</div>`:''}
+    <div class="paylines" id="bLines"></div>`;
+  /* Breakdown and ways to pay scroll, the pay button stays pinned, the same as paying for a game. */
+  {const f=document.getElementById('payFoot');
+   f.innerHTML=`<p class="hint" id="bErr" role="alert" style="color:var(--alert,#B42318);font-weight:500;margin:0 0 8px;text-align:left" hidden></p><button class="btn btn-primary btn-block" id="bGo"></button><p class="hint">Free cancellation up to 24 hours before.</p>`;
+   f.classList.remove('hidden');const pop=document.getElementById('payPop');pop.classList.add('pop-split');b.scrollTop=0;
+   const sync=()=>pop.classList.toggle('pop-scrolls',b.scrollHeight>b.clientHeight+1);requestAnimationFrame(sync);b.onscroll=sync;
+   if(openPay._ro)openPay._ro.disconnect();openPay._ro=new ResizeObserver(sync);openPay._ro.observe(b);}
   {const bc=document.getElementById('bCourt');if(bc)bc.onchange=()=>{court=+bc.value;};}/* suggested free court, change before paying (19 Dec 2026) */
   /* Payment option A (Joseph Spanti, 19 Dec 2026): the booker pays the whole court and players who join pay them back their share. */
-  let mode='all';
+  let pm='apple';
   const go=document.getElementById('bGo');
-  const draw=()=>{go.textContent=!price?'Book court':`Pay ${money(price+FEE)} and book`;};draw();
-  b.querySelectorAll('[data-bpay]').forEach(x=>x.onclick=()=>{mode=x.dataset.bpay;b.querySelectorAll('[data-bpay]').forEach(y=>y.setAttribute('aria-checked',y===x));draw();});
-  document.getElementById('bPost').onclick=e=>{const on=e.currentTarget.getAttribute('aria-checked')!=='true';e.currentTarget.setAttribute('aria-checked',on);document.getElementById('bGroupRow').classList.toggle('hidden',!on);
-    /* With no game posted there is nobody to split with, so the whole court is yours to pay. */
-    const sp=b.querySelector('[data-bpay="split"]');if(price&&sp){sp.disabled=!on;if(!on&&mode==='split'){mode='all';b.querySelectorAll('[data-bpay]').forEach(y=>y.setAttribute('aria-checked',y.dataset.bpay==='all'));}draw();}};
-  if(!my.length){const t=document.getElementById('bPost');t.setAttribute('aria-checked','false');t.disabled=true;document.getElementById('bGroupRow').classList.add('hidden');if(price){mode='all';const sp=b.querySelector('[data-bpay="split"]');sp.disabled=true;b.querySelectorAll('[data-bpay]').forEach(y=>y.setAttribute('aria-checked',y.dataset.bpay==='all'));draw();}}
-  go.onclick=()=>{const post=document.getElementById('bPost').getAttribute('aria-checked')==='true';
+  const draw=()=>{const er=document.getElementById('bErr');er.hidden=true;
+    const bc=document.getElementById('bCard');if(bc)bc.classList.toggle('hidden',!(pm==='card'&&!wallet.card));
+    document.getElementById('bLines').innerHTML=`<div><span>Court hire</span><b>${full?money(full):'Free'}</b></div>${off?`<div class="dealrow"><span>${esc(dl.big)}</span><b>\u2212${money(off)}</b></div>`:''}${price?`<div class="pw"><span>Paying with</span><b>${pm==='apple'?PHONE_PAY.name:wallet.card||'New card'}</b></div>`:''}<div class="tot"><span>Total</span><b>${money(price+FEE)}</b></div>`;
+    go.textContent=!price?'Book court':`Pay ${money(price+FEE)} and book`;};draw();
+  if(price)cardFormat(document.getElementById('bCard'));
+  b.querySelectorAll('[data-bpm]').forEach(x=>x.onclick=()=>{pm=x.dataset.bpm;b.querySelectorAll('[data-bpm]').forEach(y=>y.setAttribute('aria-checked',y===x));haptic('tap');draw();});
+  document.getElementById('bPost').onclick=e=>{const on=e.currentTarget.getAttribute('aria-checked')!=='true';e.currentTarget.setAttribute('aria-checked',on);document.getElementById('bGroupRow').classList.toggle('hidden',!on);};
+  if(!my.length){const t=document.getElementById('bPost');t.setAttribute('aria-checked','false');t.disabled=true;document.getElementById('bGroupRow').classList.add('hidden');}
+  go.onclick=()=>{
+    if(price&&pm==='card'&&!wallet.card){const c=cardRead(document.getElementById('bCard'));if(!c){const er=document.getElementById('bErr');er.textContent='Check the card details above, then try again.';er.hidden=false;return;}if(c.save){wallet.card=c.label;wallet.exp=c.exp;}}
+    busy(go,price?'Paying…':'Booking…',()=>btnDone(go,price?'Paid':'Booked',book));};
+  const book=()=>{const post=document.getElementById('bPost').getAttribute('aria-checked')==='true';
     bookings.push({ven:ven.name,day,time,court,deal:!!off});
     wallet.history.unshift({t:`Court ${court}, ${ven.name}`,a:-(price?price+FEE:0),d:'Today'});
     closePay();
@@ -12233,7 +12264,7 @@ function openBooking(ven,sp,day,court,dur,time,price){
     if(!post||!my.length){toast(`Court ${court} booked at ${ven.name}.`);return;}
     const grp=document.getElementById('bGroup')?document.getElementById('bGroup').value:my[0].name;
     /* You booked it, so you run it, even in a group someone else organises. */
-    const g={id:nextId++,hosts:[{n:'You',st:'yes'}],sport:sp,title:`${DAYS[day%7]} ${label(sp).toLowerCase()} at ${ven.area}`,day,time,venue:ven.area,level:'All levels',cap,group:grp,in:['You'],maybe:[],wait:[],mine:'in',desc:`Court ${court} booked at ${ven.name}, ${dur/60} hour${dur>60?'s':''}.`,booked:{ven:ven.name,court}};
+    const g={id:nextId++,hosts:[{n:'You',st:'yes'}],sport:sp,title:`${DAYS[day%7]} ${label(sp).toLowerCase()} at ${ven.area}`,day,time,dur,venue:ven.area,level:'All levels',cap,group:grp,in:['You'],maybe:[],wait:[],mine:'in',desc:`Court ${court} booked at ${ven.name}, ${dur/60} hour${dur>60?'s':''}.`,booked:{ven:ven.name,court}};
     PAY[g.id]=price?{mode:'fixed',amt:Math.round(price/cap*100)/100,paid:['You'],pending:[]}:{mode:'free'};
     games.push(g); renderHome(); stack=[]; push({type:'game',id:g.id}); toast(`Court booked and game posted to ${grp}.`);};
   document.getElementById('payBg').classList.remove('hidden');document.getElementById('payPop').classList.remove('hidden');document.getElementById('payPop').focus({preventScroll:true});
