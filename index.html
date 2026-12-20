@@ -4574,10 +4574,14 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 /* Map skeleton (18 Dec 2026, TRIAL) */
 .mapskel{position:absolute;inset:0;z-index:7;background:var(--bg-primary);overflow:hidden;transition:opacity .3s ease}
 .mapskel.gone{opacity:0;pointer-events:none}
-.mapskel .msk-bg{position:absolute;inset:0;border-radius:0}
-.mapskel .msk-pin{position:absolute;width:84px;height:34px;border-radius:999px;transform:translate(-50%,-50%);background:linear-gradient(90deg,var(--grey-200),var(--grey-100),var(--grey-200));background-size:200% 100%}
-.mapskel .msk-dot{position:absolute;left:50%;top:48%;width:14px;height:14px;border-radius:50%;background:var(--grey-300);transform:translate(-50%,-50%);box-shadow:0 0 0 8px var(--grey-100)}
-@media (prefers-reduced-motion:reduce){.mapskel{transition:none}}
+.mapskel .msk-bg{position:absolute;inset:0;border-radius:0;background:var(--grey-100);animation:none}
+/* One light band sweeps over the whole map (Joseph Spanti, 20 Dec 2026). It moves with transform, not
+   background-position, so it keeps going while Google's map is starting up and the page is busy. */
+.mapskel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 15%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 85%);transform:translateX(-100%);will-change:transform;animation:mapsweep 1.2s linear infinite}
+@keyframes mapsweep{to{transform:translateX(100%)}}
+.mapskel .msk-pin{position:absolute;width:84px;height:34px;border-radius:999px;transform:translate(-50%,-50%);background:var(--grey-200);animation:none}
+.mapskel .msk-dot{position:absolute;left:50%;top:48%;width:14px;height:14px;border-radius:50%;background:var(--grey-300);transform:translate(-50%,-50%);box-shadow:0 0 0 8px var(--grey-50)}
+@media (prefers-reduced-motion:reduce){.mapskel{transition:none}.mapskel::after{display:none}}
 /* Google's Home map fades in over the picture map once drawn (18 Dec 2026) */
 .mapwrap .gmap{opacity:0;transition:opacity .35s ease}.mapwrap .gmap.gin{opacity:1}
 @media (prefers-reduced-motion:reduce){.mapwrap .gmap{transition:none}}
@@ -9674,7 +9678,8 @@ function route(){setTimeout(fixHeads,0);
    if(!sc._subBound){sc._subBound=1;sc.addEventListener('scroll',()=>sc._subSync(),{passive:true});}
    ht.classList.add('titlehid');
    sc._subSync();requestAnimationFrame(sc._subSync);setTimeout(sc._subSync,60);setTimeout(sc._subSync,300);setTimeout(sc._subSync,900);}/* 900: after the first-visit skeleton */
-  if(!v.seen&&!['addcard','location','profile','trash','contactset','follows','starred'].includes(v.type)){v.seen=1;skeleton('screen-sub',document.querySelector('#subBody .hero-bleed')?'screen-sub-hero':null);}
+  /* The map has its own skeleton. Hiding it behind this one for 0.6s made Safari start its shimmer up to 3s late (20 Dec 2026). */
+  if(!v.seen&&!['map','addcard','location','profile','trash','contactset','follows','starred'].includes(v.type)){v.seen=1;skeleton('screen-sub',document.querySelector('#subBody .hero-bleed')?'screen-sub-hero':null);}
 }
 function chevron(){return '<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';}
 function mapCard(g){const left=g.cap-g.in.length;return `<button class="mcard" data-open="${g.id}"><div class="mtext"><h3>${esc(g.title)}</h3><span class="mwhen">${DAYS[g.day%7]} · ${g.time} · ${priceText(g)}</span><span class="mby">${g.one?esc(g.venue)+' area · 1 on 1':esc(g.group||g.venue)+' · '+esc(g.venue)}</span>
