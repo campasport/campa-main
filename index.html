@@ -6097,11 +6097,19 @@ const VENUES=[
   {id:'v10',name:'Burleigh Beachfront Nets',area:'Burleigh Heads',sports:['volleyball'],courts:3,rate:{volleyball:0},km:2.4,lights:false},
   {id:'v11',name:'Southport Aquatic and Squash',area:'Southport',sports:['squash','badminton'],courts:6,rate:{squash:24,badminton:18},km:9.8,lights:true},
   {id:'v12',name:'Nerang Turf Fields',area:'Nerang',sports:['football','afl','nrl'],courts:3,rate:{football:65,afl:80,nrl:80},km:10.5,lights:true},
-  {id:'v13',name:'Palm Beach Table Tennis Hall',area:'Palm Beach',sports:['tabletennis'],courts:10,rate:{tabletennis:12},km:4.9,lights:true}
+  {id:'v13',name:'Palm Beach Table Tennis Hall',area:'Palm Beach',sports:['tabletennis'],courts:10,rate:{tabletennis:12},km:4.9,lights:true},
+  /* Topgolf Gold Coast (Joseph Spanti, 21 Dec 2026): a real venue, with its real address, phone, 90 bays and
+     $60 an hour per bay (its before-5pm price, Dec 2026). Bays, not courts; afternoon and evening times only,
+     since it opens at 11:30am on weekdays. Its own photo, no logo. */
+  {id:'v14',name:'Topgolf Gold Coast',area:'Oxenford',sports:['golf'],courts:90,unit:'bay',rate:{golf:60},km:24.6,lights:true,
+   times:['4:00pm','5:00pm','6:00pm','7:00pm','8:00pm'],hours:'Open 11:30am to late, 10am at weekends',lightsNote:'Floodlit for night play'}
 ];
+/* What a venue calls its spaces: courts, or bays at a driving range. */
+const vU=ven=>(ven&&ven.unit)||'court',vUs=(ven,n)=>vU(ven)+(n===1?'':'s'),vUC=ven=>{const u=vU(ven);return u[0].toUpperCase()+u.slice(1);};
+const venueTimes=ven=>SLOTS.filter(t=>(ven.lights||!/(7|8):00pm/.test(t))&&(!ven.times||ven.times.includes(t)));
 /* Street addresses. Venue names in the prototype are fictional, so no real business is shown with made-up prices;
    the streets are real. In the live app hosts pick a venue from an address search. */
-const VENUE_ST={'Burleigh Waters':'Lakeside Drive, Burleigh Waters QLD 4220','Burleigh Heads':'Matilda Street, Burleigh Heads QLD 4220','Robina':'Robina Town Centre Drive, Robina QLD 4226','Southport':'Queen Street, Southport QLD 4215','Nerang':'Price Street, Nerang QLD 4211','Palm Beach':'Eleventh Avenue, Palm Beach QLD 4221','Miami':'Courtside Drive, Miami QLD 4218','Broadbeach':'Old Burleigh Road, Broadbeach QLD 4218','Mermaid Beach':'Pizzey Drive, Mermaid Waters QLD 4218'};
+const VENUE_ST={'Burleigh Waters':'Lakeside Drive, Burleigh Waters QLD 4220','Burleigh Heads':'Matilda Street, Burleigh Heads QLD 4220','Robina':'Robina Town Centre Drive, Robina QLD 4226','Southport':'Queen Street, Southport QLD 4215','Nerang':'Price Street, Nerang QLD 4211','Palm Beach':'Eleventh Avenue, Palm Beach QLD 4221','Miami':'Courtside Drive, Miami QLD 4218','Broadbeach':'Old Burleigh Road, Broadbeach QLD 4218','Mermaid Beach':'Pizzey Drive, Mermaid Waters QLD 4218','Oxenford':'Corner of Roadshow Way and Entertainment Drive, Oxenford QLD 4210'};
 /* Near public transport (Joseph Spanti, 18 Dec 2026): sample stops for the preview. The real app
    marks a venue when Google finds a bus, train or light rail stop within a 10-minute walk. */
 const TRANSIT={'Southport':'G:link light rail','Broadbeach':'G:link light rail','Surfers Paradise':'G:link light rail','Robina':'Robina train station','Nerang':'Nerang train station','Burleigh Heads':'700 bus'};
@@ -6121,7 +6129,8 @@ const VENUE_LOOK={
   v9:{cover:'img/basketball.webp',alt:'Basketball dropping through the hoop'},
   v10:{cover:'img/volleyball.webp',alt:'Volleyball on the sand'},
   v11:{cover:'img/badminton.webp',alt:'Shuttlecock in flight'},
-  v12:{cover:'img/football.webp',alt:'Football under a boot'}
+  v12:{cover:'img/football.webp',alt:'Football under a boot'},
+  v14:{cover:'img/ev/st-golf-4.webp',alt:'A golfer swinging in a bay at a driving range',street:'Corner of Roadshow Way and Entertainment Drive, Oxenford QLD 4210'}
 };
 function venueMono(n){const w=String(n).replace(/^The\s+/i,'').split(/\s+/).filter(Boolean);return ((w[0]||'')[0]||'').toUpperCase()+((w[1]||'')[0]||'').toUpperCase();}
 function venueInfo(g){
@@ -6796,7 +6805,7 @@ document.addEventListener('DOMContentLoaded',renderOffers);
    bottom-left corner, and the facts underneath (Joseph, 8 Dec 2026). */
 /* Each venue's banner matches what is played there: the sport photo, or the area's own
    photo where one exists, so two tennis clubs do not show the same picture. */
-const VENUE_IMG={v1:'img/ev/grp-burleigh.webp',v2:'img/brand/bounce-court.webp',v3:'img/pickleball.webp',v4:'img/ev/grp-nerang.webp',v5:'img/basketball.webp',v6:'img/ev/grp-miami.webp',v7:'img/ev/grp-broadbeach.webp',v8:'img/ev/grp-mermaid.webp',v9:'img/ev/g11.webp',v10:'img/volleyball.webp',v11:'img/badminton.webp',v12:'img/football.webp',v13:'img/ev/g3.webp'};
+const VENUE_IMG={v1:'img/ev/grp-burleigh.webp',v2:'img/brand/bounce-court.webp',v3:'img/pickleball.webp',v4:'img/ev/grp-nerang.webp',v5:'img/basketball.webp',v6:'img/ev/grp-miami.webp',v7:'img/ev/grp-broadbeach.webp',v8:'img/ev/grp-mermaid.webp',v9:'img/ev/g11.webp',v10:'img/volleyball.webp',v11:'img/badminton.webp',v12:'img/football.webp',v13:'img/ev/g3.webp',v14:'img/ev/st-golf-4.webp'};
 const VENUE_LOGO={v2:'img/brand/bounce-logo.webp'};
 const venueIni=n=>n.split(/[^A-Za-z]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 function renderVenues(){const el=document.getElementById('venueList');if(!el)return;
@@ -8474,7 +8483,7 @@ function renderDetail(){setTimeout(fixHeads,0);
     <div class="irow" data-field="price">${DI.card}<div class="it"><b>${priceParts(g)[0]}</b><span>${paidLine(g)}</span></div>${payOf(g).mode!=='free'?`<button type="button" class="infobtn" id="payInfo" aria-label="How payment works for this game">${INFO_I}</button>`:''}</div>
     ${g.chargeFailed&&g.mine==='in'&&!iPaid(g)&&!iPending(g)?`<div class="payself failnote" role="status"><b>Your payment didn't go through</b><span>${esc(wallet.card||'Your card')} was declined when a spot opened. Pay ${money(dueOf(g))} by ${esc(g.payBy||'11:00am')} to keep your spot, or it goes to ${g.wait[0]?esc(g.wait[0]):'the next person'} on the waitlist.</span></div>`:''}
     ${iPending(g)&&!isHost(g)?`<div class="payself"><span>Waiting for the organiser to confirm your ${money(payOf(g).amt)} transfer. Your spot is held.</span></div>`:''}
-    ${g.booked?`<div class="irow">${DI.check}<div class="it"><b>Court ${g.booked.court} booked</b><span>${esc(g.booked.ven)}</span></div></div>`:''}
+    ${g.booked?`<div class="irow">${DI.check}<div class="it"><b>${vUC(VENUES.find(x=>x.name===g.booked.ven))} ${g.booked.court} booked</b><span>${esc(g.booked.ven)}</span></div></div>`:''}
     ${isSched(g)?`<div class="schednote"><span class="badge-s new">Scheduled</span><p>The invite for this week goes out <b>${sendText(g)}</b>. Players can't see or reply to it until then.</p>${isHost(g)?'<button type="button" class="btn btn-secondary btn-sm" id="sendNow">Send invite now</button>':''}</div>`:''}
     ${nightHTML(g)}
     <div class="gprog">
@@ -8825,7 +8834,7 @@ function rsvpFx(g){
 /* Where each venue sits on the map. Two venues in one suburb need their own spot. */
 const VENUE_AT={v9:[-28.0905,153.3765],v10:[-28.0985,153.4395],v11:[-27.9815,153.4005],v12:[-28.0095,153.3465],v13:[-28.1255,153.4585]};
 const COURT_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 9h18M3 15h18"/></svg>';
-const VENUE_LL={'Tallebudgera':[-28.1246,153.4307],'Burleigh Heads':[-28.0905,153.4495],'Robina':[-28.0775,153.3855],'Southport':[-27.9685,153.4065],'Palm Beach':[-28.1135,153.4655],'Miami':[-28.0705,153.4405],'Broadbeach':[-28.0282,153.4334],'Nerang':[-27.9965,153.3385],'Mermaid Beach':[-28.0475,153.4385],'Burleigh Waters':[-28.0835,153.4185],'Carrara':[-28.02,153.37],'Helensvale':[-27.92,153.33]};
+const VENUE_LL={'Tallebudgera':[-28.1246,153.4307],'Burleigh Heads':[-28.0905,153.4495],'Robina':[-28.0775,153.3855],'Southport':[-27.9685,153.4065],'Palm Beach':[-28.1135,153.4655],'Miami':[-28.0705,153.4405],'Broadbeach':[-28.0282,153.4334],'Nerang':[-27.9965,153.3385],'Mermaid Beach':[-28.0475,153.4385],'Burleigh Waters':[-28.0835,153.4185],'Carrara':[-28.02,153.37],'Oxenford':[-27.9052,153.3148],'Helensvale':[-27.92,153.33]};
 const MAP_W=990,MAP_H=1254,MAP_X0=7584+197/256,MAP_Y0=4758+186/256;
 /* Google Maps, same as TRIAL (Joseph, 16 Dec 2026): real Google map images on the game page,
    Getting there, the Home map and the area pickers. Same key as TRIAL. Google only answers on
@@ -8947,11 +8956,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copyaddr]'
 function openBookFilter(ven,v,done){shareOpener=document.activeElement;
   const st={court:v.court,dur:v.dur,tod:v.tod};
   const paint=()=>{const B=document.getElementById('shareBody');
-    const n=SLOTS.filter(t=>ven.lights||!/(7|8):00pm/.test(t)).filter(t=>{if(st.tod==='any')return true;const h=(parseInt(t,10)%12)+(/pm/.test(t)?12:0);return st.tod==='am'?h<12:st.tod==='pm'?h>=12&&h<17:h>=17;}).filter(t=>[...Array(ven.courts)].some((_,i)=>(!st.court||st.court===i+1)&&!slotTaken(ven,v.day,t,i+1))).length;
+    const n=venueTimes(ven).filter(t=>{if(st.tod==='any')return true;const h=(parseInt(t,10)%12)+(/pm/.test(t)?12:0);return st.tod==='am'?h<12:st.tod==='pm'?h>=12&&h<17:h>=17;}).filter(t=>[...Array(ven.courts)].some((_,i)=>(!st.court||st.court===i+1)&&!slotTaken(ven,v.day,t,i+1))).length;
     const seg=(k,opts)=>`<div class="fxseg" role="radiogroup">${opts.map(([val,l])=>`<button type="button" class="chip${st[k]===val?' on':''}" role="radio" aria-checked="${st[k]===val}" data-bf="${k}" data-v="${val}">${l}</button>`).join('')}</div>`;
     const TOD=[['any','Any','All day','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['am','Morning','Before 12pm','<path d="M12 3v5"/><path d="m8 6 4 2 4-2"/><path d="M4 18h16"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M2 21h20"/>'],['pm','Afternoon','12 to 5pm','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['eve','Evening','After 5pm','<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>']];
     B.innerHTML=`<div class="bkfilt">
-      <section class="fx open"><div class="fxh"><span class="fxl">Court</span></div><div class="fxb"><div class="fxpills">${[[0,'Any court'],...[...Array(ven.courts)].map((_,i)=>[i+1,'Court '+(i+1)])].map(([val,l])=>`<button type="button" class="chip${st.court===val?' on':''}" aria-pressed="${st.court===val}" data-bf="court" data-v="${val}">${l}</button>`).join('')}</div></div></section>
+      <section class="fx open"><div class="fxh"><span class="fxl">${vUC(ven)}</span></div><div class="fxb"><div class="fxpills">${[[0,'Any '+vU(ven)],...[...Array(ven.courts>12?0:ven.courts)].map((_,i)=>[i+1,vUC(ven)+' '+(i+1)])].map(([val,l])=>`<button type="button" class="chip${st.court===val?' on':''}" aria-pressed="${st.court===val}" data-bf="court" data-v="${val}">${l}</button>`).join('')}</div></div></section>
       <section class="fx open"><div class="fxh"><span class="fxl">How long</span></div><div class="fxb">${seg('dur',[[60,'1 hour'],[90,'1.5 hours'],[120,'2 hours']])}</div></section>
       <section class="fx open"><div class="fxh"><span class="fxl">Time of day</span></div><div class="fxb"><div class="fxtiles four" role="radiogroup">${TOD.map(([val,l,sub,ic])=>`<button type="button" class="fxtile" role="radio" aria-checked="${st.tod===val}" data-bf="tod" data-v="${val}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${l}</span><small>${sub}</small></button>`).join('')}</div></div></section>
       </div><div class="bkfoot"><button type="button" class="fxclear" id="bkfClear" ${st.court||st.dur!==60||st.tod!=='any'?'':'disabled'}>Clear all</button><button class="btn btn-primary" id="bkfDone">${n?`Show ${n} ${n===1?'time':'times'}`:'No free times'}</button></div>`;
@@ -9971,18 +9980,18 @@ function opts(arr,sel){return arr.map(([v,l])=>`<option value="${esc(v)}"${v==se
    ⋮ Venue options sheet and at the top of About. A venue that isn't run through Campa
    shows "Claim it" in place of court hire. Booking can open spare spots: the booker pays
    the whole court and players who join pay them back their share. */
-const VENUE_CLAIMED={v20:1,v1:1,v2:1,v3:1,v4:1,v8:1,v11:1};
+const VENUE_CLAIMED={v20:1,v1:1,v2:1,v3:1,v4:1,v8:1,v11:1,v14:1};
 const VENUE_SYS={v20:'Clubspark',v1:'Clubspark',v2:'Playtomic',v3:'Clubspark',v4:'their booking site',v8:'Clubspark',v11:'their booking site'};
 const VENUE_EMAIL={v20:'bookings@lakesidetennis.com.au',v1:'hello@coastlinetennis.com.au',v2:'play@bouncepadel.com.au',v3:'courts@southportpickle.com.au',v4:'info@nerangsportshall.com.au',v8:'office@mermaidracquet.com.au',v11:'info@southportaquatic.com.au'};
-const VENUE_PHONE={v20:'07 5520 1144',v1:'07 5535 2210',v2:'07 5578 9900',v3:'07 5591 4402',v4:'07 5596 3300',v8:'07 5572 6611',v11:'07 5532 8800'};
+const VENUE_PHONE={v20:'07 5520 1144',v1:'07 5535 2210',v2:'07 5578 9900',v3:'07 5591 4402',v4:'07 5596 3300',v8:'07 5572 6611',v11:'07 5532 8800',v14:'1300 008 442'};
 let venueSaved=new Set();
 const venueClaimed=ven=>!!VENUE_CLAIMED[ven.id];
 const venueSport=ven=>ven.sports.includes(bookSport)?bookSport:ven.sports[0];
 const venueRate=ven=>{const r=ven.rate[venueSport(ven)];return r||0;};
-const venueMember=ven=>Math.round(venueRate(ven)*0.8);
+const venueMember=ven=>VENUE_SYS[ven.id]?Math.round(venueRate(ven)*0.8):venueRate(ven);
 const venueStreet=ven=>{const vo=VENUE_LOOK[ven.id]||{};return (vo.street)||(ven.area+', Gold Coast QLD');};
 function venueGamesOn(ven,wk,wd){return games.filter(g=>g.venue===ven.area&&ven.sports.includes(g.sport)&&!g.cancelled&&!isSched(g)&&g.day===wd&&((g.week||0)===wk||(g.series&&!g.seriesOf&&(g.week||0)<wk&&wk<8))&&!(wk===0&&isPast(g)));}
-function venueSlots(ven,day){return SLOTS.filter(t=>ven.lights||!/(7|8):00pm/.test(t)).map(t=>{let free=0;for(let c=1;c<=ven.courts;c++)if(!slotTaken(ven,day,t,c))free++;return {t,free};}).filter(x=>x.free>0);}
+function venueSlots(ven,day){return venueTimes(ven).map(t=>{let free=0;for(let c=1;c<=ven.courts;c++)if(!slotTaken(ven,day,t,c))free++;return {t,free};}).filter(x=>x.free>0);}
 function venueGroups(ven){const names=[...new Set(games.filter(g=>g.venue===ven.area&&ven.sports.includes(g.sport)&&!g.one&&g.group).map(g=>g.group))];return names.map(n=>groups.find(x=>x.name===n)).filter(Boolean);}
 function venueRow(g){const left=g.cap-g.in.length;
   return `<button class="row gcs vgrow" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${g.time} · ${g.one?'Open match':esc(label(g.sport))} · ${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span>
@@ -10014,7 +10023,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const look=VENUE_LOOK[ven.id]||{};const lg=VENUE_LOGO[ven.id]||look.logo;
   const ims=[...new Set([VENUE_IMG[ven.id],look.cover,...ven.sports.map(x=>PHOTO[x]&&PHOTO[x].srcs[0]),...ven.sports.map(x=>PHOTO[x]&&PHOTO[x].srcs[1]),...ven.sports.map(x=>PHOTO[x]&&PHOTO[x].srcs[2])].filter(Boolean))].map(x=>x.indexOf('/')>-1?x:`img/ev/${x}.webp`);
   const shown=ims.slice(0,3);
-  const hours=!claimed?'':ven.lights?'Open until 10pm':'Open until 6pm';
+  const hours=!claimed?'':ven.hours||(ven.lights?'Open until 10pm':'Open until 6pm');
   const sports=ven.sports.map(label).join(' & ');
   const menu=`<button class="icon-btn" id="venueMenu" aria-label="Venue options" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>`;
   const DD=['Mo','Tu','We','Th','Fr','Sa','Su'];
@@ -10026,21 +10035,21 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const dayName=(v.wk===0&&v.d===0?'Today · ':'')+DAYS[v.d]+' '+dt.getDate()+' '+MON[dt.getMonth()];
   /* No All / Games / Courts switch (Joseph Spanti, 19 Dec 2026): the day reads games first, then court times. */
   const gamesHTML=dayGames.length?`<div class="list">${dayGames.map(venueRow).join('')}</div>`:`<p class="hint vnone">No games here on ${DAYS[v.d]} yet.</p>`;
-  const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${x.free} court${x.free===1?'':'s'} free"><b>${x.t}</b><span>${x.free} free</span>${dealTile(rate,dealOff(ven,dayIdx,x.t,60,rate))}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No courts free on ${DAYS[v.d]}.</p>`;
+  const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${x.free} ${vUs(ven,x.free)} free"><b>${x.t}</b><span>${x.free} free</span>${dealTile(rate,dealOff(ven,dayIdx,x.t,60,rate))}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No ${vUs(ven,2)} free on ${DAYS[v.d]}.</p>`;
   const vg=venueGroups(ven);
   const play=`<h2 class="sec vday">${dayName}</h2>
     ${v.deal&&bookable?`${courtsHTML}<h2 class="sec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}
-    ${bookable?`<h2 class="sec vor">Or book a court</h2>${courtsHTML}`:''}`}
+    ${bookable?`<h2 class="sec vor">Or book a ${vU(ven)}</h2>${courtsHTML}`:''}`}
     ${vg.length?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div>${chevron()}</button>`).join('')}</div>`:''}`;
   const actBtn=(k,l,on)=>`<button type="button" class="vabtn" data-vact="${k}"${k==='save'?` aria-pressed="${!!on}"`:''}><span class="vaic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg></span><span class="val">${l}</span></button>`;
   const about=`<div class="vmore vinfo">
     <button type="button" class="irow vtap" data-vact="dir" aria-label="${esc(venueStreet(ven))}. Directions">${DI.pin}<div class="it"><b>${esc(venueStreet(ven))}</b><span>Directions</span></div>${chevron()}</button>
     ${VENUE_PHONE[ven.id]?`<a class="irow vtap" href="tel:${VENUE_PHONE[ven.id].replace(/\s/g,'')}" aria-label="Call ${esc(ven.name)} on ${VENUE_PHONE[ven.id]}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I.call}</svg><div class="it"><b>${VENUE_PHONE[ven.id]}</b><span>Call ${esc(ven.name)}</span></div>${chevron()}</a>`:''}
     ${VENUE_EMAIL[ven.id]?`<a class="irow vtap" href="mailto:${VENUE_EMAIL[ven.id]}" aria-label="Email ${esc(ven.name)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 5L2 7"/></svg><div class="it"><b>${VENUE_EMAIL[ven.id]}</b><span>Email ${esc(ven.name)}</span></div>${chevron()}</a>`:''}
-    ${hours?`<div class="irow">${DI.clock}<div class="it"><b>${hours}</b><span>${ven.lights?'Courts have lights for evening play':'No lights, daytime play only'}</span></div></div>`:''}
-    <div class="irow">${DI.level}<div class="it"><b>${ven.courts} court${ven.courts===1?'':'s'}</b><span>${esc(sports)}${ven.lights?' · lights':''}</span></div></div>
+    ${hours?`<div class="irow">${DI.clock}<div class="it"><b>${hours}</b><span>${ven.lights?(ven.lightsNote||'Courts have lights for evening play'):'No lights, daytime play only'}</span></div></div>`:''}
+    <div class="irow">${DI.level}<div class="it"><b>${ven.courts} ${vUs(ven,ven.courts)}</b><span>${esc(sports)}${ven.lights?' · lights':''}</span></div></div>
 </div>`;
-  const hire=bookable?`<div class="memcard vhire"><div class="memtop"><b>Court hire</b></div>
+  const hire=bookable&&VENUE_SYS[ven.id]?`<div class="memcard vhire"><div class="memtop"><b>Court hire</b></div>
       <div class="memprices"><div><b>${money(venueMember(ven))}</b><span>Members, per hour</span></div><div><b>${money(rate)}</b><span>Non-members, per hour</span></div></div>
       <button type="button" class="bookcta vmemcta" data-vlink><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="bt"><b>Member at ${esc(ven.name.split(' ')[0])}?</b><small>Link your ${esc(VENUE_SYS[ven.id])} account for member prices</small></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>`
     :'';
@@ -10076,9 +10085,9 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       {const l=document.querySelector('[data-vlink]');if(l)l.onclick=()=>toast(`Would open ${VENUE_SYS[ven.id]} to link your membership.`);}
       {const m=document.getElementById('venueMenu');if(m)m.onclick=()=>openVenueMenu(ven);}
       {const jb=document.getElementById('joinBar');const idle=()=>{
-        jb.innerHTML=bookable?`<div class="rbar"><div class="rinfo"><b>From ${money(dealOf(ven)?Math.min(venueMember(ven),rate*(1-dealOf(ven).deal.pct)):venueMember(ven))}/hr</b><span class="nw">${free?free+' time'+(free===1?'':'s')+' free ':'Fully booked '}${dayWord}</span></div><div class="ract"><button class="btn btn-primary" id="vBook">Book a court</button></div></div>`
+        jb.innerHTML=bookable?`<div class="rbar"><div class="rinfo"><b>From ${money(dealOf(ven)?Math.min(venueMember(ven),rate*(1-dealOf(ven).deal.pct)):venueMember(ven))}/hr</b><span class="nw">${free?free+' time'+(free===1?'':'s')+' free ':'Fully booked '}${dayWord}</span></div><div class="ract"><button class="btn btn-primary" id="vBook">Book a ${vU(ven)}</button></div></div>`
           :`<div class="rbar"><div class="rinfo"><b>${claimed?'Free courts':'Public venue'}</b><span>${claimed?'No booking needed':'Host a game here'}</span></div><div class="ract"><button class="btn btn-primary" id="vHost">Host a game</button></div></div>`;
-        jb.setAttribute('aria-label',bookable?'Book a court at '+ven.name:'Host a game at '+ven.name);jb.classList.remove('hidden');
+        jb.setAttribute('aria-label',bookable?'Book a '+vU(ven)+' at '+ven.name:'Host a game at '+ven.name);jb.classList.remove('hidden');
         const bk=document.getElementById('vBook');if(bk)bk.onclick=()=>push({type:'courtbook',venue:ven.id,day:dayIdx});
         const hg=document.getElementById('vHost');if(hg)hg.onclick=()=>push({type:'create-game'});};
         if(jb){if(bookable)slotPicker({ven,sp,day:dayIdx,dur:60,price:rate,court:0,idle,get:()=>v.pick&&v.pick.d===dayIdx?v.pick.t:'',set:t=>{v.pick=t?{d:dayIdx,t}:null;}});else idle();}}}};}
@@ -10611,7 +10620,7 @@ const VIEWS={
             ?`<button class="pin multi" style="left:${p[0]}%;top:${p[1]}%" data-ll="${(VENUE[v]||VENUE['Broadbeach']).join(',')}" data-pin="${gs.map(x=>x.id).join(',')}" aria-pressed="false" aria-label="${gs.length} games at ${v}">${[...new Set(gs.map(x=>x.sport))].map(k=>ico(k,'i sm')).join('')}${gs.length} games</button>`
             :`<button class="pin${g.cancelled?' off':''}" style="left:${p[0]}%;top:${p[1]}%" data-ll="${(VENUE[v]||VENUE['Broadbeach']).join(',')}" data-pin="${g.id}" aria-pressed="false" aria-label="${esc(g.title)}, ${esc(g.venue)}">${ico(g.sport,'i sm')}${g.cancelled?'Off':g.in.length+'/'+g.cap}</button>`;}).join('');
     /* Venues follow the sport, your area and the search, but not the game filters (day, price, level). */
-    const venuesHtml=()=>VENUES.filter(v=>(sport==='all'||v.sports.includes(sport))&&inArea({venue:v.area})&&(!query||(v.name+v.area).toLowerCase().includes(query))).map(v=>{const ll=VENUE_AT[v.id]||VENUE[v.area],p=xy(ll);
+    const venuesHtml=()=>VENUES.filter(v=>(sport==='all'||v.sports.includes(sport))&&onGcMap(VENUE_AT[v.id]||VENUE[v.area])&&inArea({venue:v.area})&&(!query||(v.name+v.area).toLowerCase().includes(query))).map(v=>{const ll=VENUE_AT[v.id]||VENUE[v.area],p=xy(ll);
       return `<button type="button" class="vpin" style="left:${p[0]}%;top:${p[1]}%" data-ll="${ll.join(',')}" data-vpin="${v.id}" aria-pressed="false" aria-label="${esc(v.name)}, venue">${COURT_I}</button>`;}).join('');
     const cardsHtml=list=>list.length?list.map(mapCard).join(''):`<div class="mcard empty">${emptyState(EI.search,'No games match','Try another search, clear your filters or zoom out.')}</div>`;
     const list=games.filter(gameMatches);
@@ -11222,7 +11231,7 @@ const VIEWS={
       <div class="previewnote">Venue names and prices are placeholders.</div>
       <div class="pkwrap" style="margin-top:12px">${sportPickerHTML({pool:SPORTS.filter(x=>x!=='all'),selected:[bookSport],attr:'data-bs',hint:'',label:'Sport'})}</div>
       <h2 class="sec">${vs.length?`${vs.length} venue${vs.length===1?'':'s'} near ${esc(me.area)}`:`No ${label(bookSport)} venues near ${esc(me.area)} yet`}</h2>
-      <div class="list">${vs.map(v=>{const r=v.rate[bookSport];return `<button class="row" data-view="court" data-venue="${v.id}"><div class="sicon">${ico(bookSport)}</div><div class="main"><b>${esc(v.name)}</b><span>${esc(v.area)} · ${v.km} km · ${v.courts} courts${v.lights?' · lights':''}</span></div><div class="end"><strong>${r?money(r):'Free'}</strong>${r?'per hour':'public court'}</div></button>`;}).join('')||'<p class="hint notice">No venues for this sport yet.</p>'}</div>`,
+      <div class="list">${vs.map(v=>{const r=v.rate[bookSport];return `<button class="row" data-view="court" data-venue="${v.id}"><div class="sicon">${ico(bookSport)}</div><div class="main"><b>${esc(v.name)}</b><span>${esc(v.area)} · ${v.km} km · ${v.courts} ${vUs(v,v.courts)}${v.lights?' · lights':''}</span></div><div class="end"><strong>${r?money(r):'Free'}</strong>${r?'per hour':'public court'}</div></button>`;}).join('')||'<p class="hint notice">No venues for this sport yet.</p>'}</div>`,
       after(){document.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{bookSport=b.dataset.bs;route();});}};},
   court(v){return venueView(v);},
   savedvenues(){const vs=VENUES.filter(x=>venueSaved.has(x.id));return {title:'Saved venues',html:vs.length?`<div class="list">${vs.map(v=>{const im=VENUE_IMG[v.id]||'g1';const src=im.indexOf('/')>-1?im:`img/ev/${im}.webp`;return `<button class="row" data-view="court" data-venue="${v.id}"><div class="gthumb"><img class="ph loaded" src="${src}" alt="" onerror="this.remove()"></div><div class="main"><b>${esc(v.name)}</b><span>${esc(v.sports.map(label).join(' · '))} · ${esc(v.area)} · ${v.km} km</span></div>${chevron()}</button>`;}).join('')}</div>`
@@ -11235,19 +11244,19 @@ const VIEWS={
     const rate=ven.rate[sp], price=rate*v.dur/60, wk=Math.floor(v.day/7), dd=v.day%7;
     const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DD=['Mo','Tu','We','Th','Fr','Sa','Su'];
     const inTod=t=>{if(v.tod==='any')return true;const h=(parseInt(t,10)%12)+(/pm/.test(t)?12:0);return v.tod==='am'?h<12:v.tod==='pm'?h>=12&&h<17:h>=17;};
-    const times=SLOTS.filter(t=>(ven.lights||!/(7|8):00pm/.test(t))&&inTod(t)).map(t=>{const cs=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>(!v.court||c===v.court)&&!slotTaken(ven,v.day,t,c));return {t,free:cs.length};}).filter(x=>x.free>0);
-    const freeOn=d=>SLOTS.some(t=>(ven.lights||!/(7|8):00pm/.test(t))&&[...Array(ven.courts)].some((_,i)=>!slotTaken(ven,d,t,i+1)));
+    const times=venueTimes(ven).filter(t=>inTod(t)).map(t=>{const cs=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>(!v.court||c===v.court)&&!slotTaken(ven,v.day,t,c));return {t,free:cs.length};}).filter(x=>x.free>0);
+    const freeOn=d=>venueTimes(ven).some(t=>[...Array(ven.courts)].some((_,i)=>!slotTaken(ven,d,t,i+1)));
     const strip=`<div class="vweek bkweek"><div class="vwhead"><button type="button" class="icon-btn sm" data-bwk="-1" aria-label="Previous week" ${wk<=0?'disabled':''}><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><b>${wk===0?'This week':wk===1?'Next week':'In '+wk+' weeks'}</b><button type="button" class="icon-btn sm" data-bwk="1" aria-label="Next week" ${wk>=7?'disabled':''}><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
       <div class="wk" role="group" aria-label="Days">${DD.map((d,i)=>{const di=wk*7+i,dt=new Date(2026,10,9+di);return `<button class="wd${freeOn(di)?' has':''}${di===0?' today':''}" data-bday="${di}" aria-pressed="${di===v.day}" aria-label="${DAYS[i]} ${dt.getDate()}"><small>${d}</small><b>${dt.getDate()}</b><i></i></button>`;}).join('')}</div></div>`;
     const dt=new Date(2026,10,9+v.day);
-    const summ=`${v.court?'Court '+v.court:'Any court'} · ${v.dur===60?'1 hour':v.dur===90?'1.5 hours':'2 hours'}${rate?' · '+money(price):' · Free'}`;
+    const summ=`${v.court?vUC(ven)+' '+v.court:'Any '+vU(ven)} · ${v.dur===60?'1 hour':v.dur===90?'1.5 hours':'2 hours'}${rate?' · '+money(price):' · Free'}`;
     const nf=(v.court?1:0)+(v.dur!==60?1:0)+(v.tod!=='any'?1:0);
     return {title:ven.name,action:`<button class="icon-btn" id="bkFilt" aria-label="Filter times${nf?', '+nf+' on':''}" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>${nf?`<span class="badge">${nf}</span>`:''}</button>`,html:`
       <div class="vsticky bksticky">${strip}</div>
       <div id="bkPlay"><div class="bkhead"><h2 class="sec vday">${v.day===0?'Today · ':''}${DAYS[dd]} ${dt.getDate()} ${MON[dt.getMonth()]}</h2><span>${summ}</span></div>
-      ${times.length?`<div class="vslots">${times.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${v.court?'free':x.free+' court'+(x.free===1?'':'s')+' free'}"><b>${x.t}</b><span>${v.court?'Free':x.free+' free'}</span>${dealTile(price,dealOff(ven,v.day,x.t,v.dur,price))}</button>`).join('')}</div>
-        <p class="hint" style="margin-top:12px">Tap a time, then Book to pick your court and pay.${ven.lights?'':' No lights here, so daytime only.'}</p>`
-        :`<p class="hint vnone">No free ${v.court?'times on Court '+v.court:'courts'}${v.tod!=='any'?' at that time of day':''} on ${DAYS[dd]}. Try another day${nf?' or change the filter':''}.</p>`}</div>`,
+      ${times.length?`<div class="vslots">${times.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${v.court?'free':x.free+' '+vUs(ven,x.free)+' free'}"><b>${x.t}</b><span>${v.court?'Free':x.free+' free'}</span>${dealTile(price,dealOff(ven,v.day,x.t,v.dur,price))}</button>`).join('')}</div>
+        <p class="hint" style="margin-top:12px">Tap a time, then Book to pick your ${vU(ven)} and pay.${ven.lights?'':' No lights here, so daytime only.'}</p>`
+        :`<p class="hint vnone">No free ${v.court?'times on '+vUC(ven)+' '+v.court:vUs(ven,2)}${v.tod!=='any'?' at that time of day':''} on ${DAYS[dd]}. Try another day${nf?' or change the filter':''}.</p>`}</div>`,
       after(){if(rate)pinDeal(dealBar(ven,v.day));const re=()=>{const sc=document.getElementById('screen-sub'),y=sc.scrollTop;route();sc.scrollTop=y;};
         const anim=dir=>{const pl=document.getElementById('bkPlay');if(pl&&dir){pl.style.setProperty('--vdx',(dir*24)+'px');pl.classList.add('vswap');setTimeout(()=>pl.classList.remove('vswap'),900);}};
         if(v._anim){anim(v._anim);v._anim=0;}
@@ -12449,7 +12458,7 @@ function openBooking(ven,sp,day,court,dur,time,price){
   const my=groups.filter(g=>g.member);const def=my.find(g=>g.sport===sp)||my[0];const cap={tennis:4,padel:4,pickleball:4,badminton:4,basketball:10,football:10,volleyball:8}[sp]||4;
   document.getElementById('payTitle').textContent='Confirm booking';
   const b=document.getElementById('payBody');
-  b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${esc(ven.name)}</b></div><div><span>When</span><b>${(d=>`${DAYS[day%7]} ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}`)(new Date(2026,10,9+day))}, ${time} · ${dur/60} hr</b></div><div><span>Court</span>${(()=>{const fc=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>c===court||!slotTaken(ven,day,time,c));return fc.length>1?`<select id="bCourt" class="bkcourt" aria-label="Court">${fc.map(c=>`<option value="${c}"${c===court?' selected':''}>Court ${c}</option>`).join('')}</select>`:`<b>Court ${court}</b>`;})()}</div></div>
+  b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${esc(ven.name)}</b></div><div><span>When</span><b>${(d=>`${DAYS[day%7]} ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}`)(new Date(2026,10,9+day))}, ${time} · ${dur/60} hr</b></div><div><span>${vUC(ven)}</span>${(()=>{const fc=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>c===court||!slotTaken(ven,day,time,c));return fc.length>1?`<select id="bCourt" class="bkcourt" aria-label="${vUC(ven)}">${fc.map(c=>`<option value="${c}"${c===court?' selected':''}>${vUC(ven)} ${c}</option>`).join('')}</select>`:`<b>${vUC(ven)} ${court}</b>`;})()}</div></div>
     <div class="toggle" style="padding:8px 0"><span>Open spare spots<small>${price?`Up to ${cap-1} players join and pay you back ${money(Math.round(price/cap*100)/100)} each`:`Up to ${cap-1} players can join you`}</small></span><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Open spare spots" id="bPost"></button></div>
     <label class="field" id="bGroupRow" style="margin-top:8px"><span>Group</span><select id="bGroup">${opts(my.map(g=>[g.name,g.name]),def&&def.name)}</select></label>
     ${price?`<p class="fsub" style="margin-top:16px">Pay with</p><div class="paymethods" role="radiogroup" aria-label="Pay with">
@@ -12469,8 +12478,8 @@ function openBooking(ven,sp,day,court,dur,time,price){
   const go=document.getElementById('bGo');
   const draw=()=>{const er=document.getElementById('bErr');er.hidden=true;
     const bc=document.getElementById('bCard');if(bc)bc.classList.toggle('hidden',!(pm==='card'&&!wallet.card));
-    document.getElementById('bLines').innerHTML=`<div><span>Court hire</span><b>${full?money(full):'Free'}</b></div>${off?`<div class="dealrow"><span>${esc(dl.big)}</span><b>\u2212${money(off)}</b></div>`:''}${price?`<div class="pw"><span>Paying with</span><b>${pm==='apple'?PHONE_PAY.name:wallet.card||'New card'}</b></div>`:''}<div class="tot"><span>Total</span><b>${money(price+FEE)}</b></div>`;
-    go.textContent=!price?'Book court':`Pay ${money(price+FEE)} and book`;};draw();
+    document.getElementById('bLines').innerHTML=`<div><span>${vUC(ven)} hire</span><b>${full?money(full):'Free'}</b></div>${off?`<div class="dealrow"><span>${esc(dl.big)}</span><b>\u2212${money(off)}</b></div>`:''}${price?`<div class="pw"><span>Paying with</span><b>${pm==='apple'?PHONE_PAY.name:wallet.card||'New card'}</b></div>`:''}<div class="tot"><span>Total</span><b>${money(price+FEE)}</b></div>`;
+    go.textContent=!price?'Book '+vU(ven):`Pay ${money(price+FEE)} and book`;};draw();
   if(price)cardFormat(document.getElementById('bCard'));
   b.querySelectorAll('[data-bpm]').forEach(x=>x.onclick=()=>{pm=x.dataset.bpm;b.querySelectorAll('[data-bpm]').forEach(y=>y.setAttribute('aria-checked',y===x));haptic('tap');draw();});
   document.getElementById('bPost').onclick=e=>{const on=e.currentTarget.getAttribute('aria-checked')!=='true';e.currentTarget.setAttribute('aria-checked',on);document.getElementById('bGroupRow').classList.toggle('hidden',!on);};
@@ -12480,16 +12489,16 @@ function openBooking(ven,sp,day,court,dur,time,price){
     busy(go,price?'Paying…':'Booking…',()=>btnDone(go,price?'Paid':'Booked',book));};
   const book=()=>{const post=document.getElementById('bPost').getAttribute('aria-checked')==='true';
     bookings.push({ven:ven.name,day,time,court,deal:!!off});
-    wallet.history.unshift({t:`Court ${court}, ${ven.name}`,a:-(price?price+FEE:0),d:'Today'});
+    wallet.history.unshift({t:`${vUC(ven)} ${court}, ${ven.name}`,a:-(price?price+FEE:0),d:'Today'});
     closePay();
-    if(!post){toast(`Court ${court} booked for ${DAYS[day%7]} ${time}.`);stack=[];goTab(tab);return;}
+    if(!post){toast(`${vUC(ven)} ${court} booked for ${DAYS[day%7]} ${time}.`);stack=[];goTab(tab);return;}
     /* "Post it to a group" was read and then ignored: every booking became a game in a group. */
-    if(!post||!my.length){toast(`Court ${court} booked at ${ven.name}.`);return;}
+    if(!post||!my.length){toast(`${vUC(ven)} ${court} booked at ${ven.name}.`);return;}
     const grp=document.getElementById('bGroup')?document.getElementById('bGroup').value:my[0].name;
     /* You booked it, so you run it, even in a group someone else organises. */
-    const g={id:nextId++,hosts:[{n:'You',st:'yes'}],sport:sp,title:`${DAYS[day%7]} ${label(sp).toLowerCase()} at ${ven.area}`,day,time,dur,venue:ven.area,level:'All levels',cap,group:grp,in:['You'],maybe:[],wait:[],mine:'in',desc:`Court ${court} booked at ${ven.name}, ${dur/60} hour${dur>60?'s':''}.`,booked:{ven:ven.name,court}};
+    const g={id:nextId++,hosts:[{n:'You',st:'yes'}],sport:sp,title:`${DAYS[day%7]} ${label(sp).toLowerCase()} at ${ven.area}`,day,time,dur,venue:ven.area,level:'All levels',cap,group:grp,in:['You'],maybe:[],wait:[],mine:'in',desc:`${vUC(ven)} ${court} booked at ${ven.name}, ${dur/60} hour${dur>60?'s':''}.`,booked:{ven:ven.name,court}};
     PAY[g.id]=price?{mode:'fixed',amt:Math.round(price/cap*100)/100,paid:['You'],pending:[]}:{mode:'free'};
-    games.push(g); renderHome(); stack=[]; push({type:'game',id:g.id}); toast(`Court booked and game posted to ${grp}.`);};
+    games.push(g); renderHome(); stack=[]; push({type:'game',id:g.id}); toast(`${vUC(ven)} booked and game posted to ${grp}.`);};
   document.getElementById('payBg').classList.remove('hidden');document.getElementById('payPop').classList.remove('hidden');document.getElementById('payPop').focus({preventScroll:true});
 }
 /* Drop-out warning. Wording follows the host's refund policy for this game. */

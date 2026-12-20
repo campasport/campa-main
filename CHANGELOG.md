@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b43 · 21 Dec 2026
+
+- New venue: Topgolf Gold Coast in Oxenford, with 90 bays to book from $60 an hour. Its page and booking say bays, not courts.
+
 ## main-b42 · 21 Dec 2026
 
 - Golf lessons: a real example at Burleigh Driving Range, Tallebudgera. Coaches Grant and James from Pure Impact Golf are under Community › People, and three one-to-one lessons show under Golf on Home, at their real prices ($130 and $110 an hour, $70 for 30 minutes), with photos from their websites. Coach pages show their sport instead of "No groups yet", and no empty groups heading.
