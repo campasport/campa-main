@@ -4742,10 +4742,43 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 .lhtx{row-gap:0}.lhtx>.lhbtns,.lhtx>.lhmark{margin-top:12px}
 .lhbal{border-radius:20px}
 .lccard,.lcnote{border-radius:20px}
-/* Description as the first Things to know tick (Joseph Spanti, 19 Dec 2026, MAIN and TRIAL) */
-#detail .rules .rdesc .dawrap{flex:1;min-width:0}
-#detail .rules .dabout{margin:0;font-size:var(--text-sm);line-height:var(--lh-sm)}
-#detail .rules .dawrap .dmore{font-size:var(--text-sm);line-height:var(--lh-sm)}
+/* Things to know: a short summary with no tick, then the points (Joseph Spanti, 21 Dec 2026, MAIN and TRIAL) */
+#detail .ksum{margin:0 0 12px}
+#detail .ksum .dabout{margin:0;font-size:var(--text-sm);line-height:var(--lh-sm)}
+#detail .ksum .dmore{font-size:var(--text-sm);line-height:var(--lh-sm)}
+/* New game: the host checks the summary and points (Joseph Spanti, 21 Dec 2026, MAIN) */
+#gameForm .gstep h2{outline:none;margin:0 0 4px;font-size:20px;line-height:26px}
+#gameForm .gstep .lead{margin:0 0 20px;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary)}
+#gameForm .gstep textarea[name=desc]{min-height:220px}
+#gameForm .gstep .field .hint{margin:8px 0 0}
+#gameForm .kpsum{min-height:0;resize:none;overflow:hidden;background:var(--bg-secondary);border-color:var(--border-secondary)}
+.kplist{border:1px solid var(--border-secondary);border-radius:var(--radius-2xl,20px);background:var(--bg-secondary);overflow:hidden;margin:0 0 20px}
+.kprow{display:flex;align-items:flex-start;gap:12px;padding:0 4px 0 16px;border-bottom:1px solid var(--border-secondary)}
+.kprow>svg{flex:0 0 auto;width:16px;height:16px;margin-top:17px;color:var(--green-500)}
+.kprow textarea{flex:1;min-width:0;border:0;background:none;resize:none;overflow:hidden;font:inherit;font-size:var(--text-md);line-height:24px;color:var(--text-primary);padding:13px 0;display:block}
+.kprow textarea:focus{outline:none}.kprow:focus-within{background:var(--bg-primary);box-shadow:inset 0 0 0 2px var(--green-500)}
+.kprow:first-child:focus-within{border-radius:19px 19px 0 0}
+.kprow button{flex:0 0 44px;height:50px;border:0;background:none;color:var(--text-tertiary);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.kprow button svg{width:18px;height:18px}
+.kpadd{display:block;width:100%;border:0;background:none;text-align:left;padding:14px 16px;font:inherit;font-weight:600;color:var(--action);cursor:pointer}
+/* Venues on the Home map (Joseph Spanti, 21 Dec 2026, MAIN): a small light green square with a court on it */
+.vpin{position:absolute;transform:translate(-50%,4px);width:38px;height:38px;padding:0;border-radius:12px;background:#CDEEE3;border:2px solid #fff;color:var(--green-700);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(2,30,24,.28);cursor:pointer;transition:background .14s ease,color .14s ease}
+.vpin[hidden]{display:none}.vpin::after{content:'';position:absolute;inset:-5px}
+.vpin svg{width:18px;height:18px}
+.vpin[aria-pressed="true"]{background:var(--green-700);color:#fff;z-index:2}
+.vpin:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mappins .pin{z-index:1;white-space:nowrap;width:max-content}.mappins .pin[aria-pressed="true"]{z-index:3}
+.mcslide.ven{flex-basis:100%}
+.mcard.mcven{background:#EAF8F3;box-shadow:0 8px 24px rgba(2,30,24,.18),inset 0 0 0 1px #B9E4D6}
+.mcven .mvtag{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-size:12px;line-height:16px;font-weight:700;color:var(--green-700);background:#CDEEE3;border-radius:7px;padding:3px 8px 3px 6px;margin-bottom:6px}
+.mcven .mvtag svg{width:13px;height:13px}
+.mcven .mwhen{white-space:normal;color:var(--text-secondary)}
+.mcven .mph img{width:100%;height:100%;object-fit:cover}
+/* New venue (Joseph Spanti, 21 Dec 2026, MAIN) */
+.nvsp{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.nvsp button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--border-secondary);border-radius:var(--radius-full);background:var(--bg-secondary);color:var(--text-primary);font:inherit;font-weight:600;font-size:var(--text-sm);cursor:pointer}
+.nvsp button[aria-pressed="true"]{background:var(--green-700);border-color:var(--green-700);color:#fff}
+.nvsp .i{width:18px;height:18px}
 
 /* Wordmark (Joseph Spanti, 20 Dec 2026, MAIN and TRIAL): CAMPA from his Logo V8, as outlines. No TM at this size.
    It takes the text colour, so it is white on the splash and photos and dark on light screens. */
@@ -6375,12 +6408,23 @@ function myTag(g){
 }
 
 function rulesList(items,pre=''){return `<ul class="rules">${pre}${items.map(r=>`<li><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>${esc(r)}</span></li>`).join('')}</ul>`;}
+/* Things to know (Joseph Spanti, 21 Dec 2026, option B, MAIN and TRIAL): short points with a tick. Anything that
+   doesn't suit a tick sits above them as a short summary with no tick. The host writes one message and this sorts
+   it: the real app will use a writing service here, the prototype goes sentence by sentence. The host checks and
+   changes the result on New game, and what they approve is kept on the game as g.sum and g.points. */
+function keyPoints(text){const sum=[],pts=[],tidy=x=>{x=x.replace(/^[-*•·]\s*/,'').replace(/^(please|also|and)\s+/i,'').replace(/^you['’]?(ll| will)? need to (be able to )?/i,'').trim();return x.charAt(0).toUpperCase()+x.slice(1);};
+  const parts=String(text||'').split(/\n+/).flatMap(l=>l.trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"'“‘])/)).map(x=>x.trim()).filter(Boolean);
+  for(let i=0;i<parts.length;i++){let x=parts[i];if(x.endsWith('?')&&parts[i+1])x+=' '+parts[++i];
+    if(x.length>110||/^(ask|let us know|message (me|us)|happy to|new to|keen|hope|we['’]d|i['’]m|i['’]ll|if you)\b/i.test(x))sum.push(x);
+    else{const t=tidy(x).replace(/[.;,]+$/,'');if(t&&!pts.includes(t))pts.push(t);}}
+  return {sum:sum.join(' '),pts};}
+function knowOf(g){return g.points?{sum:(g.sum||'').trim(),pts:g.points||[]}:keyPoints(g.desc);}
 function goodToKnow(g){const grp=groups.find(x=>x.name===g.group);const gr=(grp&&grp.rules)||[];const notes=g.notes||NOTES[g.id]||[];
-  /* The host's description is the first tick in Things to know (Joseph Spanti, 19 Dec 2026), with See more after 4 lines. */
-  const ds=g.desc&&g.desc.trim()?`<li class="rdesc"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div class="dawrap"><p class="dbody dabout clamp" id="dAbout">${esc(g.desc.trim())}</p><button type="button" class="dmore hidden" id="dAboutMore" aria-expanded="false" aria-controls="dAbout"><span class="dmtx">See more</span></button></div></li>`:'';
+  const k=knowOf(g),pts=k.pts.concat(gr.filter(r=>!k.pts.includes(r)));
+  const ds=k.sum?`<div class="dawrap ksum"><p class="dbody dabout clamp" id="dAbout">${esc(k.sum)}</p><button type="button" class="dmore hidden" id="dAboutMore" aria-expanded="false" aria-controls="dAbout"><span class="dmtx">See more</span></button></div>`:'';
   const rc=g.recap?`<h2 class="dsec">Recap</h2><p style="margin:0 0 16px">${esc(g.recap)}</p>`:'';
-  if(!gr.length&&!notes.length&&!ds)return rc;
-  return `${rc}${gr.length||ds?`<h2 class="dsec">Things to know</h2>${rulesList(gr,ds)}`:''}${notes.length?`<details class="grules gtk"${g.notes?' open':''}><summary>Good to know <span style="font-weight:400;color:var(--text-secondary)">${notes.length} note${notes.length===1?'':'s'} for this game</span></summary>${rulesList(notes)}</details>`:''}`;}
+  if(!pts.length&&!notes.length&&!ds)return rc;
+  return `${rc}${pts.length||ds?`<h2 class="dsec">Things to know</h2>${ds}${pts.length?rulesList(pts):''}`:''}${notes.length?`<details class="grules gtk"${g.notes?' open':''}><summary>Good to know <span style="font-weight:400;color:var(--text-secondary)">${notes.length} note${notes.length===1?'':'s'} for this game</span></summary>${rulesList(notes)}</details>`:''}`;}
 function cardStatus(g){if(isSched(g))return 'Invite '+sendShort(g);
   const yt=yoursTag(g);if(yt)return yt;
 const left=g.cap-g.in.length-(g.offered?1:0);
@@ -7277,9 +7321,10 @@ function openCreateMenu(){
   document.getElementById('shareTitle').textContent='Create';
   document.getElementById('shareBody').innerHTML=
     opt('group','New group','A place for one crew and its games','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>')+
-    opt('comm','New community','Bring groups you run together under one name','<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/>');
+    opt('comm','New community','Bring groups you run together under one name','<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/>')+
+    opt('venue','New venue','For people who run courts or a field','<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 9h18M3 15h18"/>');
   document.querySelectorAll('#shareBody [data-cm2]').forEach(b=>b.onclick=()=>{const k=b.dataset.cm2;closeShare();
-    setTimeout(()=>push(k==='comm'?{type:'newcomm',pre:[]}:{type:'create-group'}),280);});
+    setTimeout(()=>push(k==='comm'?{type:'newcomm',pre:[]}:k==='venue'?{type:'newvenue'}:{type:'create-group'}),280);});
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
   document.getElementById('shareClose').focus({preventScroll:true});
 }
@@ -8696,6 +8741,9 @@ function rsvpFx(g){
 }
 /* Calendar prompt: asked once, right after your first "I'm in". */
 /* Venue coordinates and the static Gold Coast map tile (zoom 13, OpenStreetMap). */
+/* Where each venue sits on the map. Two venues in one suburb need their own spot. */
+const VENUE_AT={v9:[-28.0905,153.3765],v10:[-28.0985,153.4395],v11:[-27.9815,153.4005],v12:[-28.0095,153.3465],v13:[-28.1255,153.4585]};
+const COURT_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 9h18M3 15h18"/></svg>';
 const VENUE_LL={'Burleigh Heads':[-28.0905,153.4495],'Robina':[-28.0775,153.3855],'Southport':[-27.9685,153.4065],'Palm Beach':[-28.1135,153.4655],'Miami':[-28.0705,153.4405],'Broadbeach':[-28.0282,153.4334],'Nerang':[-27.9965,153.3385],'Mermaid Beach':[-28.0475,153.4385],'Burleigh Waters':[-28.0835,153.4185],'Carrara':[-28.02,153.37],'Helensvale':[-27.92,153.33]};
 const MAP_W=990,MAP_H=1254,MAP_X0=7584+197/256,MAP_Y0=4758+186/256;
 /* Google Maps, same as TRIAL (Joseph, 16 Dec 2026): real Google map images on the game page,
@@ -8758,6 +8806,11 @@ function clusterPins(root){
               lead.innerHTML=[...new Set(gs.map(x=>x.sport))].map(k=>ico(k,'i sm')).join('')+ids.length+' games';
               lead.setAttribute('aria-label',ids.length+' games in this area. Zoom in to see each place.');
               g.slice(1).forEach(o=>o.p.hidden=true);});
+            /* A venue hides while a game pin or another venue covers it. Zooming in brings it back. */
+            const px=pins.filter(p=>!p.hidden).map(p=>({x:parseFloat(p.style.left)||0,y:parseFloat(p.style.top)||0,w:p.offsetWidth||110})),seen=[];
+            root.querySelectorAll('[data-vpin]').forEach(b=>{const x=parseFloat(b.style.left)||0,y=(parseFloat(b.style.top)||0)+23;
+              b.hidden=px.some(p=>Math.abs(p.x-x)<p.w/2+4&&y>p.y-46&&y<p.y+10)||seen.some(o=>Math.abs(o.x-x)<36&&Math.abs(o.y-y)<36);
+              if(!b.hidden)seen.push({x,y});});
 }
 const MAP_FALLBACK=`onerror="this.onerror=null;this.src='img/map.webp';const c=this.closest('.mapwrap');const o=c&&c.querySelector('.osm');if(o)o.hidden=false"`;
 /* A small map centred on the venue, for the game page and Getting there. */
@@ -9749,7 +9802,7 @@ function swapNew(type){const sc=document.getElementById('screen-sub'),y=sc.scrol
   b.classList.remove('nswap');void b.offsetWidth;b.classList.add('nswap');
   clearTimeout(swapNew.t);swapNew.t=setTimeout(()=>b.classList.remove('nswap'),420);
   const on=b.querySelector('.seg2 button[aria-pressed="true"]');if(on)on.focus({preventScroll:true});}
-function pop(){{const t0=stack[stack.length-1];if(t0&&t0.type==='editcourts'&&teamEdit)leaveCourtEdit(false);}const top=stack[stack.length-1];navFx(top&&NAV_UP.includes(top.type)?'down':'pop',()=>{stack.pop();route();});}
+function pop(){{const t1=stack[stack.length-1];if(t1&&t1.type==='create-game'&&t1.stepBack&&t1.stepBack())return;}{const t0=stack[stack.length-1];if(t0&&t0.type==='editcourts'&&teamEdit)leaveCourtEdit(false);}const top=stack[stack.length-1];navFx(top&&NAV_UP.includes(top.type)?'down':'pop',()=>{stack.pop();route();});}
 function route(){setTimeout(fixHeads,0);
   if(!stack.length){mapZoomLock(false);goTab(tab);return;}
   const v=stack[stack.length-1];
@@ -9791,6 +9844,10 @@ function route(){setTimeout(fixHeads,0);
   if(!v.seen&&!['map','addcard','location','profile','trash','contactset','follows','starred'].includes(v.type)){v.seen=1;skeleton('screen-sub',document.querySelector('#subBody .hero-bleed')?'screen-sub-hero':null);}
 }
 function chevron(){return '<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';}
+/* Venue card on the Home map (Joseph Spanti, 21 Dec 2026): light green, so it never looks like a game. */
+function mapVenueCard(v){const im=VENUE_IMG[v.id],rates=v.sports.map(k=>v.rate[k]).filter(Boolean),times=venueClaimed(v)&&rates.length;
+  const n=v.sports.map((k,i)=>i?label(k).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()):label(k)),sp=n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0];
+  return `<button type="button" class="mcard mcven" data-view="court" data-venue="${v.id}"><div class="mtext"><span class="mvtag">${COURT_I}Venue</span><h3>${esc(v.name)}</h3><span class="mwhen">${sp} \u00b7 ${v.km} km</span><span class="mwhen">${v.courts} court${v.courts===1?'':'s'}${times?` \u00b7 from ${money(Math.min(...rates))} an hour`:''}</span><span class="mgo"><b>${times?'See court times':'See venue'}</b></span></div><div class="mph"><img src="${im}" alt="" onerror="this.remove()"></div></button>`;}
 function mapCard(g){const left=g.cap-g.in.length;return `<button class="mcard" data-open="${g.id}"><div class="mtext"><h3>${esc(g.title)}</h3><span class="mwhen">${DAYS[g.day%7]} · ${g.time} · ${priceText(g)}</span><span class="mby">${g.one?esc(g.venue)+' area · 1 on 1':esc(g.group||g.venue)+' · '+esc(g.venue)}</span>
   <span class="mgo">${avStack(g.in.slice(0,3))}<span class="mgot">${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${g.cancelled?' · <b style="color:var(--alert)">Off</b>':g.one&&left>0?'':left>0?` · <b>${left} left</b>`:' · Full'}</span></span></div><div class="mph">${ico(g.sport)}${pic(g)}</div></button>`;}
 /* Small game card: your reply (Going, Maybe, Waitlist) takes the right-hand spot; spots and price move to a quiet third line. */
@@ -10059,9 +10116,21 @@ const VIEWS={
     const pre=v.groupname||pool[0].name; const grp0=groups.find(g=>g.name===pre)||{};
     const d0=new Date(2026,10,9); const dates=[...Array(28)].map((_,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);return d;});
     const fmtOpts=k=>RACKET[k]?[['Doubles','Doubles'],['Singles','Singles'],['Mixed','Singles and doubles']]:[['Open play','Open play'],['Teams on the day','Teams picked on the day']];
+    /* Three steps for a new game (Joseph Spanti, 21 Dec 2026): the title and one message, then the points Campa made
+       from it, then the rest. Editing shows the points straight away, on one page. */
+    const k0=v.edit?knowOf(v.edit):{sum:'',pts:[]};
+    const titleField=`<label class="field req"><span>Game title</span><input name="title" aria-required="true" autocomplete="off" placeholder="e.g. Wednesday doubles" value="${esc(v.dTitle!=null?v.dTitle:v.edit?v.edit.title:'')}"></label>`;
+    const pointsBox=`<label class="field"><span>Summary <em>Optional</em></span><textarea class="kpsum" id="kpSum" rows="1" maxlength="300" placeholder="Anything that isn't a short point"></textarea></label>
+        <div class="field" style="margin-bottom:8px"><span id="kpLbl">Key points</span></div><div class="kplist" id="kpList" role="group" aria-labelledby="kpLbl"></div>`;
     return {title:isEdit?'Edit game':'New game',html:`
-      ${isEdit||PILOT?'':`<div class="seg2" role="group" aria-label="What are you posting"><button type="button" aria-pressed="true">Group game</button><button type="button" aria-pressed="false" onclick="swapNew('lfg')">1 on 1</button></div>`}
+      ${isEdit||PILOT?'':`<div class="seg2" id="gSeg" role="group" aria-label="What are you posting"><button type="button" aria-pressed="true">Group game</button><button type="button" aria-pressed="false" onclick="swapNew('lfg')">1 on 1</button></div>`}
       <form id="gameForm" novalidate>
+        ${isEdit?'':`<div class="gstep" id="gs1">${titleField}
+          <label class="field"><span>What should players know?</span><textarea name="desc" maxlength="1500" placeholder="Pace, level, what to bring, when to arrive">${esc(v.dDesc!=null?v.dDesc:v.edit?v.edit.desc||'':'')}</textarea><small class="hint" style="display:block">Write it however you like. Campa turns it into short points.</small></label>
+          <button type="button" class="btn btn-primary btn-block" data-gnext>Next</button></div>
+        <div class="gstep hidden" id="gs2"><h2 tabindex="-1">Here’s how players will see it</h2><p class="lead">Tap anything to change it.</p>${pointsBox}
+          <button type="button" class="btn btn-primary btn-block" data-gnext>Next</button></div>`}
+        <div id="gs3"${isEdit?'':' class="hidden"'}>
         <div class="field"><span id="coverLbl">Cover</span>
           <div class="coverpick" id="coverBox" aria-labelledby="coverLbl"></div>
           <p class="hint" id="coverCount" style="margin:8px 0 0"></p>
@@ -10070,8 +10139,7 @@ const VIEWS={
           <input type="file" id="coverFile" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
           <small class="hint" id="coverHint"></small></div>
         
-        <div class="fgroup ftitle req"><span class="ftreq" aria-hidden="true">*</span><input name="title" aria-label="Title" aria-required="true" placeholder="Game title, e.g. Wednesday doubles" value="${v.edit?esc(v.edit.title):''}">
-          <textarea name="desc" aria-label="Description" placeholder="Description: pace, what to bring, who it suits">${v.edit?esc(v.edit.desc||''):''}</textarea></div><p class="reqnote"><b>*</b> Required</p>
+        ${isEdit?titleField+pointsBox:''}
         <div class="fgroup">
           ${frow('sports','Sport',`<select name="sport" id="gameSport">${sportOpts(v.edit?v.edit.sport:((groups.find(g=>g.name===pre)||{}).sport||'tennis'))}</select>`)}
           ${isEdit?frow('users','Group',`<select name="group">${opts(pool.map(g=>[g.name,g.name]),pre)}</select>`):`
@@ -10135,14 +10203,43 @@ const VIEWS={
           <p class="hint" style="margin:-4px 0 16px">Players see this before they pay and again if they drop out. If you cancel the game, everyone is refunded in full.</p></div>
         </div>
         </div>
-        </div>
         <div class="fgroup ftitle"><textarea name="notes" aria-label="Notes for this game" placeholder="Notes for this game (optional), one per line, e.g. Courts 3 and 4 this week">${v.edit&&Array.isArray(v.edit.notes)?esc(v.edit.notes.join('\n')):''}</textarea></div>
         <p class="fnote">Your group rules show on the game automatically.</p>
         <p class="err hidden" id="formErr" role="alert"></p>
         ${isEdit?'':'<div class="vfoot">'}<button class="btn btn-primary btn-block${isEdit?' sr-only':''}" type="submit"${isEdit?' tabindex="-1" aria-hidden="true"':''}>${isEdit?'Save changes':'Post game'}</button>${isEdit?'':'</div><i class="vsent" aria-hidden="true"></i>'}
         <p class="hint" style="margin-top:12px">${isEdit?'Players who replied are told what changed.':'Members get one notification. Next you can share the link to your WhatsApp group.'}</p>
+        </div>
       </form>`,
       after(){let cost='free', costBank=false, paidOn=false, di=v.edit?v.edit.day:2, repeat=false;
+        /* The summary and points, and the steps between them. */
+        const kpL=document.getElementById('kpList'),kpS=document.getElementById('kpSum');
+        const kpGrow=t=>{t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+(t.offsetHeight-t.clientHeight)+'px';};
+        const kpRow=x=>{const d=document.createElement('div');d.className='kprow';
+          d.innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><textarea rows="1" maxlength="140" aria-label="Key point" placeholder="Type a short point">${esc(x)}</textarea><button type="button" aria-label="Remove this point"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`;return d;};
+        const kpDraw=k=>{kpS.value=k.sum;kpL.innerHTML='<button type="button" class="kpadd">+ Add a point</button>';k.pts.forEach(p=>kpL.lastElementChild.before(kpRow(p)));kpFit();};
+        const kpFit=()=>[kpS,...kpL.querySelectorAll('textarea')].forEach(kpGrow);
+        const kpRead=()=>({sum:clean(kpS.value),pts:[...kpL.querySelectorAll('textarea')].map(t=>clean(t.value.replace(/\s+/g,' '))).filter(Boolean)});
+        const kpChanged=()=>document.getElementById('gameForm').dispatchEvent(new Event('input'));
+        const kpAdd=after=>{const r=kpRow('');after?after.after(r):kpL.lastElementChild.before(r);const t=r.querySelector('textarea');kpGrow(t);t.focus();};
+        kpL.onclick=e=>{if(e.target.closest('.kpadd')){kpAdd();return;}const b=e.target.closest('.kprow button');if(b){b.parentElement.remove();kpChanged();}};
+        kpL.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();kpAdd(e.target.closest('.kprow'));}};
+        kpL.addEventListener('input',e=>kpGrow(e.target));kpS.addEventListener('input',()=>kpGrow(kpS));
+        kpDraw(k0);
+        let gstep=isEdit?3:1,sorted=v.edit?clean(v.edit.desc):null;v.stepBack=null;
+        if(!isEdit){const F=document.getElementById('gameForm').elements;
+          const go=n=>{gstep=n;[1,2,3].forEach(i=>document.getElementById('gs'+i).classList.toggle('hidden',i!==n));
+            const sg=document.getElementById('gSeg');if(sg)sg.classList.toggle('hidden',n!==1);
+            document.getElementById('screen-sub').scrollTop=0;if(n===2){kpFit();document.querySelector('#gs2 h2').focus({preventScroll:true});}markFoots();};
+          v.gnext=()=>{
+            if(gstep===1){const title=clean(F.title.value),msg=clean(F.desc.value);
+              if(!title){fieldError(F.title,'Give the game a title, like "Saturday social doubles".');return;}
+              v.dTitle=F.title.value;v.dDesc=F.desc.value;
+              /* Sorted again only when the message changed, so the host's own edits aren't lost by going back. */
+              if(msg!==sorted){sorted=msg;kpDraw(keyPoints(msg));}
+              go(msg?2:3);return;}
+            go(3);};
+          v.stepBack=()=>{if(gstep===1)return false;go(gstep===3&&sorted?2:1);return true;};
+          document.querySelectorAll('#gameForm [data-gnext]').forEach(b=>b.onclick=v.gnext);}
         const grpSel=document.querySelector('#gameForm [name=group]');
         /* A game always lives in a group (Joseph, 5 Dec 2026). "+ New group" creates one when you post. */
         const ptDraw=()=>{const ng=document.getElementById('ptNewGroup');if(ng)ng.classList.toggle('hidden',grpSel.value!=='__new');};
@@ -10295,6 +10392,7 @@ const VIEWS={
           const gform=document.getElementById('gameForm'),bar=document.getElementById('editBar');
           const snap=()=>{const f=new FormData(gform),o={};
             for(const [k,val] of f.entries())o[k]=val;
+            o.__know=JSON.stringify(kpRead());
             /* Cover images count as a change too, not just the fields. */
             o.__cover=JSON.stringify(cover.photos||[]);
             return JSON.stringify(o);};
@@ -10321,7 +10419,7 @@ const VIEWS={
              to report in separately. */
           gameCoverChanged=sync;
         }
-        document.getElementById('gameForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+        document.getElementById('gameForm').onsubmit=e=>{e.preventDefault();if(gstep<3){v.gnext();return;}const f=new FormData(e.target);const know=kpRead();
         const title=clean(f.get('title')); const err=document.getElementById('formErr');
         if(!title){fieldError(e.target.elements.title,'Give the game a title, like "Saturday social doubles".');return;}
         if(!isEdit&&grpSel.value==='__new'&&!document.getElementById('ptGroupRow').closest('.hidden')){const nm=clean(document.getElementById('ptNGName').value);
@@ -10346,7 +10444,7 @@ const VIEWS={
         if(!isEdit&&ptGroup==='__new'){ptGroup=clean(document.getElementById('ptNGName').value);
           groups.push({name:ptGroup,sport:f.get('sport'),members:1,next:'No games yet',member:true,role:'Organiser',privacy:'Private',about:'New group.',organiser:'You'});}
         const grp=groups.find(x=>x.name===ptGroup)||{};
-        const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),place:(()=>{try{return JSON.parse(f.get('venuePlace')||'null');}catch(_){return null;}})(),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:clean(f.get('desc')),notes:(f.get('notes')||'').split('\n').map(clean).filter(Boolean),dur:+f.get('dur'),format:f.get('format'),cutoff:0,minp:+f.get('minp')};
+        const base={sport:(f.get('sport')||grp.sport),photos:cover.use==='photo'&&cover.photos&&cover.photos.length?cover.photos:null,photo:cover.use==='photo'?cover.photo:null,img:cover.use==='photo'?cover.img:null,ill:cover.use==='ill'?cover.ill:null,hosts:hosts.length?hosts:undefined,title,day:di%7,week:Math.floor(di/7),time:t,venue:f.get('venue'),place:(()=>{try{return JSON.parse(f.get('venuePlace')||'null');}catch(_){return null;}})(),level:f.get('level'),vibe:f.get('vibe')||'social',cap:Math.max(2,+f.get('cap')||4),group:grp.name,desc:isEdit?[know.sum,...know.pts.map(p=>/[.!?]$/.test(p)?p:p+'.')].filter(Boolean).join(' '):clean(f.get('desc')),sum:know.sum,points:know.pts,notes:(f.get('notes')||'').split('\n').map(clean).filter(Boolean),dur:+f.get('dur'),format:f.get('format'),cutoff:0,minp:+f.get('minp')};
         /* Level names, tournaments and memberships (15 Dec 2026). */
         {const lr=f.get('level')||'';if(lr.startsWith('g:')){base.glevel=lr.slice(2);base.level='All levels';}else base.glevel=undefined;
          if(f.get('etype')==='tour'){const fm=f.get('tfmt')||'rr';base.tour=isEdit&&v.edit.tour&&v.edit.tour.fmt===fm?v.edit.tour:{fmt:fm,sides:[],matches:[]};}else base.tour=undefined;
@@ -10465,17 +10563,20 @@ const VIEWS={
     const pinsHtml=list=>Object.entries(list.reduce((a,g)=>{(a[g.venue]=a[g.venue]||[]).push(g);return a;},{})).map(([v,gs])=>{const p=xy(VENUE[v]||VENUE['Broadbeach']);const g=gs[0];return gs.length>1
             ?`<button class="pin multi" style="left:${p[0]}%;top:${p[1]}%" data-ll="${(VENUE[v]||VENUE['Broadbeach']).join(',')}" data-pin="${gs.map(x=>x.id).join(',')}" aria-pressed="false" aria-label="${gs.length} games at ${v}">${[...new Set(gs.map(x=>x.sport))].map(k=>ico(k,'i sm')).join('')}${gs.length} games</button>`
             :`<button class="pin${g.cancelled?' off':''}" style="left:${p[0]}%;top:${p[1]}%" data-ll="${(VENUE[v]||VENUE['Broadbeach']).join(',')}" data-pin="${g.id}" aria-pressed="false" aria-label="${esc(g.title)}, ${esc(g.venue)}">${ico(g.sport,'i sm')}${g.cancelled?'Off':g.in.length+'/'+g.cap}</button>`;}).join('');
+    /* Venues follow the sport, your area and the search, but not the game filters (day, price, level). */
+    const venuesHtml=()=>VENUES.filter(v=>(sport==='all'||v.sports.includes(sport))&&inArea({venue:v.area})&&(!query||(v.name+v.area).toLowerCase().includes(query))).map(v=>{const ll=VENUE_AT[v.id]||VENUE[v.area],p=xy(ll);
+      return `<button type="button" class="vpin" style="left:${p[0]}%;top:${p[1]}%" data-ll="${ll.join(',')}" data-vpin="${v.id}" aria-pressed="false" aria-label="${esc(v.name)}, venue">${COURT_I}</button>`;}).join('');
     const cardsHtml=list=>list.length?list.map(mapCard).join(''):`<div class="mcard empty">${emptyState(EI.search,'No games match','Try another search, clear your filters or zoom out.')}</div>`;
     const list=games.filter(gameMatches);
     return {title:'Games near you',action:`<button type="button" class="icon-btn hfilt" id="mfiltBtn" aria-label="Sort and filter" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span class="badge hidden" id="mfiltBadge"></span></button>`,html:`
       <div class="cats mapcats" id="mapChips" role="group" aria-label="Filter the map by sport"></div>
       <div class="mapwrap">
       <div class="mapskel" id="mapSkel" role="status" aria-label="Loading the map"><i class="sk msk-bg"></i><i class="sk msk-pin" style="left:46%;top:30%"></i><i class="sk msk-pin" style="left:30%;top:52%"></i><i class="sk msk-pin" style="left:58%;top:66%"></i><span class="msk-dot"></span></div>
-      <div class="mapbox" id="mapScroll" role="group" aria-label="Map of games on the Gold Coast">
+      <div class="mapbox" id="mapScroll" role="group" aria-label="Map of games and venues on the Gold Coast">
         <div class="mapinner" id="mapInner">
           <img class="mapimg" src="${AREA_MAP_SRC}" alt="" draggable="false" ${MAP_FALLBACK}>
           <span class="medot" style="left:${me0[0]}%;top:${me0[1]}%" aria-label="Your area"></span>
-          <div class="mappins" id="mapPins">${pinsHtml(list)}</div>
+          <div class="mappins" id="mapPins">${venuesHtml()+pinsHtml(list)}</div>
         </div>
       </div>
       <div class="mapctl"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div>
@@ -10521,10 +10622,10 @@ const VIEWS={
         const rel=p=>{const r=sc.getBoundingClientRect();return [p.x-r.left,p.y-r.top];};
         const startPinch=()=>{const [p,q]=[...pts.values()];const m=rel({x:(p.x+q.x)/2,y:(p.y+q.y)/2});
           pinch={d:Math.hypot(p.x-q.x,p.y-q.y)||1,z,mx:m[0],my:m[1]};drag=null;};
-        sc.addEventListener('pointerdown',e=>{if(e.target.closest('.pin')&&e.pointerType==='mouse')return;
+        sc.addEventListener('pointerdown',e=>{if(e.target.closest('.pin,.vpin')&&e.pointerType==='mouse')return;
           pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{sc.setPointerCapture(e.pointerId);}catch(_){}
           if(pts.size===2)startPinch();
-          else if(pts.size===1&&!e.target.closest('.pin')){drag={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};sc.classList.add('grab');}});
+          else if(pts.size===1&&!e.target.closest('.pin,.vpin')){drag={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};sc.classList.add('grab');}});
         sc.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
           if(pinch&&pts.size>=2){const [p,q]=[...pts.values()];const m=rel({x:(p.x+q.x)/2,y:(p.y+q.y)/2});
             zoomAt(pinch.z*Math.hypot(p.x-q.x,p.y-q.y)/pinch.d,pinch.mx,pinch.my);
@@ -10541,7 +10642,7 @@ const VIEWS={
         /* Pins and the card carousel stay in step: tap a pin to bring its card up, swipe the cards to move the map. */
         const cards=document.getElementById('mapCards');
         const pinFor=id=>[...document.querySelectorAll('.mapinner [data-pin]')].find(b=>b.dataset.pin.split(',').includes(String(id)));
-        const mark=(id,pan)=>{document.querySelectorAll('.mapinner [data-pin]').forEach(x=>x.setAttribute('aria-pressed','false'));const b=pinFor(id);if(!b)return;b.setAttribute('aria-pressed','true');
+        const mark=(id,pan)=>{document.querySelectorAll('.mapinner [data-pin],.mapinner [data-vpin]').forEach(x=>x.setAttribute('aria-pressed','false'));const b=id&&id.nodeType?id:pinFor(id);if(!b)return;b.setAttribute('aria-pressed','true');
           if(pan){/* centre the pin in the map space left above the cards (and their close button) */
             const sr=(document.getElementById('gmap')||sc).getBoundingClientRect(),cl=document.getElementById('mapCardsClose'),ct=cards.classList.contains('hidden')?sr.bottom:Math.min(cards.getBoundingClientRect().top,cl?cl.getBoundingClientRect().top:1e9);
             const vis=Math.max(80,ct-sr.top),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10550,7 +10651,7 @@ const VIEWS={
         const track=document.getElementById('mapCardsTrack');
         const closeCards=()=>{cards.classList.remove('up');
           setTimeout(()=>{if(!cards.classList.contains('up')){cards.classList.add('hidden');track.innerHTML='';}},220);
-          document.querySelectorAll('.mapinner [data-pin]').forEach(x=>x.setAttribute('aria-pressed','false'));};
+          document.querySelectorAll('.mapinner [data-pin],.mapinner [data-vpin]').forEach(x=>x.setAttribute('aria-pressed','false'));};
         cards.addEventListener('click',e=>{if(e.target.closest('[data-mcclose]'))closeCards();});
         /* Pull down to dismiss, the sheet gesture, alongside the labelled pill. The axis is
            locked on the first 8px because the set also swipes sideways: only a clearly
@@ -10604,13 +10705,19 @@ const VIEWS={
           track.scrollLeft=0;
           track.querySelectorAll('.mcslide').forEach((c,i)=>c.classList.toggle('on',i===0));
           cards.setAttribute('aria-label',picked.length>1?picked.length+' games at this venue':clean(picked[0].title));};
-        const bindPins=()=>document.querySelectorAll('.mapinner [data-pin]').forEach(b=>b.onclick=()=>{
+        const showVenue=id=>{const ven=VENUES.find(x=>x.id===id);if(!ven)return;
+          document.getElementById('mapCardsClose').innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Close venue`;
+          track.innerHTML=`<div class="mcslide ven on">${mapVenueCard(ven)}</div>`;
+          cards.classList.remove('hidden');requestAnimationFrame(()=>requestAnimationFrame(()=>cards.classList.add('up')));
+          track.scrollLeft=0;cards.setAttribute('aria-label',clean(ven.name));};
+        const bindPins=()=>{document.querySelectorAll('.mapinner [data-vpin]').forEach(b=>b.onclick=()=>{mark(b,false);showVenue(b.dataset.vpin);setTimeout(()=>mark(b,true),320);});
+          document.querySelectorAll('.mapinner [data-pin]').forEach(b=>b.onclick=()=>{
           const ids=b.dataset.pin.split(',');
-          document.querySelectorAll('.mapinner [data-pin]').forEach(x=>x.setAttribute('aria-pressed','false'));
+          document.querySelectorAll('.mapinner [data-pin],.mapinner [data-vpin]').forEach(x=>x.setAttribute('aria-pressed','false'));
           b.setAttribute('aria-pressed','true');
           showCards(ids);
           /* Pivot the map so the tapped place sits in the middle of the space above the cards (Joseph, 5 Dec 2026). */
-          setTimeout(()=>mark(ids[0],true),320);});
+          setTimeout(()=>mark(ids[0],true),320);});};
         bindPins();
         let t;track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{
           const mid=track.scrollLeft+track.clientWidth/2;let best=null,d=1e9;
@@ -10621,7 +10728,7 @@ const VIEWS={
           if(id)mark(id.dataset.open,false);},120);},{passive:true});
         /* Search and filters share state with Discover, so the list and the map always show the same games. */
         const badge=()=>{const n=filtCount(),b=document.getElementById('mfiltBadge');b.textContent=n;b.classList.toggle('hidden',!n);document.getElementById('mfiltBtn').setAttribute('aria-label',`Filters${n?', '+n+' on':''}`);};
-        mapRefresh=()=>{chips();const l=games.filter(gameMatches);document.getElementById('mapPins').innerHTML=pinsHtml(l);
+        mapRefresh=()=>{chips();const l=games.filter(gameMatches);document.getElementById('mapPins').innerHTML=venuesHtml()+pinsHtml(l);
           closeCards();bindPins();badge();};
         /* Sport chips only list sports with games right now, each with a live count. Shares the Discover sport choice. */
         const chips=()=>{const base=games.filter(g=>{const keep=sport;sport='all';const ok=gameMatches(g);sport=keep;return ok;});
@@ -10843,6 +10950,30 @@ const VIEWS={
   /* New or edit community. Only groups you organise can go in; a group already in another
      of your communities moves when ticked. Communities show in Discover; private groups
      inside still need an invite. */
+  /* New venue (Joseph Spanti, 21 Dec 2026): only the people who run a venue add it, never players. Campa checks
+     them first, so nothing shows on the map or in search until then. */
+  newvenue(v){
+    if(v.sent)return {title:'New venue',html:`<div class="estate" role="status" style="padding-bottom:16px"><div class="eicon">${COURT_I}</div><b>Thanks, we’re checking ${esc(v.sent.name)}</b><p>We’ll contact you at ${esc(v.sent.contact)} to make sure you run it. After that you can add photos, hours, court prices and how you take bookings. Players can’t see the venue until then.</p></div>
+      <button type="button" class="btn btn-primary btn-block" onclick="pop()">Done</button>`};
+    const FIRST=['tennis','pickleball','padel','badminton','basketball','football'],on=new Set();
+    const pills=all=>(all?[...FIRST,...SPORTS.filter(k=>k!=='all'&&!FIRST.includes(k))]:[...FIRST,...[...on].filter(k=>!FIRST.includes(k))]).map(k=>`<button type="button" data-nv="${k}" aria-pressed="${on.has(k)}">${ico(k,'i sm')}${label(k)}</button>`).join('')+(all?'':'<button type="button" data-nvmore>More sports</button>');
+    return {title:'New venue',html:`<form id="nvForm" novalidate>
+        <label class="field req"><span>Venue name</span><input name="name" maxlength="60" autocomplete="off" aria-required="true" placeholder="e.g. Varsity Lakes Tennis Courts"></label>
+        <label class="field req"><span>Address</span><input name="address" maxlength="120" autocomplete="off" aria-required="true" placeholder="Street and suburb"></label>
+        <div class="field req" id="nvSpF"><span id="nvSpL">Sports</span><div class="nvsp" id="nvSp" role="group" aria-labelledby="nvSpL">${pills(false)}</div></div>
+        <label class="field req"><span>Work email or phone</span><input name="contact" maxlength="80" autocomplete="off" aria-required="true" placeholder="So we can check you run it"></label>
+        <p class="hint" style="margin:-4px 0 16px">Next: photos, hours, court prices and how you take bookings.</p>
+        <button class="btn btn-primary btn-block" type="submit">Next</button></form>`,
+      after(){const f=document.getElementById('nvForm'),box=document.getElementById('nvSp');let all=false;
+        box.onclick=e=>{if(e.target.closest('[data-nvmore]')){all=true;box.innerHTML=pills(true);return;}
+          const b=e.target.closest('[data-nv]');if(!b)return;const k=b.dataset.nv;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));
+          const er=document.querySelector('#nvSpF .ferr');if(er){er.remove();document.getElementById('nvSpF').classList.remove('invalid');}};
+        f.onsubmit=e=>{e.preventDefault();const E=f.elements,name=clean(E.name.value),addr=clean(E.address.value),contact=clean(E.contact.value);
+          if(name.length<2){fieldError(E.name,'Add the venue name.');return;}
+          if(addr.length<5){fieldError(E.address,'Add the street and suburb.');return;}
+          if(!on.size){fieldError(box.querySelector('button'),'Pick at least one sport.');return;}
+          if(!/^\S+@\S+\.\S+$/.test(contact)&&contact.replace(/\D/g,'').length<8){fieldError(E.contact,'Add a work email or phone number.');return;}
+          v.sent={name,contact};haptic('success');route();};}};},
   newcomm(v){const c=v.id?COMMUNITIES.find(x=>x.id===v.id):null,edit=!!c,mine=myRun(),pre=new Set(v.pre||[]);
     const ck=g=>{const other=g.community&&g.community!==(c&&c.id)?COMMUNITIES.find(x=>x.id===g.community):null;
       const on=v.ticks?v.ticks.includes(g.name):edit?g.community===c.id:pre.has(g.name);

@@ -4,6 +4,13 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b32 · 21 Dec 2026
+
+- Game page: Things to know is now short points with ticks. Anything that doesn't suit a tick sits above them as a short summary with no tick.
+- New game: starts with the title and one message. Campa turns the message into short points, and the host checks, changes, removes or adds points before the rest of the form. Edit game shows the summary and points straight away.
+- Home map: venues show as a small light green square with a court on it. Tap one for a light green venue card, then See court times.
+- Community, Create: New venue, for people who run courts or a field. Campa checks them before players can see the venue.
+
 ## main-b31 · 20 Dec 2026
 
 - Game page: See more sits at the right end of the last line of words, as on Facebook, and See less stays on the right when the text is open. Tapping the text works too.
