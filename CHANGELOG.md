@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b53 · 21 Dec 2026
+
+- Calendar month view: the sideways month name in the gap is gone, and the gap is back to the same small space as the week strip.
+
 ## main-b52 · 21 Dec 2026
 
 - Calendar month view: twice the space either side of the sideways month name while you swipe.
