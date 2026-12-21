@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- MAIN: the venue page's details (address, phone, email, hours, courts) now match the game page: same text size, icons and spacing, with no lines between them. Both pages use one shared style.
+
 ## main-b64 · 21 Dec 2026
 
 - MAIN: Groups, People, Messages and Invites in Community each get a search bar once they hold 10 or more, and none below that.
