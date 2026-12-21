@@ -8,15 +8,15 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 - A player's three-dot menu now starts with a clearer payment line: a big amount, how they pay, and the status in a coloured badge (Paid, To check, Paying or Not received).
 
-## main-b53 · 21 Dec 2026
+## main-b57 · 21 Dec 2026 (released as main-b53, commit 96222e3: that number was also used by another session)
 
 - Calendar month view: the sideways month name in the gap is gone, and the gap is back to the same small space as the week strip.
 
-## main-b52 · 21 Dec 2026
+## main-b56 · 21 Dec 2026 (released as main-b52, commit 855522c: that number was also used by another session)
 
 - Calendar month view: twice the space either side of the sideways month name while you swipe.
 
-## main-b51 · 21 Dec 2026
+## main-b55 · 21 Dec 2026 (released as main-b51, commit 27dde8d: that number was also used by another session)
 
 - Calendar month view: while you swipe, the gap between the two months is wider and shows the new month's name, turned on its side to read bottom to top. It goes once the new month settles and the title shows it. The week strip is unchanged.
 
