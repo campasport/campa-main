@@ -4,6 +4,16 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b53 · 21 Dec 2026
+
+- Courts open for the host by themselves once enough players are in, sorted by level. Only the host sees them until they tap Share courts, and there is no Build button any more.
+- The host's moves stay when someone joins or drops out. Someone sitting out takes a free spot, and Rebuild by level starts again.
+- Courts look the same on the game page and in Edit courts: a green court with squarer player cards showing photo, name and level.
+- A New tag marks a player who joined since the host last looked. It shows once, then goes for good.
+- Edit courts now lets a host who is also playing move people. Before, it opened the player's map.
+- The three-dot menu beside each player in Payments has Message and Payment not received.
+- Several hosts read along one line: "Hosted by James Deacon and you".
+
 ## main-b52 · 21 Dec 2026
 
 - James's profile photo is the full photo, not zoomed in on his face.
