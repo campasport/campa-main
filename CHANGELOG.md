@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b71 · 22 Dec 2026
+
+- MAIN: the phone's or browser's Back button now closes the photo gallery, Add photos and Position photo screens. Before, it changed the page behind them.
+
 ## main-b70 · 22 Dec 2026
 
 - MAIN: the opening screen is shorter when you come back, about 3 seconds instead of 6. The first visit stays at 6, and it still waits longer if things are loading.
