@@ -3714,13 +3714,18 @@ nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!import
 .gsum > .gtitle,h1.gtitle{font-family:var(--display);font-size:var(--text-title);line-height:1.2;margin:20px 0 12px;color:var(--text-primary)}
 #detail .drule{height:1px;background:var(--border-secondary);margin:24px 0}
 #detail .dsec{font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);font-size:var(--text-lg);line-height:var(--lh-lg);margin:0 0 16px;color:var(--text-primary)}
-#detail .irow{display:flex;gap:16px;align-items:flex-start;width:100%;margin:0 0 20px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left}
-#detail .irow:last-of-type{margin-bottom:0}
-#detail button.irow{cursor:pointer}
-#detail .irow .di{width:24px;height:24px;flex:0 0 auto;margin-top:0;stroke:var(--text-primary);stroke-width:1.6}
-#detail .irow .it,#detail .whorow .it{flex:1;min-width:0}
-#detail .irow .it b,#detail .whorow .it b{display:block;font-size:var(--text-md);line-height:22px;font-weight:600;color:var(--text-primary)}
-#detail .irow .it span,#detail .whorow .it span{display:block;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary);margin-top:2px}
+/* Fact rows (Joseph Spanti, 21 Dec 2026): an icon, a bold fact and a grey line under it. One rule for every page
+   that shows facts about one thing, today the game page and the venue page. A new page joins the list here and
+   never gets its own sizes: 15/20 title, 14/20 line, 20px icon, 16px gap, 18px between rows, no lines between them. */
+:is(#detail,#vp-about) .irow{display:flex;gap:16px;align-items:flex-start;width:100%;margin:0 0 18px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;text-decoration:none}
+:is(#detail,#vp-about) .irow:last-child{margin-bottom:0}
+:is(#detail,#vp-about) :is(button,a).irow{cursor:pointer;position:relative}
+/* The row is 40px tall, so the area you can tap reaches 9px past it, halfway to the next row. */
+:is(#detail,#vp-about) :is(button,a).irow::after{content:"";position:absolute;inset:-9px 0}
+:is(#detail,#vp-about) .irow .di{width:20px;height:20px;flex:0 0 auto;margin-top:0;stroke:var(--text-primary);stroke-width:1.6}
+:is(#detail,#vp-about) :is(.irow,.whorow) .it{flex:1;min-width:0}
+:is(#detail,#vp-about) :is(.irow,.whorow) .it b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--text-primary)}
+:is(#detail,#vp-about) :is(.irow,.whorow) .it span{display:block;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary);margin-top:0}
 #detail .irow .infobtn{flex:0 0 auto;margin-top:-6px}
 #detail .irow .paidmark{display:inline-flex;margin:0 0 0 8px;vertical-align:1px;white-space:nowrap}
 #detail .dbody{font-size:var(--text-md);line-height:var(--lh-md);color:var(--text-secondary);margin:0}
@@ -4739,20 +4744,15 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 #detail .seat .avatar.smore{background:var(--grey-100);color:var(--text-secondary);font-weight:600}
 #detail .seatline .sfull{color:var(--text-primary);font-weight:600}
 
-/* Game page, tighter (Joseph Spanti, 19 Dec 2026, MAIN and TRIAL): info rows match the game card (15px),
-   20px icons, 16px between rows, 15px description, 20px on both sides of every line. Level sits in the line under the
-   title, "Replies close" is gone from the page, and the price line is one short line. */
-#detail .irow{gap:16px;margin:0 0 16px}
-#detail .irow .di{width:20px;height:20px;margin-top:0}
-#detail .irow .it b,#detail .whorow .it b{font-size:15px;line-height:20px}
-#detail .irow .it span,#detail .whorow .it span{margin-top:0}
+/* Game page, tighter (Joseph Spanti, 19 Dec 2026, MAIN and TRIAL): 15px description, 20px on both
+   sides of every line. Level sits in the line under the title, "Replies close" is gone from the page, and the price line is one short line. */
 #detail .dbody{font-size:15px;line-height:23px}
 #detail .dawrap .dmore{font-size:15px}
 #detail .drule{margin:20px 0}
 #detail .dtoprule,#detail .qnotes + .dtoprule,#detail .alertnudge + .dtoprule{margin-top:20px}
 #detail .dsec{margin-bottom:14px}
 #detail .dtitle{margin:20px 0 6px}
-#detail .vrow{margin-bottom:16px}
+#detail .vrow{margin:-2px 0 16px} /* its 44px copy button adds 2px above and below, so rows stay 18px apart */
 /* Organiser under the title, like Airbnb (Joseph Spanti, 19 Dec 2026, MAIN and TRIAL): first thing under the
    summary line, text the same size as the info rows (15px name line, 14px group link), 40px photo. */
 #detail .orgline{margin:16px 0 0;gap:12px}
@@ -4837,10 +4837,6 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 .vslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:4px}
 .vslot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid var(--grey-200);border-radius:12px;background:var(--bg-primary);cursor:pointer}
 .vslot b{font:600 var(--text-md) var(--body);color:var(--text-primary)}.vslot span{font-size:var(--text-xs);color:var(--text-tertiary)}
-.tpane#vp-about .irow{display:flex;gap:16px;align-items:flex-start;padding:12px 0}
-#vp-about .irow .it{flex:1;min-width:0}#vp-about .irow .it b{display:block;font-size:var(--text-md);line-height:22px;font-weight:600;color:var(--text-primary)}
-#vp-about .irow .it span{display:block;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary);margin-top:2px}
-#vp-about .irow>svg{flex:0 0 auto;margin-top:2px}
 #vp-play,#vp-about{padding-bottom:104px}
 .vacts4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
 .vabtn{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;font:500 var(--text-xs) var(--body);color:var(--text-primary)}
@@ -4877,8 +4873,6 @@ details.vmore summary::-webkit-details-marker{display:none}
 details.vmore summary .tx{flex:1;min-width:0}details.vmore summary b{display:block;font-size:var(--text-md);color:var(--text-primary)}details.vmore summary small{display:block;font-size:var(--text-sm);color:var(--text-tertiary)}
 details.vmore summary .chev{flex:none;transition:transform .2s;color:var(--text-tertiary)}details.vmore[open] summary .chev{transform:rotate(90deg)}
 details.vmore .vacts4{margin:4px 0 12px}
-#vp-about .irow{display:flex;gap:16px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--grey-100)}
-#vp-about .irow .it{flex:1;min-width:0}#vp-about .irow .it b{display:block;font-size:var(--text-md);line-height:22px;font-weight:600;color:var(--text-primary)}#vp-about .irow .it span{display:block;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-tertiary);margin-top:2px}#vp-about .irow>svg{flex:0 0 auto;margin-top:2px}
 #vp-about .vclaim{margin:4px 0 16px}
 .vsticky{position:sticky;top:0;z-index:5;background:var(--bg-primary);margin:12px -16px 0;padding:4px 16px 10px;transition:box-shadow .2s}
 .vsticky.stuck{box-shadow:0 6px 16px -6px rgba(2,30,24,.10),0 1px 0 var(--grey-100)}
@@ -4893,14 +4887,10 @@ details.vmore summary .tx{display:flex;align-items:baseline;gap:8px}
 details.vmore summary b{font-size:var(--text-md)}details.vmore summary small{font-size:var(--text-sm)}
 details.vmore summary .chev{transform:none}details.vmore[open] summary .chev{transform:rotate(180deg)}
 details.vmore .vacts4{margin:0 0 12px}
-/* Venue info rows you can tap (Joseph Spanti, 19 Dec 2026): address opens directions, number calls. */
-#vp-about .irow.vtap{width:100%;border:0;border-top:1px solid var(--grey-100);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;text-decoration:none;align-items:center}
-#vp-about summary+.irow{border-top:0}
 .vquick a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--grey-200);border-radius:999px;background:var(--bg-primary);font:600 var(--text-sm) var(--body);color:var(--text-primary);text-decoration:none}
 .vquick a svg{width:16px;height:16px}
 /* Venue info always open (Joseph Spanti, 19 Dec 2026): address, phone, email, hours, courts. */
-.vmore.vinfo{margin:14px 0 0;border-top:1px solid var(--grey-100);border-bottom:1px solid var(--grey-100)}
-.vmore.vinfo>.irow:first-child{border-top:0}
+.vmore.vinfo{margin:20px 0 0;padding:20px 0;border-top:1px solid var(--grey-100);border-bottom:1px solid var(--grey-100)}
 /* Filter Location = Your area (Joseph Spanti, 19 Dec 2026) */
 #fxb-loc .arv .arpick{margin:0 0 12px}
 /* Location you type straight into (Joseph Spanti, 19 Dec 2026): the box is the field, no Edit button.
@@ -10197,8 +10187,8 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const actBtn=(k,l,on)=>`<button type="button" class="vabtn" data-vact="${k}"${k==='save'?` aria-pressed="${!!on}"`:''}><span class="vaic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg></span><span class="val">${l}</span></button>`;
   const about=`<div class="vmore vinfo">
     <button type="button" class="irow vtap" data-vact="dir" aria-label="${esc(venueStreet(ven))}. Directions">${DI.pin}<div class="it"><b>${esc(venueStreet(ven))}</b><span>Directions</span></div></button>
-    ${VENUE_PHONE[ven.id]?`<a class="irow vtap" href="tel:${VENUE_PHONE[ven.id].replace(/\s/g,'')}" aria-label="Call ${esc(ven.name)} on ${VENUE_PHONE[ven.id]}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I.call}</svg><div class="it"><b>${VENUE_PHONE[ven.id]}</b><span>Call ${esc(ven.name)}</span></div></a>`:''}
-    ${VENUE_EMAIL[ven.id]?`<a class="irow vtap" href="mailto:${VENUE_EMAIL[ven.id]}" aria-label="Email ${esc(ven.name)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 5L2 7"/></svg><div class="it"><b>${VENUE_EMAIL[ven.id]}</b><span>Email ${esc(ven.name)}</span></div></a>`:''}
+    ${VENUE_PHONE[ven.id]?`<a class="irow vtap" href="tel:${VENUE_PHONE[ven.id].replace(/\s/g,'')}" aria-label="Call ${esc(ven.name)} on ${VENUE_PHONE[ven.id]}"><svg class="i di" viewBox="0 0 24 24" aria-hidden="true">${VO_I.call}</svg><div class="it"><b>${VENUE_PHONE[ven.id]}</b><span>Call ${esc(ven.name)}</span></div></a>`:''}
+    ${VENUE_EMAIL[ven.id]?`<a class="irow vtap" href="mailto:${VENUE_EMAIL[ven.id]}" aria-label="Email ${esc(ven.name)}"><svg class="i di" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 5L2 7"/></svg><div class="it"><b>${VENUE_EMAIL[ven.id]}</b><span>Email ${esc(ven.name)}</span></div></a>`:''}
     ${hours?`<div class="irow">${DI.clock}<div class="it"><b>${hours}</b><span>${ven.hoursNote?esc(ven.hoursNote):ven.lights?(ven.lightsNote||'Courts have lights for evening play'):'No lights, daytime play only'}</span></div></div>`:''}
     <div class="irow">${DI.level}<div class="it"><b>${ven.courts} ${vUs(ven,ven.courts)}</b><span>${esc(sports)}${ven.bayNote?' · '+esc(ven.bayNote):ven.lights?' · lights':''}</span></div></div>
 </div>`;

@@ -4,7 +4,13 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b66 · 21 Dec 2026
+
 - MAIN: the loading dots sit a little further from the words.
+
+## main-b65 · 21 Dec 2026
+
+- MAIN: the venue page's details (address, phone, email, hours, courts) now match the game page: same text size, icons and spacing, with no lines between them. Both pages use one shared style.
 
 ## main-b64 · 21 Dec 2026
 
