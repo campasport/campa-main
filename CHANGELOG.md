@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b48 · 21 Dec 2026
+
+- Calendar: the week strip and the month grid follow your finger when you swipe. Let go past about a quarter of the way, or flick, and it moves to the next or previous week or month. A short swipe springs back.
+
 ## main-b47 · 21 Dec 2026
 
 - Golf coaches show as first name and last initial, Grant G. and James D., as every other name does.
