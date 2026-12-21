@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b67 · 21 Dec 2026
+
 - MAIN: the top of the venue, group, community and organiser pages now matches the game page: the same narrow name, the same plain line under it. "This week" on the venue page and Book a court matches the game page's headings.
 
 ## main-b66 · 21 Dec 2026
