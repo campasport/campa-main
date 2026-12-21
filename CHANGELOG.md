@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b63 · 21 Dec 2026
+
+- MAIN: rows that show something you've saved now carry an Edit button (Add or Set up when nothing is saved): Players pay, PayID and Get paid, 1 on 1 invites, Contact sharing and a group's Community.
+- MAIN: Venue and Hosts on New game have the same down arrow as the rows around them.
+
 ## main-b62 · 21 Dec 2026
 
 - Opening screen: the logo, tagline, then Loading rise softly into place, always in that order, even on a slow connection. No drawing animation.
