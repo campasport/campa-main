@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b59 · 21 Dec 2026
+
+- MAIN: no arrow on rows with a photo in Messages, Alerts and lists of groups, so there is more room for the words. It stays in Settings, and points down on rows that fold open.
+- MAIN: the unread dot sits in the same spot in Alerts and Messages, and titles stop short of it.
+
 ## main-b58 · 21 Dec 2026
 
 - MAIN: Community has a Messages tab beside Groups, People and Invites: every chat in one list, newest first, laid out like Alerts. New sample chats with Priya and Tom.
