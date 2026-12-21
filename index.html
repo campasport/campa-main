@@ -14198,11 +14198,11 @@ document.getElementById('onb').addEventListener('click',e=>{const b=e.target.clo
   else if(a==='next'){ob.lvg=null;obNext();}
   /* Demo shortcut: an existing account goes straight into the app as the sample
      member, with no sign-up steps and no tour. */
-  else if(a==='login'){/* Signing in now asks for email and password (13 Dec 2026). Back returns to the screen they came from (20 Dec 2026). */ob.fromWel=obSteps()[ob.step]==='welcome';ob.returning=true;ob.useCode=false;ob.via='email';ob.step=obSteps().indexOf('signin');obRender();}
+  else if(a==='login'){/* Signing in now asks for email and password (13 Dec 2026). Back goes to the carousel (21 Dec 2026). */ob.fromWel=obSteps()[ob.step]==='welcome';ob.returning=true;ob.useCode=false;ob.via='email';ob.step=obSteps().indexOf('signin');obRender();}
   /* Sign in has a sign up link above Back and Sign in, the same as the sign up steps (Joseph Spanti, 21 Dec 2026). */
   else if(a==='signup'){ob.returning=false;ob.useCode=false;ob.fromWel=false;ob.step=obSteps().indexOf('welcome');obRender();}
   else if(a==='usecode'){ob.useCode=true;ob.step=obSteps().indexOf('code');obRender();toast('Code sent to joe@example.com.');}
-  else if(a==='back'){obSave();ob.lvg=null;const to=obSteps()[Math.max(0,ob.step-1)];if(to==='intro'){const wel=ob.returning&&ob.fromWel;ob.returning=false;ob.useCode=false;ob.fromWel=false;if(wel){ob.step=obSteps().indexOf('welcome');obRender();return;}}if(to==='signin')ob.useCode=false;ob.step=Math.max(0,obSteps().indexOf(to));obRender();}
+  else if(a==='back'){obSave();ob.lvg=null;const to=obSteps()[Math.max(0,ob.step-1)];/* Back from sign in always goes to the carousel, wherever they came from (Joseph Spanti, 21 Dec 2026). */if(to==='intro'){ob.returning=false;ob.useCode=false;ob.fromWel=false;}if(to==='signin')ob.useCode=false;ob.step=Math.max(0,obSteps().indexOf(to));obRender();}
   else if(a==='sportother'){const q=(document.getElementById('obSportQ')||{}).value||'';openCustomSport(k=>{if(k){if(!ob.sports.includes(k))ob.sports=[...ob.sports,k];obRender();}},q,b);}
   else if(a==='sport'){ob.sports=ob.sports.includes(v)?ob.sports.filter(x=>x!==v):[...ob.sports,v];obRender();}
   else if(a==='lv'){ob.levels[b.dataset.k]=v;obRender();}
