@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b52 · 21 Dec 2026
+
+- James's profile photo is the full photo, not zoomed in on his face.
+
 ## main-b51 · 21 Dec 2026
 
 - Back on sign in always goes to the start carousel, wherever you came from.
