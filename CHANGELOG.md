@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b64 · 21 Dec 2026
+
+- MAIN: Groups, People, Messages and Invites in Community each get a search bar once they hold 10 or more, and none below that.
+- MAIN: the keyboard ring around a tab no longer touches its letters.
+
 ## main-b63 · 21 Dec 2026
 
 - MAIN: rows that show something you've saved now carry an Edit button (Add or Set up when nothing is saved): Players pay, PayID and Get paid, 1 on 1 invites, Contact sharing and a group's Community.
