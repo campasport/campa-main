@@ -4,6 +4,13 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b69 · 22 Dec 2026
+
+- MAIN: price lines no longer say "Includes all fees", because the service fee is added when you pay.
+- MAIN: on small phones, the venue page's free times no longer run under the Book a court button.
+- MAIN: sample share links show campasport.com.au instead of a made-up address.
+- MAIN: Add to Home Screen now has Campa's name and icon to use on Android.
+
 ## main-b68 · 22 Dec 2026
 
 - MAIN: text sizes are used more strictly, so the same thing looks the same everywhere. "This week" on Calendar matches the venue page's. Your own name on your profile matches a player's name in a 1 on 1. Numbers in boxes and the words under them are one size. The small lines in filters are one size, and the time of day choices fit on one line on small phones.
