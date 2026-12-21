@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- MAIN: the loading dots sit a little further from the words.
+
 ## main-b64 · 21 Dec 2026
 
 - MAIN: Groups, People, Messages and Invites in Community each get a search bar once they hold 10 or more, and none below that.
