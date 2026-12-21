@@ -5020,6 +5020,26 @@ details.vmore .vacts4{margin:0 0 12px}
 .ms.off i{background:none;box-shadow:inset 0 0 0 1.5px var(--grey-200);color:var(--text-tertiary)}.ms.off b{color:var(--text-tertiary)}
 .mssub{margin:0 0 16px;text-align:center;font-size:14px;line-height:20px;color:var(--text-secondary)}
 .pstats.pvstats{margin:0 0 12px}.pcard-body .msrow{margin-top:4px}
+/* Community › Messages (Joseph Spanti, 21 Dec 2026, BOTH): the same row as Alerts, so photo, name, up to two lines
+   of the message, then how long ago at the bottom. Unread dot top right, chevron centred. */
+#g-msg .list .msgrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic main chev" "ic tm chev";
+  align-items:start;gap:0 12px;padding:14px 0;position:relative;background:none;border-radius:0;margin:0;width:100%;text-align:left}
+#g-msg .msgrow>.avatar,#g-msg .msgrow>.gthumb{grid-area:ic;align-self:start;width:46px;height:46px}
+#g-msg .msgrow>.main{grid-area:main;min-width:0;display:block}
+#g-msg .msgrow>.main b,#g-msg .msgrow>.main span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:clip;overflow-wrap:anywhere;margin:0}
+#g-msg .msgrow.isnew>.main b{padding-right:14px}
+#g-msg .msgrow.isnew>.main span{color:var(--text-primary);font-weight:600}
+#g-msg .msgrow>.ntime{grid-area:tm;justify-self:start;align-self:end;white-space:nowrap;margin:8px 0 0;font-weight:500;font-size:var(--text-xs);color:var(--text-tertiary)}
+#g-msg .msgrow>.nchev{grid-area:chev;align-self:center;color:var(--text-quaternary)}
+#g-msg .msgrow>.unreaddot{position:absolute;top:14px;right:3px;margin:0;width:10px;height:10px;background:var(--apricot-500);--dotc:var(--apricot-500);box-shadow:0 0 0 3px var(--apricot-100)}
+#g-msg .tegtag{display:inline-block;font-style:normal;margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--grey-100);color:var(--text-tertiary);font-size:11px;font-weight:600;vertical-align:1px}
+/* People rows wrap instead of cutting words off, now the three dots share the row */
+#orgList .orgtxt .orgmeta{flex-wrap:wrap;white-space:normal;overflow:visible}
+/* The message pop-up */
+.mpnote{margin:-4px 0 12px;font-size:15px;line-height:20px;color:var(--text-tertiary)}
+.mptext{display:block;width:100%;box-sizing:border-box;height:112px;padding:14px;border:1px solid var(--border-control);border-radius:var(--radius-xl);background:var(--bg-primary);font-family:inherit;font-size:16px;line-height:22px;color:var(--text-primary);resize:none}
+.mptext:focus-visible{outline:none;border-color:var(--green-500);box-shadow:0 0 0 2px var(--green-500)}
+#mpSend{margin-top:12px;width:100%}
 </style>
 </head>
 <body>
@@ -5145,7 +5165,7 @@ window.SPLASH_PHOTO='img/splash.webp';
       </div>
     </div>
     <div class="homesticky">
-    <div class="ttabs" role="tablist" aria-label="Community sections"><button role="tab" data-pane="g-mine" aria-selected="true" aria-controls="g-mine">Groups</button><button role="tab" data-pane="g-hosts" aria-selected="false" aria-controls="g-hosts">People</button><button role="tab" data-pane="g-inv" aria-selected="false" aria-controls="g-inv">Invites <span class="tdot">1</span></button></div>
+    <div class="ttabs" role="tablist" aria-label="Community sections"><button role="tab" data-pane="g-mine" aria-selected="true" aria-controls="g-mine">Groups</button><button role="tab" data-pane="g-hosts" aria-selected="false" aria-controls="g-hosts">People</button><button role="tab" data-pane="g-msg" aria-selected="false" aria-controls="g-msg">Messages <span class="tdot hidden">0</span></button><button role="tab" data-pane="g-inv" aria-selected="false" aria-controls="g-inv">Invites <span class="tdot">1</span></button></div>
     <div id="gCtl">
     <div class="cats" role="group" aria-label="Filter groups by sport" id="gSports"></div>
     </div>
@@ -5160,6 +5180,7 @@ window.SPLASH_PHOTO='img/splash.webp';
     <div class="tpane hidden" id="g-hosts" role="tabpanel"><h2 class="sr-only">People</h2>
     <div class="search withfilt psearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="pQ" type="search" placeholder="Search people" aria-label="Search people" autocomplete="off"><button type="button" class="sclear" tabindex="-1" aria-label="Clear search"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div id="orgList"></div></div>
+    <div class="tpane hidden" id="g-msg" role="tabpanel"><h2 class="sr-only">Messages</h2><div id="msgList"></div></div>
     <div class="tpane hidden" id="g-inv" role="tabpanel"><div id="invList"></div></div>
   </section>
 
@@ -5341,7 +5362,7 @@ window.SPLASH_PHOTO='img/splash.webp';
   <div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
     <div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head">
-      <button class="icon-btn" id="sheetBack" aria-label="All chats"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="icon-btn" id="sheetBack" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
       <h2 id="sheetTitle">Messages</h2>
       <button class="icon-btn" id="sheetClose" aria-label="Close messages"><svg class="i sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
@@ -5926,12 +5947,15 @@ groups.forEach(g=>{g.rules=RULES[g.name]||[];});
 const NOTES={1:['Courts 3 and 4 this week, enter by the side gate'],20:['Lights go off at 9pm sharp']};
 /* A chat per group, plus a chat per game. Organisers pin what matters to the top instead of a separate announcements tab. */
 const chats={
-  'grp-Thursday Padel':{title:'Thursday Padel',msgs:[{who:'Tom',text:'Tuesday is off, courts are being resurfaced. Thursday still on.'}],pinned:{who:'Tom',text:'Tuesday is off, courts are being resurfaced. Thursday still on.'},unread:0},
+  /* Sample chats between two people, for Community › Messages (21 Dec 2026). */
+  'dm-Priya':{title:'Priya',dm:true,_stamped:1,msgs:[{who:'You',text:'Hi Priya, are you right for Thursday?',ago:52*6e4},{who:'Priya',text:'Yes! I can bring the spare paddles too, so tell anyone new not to worry about buying one yet.',ago:6*6e4}],unread:1},
+  'dm-Tom':{title:'Tom',dm:true,_stamped:1,msgs:[{who:'Tom',text:'Thanks for sorting the court.',ago:27*36e5},{who:'You',text:'No worries, see you there',ago:26*36e5}],unread:0},
+  'grp-Thursday Padel':{title:'Thursday Padel',age:190,msgs:[{who:'Tom',text:'Tuesday is off, courts are being resurfaced. Thursday still on.'}],pinned:{who:'Tom',text:'Tuesday is off, courts are being resurfaced. Thursday still on.'},unread:0},
   'grp-Tennis Social':{title:'Tennis Social',msgs:[{who:'Jo',text:'Great hit last week, thanks all.'},{who:'Sam',text:'Same time Saturday. Courts 3 and 4.'},{who:'Sam',text:'Bring a spare can of balls Saturday.'},{who:'Jo',text:'Running 5 minutes late Saturday, start without me.'},{who:'Sam',text:'@Joseph can you bring the spare net strap Saturday?'}],pinned:{who:'Sam',text:'Bring a spare can of balls Saturday.'},unread:2},
-  'grp-Pickleball Social':{title:'Pickleball Social',msgs:[{who:'Ben',text:'First time Thursday, anything I should bring?'},{who:'Priya',text:'Just water and runners, we have paddles.'},{who:'Lou',text:'Can we do third shot drops this week?'}],unread:1},
-  'grp-Hoops Night':{title:'Hoops Night',msgs:[{who:'Alex',text:'3x3 Wednesday is full, jump on the waitlist.'}],unread:0},
-  'grp-Weekend Mixed Sports':{title:'Weekend Mixed Sports',msgs:[{who:'Ben',text:'Bring a light and a dark shirt for teams Friday.'}],unread:1},
-  'game-3':{title:'Thu pickleball mixer',game:3,msgs:[{who:'Priya',text:'Courts 2 and 3 tonight, the others are booked.'},{who:'Lou',text:'Running 10 minutes late, start without me.'}],unread:1},
+  'grp-Pickleball Social':{title:'Pickleball Social',age:125,msgs:[{who:'Ben',text:'First time Thursday, anything I should bring?'},{who:'Priya',text:'Just water and runners, we have paddles.'},{who:'Lou',text:'Can we do third shot drops this week?'}],unread:1},
+  'grp-Hoops Night':{title:'Hoops Night',age:1500,msgs:[{who:'Alex',text:'3x3 Wednesday is full, jump on the waitlist.'}],unread:0},
+  'grp-Weekend Mixed Sports':{title:'Weekend Mixed Sports',age:2950,msgs:[{who:'Ben',text:'Bring a light and a dark shirt for teams Friday.'}],unread:1},
+  'game-3':{title:'Thu pickleball mixer',age:45,game:3,msgs:[{who:'Priya',text:'Courts 2 and 3 tonight, the others are booked.'},{who:'Lou',text:'Running 10 minutes late, start without me.'}],unread:1},
   'game-21':{title:'Tuesday seven-a-side',game:21,msgs:[{who:'Ben',text:'Bibs and cones in my car, I will be there at 5:45.'},{who:'Ava',text:'Anyone got a spare pump? Ball is flat.'}],unread:0}
 };
 /* Two kinds of chat (Joseph, 6 Dec 2026): the group chat for every member, and a game chat
@@ -7142,15 +7166,27 @@ function pLine(n){const h=HOSTS[n],k=pKind(n);
 /* Row lines, option A (Joseph, 18 Dec 2026): the name alone, then the role in bold with the
    numbers people compare (cut off with … when out of room), then sports and area. */
 function pRole(n){const h=HOSTS[n],k=pKind(n),[a,b]=pLv(n);
-  if(k==='host')return `<b>Host</b> · ${h.hosted||0} games hosted · ${h.regulars||0} regulars`;
+  if(k==='host')return `<b>Host</b> · ${h.hosted||0} games`;
   if(k==='coach')return `<b>Coach</b> · $${pPrice(n)} a session · Level ${a===b?a:a+' to '+b}`;
   return `<b>Player</b> · ${esc(pLine(n))}`;}
 function pMeta(n){const h=HOSTS[n],k=pKind(n),[a]=pLv(n),ic=pSportsOf(n).map(s=>ico(s,'i xs')).join('');
   return `${ic} ${k==='player'?`Level ${a} · `:''}${esc(h.area||'')}`;}
+/* The three-dot menu beside everyone in People (Joseph Spanti, 21 Dec 2026, BOTH): the same sheet as a player's in Payments. */
+const PM_I=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+function personMenu(title,acts,opener){shareOpener=opener;document.getElementById('shareTitle').textContent=title;
+  document.getElementById('shareBody').innerHTML=`<div class="lhsheet">${acts.map((a,i)=>`<button type="button" class="act${a.red?' red':''}" data-pm="${i}"${a.attr||''}><span class="ic">${a.ic}</span><span>${a.t}<small>${a.s}</small></span></button>`).join('')}</div>`;
+  document.querySelectorAll('#shareBody [data-pm]').forEach(b=>{const a=acts[+b.dataset.pm];if(a.go)b.onclick=()=>{closeShare();a.go();};});
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');document.getElementById('shareClose').focus({preventScroll:true});}
+document.getElementById('orgList').addEventListener('click',e=>{const k=e.target.closest('[data-pkeb]');if(!k)return;const n=k.dataset.pkeb,fo=following.has(n),bl=blocked.has(n),key='dm-'+n,had=!!(chats[key]&&chats[key].msgs.length);
+  personMenu(n,[...(connected(n)?[{t:'Message',s:had?'Open your chat':'Just the two of you',ic:LH_I.msg,go:()=>{had?openSheet(key,null):openMsgPop(key,n);}}]:[]),
+    {t:'View profile',s:'Their games, groups and details',ic:PM_I('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),go:()=>push({type:'host',host:n})},
+    {t:fo?'Unfollow':'Follow',s:fo?'Stop seeing their new games first':'See their new games first',ic:PM_I(fo?'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11h6"/>':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11h6"/><path d="M20 8v6"/>'),go:()=>{const b=document.querySelector(`#orgList [data-follow="${CSS.escape(n)}"]`);if(b)b.click();}},
+    {t:'Report',s:'Tell Campa about a problem',ic:PM_I('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'),attr:` data-ctreport="${esc(n)}"`},
+    {t:bl?'Unblock':'Block',s:bl?'They can message you again':'They can\'t message you or see you in search',ic:PM_I('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),attr:` data-ctblock="${esc(n)}"`,red:!bl}],k);});
 function renderOrgs(){const el=document.getElementById('orgList');if(!el)return;
   /* Following first, then suggestions, while nothing narrows the list; once something does,
      one list in the chosen order. Rows stay put while you tap Follow. */
-  const card=n=>`<div class="orgcard"><button class="orgmain" data-view="host" data-host="${esc(n)}"><span class="avatar lg">${ini(n)}${face(n)}</span><span class="orgtxt"><b>${esc(n)}</b><span class="prole">${pRole(n)}</span><span class="orgmeta">${pMeta(n)}</span></span></button>${followBtn(n)}</div>`;
+  const card=n=>`<div class="orgcard"><button class="orgmain" data-view="host" data-host="${esc(n)}"><span class="avatar lg">${ini(n)}${face(n)}</span><span class="orgtxt"><b>${esc(n)}</b><span class="prole">${pRole(n)}</span><span class="orgmeta">${pMeta(n)}</span></span></button>${followBtn(n)}<button type="button" class="lhkeb" data-pkeb="${esc(n)}" aria-haspopup="dialog" aria-label="More for ${esc(n)}">${LH_I.kebab}</button></div>`;
   const list=Object.keys(HOSTS).filter(pPass),narrow=pfOn()||pSport!=='all'||pQ||pf.sort!=='suggested';
   if(pf.sort!=='suggested')list.sort(pSorts[pf.sort]);
   if(!list.length)el.innerHTML=`<p class="hint notice pnone" role="status">No one matches${pQ?` “${esc(pQ)}”`:''}. Try another sport, a bigger distance, or <button type="button" class="linkbtn" data-pclear>clear the filters</button>.</p>`;
@@ -7239,7 +7275,7 @@ document.getElementById('pQ').addEventListener('input',e=>{pQ=e.target.value.tri
 
 function renderInvites(){const el=document.getElementById('invList');if(!el)return;
   el.innerHTML=invites.length?invites.map((v,i)=>`<div class="invcard"><div class="gph">${ico(v.sport)}${picCar(v)}</div><div style="padding:12px 16px"><b>${esc(v.group)}</b><span class="invfrom"><span class="avatar xs">${face(v.from)}</span>${esc(v.from)} invited you · ${mem(v.members)}</span><div class="pick two" style="margin-top:12px"><button type="button" data-inv="${i}" data-a="no">Decline</button><button type="button" data-inv="${i}" data-a="yes" aria-pressed="true">Join</button></div></div></div>`).join(''):emptyState(EI.users,'No invites right now','When someone invites you to their group, it shows up here.');
-  const d=document.querySelector('#tab-groups .tdot'); if(d){d.textContent=invites.length;d.classList.toggle('hidden',!invites.length);}if(typeof updateMsgBadge==='function'&&document.getElementById('chatFab'))updateMsgBadge();}
+  const d=document.querySelector('#tab-groups [data-pane="g-inv"] .tdot'); if(d){d.textContent=invites.length;d.classList.toggle('hidden',!invites.length);}if(typeof updateMsgBadge==='function'&&document.getElementById('chatFab'))updateMsgBadge();}
 /* ---- Your games ----
    Filters appear only once the list is actually hard to scan: 8 or more upcoming
    games, or games across 3 or more sports. Filter chips above a two-game list look
@@ -7690,7 +7726,7 @@ document.addEventListener('click',e=>{
   const ra=e.target.closest('[data-ctreply]');if(ra){const row=ra.closest('.row'),yes=ra.dataset.ctreply==='yes',who=ra.dataset.who;
     row.querySelector('.nacts').remove();if(yes&&!sharedWith.includes(who))sharedWith.push(who);row.querySelector('.nlink span').textContent=yes?`You shared ${myChList()} with ${who}`:`You declined. ${who} can't ask again for 30 days.`;
     const d=row.querySelector('.unreaddot');if(d)d.remove();toast(yes?`${who} can now see your ${myChList()}.`:'Request declined.');return;}
-  const bl=e.target.closest('[data-ctblock]');if(bl){const n=bl.dataset.ctblock;if(blocked.has(n)){blocked.delete(n);toast(`${n} unblocked.`);}else{blocked.add(n);delete ctReq[n];const i=sharedWith.indexOf(n);if(i>-1)sharedWith.splice(i,1);
+  const bl=e.target.closest('[data-ctblock]');if(bl){const n=bl.dataset.ctblock;if(blocked.has(n)){blocked.delete(n);if(!document.getElementById('sharePop').classList.contains('hidden'))closeShare();toast(`${n} unblocked.`);}else{blocked.add(n);delete ctReq[n];const i=sharedWith.indexOf(n);if(i>-1)sharedWith.splice(i,1);
       document.querySelectorAll(`#tab-notifications [data-who="${CSS.escape(n)}"]`).forEach(x=>{const r=x.closest('.row');if(r)r.remove();});updateNBadge();
       if(!document.getElementById('sharePop').classList.contains('hidden'))closeShare();toast(`${n} is blocked. They can't request your details or see you in search.`);}
     refreshContact(n);if(stack.length&&stack[stack.length-1].type==='contactset')route();return;}
@@ -9436,7 +9472,7 @@ function openPlayerPay(g,n){if(!g)return;const p=payOf(g),each=dueOf(g),ok=(p.pa
   document.getElementById('shareTitle').textContent=nm;
   document.getElementById('shareBody').innerHTML=`${payLine(money(each),ok&&!venue?'Card':'Bank transfer',ok?'Paid':late?'Not received':'To check')}<div class="lhsheet">${acts.map(a=>`<button type="button" class="act${a[4]?' red':''}" data-pa="${a[0]}"><span class="ic">${a[3]}</span><span>${a[1]}<small>${a[2]}</small></span></button>`).join('')}</div>`;
   document.querySelectorAll('#shareBody [data-pa]').forEach(b=>b.onclick=()=>{const a=b.dataset.pa;closeShare();
-    if(a==='msg'){const k='dm-'+n,c=ensureChat(k);c.title=n;c.dm=true;openSheet(k,null);}
+    if(a==='msg')openMsgPop('dm-'+n,nm);
     else if(a==='nr')confirmBox('Payment not received?',`${esc(nm)} will be told you haven't received their ${money(each)}. If it still hasn't arrived in 24 hours, their spot goes to the waitlist.`,'Send reminder',()=>{p.nr=[...(p.nr||[]),n];renderDetail();toast('Reminder sent. Their spot is released in 24 hours unless it arrives.');});
     else if(a==='nrundo'){p.nr=(p.nr||[]).filter(x=>x!==n);renderDetail();toast("Undone. They've been told their spot is safe.");}
     else if(a==='give')toast(`${money(each)} credit given to ${nm}, for any ${g.group} game.`);
@@ -11597,9 +11633,11 @@ function myChatKeys(scope){
     c.group=grp; const g=groups.find(x=>x.name===grp);
     return g&&g.member&&(!scope||grp===scope);});
 }
-function unreadTotal(){return myChatKeys().reduce((a,k)=>a+(chats[k].unread||0),0);}
+const isDM=k=>String(k||'').startsWith('dm-'),msgKeys=()=>myChatKeys();
+function unreadTotal(){return msgKeys().reduce((a,k)=>a+(chats[k].unread||0),0);}
 function updateMsgBadge(){
   const n=unreadTotal(), fab=document.getElementById('chatFab');
+  renderMsgs();
   const gb=document.getElementById('gBadge');if(gb){const t=n+invites.length;gb.textContent=t;gb.classList.toggle('hidden',!t);gb.closest('button').setAttribute('aria-label',`Groups${t?', '+t+' new':''}`);}
   // The floating button counts what it opens: this game's thread, this group's chats, or everything.
   let f=n,lab='Messages';
@@ -11610,6 +11648,32 @@ function updateMsgBadge(){
   fab.setAttribute('aria-label',`${lab}${f?', '+f+' unread':''}`);
 }
 function renderMessages(){updateMsgBadge();}
+/* Community › Messages (Joseph Spanti, 21 Dec 2026, BOTH): every chat in one list, newest first. Alerts doesn't repeat them. */
+const commTab=p=>{const b=document.querySelector(`#tab-groups .ttabs [data-pane="${p}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click();};
+const msgAgo=ts=>{const m=Math.max(0,Math.round((CHAT_NOW().getTime()-ts)/6e4));return longAgo(m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d');};
+const MSG_CHEV='<svg class="i sm nchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+function msgRow(k){const c=chats[k],m=c.msgs[c.msgs.length-1],gm=k.startsWith('game-')?games.find(x=>'game-'+x.id===k):null,gg=gm||isDM(k)?null:groups.find(x=>'grp-'+x.name===k),o=gm||gg;
+  const says=(gg?'Group chat \u00b7 ':gm?'Game chat \u00b7 ':'')+(m.who==='You'?'You: ':isDM(k)?'':esc(m.who)+': ')+(m.deleted?'Message deleted':esc(m.text));
+  return `<button type="button" class="row msgrow${c.unread?' isnew':''}" data-msgchat="${esc(k)}">${o?`<div class="gthumb">${pic(o)}</div>`:`<div class="avatar">${ini(c.title)}${face(c.title)}</div>`}<div class="main"><b>${esc(c.title)}</b><span>${says}</span></div><span class="ntime">${msgAgo(m.ts)}</span>${c.unread?`<span class="unreaddot" role="img" aria-label="${c.unread} unread"></span>`:''}${MSG_CHEV}</button>`;}
+function renderMsgs(){const el=document.getElementById('msgList');if(!el)return;
+  const ks=msgKeys().filter(k=>chats[k].msgs.length);ks.forEach(k=>stampChat(chats[k]));
+  const last=k=>chats[k].msgs[chats[k].msgs.length-1].ts;ks.sort((a,b)=>last(b)-last(a));
+  const h=ks.length?`<div class="list">${ks.map(msgRow).join('')}</div>`:emptyState('<svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5z"/></svg>','No messages yet','When you message someone, or they message you, it shows up here.');
+  if(el._h!==h){el._h=h;el.innerHTML=h;}   /* only when something changed, so a refresh never interrupts a tap */
+  const n=unreadTotal(),d=document.querySelector('#tab-groups [data-pane="g-msg"] .tdot');if(d){d.textContent=n;d.classList.toggle('hidden',!n);}}
+/* Message someone from a small pop-up: send, and it closes. Past messages are under Community, Messages (Joseph Spanti, 21 Dec 2026, BOTH). */
+async function sendDM(key,title,t){const c=ensureChat(key);c.title=title;c.dm=true;stampChat(c);c._stamped=1;c.msgs.push({who:'You',text:t});updateMsgBadge();return true;}
+function openMsgPop(key,title){shareOpener=document.activeElement;
+  document.getElementById('shareTitle').textContent='Message '+title;
+  document.getElementById('shareBody').innerHTML=`<p class="mpnote">Just the two of you</p><textarea class="mptext" id="mpText" maxlength="1000" aria-label="Message to ${esc(title)}" placeholder="Write a message"></textarea><button type="button" class="btn btn-primary btn-block" id="mpSend" disabled>Send</button>`;
+  const i=document.getElementById('mpText'),b=document.getElementById('mpSend');
+  i.oninput=()=>{b.disabled=!i.value.trim();};
+  b.onclick=async()=>{const t=i.value.trim();if(!t||b.disabled)return;b.disabled=true;i.readOnly=true;b.textContent='Sending\u2026';
+    const ok=await sendDM(key,title,t);
+    if(ok){if(i.isConnected)closeShare();toast('Message sent. Find it in Community, under Messages.');return;}
+    i.readOnly=false;b.textContent='Send';b.disabled=!i.value.trim();};   /* it didn't send: what they wrote stays put */
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');i.focus({preventScroll:true});}
+
 function placeSheet(){
   const sh=document.getElementById('sheet'), bg=document.getElementById('sheetBg');
   const b=document.querySelector('#screen-sub:not(.hidden) .gbanner');
@@ -11625,52 +11689,12 @@ function openSheet(key,scope){
   document.getElementById('sheetBg').classList.remove('hidden');document.getElementById('sheet').classList.remove('hidden');
   document.getElementById('sheet').classList.toggle('scoped',!!sheetScope);
   if(sheetScope&&!key){const ks=scopedKeys();key=ks[0];}
-  key?showChat(key):showChatList();
+  showChat(key);
   document.getElementById('sheet').focus({preventScroll:true});
 }
 function closeSheet(){
   document.getElementById('sheetBg').classList.add('hidden');document.getElementById('sheet').classList.add('hidden');
-  sheetKey=null; if(sheetOpener&&sheetOpener.focus) sheetOpener.focus();
-}
-/* Moving between the chat list and a chat slides sideways, like going back and forward on a phone
-   (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL). Back: the chat slides off to the right and the list
-   comes in from the left. Opening a chat from the list: the chat comes in from the right over the list.
-   Before this the content swapped at once while the sheet resized, so the list seemed to rise from nowhere. */
-function sheetVisible(){const s=document.getElementById('sheet');return !!(s&&!s.classList.contains('hidden')&&s.offsetHeight);}
-function sheetSlide(dir,fn){
-  const s=document.getElementById('sheet');
-  if(!sheetVisible()||RM()||!s.animate){sheetSlide.busy=true;try{fn();}finally{sheetSlide.busy=false;}return;}
-  const parts=['sheetBody','sheetComposer'].map(id=>document.getElementById(id)).filter(el=>el&&!el.classList.contains('hidden')&&el.offsetHeight);
-  const sr=s.getBoundingClientRect(),ghost=document.createElement('div');
-  ghost.setAttribute('aria-hidden','true');ghost.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:'+(dir==='back'?6:0);
-  parts.forEach(el=>{const r=el.getBoundingClientRect(),c=el.cloneNode(true),top=el.scrollTop;
-    c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
-    c.style.cssText+=';position:absolute;margin:0;left:'+(r.left-sr.left)+'px;top:'+(r.top-sr.top)+'px;width:'+r.width+'px;height:'+r.height+'px;background:var(--bg-primary);overflow:hidden';
-    ghost.appendChild(c);c._top=top;});
-  sheetSlide.busy=true;try{fn();}finally{sheetSlide.busy=false;}
-  if(dir==='back')s.appendChild(ghost);else s.insertBefore(ghost,s.firstChild);
-  ghost.querySelectorAll(':scope>*').forEach(c=>{c.scrollTop=c._top||0;});
-  const prevOv=s.style.overflow;s.style.overflow='hidden';
-  const d=340,ease='cubic-bezier(.32,.72,0,1)';
-  const out=dir==='back'?[{transform:'none'},{transform:'translateX(100%)'}]:[{transform:'none',opacity:1},{transform:'translateX(-30%)',opacity:0}];
-  const inn=dir==='back'?[{transform:'translateX(-30%)',opacity:0},{transform:'none',opacity:1}]:[{transform:'translateX(100%)'},{transform:'none'}];
-  const a=ghost.animate(out,{duration:d,easing:ease});
-  const now=['sheetBody','sheetComposer'].map(id=>document.getElementById(id)).filter(el=>el&&!el.classList.contains('hidden'));
-  now.forEach(el=>{if(dir!=='back'){el._pos=el.style.position;if(getComputedStyle(el).position==='static')el.style.position='relative';el.style.zIndex='1';}el.animate(inn,{duration:d,easing:ease});});
-  const done=()=>{ghost.remove();s.style.overflow=prevOv;now.forEach(el=>{el.style.zIndex='';if(el._pos!==undefined){el.style.position=el._pos;el._pos=undefined;}});};
-  a.onfinish=done;a.oncancel=done;setTimeout(()=>{if(ghost.isConnected)done();},d+200);
-}
-function showChatList(){
-  if(sheetKey&&!sheetSlide.busy&&sheetVisible())return sheetSlide('back',showChatList);
-  sheetKey=null;renderSheetTabs();
-  document.getElementById('sheetTitle').textContent=sheetScope||'Messages';document.getElementById('sheetTitle').classList.remove('haschat');
-  document.querySelector('.sheet-head').classList.add('noback');
-  document.getElementById('sheetComposer').classList.add('hidden');
-  const lanes=[null];
-  const keys=myChatKeys(sheetScope);
-  document.getElementById('sheetBody').innerHTML=lanes.map(l=>{const items=keys;if(!items.length)return '';
-    return `<div class="list">${items.map(k=>{const c=chats[k],m=c.msgs[c.msgs.length-1];return `<button class="row" data-sheetchat="${k}">${(()=>{const gg=k.startsWith('game-')?games.find(x=>'game-'+x.id===k):groups.find(x=>x.name===c.title||('grp-'+x.name)===k);return gg?`<div class="gthumb${c.muted?' ismuted':''}">${pic(gg)}${c.muted?'<span class="mutebadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M4 9a8 8 0 0 1 10-7.9"/><path d="M6 9c0 6-2 7-2 7h14"/><path d="m2 2 20 20"/></svg></span>':''}</div>`:`<div class="avatar${c.muted?' ismuted':''}">${m?ini(m.who)+face(m.who):'..'}${c.muted?'<span class="mutebadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M4 9a8 8 0 0 1 10-7.9"/><path d="M6 9c0 6-2 7-2 7h14"/><path d="m2 2 20 20"/></svg></span>':''}</div>`;})()}<div class="main"><b>${esc(c.title)}</b><span>${m?esc(m.who)+': '+esc(m.text):'No messages yet'}</span></div>${c.unread?`<span class="unread">${c.unread}</span>`:''}</button>`;}).join('')}</div>`;}).join('')||'<p class="hint notice">No chats yet. Join a group to start chatting.</p>';
-  sheetMode(true);
+  const was=sheetKey;sheetKey=null; if(sheetOpener&&!sheetOpener.isConnected)sheetOpener=[...document.querySelectorAll('[data-msgchat]')].find(x=>x.dataset.msgchat===was)||null; if(sheetOpener&&sheetOpener.focus) sheetOpener.focus();
 }
 function ensureChat(key){key=chatKey(key);
   if(chats[key]) return chats[key];
@@ -11741,7 +11765,6 @@ function chatJoined(key){if(!key||!key.startsWith('game-'))return chatAccess(key
   if(chatAccess(key)!=='full')return false;
   const c=chats[key];return IN_GAME(gm)||!!(c&&c.msgs.some(m=>m.who==='You'));}
 function showChat(key,keepFilter){
-  if(!sheetKey&&!sheetSlide.busy&&sheetVisible()&&document.getElementById('sheet').classList.contains('listmode'))return sheetSlide('fwd',()=>showChat(key,keepFilter));
   sheetMode(false);
   key=chatKey(key);if(key!==sheetKey&&!keepFilter){chatFilter='';chatQ='';hideChatSearch();}
   const c=ensureChat(key); sheetKey=key; c.unread=0; updateMsgBadge(); renderSheetTabs();
@@ -11751,7 +11774,7 @@ function showChat(key,keepFilter){
    t.innerHTML=`<button type="button" class="chhead" id="chatMenuBtn" aria-haspopup="dialog" aria-label="${esc(gg?gg.name:c.title)}, chat options">${o?`<span class="chthumb${c.muted?' ismuted':''}">${pic(o)}${mut}</span>`:dmN?`<span class="chthumb avatar${c.muted?' ismuted':''}">${ini(dmN)}${face(dmN)}${mut}</span>`:''}<span class="chtxt"><span class="chname">${esc(gg?gg.name:c.title)}</span><small>${gg?`Group chat · ${mem(gg.members)}`:gm?`Game chat · ${longDate(gm)} ${gm.time}`:dmN?esc(dmLine(dmN)):'Chat'}</small></span></button>`;
    t.querySelector('#chatMenuBtn').onclick=()=>openChatMenu(key);}
   document.getElementById('sheetTitle').classList.add('haschat');
-  document.querySelector('.sheet-head').classList.toggle('noback',!!sheetScope);
+  document.querySelector('.sheet-head').classList.toggle('noback',!!sheetScope||document.getElementById('tab-groups').classList.contains('hidden'));   /* Back only where there is a list behind it */
   const acc=chatAccess(key);
   document.getElementById('sheetComposer').classList.toggle('hidden',acc!=='full');
   /* Read-only chat: the message box is replaced by a bar that says why and gives the one
@@ -12042,7 +12065,7 @@ function show(id){
   document.getElementById('mapBtn').classList.toggle('hidden',id!=='tab-home'||document.getElementById('h-games').classList.contains('hidden'));
   const top=stack.length?stack[stack.length-1]:null, onGroup=id==='screen-sub'&&top&&top.type==='group'&&(g0=>g0&&(g0.member||g0.privacy!=='Private'))(groups.find(g=>g.name===top.name));
   const onDm=id==='screen-sub'&&top&&top.type==='host'&&connected(top.host)?top.host:'';
-  const fab=document.getElementById('chatFab'); fab.classList.toggle('hidden',!(id==='tab-groups'||onGroup||onDm||(inGame&&current&&chatAccess('game-'+current.id)!=='none')));fab.dataset.dm=onDm; fab.classList.toggle('low',!!onGroup); fab.classList.toggle('ongame',inGame);placeFab();requestAnimationFrame(placeFab);
+  const fab=document.getElementById('chatFab'); fab.classList.toggle('hidden',!(onGroup||onDm||(inGame&&current&&chatAccess('game-'+current.id)!=='none')));fab.dataset.dm=onDm; fab.classList.toggle('low',!!onGroup); fab.classList.toggle('ongame',inGame);placeFab();requestAnimationFrame(placeFab);
   fab.dataset.key=inGame&&current?'game-'+current.id:'';
   fab.dataset.scope=onGroup?top.name:'';
   updateMsgBadge();
@@ -12174,7 +12197,7 @@ function render(){
   renderHome();renderGroups();renderMyGames();alertSummary();{const tc=document.getElementById('tab-calendar');if(tc&&!tc.classList.contains('hidden'))renderCalendar();}if(current&&stack.length&&stack[stack.length-1].type==='game')renderDetail();}
 
 document.addEventListener('click',e=>{
-  const tt=e.target.closest('.ttabs [data-pane]'); if(tt){const bar=tt.parentElement;bar.querySelectorAll('[data-pane]').forEach(b=>{const on=b===tt;b.setAttribute('aria-selected',on);const pn=document.getElementById(b.dataset.pane);if(pn)pn.classList.toggle('hidden',!on);});if(tt.dataset.pane==='h-games'){renderMyGames();renderWho();}if(tt.dataset.pane.startsWith('h-')){document.getElementById('mapBtn').classList.toggle('hidden',tt.dataset.pane!=='h-games');document.getElementById('discCtl').classList.toggle('hidden',tt.dataset.pane!=='h-games');}if(tt.dataset.pane.startsWith('g-')){document.getElementById('gCtl').classList.toggle('hidden',tt.dataset.pane!=='g-mine');document.getElementById('pCtl').classList.toggle('hidden',tt.dataset.pane!=='g-hosts');document.getElementById('gfiltBtn').classList.toggle('hidden',tt.dataset.pane==='g-inv');if(tt.dataset.pane==='g-hosts')renderOrgs();else if(tt.dataset.pane==='g-mine')renderGroups();}return;}
+  const tt=e.target.closest('.ttabs [data-pane]'); if(tt){const bar=tt.parentElement;bar.querySelectorAll('[data-pane]').forEach(b=>{const on=b===tt;b.setAttribute('aria-selected',on);const pn=document.getElementById(b.dataset.pane);if(pn)pn.classList.toggle('hidden',!on);});if(tt.dataset.pane==='h-games'){renderMyGames();renderWho();}if(tt.dataset.pane.startsWith('h-')){document.getElementById('mapBtn').classList.toggle('hidden',tt.dataset.pane!=='h-games');document.getElementById('discCtl').classList.toggle('hidden',tt.dataset.pane!=='h-games');}if(tt.dataset.pane.startsWith('g-')){document.getElementById('gCtl').classList.toggle('hidden',tt.dataset.pane!=='g-mine');document.getElementById('pCtl').classList.toggle('hidden',tt.dataset.pane!=='g-hosts');document.getElementById('gfiltBtn').classList.toggle('hidden',tt.dataset.pane==='g-inv'||tt.dataset.pane==='g-msg');if(tt.dataset.pane==='g-msg')renderMsgs();if(tt.dataset.pane==='g-hosts')renderOrgs();else if(tt.dataset.pane==='g-mine')renderGroups();}return;}
   const nff=e.target.closest('[data-nfind]'); if(nff){goTab('groups');document.querySelector('[data-pane="g-hosts"]').click();return;}
   if(e.target.closest('[data-allgroups]')){const t=document.getElementById('allGroupsTitle');if(t)t.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});return;}
   if(e.target.closest('#nTrashBtn')){push({type:'trash'});return;}
@@ -12200,7 +12223,7 @@ document.addEventListener('click',e=>{
     haptic&&haptic('light');return;}
   const gr=e.target.closest('[data-group]'); if(gr){push({type:'group',name:gr.dataset.group});return;}
   const ck=e.target.closest('[data-chatkey]'); if(ck){showChat(ck.dataset.chatkey);return;}
-  const sc=e.target.closest('[data-sheetchat]'); if(sc){showChat(sc.dataset.sheetchat);return;}
+  const sc=e.target.closest('[data-msgchat]'); if(sc){openSheet(sc.dataset.msgchat,null);return;}
   const sg=e.target.closest('[data-sheetgame]'); if(sg){closeSheet();openGame(sg.dataset.sheetgame);return;}
   const csh=e.target.closest('[data-cshow]'); if(csh){calShow=csh.dataset.cshow;renderCalendar();return;}
   const cby=e.target.closest('[data-cby]'); if(cby){calBy=cby.dataset.cby;renderCalendar();return;}
@@ -12246,7 +12269,7 @@ document.addEventListener('keydown',e=>{
 });
 document.getElementById('sheetClose').addEventListener('click',closeSheet);
 document.getElementById('sheetBg').addEventListener('click',closeSheet);
-document.getElementById('sheetBack').addEventListener('click',showChatList);
+document.getElementById('sheetBack').addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('sheet').classList.contains('hidden'))closeSheet();});
 
 /* Chat messages work like WhatsApp: press and hold (or right-click, or Enter) a message for reactions and actions.
@@ -12261,7 +12284,8 @@ const MI={reply:'<svg class="i sm" viewBox="0 0 24 24"><path d="M9 17 4 12l5-5"/
 /* Message times, WhatsApp style: time in each bubble, a date pill when the day changes. */
 const CHAT_NOW=()=>{const d=new Date(2026,10,9);const n=new Date();d.setHours(n.getHours(),n.getMinutes(),0,0);return d;};
 function stampChat(c){const ms=c.msgs;if(!ms.length)return;
-  if(!c._stamped){c._stamped=1;const end=CHAT_NOW().getTime()-25*60000;const gaps=[34,1210,8,1460,22,3100,15];
+  ms.forEach(m=>{if(m.ago){m.ts=CHAT_NOW().getTime()-m.ago;delete m.ago;}});
+  if(!c._stamped){c._stamped=1;const end=CHAT_NOW().getTime()-(c.age||25)*60000;const gaps=[34,1210,8,1460,22,3100,15];
     let t=end,j=0;for(let i=ms.length-1;i>=0;i--){if(!ms[i].ts){ms[i].ts=t;}t-=gaps[j++%gaps.length]*60000;}}
   ms.forEach((m,i)=>{if(!m.ts)m.ts=Math.max(CHAT_NOW().getTime(),(i?ms[i-1].ts:0)+60000);});}
 function hm(ts){const d=new Date(ts);let h=d.getHours(),mi=d.getMinutes();const ap=h<12?'am':'pm';h=h%12||12;return `${h}:${String(mi).padStart(2,'0')}${ap}`;}
@@ -14629,9 +14653,13 @@ const TOUR_STEPS=[
    cta:'Next',
    before(){stack=[];goTab('notifications');}},
   {sel:'#tabs [data-tab="groups"]', t:'Community: the people behind the games',
-   b:'Your groups sit at the top, with all groups near you underneath. Each group has its members, its games and a group chat, and communities hold several groups. People lists the people and venues who run games, so you can follow them.',
+   b:'Your groups sit at the top, with all groups near you underneath. Each group has its members, its games and a group chat, and communities hold several groups. People lists the people and venues who run games, so you can follow them. Invites shows groups you have been asked to join.',
    cta:'Next',
-   before(){stack=[];goTab('groups');}},
+   before(){stack=[];goTab('groups');commTab('g-mine');}},
+  {sel:'#tab-groups .ttabs [data-pane="g-msg"]', t:'Messages keeps your chats together',
+   b:'Chats with people, games and groups are all here, newest first, and an orange dot means you have not read it. A number on Community tells you something new has arrived.',
+   cta:'Next',
+   before(){stack=[];goTab('groups');commTab('g-msg');}},
   {sel:'#tabs [data-tab="calendar"]', t:'Calendar shows the weeks ahead',
    b:'Every game, day by day, with yours first. Turn on calendar sync and the games you are in appear on your phone too.',
    cta:'Next',
@@ -15159,8 +15187,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
       paneSeen.set(t, shown);
     }
   });
-  const ro=new ResizeObserver(es=>es.forEach(e=>place(e.target,false)));
-  const init=bar=>{if(bar.dataset.indInit)return;bar.dataset.indInit=1;place(bar,false);ro.observe(bar);};
+  /* A tab changes width when its number appears or clears, so the line follows the tabs as well as the row. */
+  const ro=new ResizeObserver(es=>new Set(es.map(e=>e.target.closest(BAR))).forEach(b=>b&&place(b,false)));
+  const init=bar=>{if(bar.dataset.indInit)return;bar.dataset.indInit=1;place(bar,false);ro.observe(bar);bar.querySelectorAll('.tdot').forEach(d=>{const t=d.closest('[role="tab"]');if(t)ro.observe(t);});};
   document.querySelectorAll(BAR).forEach(init);
   /* Webfonts change tab widths, so re-place once they are ready. */
   const replaceAll=()=>document.querySelectorAll(BAR).forEach(b=>place(b,false));

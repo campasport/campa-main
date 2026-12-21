@@ -4,6 +4,14 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b58 · 21 Dec 2026
+
+- MAIN: Community has a Messages tab beside Groups, People and Invites: every chat in one list, newest first, laid out like Alerts. New sample chats with Priya and Tom.
+- MAIN: Message opens a small pop-up that sends and closes. The floating Chat button is gone from Community, because the tab replaces it.
+- MAIN: everyone in People has a three-dot menu: Message, View profile, Follow, Report and Block. Their line is shorter ("Host · 19 games") so nothing is cut off; regulars are still on their profile.
+- MAIN: the walkthrough has a Messages step.
+- MAIN: the line under a tab follows its width when a number appears or clears.
+
 ## main-b54 · 21 Dec 2026
 
 - A player's three-dot menu now starts with a clearer payment line: a big amount, how they pay, and the status in a coloured badge (Paid, To check, Paying or Not received).
