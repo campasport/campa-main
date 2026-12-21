@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b72 · 22 Dec 2026
+
+- MAIN: Getting there is taller, so Apple Maps, Google Maps, Waze and Copy address all show without scrolling. On short phones the map gets slightly shorter to make room.
+
 ## main-b71 · 22 Dec 2026
 
 - MAIN: the phone's or browser's Back button now closes the photo gallery, Add photos and Position photo screens. Before, it changed the page behind them.
