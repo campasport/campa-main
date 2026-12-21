@@ -4093,27 +4093,25 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
    a card each (Joseph, 9 Dec 2026). The list keeps its own fill and radius; the rows sit
    on it transparently. */
 #tab-notifications .list .row{
-  display:grid;grid-template-columns:auto minmax(0,1fr);
-  grid-template-areas:"ic main" "ic tm";
-  align-items:start;gap:0 12px;padding:14px 0;position:relative;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;
+  grid-template-areas:"ic main tm" "ic main dt";
+  align-items:start;gap:0 8px;padding:14px 0;position:relative;
   background:none;border-radius:0;margin:0;width:100%;text-align:left}
 #tab-notifications .list .row>.sicon,
 #tab-notifications .list .row>.nthumb,
-#tab-notifications .list .row>.avatar{grid-area:ic;align-self:start}
+#tab-notifications .list .row>.avatar{grid-area:ic;align-self:start;margin-right:4px}
 #tab-notifications .list .row>.main{grid-area:main;min-width:0;display:block}
-/* Bottom left under the text, 12px, grey: the dot carries the status, so the time does
-   not need to shout it a second time (Joseph, 9 Dec 2026). */
-#tab-notifications .list .row>.ntime{grid-area:tm;justify-self:start;align-self:end;
-  white-space:nowrap;margin:8px 0 0!important;font-weight:500;
+/* Top right, level with the title, in short form (6m, 2h, 2d), with the unread dot centred in the space under it
+   (Joseph Spanti, 21 Dec 2026, BOTH). Messages does the same. */
+#tab-notifications .list .row>.ntime{grid-area:tm;justify-self:end;align-self:start;
+  white-space:nowrap;margin:4px 0 0!important;font-weight:500;line-height:16px;
   font-size:var(--text-xs)!important;color:var(--text-tertiary)!important}
 
 /* One fill for every tier (Joseph, 9 Dec 2026). The urgent ones are still told apart by
    the red icon tile, the red title and the red status dot. */
 /* The corner carries whether you have opened it yet. It pulses slowly so a new alert
    catches the eye on a list you are scrolling past (Joseph, 9 Dec 2026). */
-/* The title stops short of the dot, now there's no arrow holding that space (21 Dec 2026). */
-#tab-notifications .list .row:has(>.unreaddot)>.main b:first-of-type{padding-right:24px}
-#tab-notifications .list .row>.unreaddot{display:block;position:absolute;top:14px;right:3px;margin:0;
+#tab-notifications .list .row>.unreaddot{display:block;grid-area:dt;justify-self:end;align-self:center;position:relative;margin:0 3px 0 0;
   animation:ndotpulse 2.4s ease-in-out infinite}
 @keyframes ndotpulse{
   0%,100%{box-shadow:0 0 0 3px var(--dot-halo,var(--apricot-100))}
@@ -4162,7 +4160,9 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
   background:var(--border-secondary);pointer-events:none;z-index:2;display:block}
 #tab-notifications .swipe:last-child::after,#tab-notifications .swipe.lastvis::after{display:none}
 #tab-notifications .nypill,#tab-notifications .nydbar{display:none}
-#tab-notifications .nfrom{color:var(--text-tertiary)}
+#tab-notifications .list .row .main .nfrom{display:inline!important;color:var(--text-tertiary)}
+/* Fill the line before wrapping: the time and dot have taken the right side (21 Dec 2026). */
+#tab-notifications .list .row>.main span,#g-msg .msgrow>.main span{text-wrap:wrap}
 #tab-notifications .list .row>.main>b,
 #tab-notifications .list .row .nlink>b{display:block;margin-bottom:2px}
 .optnote{font-weight:500;color:var(--text-tertiary);text-transform:none;letter-spacing:0}
@@ -4243,7 +4243,7 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
 .lhic.sm{width:40px;height:40px;flex:none}.lhic.sm .i{width:20px;height:20px}
 .lhacts button:active .lhic,.lhacts button:hover .lhic{background:var(--green-100)}
 .lhcard{background:var(--bg-secondary);border-radius:var(--radius-3xl);padding:4px 16px;margin-top:12px}
-.lhhead{font-size:var(--text-sm);font-weight:600;color:var(--text-tertiary);padding:12px 0 4px}
+.lhhead{font-size:var(--text-xs);line-height:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary);padding:12px 0 4px}
 .lhtx,.lhset{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-secondary);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;flex-wrap:wrap;cursor:default}
 .lhset{cursor:pointer;flex-wrap:nowrap}.lhset>.i{width:20px;height:20px;color:var(--text-quaternary);flex:none}
 .lhcard>.lhtx:last-child,.lhcard>.lhset:last-child{border-bottom:0}
@@ -5012,17 +5012,15 @@ details.vmore .vacts4{margin:0 0 12px}
 .mssub{margin:0 0 16px;text-align:center;font-size:14px;line-height:20px;color:var(--text-secondary)}
 .pstats.pvstats{margin:0 0 12px}.pcard-body .msrow{margin-top:4px}
 /* Community › Messages (Joseph Spanti, 21 Dec 2026, BOTH): the same row as Alerts, so photo, name, up to two lines
-   of the message, then how long ago at the bottom. Unread dot top right. No arrow on rows with a photo: Messages, Alerts and groups
-   (Joseph Spanti, 21 Dec 2026, BOTH). It stays in Settings, and points down on rows that fold open. */
-#g-msg .list .msgrow{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ic main" "ic tm";
-  align-items:start;gap:0 12px;padding:14px 0;position:relative;background:none;border-radius:0;margin:0;width:100%;text-align:left}
-#g-msg .msgrow>.avatar,#g-msg .msgrow>.gthumb{grid-area:ic;align-self:start;width:46px;height:46px}
+   of the message, then how long ago at the top right with the unread dot centred under it. */
+#g-msg .list .msgrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"ic main tm" "ic main dt";
+  align-items:start;gap:0 8px;padding:14px 0;position:relative;background:none;border-radius:0;margin:0;width:100%;text-align:left}
+#g-msg .msgrow>.avatar,#g-msg .msgrow>.gthumb{grid-area:ic;align-self:start;margin-right:4px;width:46px;height:46px}
 #g-msg .msgrow>.main{grid-area:main;min-width:0;display:block}
 #g-msg .msgrow>.main b,#g-msg .msgrow>.main span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:clip;overflow-wrap:anywhere;margin:0}
-#g-msg .msgrow.isnew>.main b{padding-right:24px}
 #g-msg .msgrow.isnew>.main span{color:var(--text-primary);font-weight:600}
-#g-msg .msgrow>.ntime{grid-area:tm;justify-self:start;align-self:end;white-space:nowrap;margin:8px 0 0;font-weight:500;font-size:var(--text-xs);color:var(--text-tertiary)}
-#g-msg .msgrow>.unreaddot{position:absolute;top:14px;right:3px;margin:0;width:10px;height:10px;background:var(--apricot-500);--dotc:var(--apricot-500);box-shadow:0 0 0 3px var(--apricot-100)}
+#g-msg .msgrow>.ntime{grid-area:tm;justify-self:end;align-self:start;white-space:nowrap;margin:4px 0 0;font-weight:500;line-height:16px;font-size:var(--text-xs);color:var(--text-tertiary)}
+#g-msg .msgrow>.unreaddot{grid-area:dt;justify-self:end;align-self:center;position:relative;margin:0 3px 0 0;width:10px;height:10px;background:var(--apricot-500);--dotc:var(--apricot-500);box-shadow:0 0 0 3px var(--apricot-100)}
 #g-msg .tegtag{display:inline-block;font-style:normal;margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--grey-100);color:var(--text-tertiary);font-size:11px;font-weight:600;vertical-align:1px}
 /* People rows wrap instead of cutting words off, now the three dots share the row */
 #orgList .orgtxt .orgmeta{flex-wrap:wrap;white-space:normal;overflow:visible}
@@ -11641,7 +11639,7 @@ function updateMsgBadge(){
 function renderMessages(){updateMsgBadge();}
 /* Community › Messages (Joseph Spanti, 21 Dec 2026, BOTH): every chat in one list, newest first. Alerts doesn't repeat them. */
 const commTab=p=>{const b=document.querySelector(`#tab-groups .ttabs [data-pane="${p}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click();};
-const msgAgo=ts=>{const m=Math.max(0,Math.round((CHAT_NOW().getTime()-ts)/6e4));return longAgo(m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d');};
+const msgAgo=ts=>{const m=Math.max(0,Math.round((CHAT_NOW().getTime()-ts)/6e4));return agoHTML(m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d');};
 function msgRow(k){const c=chats[k],m=c.msgs[c.msgs.length-1],gm=k.startsWith('game-')?games.find(x=>'game-'+x.id===k):null,gg=gm||isDM(k)?null:groups.find(x=>'grp-'+x.name===k),o=gm||gg;
   const says=(gg?'Group chat \u00b7 ':gm?'Game chat \u00b7 ':'')+(m.who==='You'?'You: ':isDM(k)?'':esc(m.who)+': ')+(m.deleted?'Message deleted':esc(m.text));
   return `<button type="button" class="row msgrow${c.unread?' isnew':''}" data-msgchat="${esc(k)}">${o?`<div class="gthumb">${pic(o)}</div>`:`<div class="avatar">${ini(c.title)}${face(c.title)}</div>`}<div class="main"><b>${esc(c.title)}</b><span>${says}</span></div><span class="ntime">${msgAgo(m.ts)}</span>${c.unread?`<span class="unreaddot" role="img" aria-label="${c.unread} unread"></span>`:''}</button>`;}
@@ -14951,6 +14949,10 @@ function longAgo(t){const v=String(t||'').trim();
   const m=v.match(/^(\d+)\s*([mhdw])$/i);if(!m)return v;
   const n=+m[1],u={m:'minute',h:'hour',d:'day',w:'week'}[m[2].toLowerCase()];
   return `${n} ${u}${n===1?'':'s'} ago`;}
+/* On screen it is short (6m, 2h, 2d, 1w); a screen reader still hears "6 minutes ago". */
+function agoHTML(t){let v=String(t||'').trim();const m=v.match(/^(\d+)d$/);if(m&&+m[1]>=7)v=Math.floor(+m[1]/7)+'w';
+  if(!/^(now|\d+[mhdw])$/i.test(v))return esc(v);
+  return `<span aria-hidden="true">${/^now$/i.test(v)?'Now':v}</span><span class="sr-only">${longAgo(v)}</span>`;}
 function decorateNotes(){document.querySelectorAll('#tab-notifications > .list .row').forEach(r=>{
   const av=r.querySelector('.avatar');if(av&&!av.querySelector('img')){const n=(r.querySelector('b')||{}).textContent||'';const who=n.split(' ')[0];if(FACES.includes(who))av.insertAdjacentHTML('beforeend',face(who));}
   const si=r.querySelector(':scope > .sicon');if(si){const oid=(r.dataset.open||(r.querySelector('[data-open]')||{}).dataset?.open);const g=oid&&games.find(x=>x.id==oid);const grp=!g&&r.dataset.group&&groups.find(x=>x.name===r.dataset.group);const obj=g||grp;
@@ -14967,9 +14969,9 @@ function decorateNotes(){document.querySelectorAll('#tab-notifications > .list .
        does not want "\u00b7 Pickleball Social" after it. */
     if(sub&&ctx&&!/\u00b7/.test(sub.textContent)&&!sub.textContent.includes(ctx))
       sub.insertAdjacentHTML('beforeend',` \u00b7 <span class="nfrom">${esc(ctx)}</span>`);
-    /* The time reads in words and sits on the card, not in the text. The compact value
+    /* The time sits on the card, not in the text. The compact value
        stays on data-t, because that is what the default ordering sorts on. */
-    if(tm){if(!tm.dataset.t){tm.dataset.t=tm.textContent.trim();tm.textContent=longAgo(tm.dataset.t);}r.appendChild(tm);}}});}
+    if(tm){if(!tm.dataset.t){tm.dataset.t=tm.textContent.trim();tm.innerHTML=agoHTML(tm.dataset.t);}r.appendChild(tm);}}});}
 function openNoteDecision(row){shareOpener=document.activeElement;const acts=[...row.querySelectorAll('.nacts button')];
   const t=row.querySelector('.nlink b').textContent,sub=row.querySelector('.nlink span').textContent;
   document.getElementById('shareTitle').textContent=t;
