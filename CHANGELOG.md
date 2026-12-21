@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b62 · 21 Dec 2026
+
+- Opening screen: the logo, tagline, then Loading rise softly into place, always in that order, even on a slow connection. No drawing animation.
+
 ## main-b61 · 21 Dec 2026
 
 - MAIN: Messages and Alerts show the time at the top right in short form (6m, 2h, 2d, 1w), with the unread dot centred under it. Screen readers still hear it in full.
