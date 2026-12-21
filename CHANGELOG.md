@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b70 · 22 Dec 2026
+
+- MAIN: the opening screen is shorter when you come back, about 3 seconds instead of 6. The first visit stays at 6, and it still waits longer if things are loading.
+
 ## main-b69 · 22 Dec 2026
 
 - MAIN: price lines no longer say "Includes all fees", because the service fee is added when you pay.
