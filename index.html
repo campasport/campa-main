@@ -15,10 +15,16 @@
 <meta name="claude:search" content="A clickable phone prototype of a social sport app for finding games, joining groups, chatting with players and booking courts. Green and white mobile screens with game cards, group pages, venue pages with cover photos and club badges, and host profiles. Similar to Spond, Playtomic or a sports meetup app.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- The fonts live in this site (same files as TRIAL). From Google they could be slow or blocked, as
+     inside Instagram's browser, and every heading fell back to the phone's own font (21 Dec 2026).
+     Both are SIL Open Font Licence. -->
 <style>
+@font-face{font-family:"Mona Sans";src:url("fonts/mona.woff") format("woff");
+  font-weight:200 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-medium.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-semibold.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 :root{
   --green-50:#F0FDF9;--green-100:#C0F7EA;--green-200:#91F1DA;--green-300:#67CFB8;--green-400:#40A28C;
   --green-500:#287D6B;--green-600:#216053;--green-700:#19453D;--green-800:#0E322B;--green-900:#021E19;
@@ -396,7 +402,7 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
    Swipe sideways, tap to turn a sport on or off. Green with a tick = on the row, dashed grey = off. Replaces the second sheet. */
 .srhead{display:flex;align-items:baseline;justify-content:space-between}.srreset{border:0;background:none;font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--text-brand);padding:4px 0;cursor:pointer}
 /* Hint under the heading (Joseph Spanti, 17 Dec 2026): 13px and darker, with the count picked out. */
-.srhint{margin:-2px 0 4px;font-size:13px;line-height:1.4;color:var(--text-primary)}.srhint b{font-weight:600}
+.srhint{margin:-2px 0 4px;font-size:14px;line-height:20px;color:var(--text-primary)}.srhint b{font-weight:600}
 .srow{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -16px 4px;padding:6px 16px 0}.srow::-webkit-scrollbar{display:none}
 /* Only the sport row moves sideways (Joseph Spanti, 17 Dec 2026). The row's edge-to-edge bleed made the whole
    sheet body 16px wider than the sheet, so the chips and headings could be dragged left. The body now spans the
@@ -503,7 +509,7 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .calbar button{min-height:34px}
 .calbar .navb{width:34px;height:34px;min-height:0;flex:0 0 auto;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .calbar .navb svg.i{width:18px;height:18px;color:var(--text-primary)}
-.calbar h2{margin:0;font-family:var(--display);font-size:var(--text-md)}
+.calbar h2{margin:0;font:700 var(--text-lg)/var(--lh-lg) var(--display);font-variation-settings:'wdth' var(--wdth-title)}
 .viewtog{display:flex;gap:4px}
 .viewtog button{border:1px solid var(--border-control);background:var(--bg-primary);border-radius:var(--radius-xl);width:38px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-primary)}
 .viewtog button[aria-pressed="true"]{background:var(--bg-brand-soft);border-color:var(--green-500);color:var(--fg-brand)}
@@ -664,7 +670,7 @@ nav.tabs .ico{position:relative}
 /* profile */
 .profhero{display:flex;gap:16px;align-items:center;background:var(--bg-brand-solid);color:var(--text-on-brand);border-radius:var(--radius-3xl);padding:16px;margin-top:8px}
 .profhero span{display:block;font-size:var(--text-sm);color:var(--text-on-brand-muted)}
-.pname{display:block;font-family:var(--display);font-size:var(--text-xl);margin-bottom:2px}
+.pname{display:block;font:700 24px/28px var(--display);font-variation-settings:'wdth' var(--wdth-title);margin-bottom:2px}
 .avatar.xl{width:64px;height:64px;font-size:var(--text-xl);background:var(--bg-brand-secondary);color:var(--text-primary);flex:0 0 auto}
 .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;padding:4px 0}
 /* Airbnb-style stats (Joseph, 6 Dec 2026): three columns split by thin vertical lines, no boxes;
@@ -672,7 +678,7 @@ nav.tabs .ico{position:relative}
 .pstats div{text-align:center;padding:0 8px;position:relative}
 .pstats div+div::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--border-secondary)}
 .pstats b{display:block;font-family:var(--display);font-size:var(--text-xl);line-height:1.2;color:var(--text-strong)}
-.pstats span{display:block;font-size:var(--text-sm);line-height:var(--lh-sm,20px);color:var(--text-secondary);margin-top:2px}
+.pstats span{display:block;font-size:var(--text-xs);line-height:16px;color:var(--text-secondary);margin-top:2px}
 .lvlbadge{font-family:var(--body);font-weight:600;background:var(--bg-brand-solid);color:var(--text-on-brand);border-radius:var(--radius-full);padding:4px 12px;font-size:var(--text-sm)}
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pick.two{grid-template-columns:repeat(2,1fr)}
@@ -3258,10 +3264,11 @@ h3{font-family:var(--display);font-size:var(--text-md);font-weight:700;line-heig
 /* Mona Sans carries the whole interface. Its width axis does the work two
    families used to do: titles sit condensed, body sits at normal width, and the
    small caps labels go tighter still so they fit their chips. */
-body{font-variant-numeric:slashed-zero}
 /* Inter carries body text; Mona keeps every title. The width axis and the
    slashed zero only apply where Mona is actually used, since Google's Inter
-   build exposes neither. Verified in a browser, not assumed. */
+   build exposes neither. Verified in a browser, not assumed. (21 Dec 2026: the fonts are
+   now our own files, whose Inter can slash its zeros, so the body rule is gone and zeros
+   stay plain as before.) */
 /* Slashed zero is the one legibility alternate Mona exposes, and it covers every
    time, date, price and count in the app. */
 /* h1.page is deliberately NOT in this list. It is uppercase, and it declares its own
@@ -3283,7 +3290,7 @@ h3,.dtitle,.dhero h1,.onb h1,.intro-panel h1,.intro-brand,
 /* A group's name is a name, the same as a game's title, and game titles and calendar
    titles are already in the display face. These were the only list names left in Inter. */
 #groupList .row .main b,#groupDisc .row .main b,.gcard .gtxt b,
-#calList .row .main b,.calcard .row .main b{
+#calList .row .main b,.calcard .row .main b,.row .main>b.nmt,.commhead .main>b.nmt,.hgame .main>b.nmt,.invcard b{
   font-weight:700;font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);letter-spacing:-.004em}
 /* Avatar initials are Inter everywhere in the app, 14px in a normal avatar and 16px in
    a large one. The 1 on 1 card's avatar was inheriting the display face at 18px, which
@@ -3954,7 +3961,7 @@ h1,h2,h3,h4,.lead,.radios label,.sheet-head h2,.month,.detail-head .title,.badge
 .hsx{display:flex;gap:8px;padding:6px 4px 0}.hsx span{flex:1;text-align:center;font-size:var(--text-xs);color:var(--text-tertiary)}
 .hstiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
 .hstiles div{border:1px solid var(--border-secondary);border-radius:var(--radius-xl);padding:12px 8px;text-align:center}
-.hstiles b{display:block;font-family:var(--display);font-size:var(--text-lg);color:var(--text-strong)}.hstiles span{font-size:var(--text-xs);color:var(--text-tertiary)}
+.hstiles b{display:block;font-family:var(--display);font-size:var(--text-xl);line-height:24px;color:var(--text-strong)}.hstiles span{font-size:var(--text-xs);color:var(--text-tertiary)}
 .hsnote{font-size:var(--text-md);color:var(--text-secondary);line-height:1.5;margin:0 0 24px}
 /* Edit courts */
 .teamtop .ttacts{display:flex;gap:16px;align-items:center}
@@ -4428,7 +4435,7 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 :is(.fx[data-fx="sports"],.fx[data-cf="sports"]) .fxh .fxl{display:flex;flex-direction:column;gap:4px}
 :is(.fx[data-fx="sports"],.fx[data-cf="sports"]) .fxv{display:none}
 .fxsportsum{font:400 14px/20px var(--body);letter-spacing:0;text-transform:none;color:var(--text-tertiary)}
-.fxsportsum b{font-weight:600;color:var(--text-primary);font-size:15px}
+.fxsportsum b{font-weight:600;color:var(--text-primary)}
 .fxb{padding:0 0 20px}
 .fx:not(.open) .fxb{display:none}
 /* Sort and filter sheets (Joseph Spanti, 20 Dec 2026): every section starts open. Tap a heading to fold one, or the
@@ -4440,12 +4447,11 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 .fxb{padding:0 0 16px}
 .fxsum{margin:12px 0 0;font-size:14px;line-height:20px;color:var(--text-tertiary)}
 .fxsum b{color:var(--text-primary);font-weight:600}
-.fxsum.muted{font-size:13px}
 .fxlink{all:unset;cursor:pointer;color:var(--action);font:600 14px var(--body);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
 .fxlink:disabled{color:var(--grey-400,#919392);cursor:default}
 .fxlink:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
 .fxhelp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
-.fxhelp .srhint,.fxhelp .fxsum{margin:0;font-size:13px;color:var(--text-tertiary)}
+.fxhelp .srhint,.fxhelp .fxsum{margin:0;font-size:14px;color:var(--text-tertiary)}
 /* Games: one segmented control */
 .fxseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px}
 .fxseg .chip{height:44px;border:0;border-radius:10px;justify-content:center;font-weight:500;background:none;padding:0 6px}
@@ -4453,7 +4459,7 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 /* Location */
 .fxarea{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px;border:1px solid var(--grey-200);border-radius:12px;font-size:14px;color:var(--text-tertiary)}
 .fxarea>span:first-of-type{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fxarea b{color:var(--text-primary);font-weight:600;font-size:15px}
+.fxarea b{color:var(--text-primary);font-weight:600}
 .fxarea .i{color:var(--text-brand)}
 .fxarea .fxlink{padding:0}
 .fxarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -4464,7 +4470,7 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 #fxKmWrap .lvends{margin-top:8px}
 /* Tiles: Time of day and Game type are one height */
 .fxtiles{display:grid;gap:8px}.fxtiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.fxtiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.fxtile{all:unset;box-sizing:border-box;cursor:pointer;height:76px;border:1px solid var(--grey-200);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font:500 13px/16px var(--body);color:var(--text-primary);padding:0 2px}
+.fxtile{all:unset;box-sizing:border-box;cursor:pointer;height:76px;border:1px solid var(--grey-200);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font:500 14px/20px var(--body);color:var(--text-primary);padding:0 2px}
 .fxtile small{font-size:12px;line-height:14px;color:var(--text-tertiary)}
 /* Same 14px buffer above and below every tile's content (Joseph Spanti, 19 Dec 2026): tiles size to their
    content instead of a fixed 76px, so one-line tiles aren't roomy and two-line ones aren't tight.
@@ -4535,7 +4541,7 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 .fxsearch{margin:0}
 .fxgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 8px;margin-top:16px;justify-items:center}
 .fxgrid .cat{width:auto;max-width:76px}
-@media (max-width:374px){.fxtile{font-size:12px}.fxtile small{font-size:11px}.fxseg .chip{font-size:13px}}
+@media (max-width:374px){.fxtiles.four{gap:6px}.fxtile,.fxtile[aria-checked="true"],.fxtile[aria-pressed="true"]{padding-left:0;padding-right:0}.fxtile small{letter-spacing:-.01em}.fxseg .chip{font-size:13px}}
 /* Calendar swipe (18 Dec 2026): sideways swipes go to the app, up and down still scroll. */
 #calGrid{touch-action:pan-y;position:relative}
 /* The strip follows the finger (21 Dec 2026): never let it push the page sideways. */
@@ -4832,10 +4838,10 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 .fxpill.on{background:var(--bg-brand-solid);border-color:var(--bg-brand-solid);color:#fff}
 .sec.vday{margin-top:16px}.sec.vor{margin-top:20px}
 .vnone{margin:4px 0 8px}
-.row.vgrow .going{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:var(--text-sm);font-weight:600;color:var(--text-primary)}
+.row.vgrow .going{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;line-height:20px;font-weight:600;color:var(--text-primary)}
 .row.vgrow .going .stack{display:inline-flex}.row.vgrow .going .stack>span{width:22px;height:22px;border-radius:50%;margin-left:-6px;overflow:hidden;border:2px solid var(--bg-primary);background:var(--grey-100);display:inline-flex;align-items:center;justify-content:center;font-size:9px;position:relative}
 .row.vgrow .going .stack>span:first-child{margin-left:0}.row.vgrow .going .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.row.vgrow .going .sl{font-weight:500;color:var(--text-tertiary)}.row.vgrow .going .sl.near{color:var(--text-brand-secondary,var(--bg-brand-solid));font-weight:600}.row.vgrow .going .sl.full{color:var(--text-error-primary,#B42318);font-weight:600}
+.row.vgrow .going .sl{font-size:13px;font-weight:500;color:var(--text-tertiary)}.row.vgrow .going .sl.near{color:var(--text-brand-secondary,var(--bg-brand-solid));font-weight:600}.row.vgrow .going .sl.full{color:var(--text-error-primary,#B42318);font-weight:600}
 .vslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:4px}
 .vslot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid var(--grey-200);border-radius:12px;background:var(--bg-primary);cursor:pointer}
 .vslot b{font:600 var(--text-md) var(--body);color:var(--text-primary)}.vslot span{font-size:var(--text-xs);color:var(--text-tertiary)}
@@ -4993,7 +4999,7 @@ details.vmore .vacts4{margin:0 0 12px}
 @media (prefers-reduced-motion:reduce){#sportChips .cat.holding .ci{transform:none}}
 /* Profile: reliability and milestones (Joseph Spanti, 19 Dec 2026) */
 .relcard{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:20px}
-.relcard .relnum{font-family:var(--display);font-size:var(--text-2xl,24px);line-height:32px;color:var(--text-brand);flex:none}
+.relcard .relnum{font-family:var(--display);font-size:var(--text-xl);line-height:24px;color:var(--text-brand);flex:none}
 .relcard div b{display:block;font-size:16px;line-height:24px;color:var(--text-primary)}.relcard div span{display:block;font-size:14px;line-height:20px;color:var(--text-secondary)}
 .msrow,.msgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}.msgrid{gap:24px 8px;padding:8px 0 16px}
 .msrow{background:none;border:0;padding:8px 0;font:inherit;color:inherit;cursor:pointer;border-radius:12px}
@@ -7042,7 +7048,7 @@ function renderList(){
        (filtCount()||query||sport!=='all')?'Try a different day or sport, or clear your filters.':'Nothing is on yet. Start one and invite your group.',
        ((filtCount()||query||sport!=='all')?`<button class="btn btn-secondary btn-md" id="gameClear">Clear search and filters</button>`:'')+`<button class="btn btn-primary btn-md" data-view="create-game">Create a game</button>`);
   if(query){const gs=groups.filter(g=>g.name.toLowerCase().includes(query)||g.sport.includes(query));
-    if(gs.length) el.innerHTML+='<h2 class="sec">Groups</h2><div class="list">'+gs.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}<span class="gsport">${ico(g.sport,'i sm')}</span></div><div class="main"><b>${esc(g.name)}</b><span>${g.member?'Member':'Not joined'} · ${mem(g.members)}</span></div></button>`).join('')+'</div>';}
+    if(gs.length) el.innerHTML+='<h2 class="sec">Groups</h2><div class="list">'+gs.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}<span class="gsport">${ico(g.sport,'i sm')}</span></div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${g.member?'Member':'Not joined'} · ${mem(g.members)}</span></div></button>`).join('')+'</div>';}
   if(mapRefresh&&document.getElementById('mapInner'))mapRefresh();
 }
 const invites=[{group:'Mermaid Beach Tennis',img:'grp-mermaid',sport:'tennis',from:'Priya',members:11,about:'Early Saturday hit at Mermaid Beach courts.'}];
@@ -7328,8 +7334,8 @@ const ucountHTML=u=>u?`<span class="ucount" aria-label="${u} unread message${u>1
 const RUN_BADGE='<span class="runbadge" role="img" aria-label="You organise this group"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>';
 const gThumbRun=g=>`<div class="gthumb${runsGroup(g)?' isrun':''}">${pic(g)}${runsGroup(g)?RUN_BADGE:''}</div>`;
 const gNoGames=g=>/^No /.test(gUpcoming(g));
-const commOtherRow=g=>`<button class="row notin" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gNoGames(g)?'Not joined':'Not joined · '+gUpcoming(g)}</span></div></button>`;
-const myGroupRow=g=>`<button class="row" data-group="${esc(g.name)}"${runsGroup(g)?' data-run="1"':''}>${gThumbRun(g)}<div class="main"><b>${esc(g.name)}</b><span>${gSportLabel(g)}</span><span class="rnext">${gUpcoming(g)}</span></div>${ucountHTML(unreadOf(g))}</button>`;
+const commOtherRow=g=>`<button class="row notin" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gNoGames(g)?'Not joined':'Not joined · '+gUpcoming(g)}</span></div></button>`;
+const myGroupRow=g=>`<button class="row" data-group="${esc(g.name)}"${runsGroup(g)?' data-run="1"':''}>${gThumbRun(g)}<div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)}</span><span class="rnext">${gUpcoming(g)}</span></div>${ucountHTML(unreadOf(g))}</button>`;
 /* Your groups, with each community as one row that opens to show its groups. A community
    sits where its first group would sort. While a search or filter is on, communities with
    a match open by themselves so the match is never hidden. */
@@ -7355,7 +7361,7 @@ function myGroupsHTML(list){
     out.push(`<div class="comm${open||ed?' open':''}${mine?' mine':''}${ed?' editing':''}" data-comm="${c.id}">
       <button class="row commhead" type="button" aria-expanded="${open}" aria-controls="cb-${c.id}" data-commtoggle="${c.id}">
         ${commStack(c)}
-        <div class="main"><b>${esc(c.name)}</b><span>${inN<all?`In ${inN} of ${all} groups`:`Community · ${all} group${all===1?'':'s'}`}${c.owner==='You'?' · You run it':''}</span><span class="rnext">${esc(sports)}</span></div>
+        <div class="main"><b class="nmt">${esc(c.name)}</b><span>${inN<all?`In ${inN} of ${all} groups`:`Community · ${all} group${all===1?'':'s'}`}${c.owner==='You'?' · You run it':''}</span><span class="rnext">${esc(sports)}</span></div>
         ${open||ed?'':ucountHTML(u)}
         <svg class="i sm commchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>${ed?`<button type="button" class="commdone" data-commdone>Done</button>`:mine?`<button type="button" class="commkebab" data-commmenu="${c.id}" aria-label="Options for ${esc(c.name)}" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>`:''}
@@ -7401,7 +7407,7 @@ function commRow(c){const gs=commGroups(c).slice().sort((a,b)=>(b.member?1:0)-(a
   if(rows.length)rows[rows.length-1]=rows[rows.length-1].replace(/class="row( notin)?"/,m=>m.replace('row','row lastg'));
   return `<div class="comm${open?' open':''}" data-comm="d-${c.id}">
     <button class="row commhead" type="button" aria-expanded="${open}" aria-controls="cb-d-${c.id}" data-commtoggle="d-${c.id}">${commStack(c)}
-    <div class="main"><b>${esc(c.name)}</b><span>${gs.length} group${gs.length===1?'':'s'} · Run by ${c.owner==='You'?'you':esc(c.owner)}</span><span class="rnext">${esc(sports)}</span></div>
+    <div class="main"><b class="nmt">${esc(c.name)}</b><span>${gs.length} group${gs.length===1?'':'s'} · Run by ${c.owner==='You'?'you':esc(c.owner)}</span><span class="rnext">${esc(sports)}</span></div>
     <svg class="i sm commchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="commbody" id="cb-d-${c.id}" role="group" aria-label="Groups in ${esc(c.name)}"><div class="commin">${rows.join('')}<button type="button" class="commlink" data-commview="${c.id}">About this community</button></div></div>
   </div>`;}
@@ -7524,7 +7530,7 @@ function renderGroups(){
   listSearch('gq',groups.length);
   const mine=groups.filter(g=>g.member&&gPass(g)).sort(GSORTS[gSortBy]),disc=groups.filter(g=>!g.member&&gPass(g)).sort(GSORTS[gSortBy]);
   document.getElementById('groupList').innerHTML=!groups.some(g=>g.member)?emptyState(EI.users,'No groups yet','Groups you join will show up here.','<button class="btn btn-secondary btn-md" data-allgroups>See all groups</button>'):mine.length?myGroupsHTML(mine):gEmpty();
-  document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gUpcoming(g)}</span></div></button>`).join(''):gEmpty();
+  document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gUpcoming(g)}</span></div></button>`).join(''):gEmpty();
   /* While searching, a section with no match steps aside, so the other one's matches aren't pushed down. */
   {const no=!!gQuery&&!mine.length&&!!disc.length,nd=!!gQuery&&!disc.length;
    ['myGroupsTitle','groupList'].forEach(i=>document.getElementById(i).classList.toggle('hidden',no));
@@ -10099,11 +10105,11 @@ function pastRow(g){
   const who=att?`${n} played`:`${n} were down to play`;
   return `<button class="row gcs past" data-open="${g.id}">
     <div class="gthumb lg">${pic(g)}</div>
-    <div class="main"><b>${esc(g.title)}</b>
+    <div class="main"><b class="nmt">${esc(g.title)}</b>
       <span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span>
       <span class="gcs-sub"><span>${g.cancelled?'Cancelled':who}</span></span></div></button>`;
 }
-function gameCardSmall(g){const t=yoursTag(g);return `<button class="row gcs" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span class="gcs-sub">${t?`<span class="gcs-tag">${t}</span>`:''}<span>${t?priceText(g):spotsText(g)+' · '+priceText(g)}</span></span></div></button>`;}
+function gameCardSmall(g){const t=yoursTag(g);return `<button class="row gcs" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span class="gcs-sub">${t?`<span class="gcs-tag">${t}</span>`:''}<span>${t?priceText(g):spotsText(g)+' · '+priceText(g)}</span></span></div></button>`;}
 /* Start and finish times in 15 minute steps (Joseph Spanti, 20 Dec 2026). Lists, not time boxes, because the
    iPhone's own time picker ignores steps. The finish list stores the length in minutes, so moving the start
    keeps the length and moves the finish with it. */
@@ -10139,7 +10145,7 @@ function venueGamesOn(ven,wk,wd){return games.filter(g=>g.venue===ven.area&&ven.
 function venueSlots(ven,day){return venueTimes(ven).map(t=>{let free=0;for(let c=1;c<=ven.courts;c++)if(!slotTaken(ven,day,t,c))free++;return {t,free};}).filter(x=>x.free>0);}
 function venueGroups(ven){const names=[...new Set(games.filter(g=>g.venue===ven.area&&ven.sports.includes(g.sport)&&!g.one&&g.group).map(g=>g.group))];return names.map(n=>groups.find(x=>x.name===n)).filter(Boolean);}
 function venueRow(g){const left=g.cap-g.in.length;
-  return `<button class="row gcs vgrow" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${g.time} · ${g.one?'Open match':esc(label(g.sport))} · ${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span>
+  return `<button class="row gcs vgrow" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${g.time} · ${g.one?'Open match':esc(label(g.sport))} · ${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span>
     <span class="going">${avStack(g.in)}${g.in.length} going · <span class="${spotsCls(g)}">${left<=0?'Full · waitlist':spotsText(g)}</span></span></div></button>`;}
 const VO_I={dir:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',call:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',save:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',report:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',claim:'<path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>'};
 function venueAct(ven,k){
@@ -10185,7 +10191,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const play=`<h2 class="sec vday">${dayName}</h2>
     ${v.deal&&bookable?`${courtsHTML}<h2 class="sec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}
     ${bookable?`<h2 class="sec vor">Or book a ${vU(ven)}</h2>${courtsHTML}`:''}`}
-    ${vg.length?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div></button>`).join('')}</div>`:''}`;
+    ${vg.length?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div></button>`).join('')}</div>`:''}`;
   const actBtn=(k,l,on)=>`<button type="button" class="vabtn" data-vact="${k}"${k==='save'?` aria-pressed="${!!on}"`:''}><span class="vaic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg></span><span class="val">${l}</span></button>`;
   const about=`<div class="vmore vinfo">
     <button type="button" class="irow vtap" data-vact="dir" aria-label="${esc(venueStreet(ven))}. Directions">${DI.pin}<div class="it"><b>${esc(venueStreet(ven))}</b><span>Directions</span></div></button>
@@ -11180,7 +11186,7 @@ const VIEWS={
   newcomm(v){const c=v.id?COMMUNITIES.find(x=>x.id===v.id):null,edit=!!c,mine=myRun(),pre=new Set(v.pre||[]);
     const ck=g=>{const other=g.community&&g.community!==(c&&c.id)?COMMUNITIES.find(x=>x.id===g.community):null;
       const on=v.ticks?v.ticks.includes(g.name):edit?g.community===c.id:pre.has(g.name);
-      return `<label class="ckrow"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${other?`Now in ${esc(other.name)}. Ticking moves it.`:`${label(g.sport)} · ${mem(g.members)}`}</span></div><input type="checkbox" name="cg" value="${esc(g.name)}"${on?' checked':''} aria-label="Include ${esc(g.name)}"></label>`;};
+      return `<label class="ckrow"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${other?`Now in ${esc(other.name)}. Ticking moves it.`:`${label(g.sport)} · ${mem(g.members)}`}</span></div><input type="checkbox" name="cg" value="${esc(g.name)}"${on?' checked':''} aria-label="Include ${esc(g.name)}"></label>`;};
     return {title:edit?'Edit community':'New community',html:`
       <form id="ncForm" novalidate>
         <p class="hint" style="margin:0 0 16px">A community brings groups you run together under one name. Each group keeps its own members, games and chat.</p>
@@ -11226,7 +11232,7 @@ const VIEWS={
   community(v){const c=COMMUNITIES.find(x=>x.id===v.id);if(!c)return {title:'Community',html:'<div class="estate" role="status"><p><b>This community isn\'t available</b></p><p class="hint" style="margin:8px 0 16px">It may have been removed.</p><button class="btn btn-secondary btn-block" type="button" onclick="pop()">Go back</button></div>'};
     const gs=commGroups(c),sports=[...new Set(gs.flatMap(x=>gSports(x).map(label)))].join(', '),mineN=gs.filter(g=>g.member).length;
     const own=c.owner==='You';
-    const row=g=>(own?'<div class="cgrow">':'')+`<button class="row" data-group="${esc(g.name)}">${gThumbRun(g)}<div class="main"><b>${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}${g.privacy==='Private'?' · Private':''}</span><span class="rnext">${gUpcoming(g)}</span></div>${g.member&&!own?'<span class="tag in">Member</span>':''}</button>`+(own?`<button type="button" class="btn btn-ghost btn-sm takeout" data-takeout="${esc(g.name)}" aria-label="Take ${esc(g.name)} out of ${esc(c.name)}">Take out</button></div>`:'');
+    const row=g=>(own?'<div class="cgrow">':'')+`<button class="row" data-group="${esc(g.name)}">${gThumbRun(g)}<div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}${g.privacy==='Private'?' · Private':''}</span><span class="rnext">${gUpcoming(g)}</span></div>${g.member&&!own?'<span class="tag in">Member</span>':''}</button>`+(own?`<button type="button" class="btn btn-ghost btn-sm takeout" data-takeout="${esc(g.name)}" aria-label="Take ${esc(g.name)} out of ${esc(c.name)}">Take out</button></div>`:'');
     return {title:'Community',html:`
       <div class="commhero">${commStack(c)}</div>
       <h1 class="gtitle">${esc(c.name)}</h1>
@@ -11288,7 +11294,7 @@ const VIEWS={
       <h2 class="sec">Upcoming games</h2>
       ${gs.map(ecard).join('')||emptyState(EI.cal,'No games right now','This organiser has nothing scheduled. Follow them to hear when they post.')}
       ${(gr.length||hin.length)?`<h2 class="sec">${gr.length?`Groups ${esc(n)} runs`:`Groups ${esc(n)} hosts in`}</h2>`:''}
-      <div class="list">${(gr.length?gr:hin).map(g=>`<button class="row" ${g.invite?'data-go="groups"':`data-group="${esc(g.name)}"`}><div class="gthumb lg">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${mem(g.members)} · ${g.privacy}</span></div></button>`).join('')}</div>
+      <div class="list">${(gr.length?gr:hin).map(g=>`<button class="row" ${g.invite?'data-go="groups"':`data-group="${esc(g.name)}"`}><div class="gthumb lg">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${mem(g.members)} · ${g.privacy}</span></div></button>`).join('')}</div>
       <div style="height:16px"></div>`};},
   getpaid(v){const st=v.step||'choose',gp=wallet.gp;v.m=v.m||(gp.defApp?'app':'bank');
     const bar=`<div class="gpsteps" aria-hidden="true"><i class="on"></i><i class="${st!=='choose'?'on':''}"></i><i></i></div>`;
@@ -11378,10 +11384,10 @@ const VIEWS={
       <div class="previewnote">Venue names and prices are placeholders.</div>
       <div class="pkwrap" style="margin-top:12px">${sportPickerHTML({pool:SPORTS.filter(x=>x!=='all'),selected:[bookSport],attr:'data-bs',hint:'',label:'Sport'})}</div>
       <h2 class="sec">${vs.length?`${vs.length} venue${vs.length===1?'':'s'} near ${esc(me.area)}`:`No ${label(bookSport)} venues near ${esc(me.area)} yet`}</h2>
-      <div class="list">${vs.map(v=>{const r=v.rate[bookSport];return `<button class="row" data-view="court" data-venue="${v.id}"><div class="sicon">${ico(bookSport)}</div><div class="main"><b>${esc(v.name)}</b><span>${esc(v.area)} · ${v.km} km · ${v.courts} ${vUs(v,v.courts)}${v.lights?' · lights':''}</span></div><div class="end"><strong>${r?money(r):'Free'}</strong>${r?'per hour':'public court'}</div></button>`;}).join('')||'<p class="hint notice">No venues for this sport yet.</p>'}</div>`,
+      <div class="list">${vs.map(v=>{const r=v.rate[bookSport];return `<button class="row" data-view="court" data-venue="${v.id}"><div class="sicon">${ico(bookSport)}</div><div class="main"><b class="nmt">${esc(v.name)}</b><span>${esc(v.area)} · ${v.km} km · ${v.courts} ${vUs(v,v.courts)}${v.lights?' · lights':''}</span></div><div class="end"><strong>${r?money(r):'Free'}</strong>${r?'per hour':'public court'}</div></button>`;}).join('')||'<p class="hint notice">No venues for this sport yet.</p>'}</div>`,
       after(){document.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{bookSport=b.dataset.bs;route();});}};},
   court(v){return venueView(v);},
-  savedvenues(){const vs=VENUES.filter(x=>venueSaved.has(x.id));return {title:'Saved venues',html:vs.length?`<div class="list">${vs.map(v=>{const im=VENUE_IMG[v.id]||'g1';const src=im.indexOf('/')>-1?im:`img/ev/${im}.webp`;return `<button class="row" data-view="court" data-venue="${v.id}"><div class="gthumb"><img class="ph loaded" src="${src}" alt="" onerror="this.remove()"></div><div class="main"><b>${esc(v.name)}</b><span>${esc(v.sports.map(label).join(' · '))} · ${esc(v.area)} · ${v.km} km</span></div></button>`;}).join('')}</div>`
+  savedvenues(){const vs=VENUES.filter(x=>venueSaved.has(x.id));return {title:'Saved venues',html:vs.length?`<div class="list">${vs.map(v=>{const im=VENUE_IMG[v.id]||'g1';const src=im.indexOf('/')>-1?im:`img/ev/${im}.webp`;return `<button class="row" data-view="court" data-venue="${v.id}"><div class="gthumb"><img class="ph loaded" src="${src}" alt="" onerror="this.remove()"></div><div class="main"><b class="nmt">${esc(v.name)}</b><span>${esc(v.sports.map(label).join(' · '))} · ${esc(v.area)} · ${v.km} km</span></div></button>`;}).join('')}</div>`
     :emptyState('<svg class="i" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>','No saved venues','Open a venue, tap ⋮ and choose Save venue.')};},
   courtbook(v){const ven=VENUES.find(x=>x.id===v.venue);const sp=ven.sports.includes(bookSport)?bookSport:ven.sports[0];
     /* Book a court (Joseph Spanti, 19 Dec 2026): built from the venue page's parts, the same week strip and the same
@@ -14522,9 +14528,9 @@ VIEWS.hosting=function(){const hs=hostedGames(),att=hostAttention(),grps=groups.
     <h2 class="sec lbl">Needs you ${att.length?`<span class="tdot" style="background:var(--apricot-300);color:var(--apricot-900)">${att.length}</span>`:''}</h2>
     ${att.length?`<div class="list">${att.map(a=>`<button class="row attrow" data-open="${a.g.id}"><div class="sicon"><b>${a.i}</b></div><div class="main"><b>${esc(a.t)}</b><span>${esc(a.s)}</span></div></button>`).join('')}</div>`:emptyState(obIcon(OBI.check),'All caught up','Nothing needs you right now.')}
     <h2 class="sec lbl">This week</h2>
-    ${hs.length?`<div class="list" style="padding:0 16px">${hs.map(g=>{const pct=Math.round(g.in.length/g.cap*100),low=g.in.length<Math.ceil(g.cap/2);return `<button class="hgame" data-open="${g.id}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><div class="hbar${low?' low':''}"><i style="width:${pct}%"></i></div></div><span class="hcount">${g.in.length}/${g.cap}</span></button>`;}).join('')}</div>`:emptyState(EI.cal,'No games this week','Post one and your group gets a single notification.',`<button class="btn btn-primary btn-md" data-view="create-game">Post a game</button>`)}
+    ${hs.length?`<div class="list" style="padding:0 16px">${hs.map(g=>{const pct=Math.round(g.in.length/g.cap*100),low=g.in.length<Math.ceil(g.cap/2);return `<button class="hgame" data-open="${g.id}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><div class="hbar${low?' low':''}"><i style="width:${pct}%"></i></div></div><span class="hcount">${g.in.length}/${g.cap}</span></button>`;}).join('')}</div>`:emptyState(EI.cal,'No games this week','Post one and your group gets a single notification.',`<button class="btn btn-primary btn-md" data-view="create-game">Post a game</button>`)}
     <h2 class="sec lbl">Your groups</h2>
-    <div class="list">${grps.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b>${esc(g.name)}</b><span>${mem(g.members)} · next ${g.next}</span></div></button>`).join('')}</div>
+    <div class="list">${grps.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${mem(g.members)} · next ${g.next}</span></div></button>`).join('')}</div>
     <div style="height:80px"></div>`,
     after(){document.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq,g1=grps[0];
       if(k==='new')push({type:'create-game'});else if(k==='group')push({type:'create-group'});

@@ -4,6 +4,12 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b68 · 22 Dec 2026
+
+- MAIN: text sizes are used more strictly, so the same thing looks the same everywhere. "This week" on Calendar matches the venue page's. Your own name on your profile matches a player's name in a 1 on 1. Numbers in boxes and the words under them are one size. The small lines in filters are one size, and the time of day choices fit on one line on small phones.
+- MAIN: game, group and venue names in lists are in the narrow heading letters everywhere, including the venue page, communities, saved venues and invites.
+- MAIN: headings keep their font everywhere, including inside Instagram. The fonts now come with the app instead of from Google.
+
 ## main-b67 · 21 Dec 2026
 
 - MAIN: the top of the venue, group, community and organiser pages now matches the game page: the same narrow name, the same plain line under it. "This week" on the venue page and Book a court matches the game page's headings.
