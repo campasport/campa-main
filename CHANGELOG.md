@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b73 · 22 Dec 2026
+
 - MAIN: initials in photo circles are smaller in the small circles (about a third of the circle), so two-letter initials like SA and PR no longer look squashed. Big circles barely change.
 
 ## main-b72 · 22 Dec 2026
