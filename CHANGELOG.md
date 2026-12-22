@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b103 · 23 Dec 2026
+
 - BOTH: New game, Edit game and Duplicate game have How the night runs: rounds, matches in each round, Partners (Same partner or Swap partners), games per match and scoring. The courts, match times and Things to know follow from it. Every court now changes between rounds, and last round's partners don't share a court again.
 
 ## main-b102 · 23 Dec 2026
