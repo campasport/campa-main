@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b77 · 22 Dec 2026
+
 - MAIN: no ™ on the opening screen logo, because CAMPA is still a pending trade mark.
 
 ## main-b76 · 22 Dec 2026
