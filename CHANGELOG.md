@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b96 · 22 Dec 2026
+
+- MAIN: Share photo fits on screen without scrolling, and Share opens the phone's own share options with the photo and Campa's logo.
+
 ## main-b95 · 22 Dec 2026
 
 - MAIN: the first onboarding screens show the globe beside CAMPA, with lines as heavy as the stacked logo.
