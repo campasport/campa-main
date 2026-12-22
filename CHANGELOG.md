@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b92 · 22 Dec 2026
+
+- MAIN: Soccer photos Joseph chose: boots from above on Tuesday seven-a-side, a goal net at sunset on the sunset kick-about, and the stadium tackle back on Friday 5-a-side. The ball-on-head photo is gone. Four photos move to futsal (two indoor games, a boot and ball close-up, a turf game), and the Friday Futsal group now has an indoor futsal cover.
+
 ## main-b91 · 22 Dec 2026
 
 - MAIN: Two soccer games have new hosts, so it isn't always Ben: Alex runs Tuesday seven-a-side and Ava runs the Sunday kick-about. Their profiles mention it.
