@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- MAIN: game card spacing matches TRIAL: 16 from the photo to the title, 12 to the date, 8 to the level line, 16 to the going line and 16 to the bottom of the card, measured to the full letters.
+
 ## main-b73 · 22 Dec 2026
 
 - MAIN: initials in photo circles are smaller in the small circles (about a third of the circle), so two-letter initials like SA and PR no longer look squashed. Big circles barely change.
