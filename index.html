@@ -1247,7 +1247,7 @@ nav.tabs{position:absolute;left:12px;right:12px;bottom:14px;z-index:6;padding:6p
   box-shadow:0 8px 28px rgba(2,30,24,.14),0 1px 2px rgba(2,30,24,.06)}
 nav.tabs button{padding:6px 2px;gap:2px;font-size:var(--text-xs)}
 nav.tabs .ico{width:48px;height:28px}
-#tab-home,#tab-notifications,#tab-groups,#tab-calendar,#tab-settings{padding-bottom:104px}
+#tab-home,#tab-notifications,#tab-groups,#tab-calendar,#tab-settings,#tab-profile{padding-bottom:104px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav.tabs{background:rgba(255,255,255,.96)}}
 
 /* Glass on things that float over scrolling content: the game action bar and sticky headers. */
@@ -1300,10 +1300,11 @@ nav.tabs .tabpill,nav.tabs .tabpill.lens{display:none!important}
 nav.tabs button[aria-current="page"] .ico svg path[d^="M10.3 21"]{fill:none}
 nav.tabs button[aria-current="page"]{color:var(--text-strong)}
 nav.tabs button[aria-current="page"] .ico{animation:tabpop .35s cubic-bezier(.3,1.5,.5,1)}
-nav.tabs button[data-tab="settings"][aria-current="page"] .ico svg circle,
 nav.tabs button[data-tab="calendar"][aria-current="page"] .ico svg path[d^="M3 10"],
 nav.tabs button[data-tab="calendar"][aria-current="page"] .ico svg path[d$="h.01"]{fill:#fff;stroke:#fff}
 nav.tabs button[data-tab="calendar"][aria-current="page"] .ico svg path[d^="M3 10"]{stroke-width:1.6}
+/* Profile (22 Dec 2026): the person fills, the cog keeps its outline and a white centre. */
+nav.tabs button[data-tab="profile"] .ico svg circle.cogc{fill:#fff}
 nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{fill:var(--bg-brand-solid)}
 @keyframes tabpop{0%{scale:.8}100%{scale:1}}
 @media (prefers-reduced-motion:reduce){nav.tabs button[aria-current="page"] .ico{animation:none}}
@@ -5079,6 +5080,119 @@ details.vmore .vacts4{margin:0 0 12px}
 .mptext{display:block;width:100%;box-sizing:border-box;height:112px;padding:14px;border:1px solid var(--border-control);border-radius:var(--radius-xl);background:var(--bg-primary);font-family:inherit;font-size:16px;line-height:22px;color:var(--text-primary);resize:none}
 .mptext:focus-visible{outline:none;border-color:var(--green-500);box-shadow:0 0 0 2px var(--green-500)}
 #mpSend{margin-top:12px;width:100%}
+
+/* ===== Profile tab (MAIN, Joseph Spanti, 22 Dec 2026): canvas board VD 4.
+   Profile is the fifth tab. Settings opens from the round cog top right.
+   Photos change in place: a small camera on your round photo and one in the
+   banner's top right corner. Name, area, sports and the rest are edited in
+   Settings, from Your profile. ===== */
+.pf-ban{position:relative;height:197px;border-radius:var(--radius-3xl);overflow:hidden;background:var(--green-700)}
+.pf-ban>.pf-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pf-ban>.pf-cv.ph{opacity:1}
+.pf-ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,30,24,0) 38%,rgba(2,30,24,.45) 62%,rgba(2,30,24,.86));pointer-events:none}
+.pf-in{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;z-index:1;color:#fff;min-width:0}
+.pf-av{position:relative;flex:none;width:72px;height:72px}
+.pf-face{position:relative;width:72px;height:72px;border-radius:50%;border:3px solid #fff;background:var(--green-600);color:#fff;display:grid;place-items:center;overflow:hidden;font:700 24px/1 var(--display);font-variation-settings:"wdth" 82;box-sizing:border-box}
+.pf-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-nm{min-width:0}
+.pf-nm b{display:block;font:700 26px/30px var(--display);font-variation-settings:"wdth" 82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-nm span{display:block;font-size:14px;line-height:20px;opacity:.92;margin-top:2px}
+/* The camera: a 30px white circle in a 44px tap area. */
+.pf-cam{position:absolute;z-index:2;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-cam>span{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--grey-700);display:grid;place-items:center;box-shadow:0 1px 4px rgba(2,30,24,.22)}
+.pf-cam svg{width:16px;height:16px}
+.pf-cam:active>span{transform:scale(.94)}
+.pf-cam.ban{top:4px;right:4px}
+.pf-cam.face{right:-14px;bottom:-14px}
+.pf-cam.face>span{width:28px;height:28px}
+/* Three stats with an icon each, split by short lines. */
+.pf-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px}
+.pf-st>div{position:relative;text-align:center;padding:4px 2px;font-size:13px;line-height:17px;color:var(--text-secondary)}
+.pf-st>div+div::before{content:"";position:absolute;left:0;top:50%;height:48px;margin-top:-24px;width:1px;background:var(--grey-100)}
+.pf-st i{width:36px;height:36px;border-radius:50%;background:var(--green-50);color:var(--green-500);display:grid;place-items:center;margin:0 auto 6px}
+.pf-st i svg{width:20px;height:20px}
+.pf-st b{display:block;font:700 24px/28px var(--body);color:var(--text-strong)}
+/* Side-scrolling rows: sports, people, statistics. */
+.pf-row{display:flex;overflow:auto hidden;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px;scroll-padding:16px;gap:12px}
+.pf-row::-webkit-scrollbar{display:none}
+.pf-sp>button{flex:none;display:flex;gap:10px;align-items:center;background:var(--grey-50);box-shadow:inset 0 0 0 1px var(--grey-100);border:0;border-radius:var(--radius-2xl);padding:10px 16px 10px 10px;text-align:left;cursor:pointer;color:inherit}
+.pf-sp i{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--grey-700);display:grid;place-items:center;flex:none}
+.pf-sp i svg{width:20px;height:20px}
+.pf-sp span{font-size:15px;line-height:20px;font-weight:600;color:var(--text-strong)}
+.pf-sp span b{display:block;font-size:14px;line-height:18px;font-weight:600;color:var(--grey-600)}
+.pf-pp{gap:16px}
+.pf-pp>button{flex:none;width:68px;text-align:center;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.pf-ppav{position:relative;width:64px;height:64px;border-radius:50%;margin:0 auto;background:var(--green-100);color:var(--green-800);display:grid;place-items:center;overflow:hidden;font:600 20px/1 var(--body)}
+.pf-ppav .face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pf-pp b{display:block;font-size:14px;line-height:20px;font-weight:600;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-pp small{display:block;font-size:13px;line-height:18px;color:var(--text-secondary);white-space:nowrap}
+/* Statistics: four cards of one size, swiped like a carousel. */
+.pf-sc{scroll-snap-type:x mandatory;align-items:stretch}
+.pf-card{flex:0 0 310px;scroll-snap-align:start;display:flex;flex-direction:column;box-sizing:border-box;padding:16px;background:#FAFEFD;border:1px solid #E2F6F0;border-radius:var(--radius-3xl)}
+.pf-card .t b{display:block;font:700 20px/26px var(--display);font-variation-settings:"wdth" 82;color:var(--text-strong)}
+.pf-card .t span{display:block;font-size:14px;line-height:20px;color:var(--text-secondary);margin-top:2px;min-height:40px;text-wrap:balance}
+.pf-bars{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;align-items:end;height:94px;margin-top:16px}
+.pf-bars>span{display:flex;flex-direction:column;justify-content:flex-end;height:94px}
+.pf-bars i{display:block;border-radius:5px;background:#8FE0C9}
+.pf-bars .on i{background:var(--green-700)}
+.pf-bars .z i{background:var(--grey-100)}
+.pf-bars .nx i{height:24px;border:1.5px dashed var(--green-500);background:transparent;box-sizing:border-box}
+.pf-bars u{display:block;text-decoration:none;height:16px;margin-top:6px;font-size:12px;line-height:16px;color:var(--grey-600);white-space:nowrap}
+.pf-bars .nx u{color:var(--green-500);font-weight:600}
+.pf-bars.d4{grid-template-columns:repeat(4,1fr);gap:16px}
+.pf-bars.d4 i{width:40px;align-self:center}
+.pf-bars.d7{grid-template-columns:repeat(7,1fr);gap:10px}
+.pf-bars.d4 u,.pf-bars.d7 u{text-align:center}
+.pf-key{display:flex;gap:16px;margin-top:12px;height:16px;font-size:12px;line-height:16px;color:var(--grey-600)}
+.pf-key span{display:flex;align-items:center;gap:6px}
+.pf-key i{width:10px;height:10px;border-radius:3px;display:block;background:#8FE0C9}
+.pf-key i.k1{background:var(--green-700)}
+.pf-spl{margin-top:16px;height:94px;display:grid;grid-template-rows:repeat(3,26px);gap:8px;align-content:start}
+.pf-spl>div{display:flex;align-items:center;gap:10px}
+.pf-spl>div>i{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--grey-100);color:var(--grey-700);display:grid;place-items:center;flex:none}
+.pf-spl>div>i svg{width:16px;height:16px}
+.pf-spl .sn{width:76px;font-size:14px;line-height:18px;font-weight:600;color:var(--text-strong)}
+.pf-spl .sb{flex:1;height:12px;border-radius:6px;background:#F1F3F2;overflow:hidden}
+.pf-spl .sb i{display:block;height:100%;border-radius:6px;background:#8FE0C9}
+.pf-spl .on .sb i{background:var(--green-700)}
+.pf-spl b{width:22px;text-align:right;font-size:14px;font-weight:700;color:var(--text-strong)}
+.pf-dots{display:flex;justify-content:center;margin-top:2px}
+.pf-dots button{height:28px;padding:0 3.5px;display:flex;align-items:center;background:none;border:0;cursor:pointer}
+.pf-dots i{display:block;width:8px;height:8px;border-radius:999px;background:var(--grey-300);transition:width .25s ease,background .25s ease}
+.pf-dots .on i{width:26px;background:var(--green-600)}
+.pf-dots+h2.sec{margin-top:14px}
+/* Photos: the newest large with Share, then Add a photo and two more. */
+.pf-big{position:relative;height:208px;border-radius:var(--radius-3xl);overflow:hidden}
+.pf-big>button:first-child{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.pf-big img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-big>button:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,30,24,0) 55%,rgba(2,30,24,.82))}
+.pf-big .cap{position:absolute;left:16px;bottom:14px;color:#fff;font-size:14px;line-height:20px;z-index:1;text-align:left;pointer-events:none}
+.pf-big .cap b{display:block;font:700 20px/26px var(--display);font-variation-settings:"wdth" 82}
+.pf-big .btn{position:absolute;right:14px;bottom:16px;z-index:1}
+.pf-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pf-g3>button{height:112px;border-radius:14px;overflow:hidden;position:relative;display:block;padding:0;border:0;background:none;cursor:pointer}
+.pf-g3 img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-g3 .add{background:var(--grey-50);box-shadow:inset 0 0 0 1px var(--grey-100);color:var(--grey-700);display:grid;place-content:center;justify-items:center;gap:4px;font-size:13px;line-height:18px;font-weight:600}
+.pf-g3 .add svg{width:22px;height:22px;color:var(--grey-600)}
+.pf-all{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pf-all>button{position:relative;height:180px;border-radius:14px;overflow:hidden;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.pf-all img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-all>button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,30,24,0) 55%,rgba(2,30,24,.78))}
+.pf-all .cap{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-size:12px;line-height:16px;z-index:1}
+.pf-all .cap b{display:block;font-size:14px;line-height:18px}
+/* Sharing a photo: Campa's logo and web address sit small in the bottom right
+   corner of the picture that's shared (watermark B, 22 Dec 2026). */
+.pf-shot{position:relative;width:100%;aspect-ratio:4/5;border-radius:var(--radius-2xl);overflow:hidden;background:var(--green-700)}
+.pf-shot>img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-wm{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:stretch;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35));pointer-events:none}
+.pf-wm .hz{display:flex;align-items:center;gap:6px}
+.pf-wm .gl{width:21px;height:21px;display:block}
+.pf-wm .wordmark{height:15px;width:auto;display:block;fill:currentColor;color:#fff}
+.pf-wm .wordmark path{fill:currentColor}
+.pf-wm .url{font:500 8px/10px var(--body);margin-top:5px;opacity:.72;letter-spacing:.02em;text-align:center;white-space:nowrap}
+.pf-shbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+/* Settings now opens from Profile, so it has a back button like any screen under a tab. */
+#tab-settings>.detail-head .title{flex:1}
 </style>
 </head>
 <body>
@@ -5238,9 +5352,14 @@ window.SPLASH_PHOTO='img/splash.webp';
     
   </section>
 
+  <!-- PROFILE (MAIN, Joseph Spanti, 22 Dec 2026): the fifth tab. Settings opens from the cog. -->
+  <section class="screen hidden" id="tab-profile" aria-label="Profile">
+    <div class="pagehead"><h1 class="page">Profile</h1><div class="hdact"><button class="icon-btn" id="pfSettings" data-go="settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <div id="pfPage"></div>
+  </section>
   <!-- SETTINGS -->
   <section class="screen hidden" id="tab-settings" aria-label="Settings">
-    <div class="pagehead"><h1 class="page">Settings</h1></div>
+    <div class="detail-head"><button class="icon-btn" id="setBack" data-go="profile" aria-label="Back to Profile"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span class="title" role="heading" aria-level="1">Settings</span><span style="width:40px"></span></div>
     <div class="list setprofile" style="margin:8px 0 16px"><button class="row" data-view="profile"><div class="avatar">JS</div><div class="main"><b id="setName">Joseph S.</b><span id="setSub">Gold Coast · Tennis 3.5, Padel 3.0</span></div></button></div><button type="button" class="pfnudge hidden" id="pfNudge" data-view="profile"><span class="pfring" id="pfRing" aria-hidden="true"></span><span class="pftx"><b id="pfNudgeT">Finish your profile</b><small id="pfNudgeSub"></small></span><span class="pfgo">Finish</span></button>
     <div class="set-group">
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Area<small id="setArea">Gold Coast</small></span><button class="btn btn-secondary btn-sm" id="setAreaBtn">Edit</button></div>
@@ -5452,7 +5571,7 @@ window.SPLASH_PHOTO='img/splash.webp';
     <button data-tab="notifications"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="nBadge" aria-hidden="true"></span></span>Alerts</button>
     <button data-tab="groups"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="badge hidden" id="gBadge" style="background:var(--fg-brand-secondary)"></span></span>Community</button>
     <button data-tab="calendar"><span class="ico"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>Calendar</button>
-    <button data-tab="settings"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>Settings</button>
+    <button data-tab="profile"><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h5.2a5 5 0 0 0 0 6z"/><path d="m14.3 16.53.92-.38M15.23 13.85l-.92-.38M16.85 12.23l-.38-.92M16.85 17.77l-.38.92M19.15 12.23l.38-.92M19.53 18.7l-.38-.93M20.77 13.85l.92-.38M20.77 16.15l.92.38"/><circle class="cogc" cx="18" cy="15" r="3" fill="#fff"/></svg></span>Profile</button>
 </nav>
 </div>
 
@@ -5617,7 +5736,7 @@ document.addEventListener('scroll',e=>{const c=e.target.closest&&e.target.closes
 const ROLL=['img/ev/g16','img/ev/g17','img/ev/g1','img/ev/g8','img/ev/g15','img/ev/g10','img/ev/g3','img/ev/g9','img/ev/g4','img/ev/g11','img/ev/g5','img/ev/g6','img/ev/g12','img/ev/g13','img/ev/g2','img/ev/g7','img/ev/g14','img/ev/grp-mermaid','img/ev/grp-nerang','img/ev/grp-burleigh'].map(x=>x+'.webp');
 let _pick={sel:[],max:5,cb:null}; /* 5 photos max everywhere, to keep storage down (Joseph, 6 Dec 2026) */
 function openPicker(opts){
-  _pick={sel:(opts.existing||[]).map(x=>x.src).filter(x=>ROLL.includes(x)),max:opts.max||6,cb:opts.done,up:opts.upload||null};
+  _pick={sel:(opts.existing||[]).map(x=>x.src).filter(x=>ROLL.includes(x)),max:opts.max||6,cb:opts.done,up:opts.upload||null,nocrop:!!opts.nocrop};
   const w=document.getElementById('pickWrap');
   document.getElementById('pickSrc').innerHTML=['Recents','Albums','Camera'].map((x,i)=>`<button type="button" class="${i?'':'on'}">${x}</button>`).join('');
   document.getElementById('pickGrid').innerHTML=ROLL.map((src,i)=>`<button type="button" class="pickcell" data-pc="${i}"><img src="${src}" alt="Photo ${i+1}" loading="lazy"><span class="pickbadge"></span></button>`).join('');
@@ -5750,7 +5869,7 @@ function cropSave(){
   document.getElementById('cropCancel').onclick=()=>{closeCrop();};
   document.getElementById('cropDone').onclick=()=>{cropSave();const cb=_crop.cb;closeCrop();if(cb)cb(_crop.list);};
   document.getElementById('pickCancel').onclick=closePicker;
-  const go=()=>{const sel=_pick.sel.slice(),cb=_pick.cb;if(!sel.length)return;closePicker();openCrop(sel,list=>{if(cb)cb(list);});};
+  const go=()=>{const sel=_pick.sel.slice(),cb=_pick.cb;if(!sel.length)return;closePicker();if(_pick.nocrop){if(cb)cb(sel.map(src=>({src})));return;}openCrop(sel,list=>{if(cb)cb(list);});};
   document.getElementById('pickDone').onclick=go;
   document.getElementById('pickNext').onclick=go;
   addEventListener('resize',()=>{if(!document.getElementById('cropWrap').hidden)cropShow(_crop.i);});
@@ -6141,7 +6260,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pfc]');if(
 /* Profile stats, reliability and milestones (Joseph Spanti, 19 Dec 2026, MAIN). Sample numbers, like the rest of MAIN.
    Reliability is private: only you and the organisers of games you join see it, so it never shows in the preview.
    Milestones come from your own play only: no scores, no leaderboards. */
-const ME_STATS={games:42,came:41,streak:6,met:31};
+const ME_STATS={games:42,came:41,streak:6,met:31,places:8,played:19};
 const MS_I=(()=>{const i=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;return {
   flag:i('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'),
   star:i('<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z"/>'),
@@ -6159,6 +6278,113 @@ function openMilestones(){const M=milestones(),nx=M.find(m=>m.left>0);shareOpene
   document.getElementById('shareBody').innerHTML=`<p class="mssub">${M.filter(m=>m.on).length} earned${nx?` · next: ${nx.t}, ${nx.left} to go`:''}</p><div class="msgrid" role="list">${M.map(m=>msTile(m).replace('<span class="ms','<span role="listitem" aria-label="'+m.t+(m.d?', '+m.d:'')+(m.on?', earned':', not yet')+'" class="ms')).join('')}</div>`;
   document.getElementById('shareBg').classList.remove('hidden');const p=document.getElementById('sharePop');p.classList.remove('hidden');p.focus({preventScroll:true});if(typeof haptic==='function')haptic('tap');}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-milestones]'))openMilestones();});
+
+/* ===== Profile tab (MAIN, Joseph Spanti, 22 Dec 2026, canvas board VD 4) =====
+   Sample numbers, like the rest of MAIN. "Players met" is everyone from the same games
+   and groups (31); "People you've played" is only those you actually played with or
+   against (19). Photos change in place with the small cameras; everything else is
+   edited in Settings, Your profile. */
+const PF_PLAYED=[['Priya',12],['Sam',9],['Mia',8],['Tom',6],['Jo',5],['Kai',4],['Alex',3],['Ava',3],['Ben',2],['Ella',2],['Zoe',2],['Nina',2],['Grace',1],['Liam',1],['Noah',1],['Rafa',1],['Chris',1],['Hannah',1],['Dan',1]];
+let PF_PHOTOS=[
+  {src:'img/ev/st-pickleball-12.webp',t:'Tuesday doubles',d:'15 Dec',pos:'50% 40%'},
+  {src:'img/ev/st-pickleball-14.webp',t:'Sunday social',d:'13 Dec',pos:'50% 40%'},
+  {src:'img/ev/st-tennis-23.webp',t:'Saturday hit',d:'12 Dec',pos:'50% 45%'},
+  {src:'img/ev/st-tennis-12.webp',t:'Burleigh mixer',d:'6 Dec',pos:'50% 40%'},
+  {src:'img/ev/st-padel-12.webp',t:'Friday padel',d:'28 Nov',pos:'50% 50%'},
+  {src:'img/ev/grp-burleigh.webp',t:'First game',d:'2 Nov',pos:'50% 50%'}];
+const PF_I={
+  games:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3 3 3 9.8 0 12.8"/><path d="M18.4 5.6c-3 3-3 9.8 0 12.8"/>',
+  met:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  pin:'<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  add:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  share:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'};
+const pfSvg=(d,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const PF_CAM='<span>'+pfSvg(PF_I.add)+'</span>';
+const PF_GLOBE='<svg class="gl" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="22"><circle cx="200" cy="200" r="180"/><line x1="200" y1="20" x2="200" y2="380"/><line x1="20" y1="200" x2="380" y2="200"/><path d="M61.436,148 A160,104 0 0 1 338.564,148"/><path d="M338.564,252 A160,104 0 0 1 61.436,252"/><path d="M148,338.564 A104,160 0 0 1 148,61.436"/><path d="M252,61.436 A104,160 0 0 1 252,338.564"/></svg>';
+function pfCoverImg(){const k=Object.keys(me.levels)[0]||'tennis';
+  return me.cover?`<img class="pf-cv" src="${esc(me.cover)}" alt="" onerror="this.remove()">`:(PHOTO[k]?`<img class="pf-cv" src="${PHOTO[k].srcs[0]}" alt="">`:'');}
+/* One card per pattern in how you play. Each has a headline, one line, a chart and a key. */
+function pfCards(){
+  const bars=(cls,list)=>`<div class="pf-bars${cls?' '+cls:''}" aria-hidden="true">${list.map(([h,u,c])=>`<span class="${c||''}">${c==='nx'?'<i></i>':`<i style="height:${h}px"></i>`}<u>${u||''}</u></span>`).join('')}</div>`;
+  const key=(a,b)=>`<div class="pf-key"><span><i></i>${a}</span><span><i class="k1"></i>${b}</span></div>`;
+  const ks=Object.keys(me.levels),sg={tennis:28,padel:10,pickleball:4},mx=Math.max(...ks.map(k=>sg[k]||2));
+  const card=(t,line,body,label)=>`<div class="pf-card" role="group" aria-roledescription="card" aria-label="${esc(label||t)}"><div class="t"><b>${t}</b><span>${line}</span></div>${body}</div>`;
+  return [
+    card(`${ME_STATS.streak} weeks in a row`,'Your best is 9. Play on Tuesday to make it 7.',
+      bars('',[[24,'Oct'],[48],[24],[24],[48,'Nov'],[4,'','z'],[24,'','on'],[48,'','on'],[24,'Dec','on'],[24,'','on'],[48,'','on'],[72,'','on'],[0,'Tue','nx']])+key('Earlier weeks','This run'),
+      `${ME_STATS.streak} weeks in a row. Your best is 9.`),
+    card('Evenings are your time','Most of your games start after 5pm. Afternoons come next.',
+      bars('d4',[[14,'Morning'],[8,'Midday'],[22,'Afternoon'],[72,'Evening','on']])+key('Other times','Your top time')),
+    card(`${ks.length} sport${ks.length===1?'':'s'}`,ks.length>1?`${label(ks[0])} is your main game. ${label(ks[1])} is catching up.`:`All your games are ${label(ks[0]||'tennis').toLowerCase()}.`,
+      `<div class="pf-spl" aria-hidden="true">${ks.slice(0,3).map((k,i)=>`<div class="${i?'':'on'}"><i>${ico(k,'i sm')}</i><span class="sn">${label(k)}</span><span class="sb"><i style="width:${Math.round((sg[k]||2)/mx*100)}%"></i></span><b>${sg[k]||2}</b></div>`).join('')}</div><div class="pf-key"><span>Games played in each sport</span></div>`),
+    card('Tuesday is your day','You’ve played 14 games on a Tuesday, more than any other day.',
+      bars('d7',[[15,'Mon'],[72,'Tue','on'],[21,'Wed'],[31,'Thu'],[10,'Fri'],[26,'Sat'],[41,'Sun']])+key('Other days','Your top day'))];
+}
+function renderProfile(){
+  const w=document.getElementById('pfPage');if(!w)return;
+  const ks=Object.keys(me.levels),cards=pfCards(),ph=PF_PHOTOS;
+  const pimg=(p,alt)=>`<img src="${esc(p.src)}" alt="${alt?esc(alt):''}" loading="lazy" style="object-position:${p.pos||'50% 50%'}">`;
+  w.innerHTML=`
+  <div class="pf-ban">${pfCoverImg()}
+    <button type="button" class="pf-cam ban" data-pfcam="cover" aria-label="Change your banner photo">${PF_CAM}</button>
+    <div class="pf-in"><div class="pf-av"><div class="pf-face">${me.photo?`<img src="${esc(me.photo)}" alt="">`:esc(myIni())}</div>
+      <button type="button" class="pf-cam face" data-pfcam="face" aria-label="${me.photo?'Change':'Add'} your profile photo">${PF_CAM}</button></div>
+      <div class="pf-nm"><b>${esc(me.name)}</b><span>${esc(me.area)}</span></div></div>
+  </div>
+  <div class="pf-st"><div><i>${pfSvg(PF_I.games)}</i><b>${ME_STATS.games}</b>Games</div><div><i>${pfSvg(PF_I.met)}</i><b>${ME_STATS.met}</b>Players met</div><div><i>${pfSvg(PF_I.pin)}</i><b>${ME_STATS.places}</b>Locations</div></div>
+  ${ks.length?`<h2 class="sec">Your sports</h2>
+  <div class="pf-row pf-sp">${ks.map(k=>`<button type="button" data-view="sport" data-sport="${k}"><i>${ico(k,'i')}</i><span>${label(k)}<b>${lvlShow(me.levels[k],k)}</b></span></button>`).join('')}</div>`:''}
+  <h2 class="sec">People you've played <button type="button" class="link more" data-view="pfplayed">See all ${ME_STATS.played}</button></h2>
+  <div class="pf-row pf-pp">${PF_PLAYED.slice(0,8).map(([n,c])=>`<button type="button" data-view="host" data-host="${esc(n)}"><span class="pf-ppav">${ini(n)}${face(n)}</span><b>${esc(n)}</b><small>${c} game${c>1?'s':''}</small></button>`).join('')}</div>
+  <h2 class="sec">Statistics</h2>
+  <div class="pf-row pf-sc" id="pfCards" tabindex="0" aria-label="Statistics, swipe for more">${cards.join('')}</div>
+  <div class="pf-dots" id="pfDots" role="tablist" aria-label="Statistics">${cards.map((c,i)=>`<button type="button" role="tab" class="${i?'':'on'}" aria-selected="${!i}" aria-label="Card ${i+1} of ${cards.length}" data-pfdot="${i}"><i></i></button>`).join('')}</div>
+  <h2 class="sec">Photos${ph.length>3?` <button type="button" class="link more" data-view="pfphotos">See all ${ph.length}</button>`:''}</h2>
+  ${ph[0]?`<div class="pf-big"><button type="button" data-pfshare="0" aria-label="Share ${esc(ph[0].t)}, ${esc(ph[0].d)}">${pimg(ph[0])}</button><span class="cap"><b>${esc(ph[0].t)}</b>${esc(ph[0].d)}</span><button type="button" class="btn btn-secondary btn-sm" data-pfshare="0">${pfSvg(PF_I.share,'i sm')}Share</button></div>`:''}
+  <div class="pf-g3"><button type="button" class="add" data-pfcam="photo">${pfSvg(PF_I.add)}Add a photo</button>${ph.slice(1,3).map((p,i)=>`<button type="button" data-pfshare="${i+1}" aria-label="Share ${esc(p.t)}, ${esc(p.d)}">${pimg(p)}</button>`).join('')}</div>`;
+  pfDotsWire();
+}
+function pfDotsWire(){const sc=document.getElementById('pfCards');if(!sc)return;
+  const set=()=>{const c=sc.querySelector('.pf-card');if(!c)return;const step=c.offsetWidth+12;const i=Math.min(Math.round(sc.scrollLeft/step),sc.children.length-1);
+    document.querySelectorAll('#pfDots [data-pfdot]').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);});};
+  sc.addEventListener('scroll',()=>requestAnimationFrame(set),{passive:true});}
+/* Photos change in place. The banner and your round photo open the photo picker;
+   the banner keeps its free stock option and a way back to your sport photo. */
+function pfPickFace(){openPicker({max:1,nocrop:true,existing:[],done:l=>{if(l&&l[0]){me.photo=l[0].src;syncMe();renderProfile();toast('Profile photo updated.');}}});}
+function pfPickCover(){const k=Object.keys(me.levels)[0]||'tennis';
+  shareOpener=document.activeElement;
+  document.getElementById('shareTitle').textContent='Banner photo';
+  document.getElementById('shareBody').innerHTML=`<p class="hint" style="margin:0 0 12px">It sits behind your name at the top of your profile.</p><div class="list">
+    <button type="button" class="row" data-pfcov="photo"><div class="main"><b>${me.cover?'Choose another photo':'Choose a photo'}</b><span>From your phone</span></div></button>
+    <button type="button" class="row" data-pfcov="stock"><div class="main"><b>Free stock photo</b><span>${label(k)} photos you can use</span></div></button>
+    ${me.cover?`<button type="button" class="row" data-pfcov="reset"><div class="main"><b>Use my ${label(k).toLowerCase()} photo</b><span>The one Campa shows by default</span></div></button>`:''}</div>`;
+  document.getElementById('shareBg').classList.remove('hidden');const p=document.getElementById('sharePop');p.classList.remove('hidden');p.focus({preventScroll:true});}
+function pfShare(i){const p=PF_PHOTOS[i];if(!p)return;shareOpener=document.activeElement;
+  document.getElementById('shareTitle').textContent='Share photo';
+  document.getElementById('shareBody').innerHTML=`<div class="pf-shot"><img src="${esc(p.src)}" alt="${esc(p.t)}, ${esc(p.d)}" style="object-position:${p.pos||'50% 50%'}"><div class="pf-wm" aria-hidden="true"><span class="hz">${PF_GLOBE}${WORDMARK}</span><span class="url">www.${LINK_HOST}</span></div></div>
+    <p class="hint" style="margin:10px 0 0">Campa's logo and web address go small in the corner.</p>
+    <div class="pf-shbtns"><button type="button" class="btn btn-secondary btn-md" data-pfsave>Save</button><button type="button" class="btn btn-primary btn-md" data-pfsend>${pfSvg(PF_I.share,'i sm')}Share</button></div>`;
+  document.getElementById('shareBg').classList.remove('hidden');const s=document.getElementById('sharePop');s.classList.remove('hidden');s.focus({preventScroll:true});if(typeof haptic==='function')haptic('tap');}
+document.addEventListener('click',e=>{
+  const cam=e.target.closest('[data-pfcam]');
+  if(cam){const k=cam.dataset.pfcam;
+    if(k==='face')pfPickFace();
+    else if(k==='cover')pfPickCover();
+    else openPicker({max:1,nocrop:true,existing:[],done:l=>{if(l&&l[0]){PF_PHOTOS.unshift({src:l[0].src,t:'New photo',d:'Today'});renderProfile();toast('Photo added.');}}});
+    return;}
+  const cv=e.target.closest('[data-pfcov]');
+  if(cv){const k=cv.dataset.pfcov,done=m=>{renderProfile();const pv=document.getElementById('pf-view');if(pv)pv.innerHTML=profilePreview();const pc=document.getElementById('pfCover');if(pc)pc.innerHTML=pfCoverHTML();toast(m);};closeShare();
+    if(k==='reset'){me.cover=null;done('Back to your sport photo.');}
+    else if(k==='photo')openPicker({max:1,existing:[],done:l=>{if(l&&l[0]){me.cover=l[0].src;done('Banner photo updated.');}}});
+    else openStock(Object.keys(me.levels)[0]||'tennis',0,n=>{const f=String(n).split(':')[1];me.cover='img/ev/'+f+'.webp';done('Banner photo updated.');});
+    return;}
+  const sh=e.target.closest('[data-pfshare]');
+  if(sh){pfShare(+sh.dataset.pfshare);return;}
+  if(e.target.closest('[data-pfsend]')){if(navigator.share&&window.isSecureContext){closeShare();toast('Opening your phone\'s share options.');}else{closeShare();toast('Would open your phone\'s share options with this picture.');}return;}
+  if(e.target.closest('[data-pfsave]')){closeShare();toast('Saved to your photos.');return;}
+  const d=e.target.closest('[data-pfdot]');
+  if(d){const sc=document.getElementById('pfCards'),c=sc&&sc.children[+d.dataset.pfdot];if(c)sc.scrollTo({left:c.offsetLeft-16,behavior:RM()?'auto':'smooth'});return;}
+});
 function profilePreview(){
   const ks=Object.keys(me.levels);
   return `<p class="hint" style="margin:8px 0 12px">This is how organisers and players in your groups see you.</p>
@@ -6786,7 +7012,7 @@ function matchWhen(g){
 const FACES=['Sam','Jo','Priya','Tom','Alex','Mia','Kai','Lou','Ben','Ava','Zoe','Ella','Grant G.','James D.'];
 const ME_PHOTO='';
 /* Venues and clubs show their logo, not a face (Joseph, 5 Dec 2026). */
-const face=n=>(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].logo)?`<img class="face logo" src="${HOSTS[n].logo}" alt="" onerror="this.remove()">`:(n==='You'||n===me.name)?'':FACES.includes(n)?`<img class="face" src="img/av/${n.toLowerCase().split(' ')[0]}.webp" alt="" loading="lazy" onerror="this.remove()">`:'';
+const face=n=>(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].logo)?`<img class="face logo" src="${HOSTS[n].logo}" alt="" onerror="this.remove()">`:(n==='You'||n===me.name)?(me.photo?`<img class="face" src="${esc(me.photo)}" alt="" onerror="this.remove()">`:''):FACES.includes(n)?`<img class="face" src="img/av/${n.toLowerCase().split(' ')[0]}.webp" alt="" loading="lazy" onerror="this.remove()">`:'';
 const myIni=()=>{const w=String(me.name||'').trim().split(/\s+/).filter(Boolean);return w.length>1?(w[0][0]+w[w.length-1][0]).toUpperCase():(w[0]||'JS').slice(0,2).toUpperCase();};
 const ini=n=>esc(n==='You'||n===me.name?myIni():(typeof HOSTS!=='undefined'&&HOSTS[n]&&HOSTS[n].venue)?String(n).split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase():String(n).slice(0,2).toUpperCase());
 function avStack(names){return '<span class="stack">'+names.slice(0,3).map(n=>`<span title="${esc(n)}">${ini(n)}${face(n)}</span>`).join('')+'</span>';}
@@ -11254,7 +11480,7 @@ const VIEWS={
       <div class="tpane hidden" id="pf-view" role="tabpanel">${profilePreview()}</div>
       <div class="tpane" id="pf-edit" role="tabpanel">
       <div class="profhero">
-        <button type="button" class="avatar xl addph" id="addPhoto" aria-label="Add a profile photo">${esc(me.name).slice(0,2).toUpperCase()}<span class="cam"><svg class="i sm" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span></button>
+        <button type="button" class="avatar xl addph" id="addPhoto" aria-label="Add a profile photo">${esc(myIni())}${face(me.name)}<span class="cam"><svg class="i sm" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span></button>
         <div><b class="pname">${esc(me.name)}</b><span>${esc(me.area)} · plays within ${me.radius} km</span><span>${me.style} player</span></div>
       </div>
       <div class="pstats"><div><b>${ME_STATS.games}</b><span>Games played</span></div><div><b>${ME_STATS.streak}</b><span>Week streak</span></div><div><b>${ME_STATS.met}</b><span>Players met</span></div></div>
@@ -11303,7 +11529,7 @@ const VIEWS={
         document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{const g=b.dataset.goal,on=!me.goals.includes(g);me.goals=on?[...me.goals,g]:me.goals.filter(x=>x!==g);b.setAttribute('aria-pressed',on);});
         document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const k=b.dataset.av,on=!me.avail.includes(k);me.avail=on?[...me.avail,k]:me.avail.filter(x=>x!==k);b.setAttribute('aria-pressed',on);});
         document.getElementById('flexSw').onclick=e=>{me.flex=!me.flex;e.currentTarget.setAttribute('aria-checked',me.flex);};
-        document.getElementById('addPhoto').onclick=()=>toast('Would open your camera or photo library.');
+        document.getElementById('addPhoto').onclick=()=>openPicker({max:1,nocrop:true,existing:[],done:l=>{if(l&&l[0]){me.photo=l[0].src;syncMe();const a=document.getElementById('addPhoto');if(a)a.innerHTML=esc(myIni())+face(me.name)+a.innerHTML.slice(a.innerHTML.indexOf('<span class="cam"'));toast('Profile photo updated.');}}});
         document.getElementById('profSave').onclick=()=>{syncMe();pop();};
       }};},
   /* New or edit community. Only groups you organise can go in; a group already in another
@@ -11767,6 +11993,8 @@ function syncMe(){
     document.getElementById('pfNudgeT').textContent=`Your profile is ${pct}% done`;
     document.getElementById('pfNudgeSub').textContent=miss.length?`Add ${miss.join(' and ')} for better game matches.`:'';
     nd.setAttribute('aria-label',`Your profile is ${pct}% done. Finish your profile`);}}
+  {const sa=document.querySelector('#tab-settings .setprofile .avatar');if(sa)sa.innerHTML=esc(myIni())+face(me.name);}
+  try{const tp=document.getElementById('tab-profile');if(tp&&!tp.classList.contains('hidden'))renderProfile();}catch(e){}
   setAreaLabel(me.area);
 }
 let sheetKey=null, sheetScope=null, sheetOpener=null;
@@ -12326,7 +12554,8 @@ function placeTabPill(animate){/* pill retired, see the .tabpill rule */ return;
 window.addEventListener('load',()=>placeTabPill(false));window.addEventListener('resize',()=>placeTabPill(false));
 function goTab(t){
   tab=t; stack=[]; current=null; show('tab-'+t);
-  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',(b.dataset.tab===t||(t==='settings'&&b.dataset.tab==='profile'))?'page':'false'));
+  if(t==='profile')renderProfile();
   requestAnimationFrame(()=>placeTabPill(true));
   if(t==='calendar') renderCalendar();
   document.getElementById('tab-'+t).scrollTop=0;
@@ -14597,6 +14826,10 @@ function renderNeedsYou(){const el=document.getElementById('needsYou');if(!el)re
 
 
 /* 1 on 1 games: a hit for two is a normal game with two spots, posted from New game and found with the Game type filter. Proposed for after the pilot. */
+
+/* Profile's See all screens (MAIN, 22 Dec 2026). */
+VIEWS.pfplayed=function(){return {title:"People you've played",html:`<p class="hint" style="margin-top:0">People you've played with or against, most games first.</p><div class="list">${PF_PLAYED.map(([n,c])=>`<button type="button" class="row" data-view="host" data-host="${esc(n)}"><div class="avatar">${ini(n)}${face(n)}</div><div class="main"><b>${esc(n)}</b><span>${c} game${c>1?'s':''} together</span></div></button>`).join('')}</div>`};};
+VIEWS.pfphotos=function(){return {title:'Photos',html:`<div class="pf-all">${PF_PHOTOS.map((p,i)=>`<button type="button" data-pfshare="${i}" aria-label="Share ${esc(p.t)}, ${esc(p.d)}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${p.pos||'50% 50%'}"><span class="cap"><b>${esc(p.t)}</b>${esc(p.d)}</span></button>`).join('')}</div>`};};
 VIEWS.lfg=function(){
   /* Real inputs, not a fixed set of chips: any sport, any date, any time, any area. */
   const AREAS=[...new Set(VENUES.map(x=>x.area).concat(Object.keys(VENUE_LL)))].sort();
@@ -14828,10 +15061,10 @@ const TOUR_STEPS=[
    b:"Tap Can't make it. Drop out 24 hours or more before and choose full Campa credit, or the game price back on your card. Inside 24 hours there's no credit or refund.",
    cta:'Next',
    before(){tourShut();stack=[];goTab('home');const g=games.find(x=>!isPast(x)&&!x.cancelled&&!isHost(x)&&x.mine==='in'&&payOf(x).mode!=='free')||games.find(x=>!isPast(x)&&!x.cancelled&&!isHost(x)&&x.mine==='in');if(g)openGame(g.id);}},
-  {sel:'#tabs [data-tab="settings"]', t:'Settings is where you change your details',
-   b:'Your name, photo, area and alerts. You can replay this tour from here any time.',
+  {sel:'#tabs [data-tab="profile"]', t:'Profile is you',
+   b:'Your stats, sports, photos and the people you\'ve played. Tap a camera to change a photo. The cog at the top opens Settings, where you change your details and alerts, and replay this tour.',
    cta:'Next',
-   before(){tourShut();stack=[];goTab('settings');}},
+   before(){tourShut();stack=[];goTab('profile');}},
   /* Organisers only (the list is filtered by who is looking). */
   {host:true, sel:'#createBtn', t:'Post a game',
    b:'As an organiser, tap + to create a game in one of your groups. Set the time, courts, spots and price, then invite players on Campa or share the link.',
@@ -15179,6 +15412,7 @@ document.getElementById('tab-notifications').addEventListener('click',e=>{const 
       if(typeof ob!=='undefined'&&ob.step>0){ob.lvg=null;ob.step--;obRender();return true;}
       return false;}
     if(stack.length){pop();return true;}
+    if(tab==='settings'){goTab('profile');return true;}
     if(tab!=='home'){goTab('home');return true;}
     return false;}
   const guard=()=>{try{history.pushState({campa:1},'');}catch(e){}};
