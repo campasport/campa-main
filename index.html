@@ -666,6 +666,23 @@ nav.tabs .ico{position:relative}
 
 .toast{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--green-800);color:var(--text-on-brand);padding:12px 16px;border-radius:var(--radius-xl);font-size:var(--text-sm);display:none;z-index:60}
 .toast.show{display:block}
+/* Invite Campa players to a game (Joseph Spanti, 22 Dec 2026, MAIN): a row of people at the top of the
+   host's share sheet, tap to tick, then Send. More opens the full list. */
+.ivsec{margin:20px 0 4px}.ivsec h3{font:700 16px/24px var(--body);margin:0 0 2px;color:var(--text-primary)}.ivsec>p{margin:0 0 14px;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.ivrow{display:flex;gap:8px;justify-content:space-between}
+.ivp{all:unset;box-sizing:border-box;width:60px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500;color:var(--text-primary);position:relative;cursor:pointer;text-align:center}
+.ivp:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:12px}
+.ivp .avatar{width:56px;height:56px;font-size:18px}.ivp[aria-pressed="true"] .avatar{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green-700)}
+.ivp .tk{position:absolute;top:38px;right:0;width:22px;height:22px;border-radius:50%;background:var(--green-700);border:2px solid #fff;display:none;place-items:center}.ivp[aria-pressed="true"] .tk{display:grid}
+.ivp .tk svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none}
+.ivp[aria-disabled="true"]{cursor:default}.ivp[aria-disabled="true"] .avatar{opacity:.55}.ivp small{display:block;font-size:12px;line-height:14px;color:var(--text-secondary);font-weight:500}
+.ivp .ivmore{width:56px;height:56px;border-radius:50%;background:var(--green-50);display:grid;place-items:center;color:var(--green-700)}.ivp .ivmore svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.ivsend{margin-top:16px}.orlink{font:700 16px/24px var(--body);margin:24px 0 12px;color:var(--text-primary)}
+.ivnone{margin:0;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.ivsrch{margin:0 0 8px}.ivh{font:700 13px/18px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--text-secondary);margin:18px 0 6px}
+.ivlist .row .main span{font-size:13px}
+.ivfoot{position:sticky;bottom:0;background:#fff;margin:12px -16px 0;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 16px);box-shadow:0 -8px 12px -8px rgba(16,24,40,.16)}
+.seatinv{margin:6px 0 0;font-size:14px;line-height:20px;color:var(--text-secondary)}
 .alertbar{position:sticky;z-index:6;display:flex;align-items:center;gap:12px;margin:-16px -16px 16px;padding:10px 8px 10px 16px;background:var(--green-50);color:var(--text-primary);box-shadow:0 8px 12px -8px rgba(16,24,40,.16)}
 .alertbar .abico{width:32px;height:32px;border-radius:50%;background:var(--bg-brand-solid);color:var(--text-on-brand);display:flex;align-items:center;justify-content:center;flex:none}
 .alertbar .abico svg{width:18px;height:18px}
@@ -5235,6 +5252,7 @@ window.SPLASH_PHOTO='img/splash.webp';
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Daily summary<small>One message at 7am</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Daily summary"></button></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Sync my games to my phone calendar<small>Games you join appear in Apple or Google Calendar, and update if they change</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Add my games to my phone calendar" id="setCalSync"></button></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Game reminders<small>One reminder, 2 hours before</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Game reminders"></button></div>
+      <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg><span>Game invites<small>From people you've played with or share a group with, and hosts who find you in People</small></span><button class="switch" role="switch" id="gInvSw" aria-checked="true" aria-label="Game invites"></button></div>
     </div>
     <div class="set-group">
       <button class="toggle" data-view="levels" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-6M9 20V8M15 20v-9M21 20V4"/></svg><span>Sports and levels<small>Your level for each sport</small></span></button>
@@ -7304,9 +7322,83 @@ function listSearch(id,n){const i=document.getElementById(id);if(i)i.closest('.s
 const listQ=id=>{const i=document.getElementById(id);return i?i.value.trim().toLowerCase():'';};
 const noMatch=(what,q)=>`<p class="hint notice" role="status">No ${what} match \u201c${esc(q)}\u201d.</p>`;
 function renderInvites(){const el=document.getElementById('invList');if(!el)return;
-  listSearch('iq',invites.length);const iq=listQ('iq'),hit=v=>!iq||(v.group+' '+v.from+' '+label(v.sport)).toLowerCase().includes(iq);
-  el.innerHTML=invites.length&&!invites.some(hit)?noMatch('invites',iq):invites.length?invites.map((v,i)=>!hit(v)?'':`<div class="invcard"><div class="gph">${ico(v.sport)}${picCar(v)}</div><div style="padding:12px 16px"><b>${esc(v.group)}</b><span class="invfrom"><span class="avatar xs">${face(v.from)}</span>${esc(v.from)} invited you · ${mem(v.members)}</span><div class="pick two" style="margin-top:12px"><button type="button" data-inv="${i}" data-a="no">Decline</button><button type="button" data-inv="${i}" data-a="yes" aria-pressed="true">Join</button></div></div></div>`).join(''):emptyState(EI.users,'No invites right now','When someone invites you to their group, it shows up here.');
-  const d=document.querySelector('#tab-groups [data-pane="g-inv"] .tdot'); if(d){d.textContent=invites.length;d.classList.toggle('hidden',!invites.length);}if(typeof updateMsgBadge==='function'&&document.getElementById('chatFab'))updateMsgBadge();}
+  const gi=typeof liveGInv==='function'?liveGInv():[],tot=invites.length+gi.length;
+  listSearch('iq',tot);const iq=listQ('iq'),hit=v=>!iq||(v.group+' '+v.from+' '+label(v.sport)).toLowerCase().includes(iq),ghit=v=>!iq||(v.title+' '+v.from).toLowerCase().includes(iq);
+  el.innerHTML=tot&&!invites.some(hit)&&!gi.some(ghit)?noMatch('invites',iq):tot?gi.filter(ghit).map(ginvCard).join('')+invites.map((v,i)=>!hit(v)?'':`<div class="invcard"><div class="gph">${ico(v.sport)}${picCar(v)}</div><div style="padding:12px 16px"><b>${esc(v.group)}</b><span class="invfrom"><span class="avatar xs">${face(v.from)}</span>${esc(v.from)} invited you · ${mem(v.members)}</span><div class="pick two" style="margin-top:12px"><button type="button" data-inv="${i}" data-a="no">Decline</button><button type="button" data-inv="${i}" data-a="yes" aria-pressed="true">Join</button></div></div></div>`).join(''):emptyState(EI.users,'No invites right now','When someone invites you to a game or their group, it shows up here.');
+  const d=document.querySelector('#tab-groups [data-pane="g-inv"] .tdot'); if(d){d.textContent=tot;d.classList.toggle('hidden',!tot);}if(typeof updateMsgBadge==='function'&&document.getElementById('chatFab'))updateMsgBadge();}
+/* ---------- Invite Campa players to a game (Joseph Spanti, 22 Dec 2026, MAIN) ----------
+   Hosts and co-hosts invite people already on Campa from the share sheet after posting, or from Share
+   later. Who can be invited: people you've played with, members of the game's group, and players of
+   that sport who chose "Show me in People". Never anyone blocked, or who has turned game invites off.
+   An invite doesn't hold a spot: as with the waitlist, the first to pay gets it. The person invited
+   gets an alert and a card in Community, Invites, with Decline and Pay & play. Sample data. */
+const GINV_OFF=new Set(['Zoe']);
+let gameInvites=[{title:'Wed night hit',from:'Sam',ago:'2m'}];
+const gTogether=n=>games.filter(g=>isPast(g)&&(g.attended||g.in||[]).includes('You')&&(g.attended||g.in||[]).includes(n)).length;
+const invBlocked=n=>blocked.has(n)||(me.blocked||[]).includes(n);
+function invCands(g){
+  const skip=n=>!n||n==='You'||n===me.name||g.in.includes(n)||(g.wait||[]).includes(n)||invBlocked(n)||GINV_OFF.has(n)||!!(HOSTS[n]||{}).venue;
+  const played=[...playedSet()].filter(n=>!skip(n)).sort((a,b)=>gTogether(b)-gTogether(a)||a.localeCompare(b));
+  const grp=groups.find(x=>x.name===g.group);
+  const mem=grp?memberList(grp).filter(n=>!skip(n)&&!played.includes(n)):[];
+  const near=Object.keys(HOSTS).filter(n=>{const h=HOSTS[n];return h&&h.kind==='player'&&!skip(n)&&!played.includes(n)&&!mem.includes(n)&&(h.sports||[]).includes(g.sport);});
+  return {played,mem,near,grp};}
+const canInvite=g=>!!g&&!g.one&&isHost(g)&&!g.cancelled&&!isPast(g);
+let invPick=new Set();
+const invBtnText=()=>invPick.size?`Send ${invPick.size} invite${invPick.size>1?'s':''}`:'Send invites';
+function invNames(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];}
+function sendInvites(g){const names=[...invPick];if(!names.length)return;g.invited=[...new Set([...(g.invited||[]),...names])];invPick=new Set();
+  closeShare();haptic('success');toast(`Invite sent to ${invNames(names)}.`);try{renderDetail();}catch(e){}}
+function syncInvBtns(){document.querySelectorAll('#shareBody [data-ivsend]').forEach(b=>{b.textContent=invBtnText();b.disabled=!invPick.size;});}
+/* The row at the top of the share sheet: up to four people, the ones you've played with most first. */
+function invSection(g){const c=invCands(g),all=[...c.played,...c.mem,...c.near],top=all.slice(0,4),sent=g.invited||[];
+  const TK='<span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>';
+  const person=n=>sent.includes(n)?`<span class="ivp" aria-disabled="true"><span class="avatar">${ini(n)}${face(n)}</span><span>${esc(n)}<small>Invited</small></span></span>`
+    :`<button type="button" class="ivp" data-ivp="${esc(n)}" aria-pressed="${invPick.has(n)}" aria-label="Invite ${esc(n)}"><span class="avatar">${ini(n)}${face(n)}</span>${TK}<span>${esc(n)}</span></button>`;
+  const more=all.some(n=>!sent.includes(n));
+  return `<div class="ivsec"><h3>Invite on Campa</h3><p>They get the invite in their app. ${c.played.length?"Picked from people you've played with.":'Picked from your group and players near you.'}</p>
+    ${top.length?`<div class="ivrow">${top.map(person).join('')}<button type="button" class="ivp" data-ivmore><span class="ivmore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span>More</span></button></div>
+    ${more?`<button type="button" class="btn btn-primary btn-block ivsend" data-ivsend>${invBtnText()}</button>`:''}`
+    :`<p class="ivnone">No one to invite yet. People you play with, and your group's members, show here.</p>`}</div>`;}
+function bindInvSection(g){document.querySelectorAll('#shareBody [data-ivp]').forEach(b=>b.onclick=()=>{const n=b.dataset.ivp;invPick.has(n)?invPick.delete(n):invPick.add(n);b.setAttribute('aria-pressed',invPick.has(n));haptic('light');syncInvBtns();});
+  const m=document.querySelector('#shareBody [data-ivmore]');if(m)m.onclick=()=>openInvPicker(g);
+  document.querySelectorAll('#shareBody [data-ivsend]').forEach(b=>b.onclick=()=>sendInvites(g));syncInvBtns();}
+/* More: everyone you can invite, in three lists, with a search. */
+function openInvPicker(g){const c=invCands(g),sent=g.invited||[];
+  const R=(n,sub)=>`<label class="row" data-ivname="${esc(n.toLowerCase())}"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${esc(n)}</b><span>${sent.includes(n)?'Invited':sub}</span></div><input type="checkbox" value="${esc(n)}"${invPick.has(n)||sent.includes(n)?' checked':''}${sent.includes(n)?' disabled':''} aria-label="Invite ${esc(n)}"></label>`;
+  const sec=(t,list,sub)=>list.length?`<div class="ivgrp"><div class="ivh">${esc(t)}</div><div class="list hostpick ivlist">${list.map(n=>R(n,sub(n))).join('')}</div></div>`:'';
+  const tg=n=>{const k=gTogether(n);return `${k} game${k===1?'':'s'} together`;};
+  const nr=n=>{const h=HOSTS[n]||{};return [h.area,LEVEL[n]!=null?lvlName(LEVEL[n]):''].filter(Boolean).join(' · ')||'Near you';};
+  document.getElementById('shareTitle').textContent='Invite players';
+  const any=c.played.length+c.mem.length+c.near.length;
+  document.getElementById('shareBody').innerHTML=`<div class="search ivsrch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input type="search" id="ivQ" placeholder="Search people on Campa" aria-label="Search people" autocomplete="off"></div>
+    ${sec('Played with you',c.played,tg)}${sec(c.grp?c.grp.name:'Your group',c.mem,()=>'Member')}${sec(`${label(g.sport)} players near you`,c.near,nr)}
+    <p class="hint notice ivnomatch" role="status" hidden>No one by that name you can invite.</p>
+    ${any?'':`<p class="ivnone">No one to invite yet. People you play with, and your group's members, show here.</p>`}
+    <p class="hint" style="margin:16px 0 0">You can invite people you've played with, people in your group, and nearby players who chose to be found in People. An invite doesn't hold a spot: the first to pay gets it.</p>
+    <div class="ivfoot"><button type="button" class="btn btn-primary btn-block" data-ivsend>${invBtnText()}</button></div>`;
+  document.querySelectorAll('#shareBody .ivlist input[value]').forEach(x=>x.onchange=()=>{x.checked?invPick.add(x.value):invPick.delete(x.value);syncInvBtns();});
+  const q=document.getElementById('ivQ');q.oninput=()=>{const v=q.value.trim().toLowerCase();let shown=0;
+    document.querySelectorAll('#shareBody .ivgrp').forEach(gp=>{let k=0;gp.querySelectorAll('[data-ivname]').forEach(r=>{const on=!v||r.dataset.ivname.includes(v);r.hidden=!on;if(on)k++;});gp.hidden=!k;shown+=k;});
+    document.querySelector('#shareBody .ivnomatch').hidden=!!shown||!v;};
+  document.querySelector('#shareBody [data-ivsend]').onclick=()=>sendInvites(g);syncInvBtns();
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');}
+/* Invites you've received: only games still open to you, and none once game invites are off. */
+const ginvGame=v=>games.find(x=>x.title===v.title&&!x.cancelled&&!isPast(x));
+function liveGInv(){if(me.gameInv===false)return [];return gameInvites.filter(v=>{const g=ginvGame(v);return g&&!g.mine&&!isHost(g)&&!invBlocked(v.from);});}
+const ginvFor=g=>liveGInv().find(v=>ginvGame(v)===g);
+function ginvCard(v){const g=ginvGame(v);return `<div class="invcard"><div class="gph">${ico(g.sport)}${picCar(g)}</div><div style="padding:12px 16px"><b>${esc(g.title)}</b><span class="invfrom"><span class="avatar xs">${face(v.from)}</span>${esc(v.from)} invited you · ${longDate(g)} · ${g.time}</span><span class="invfrom" style="margin-top:4px">${esc(g.venue)} · ${spotsText(g)} · ${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span><div class="pick two" style="margin-top:12px"><button type="button" data-ginv="${esc(g.title)}" data-a="no">Decline</button><button type="button" data-ginv="${esc(g.title)}" data-a="yes" aria-pressed="true">${payOf(g).mode==='free'?"I'm in":'Pay &amp; play'}</button></div></div></div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ginv]');if(!b)return;const v=gameInvites.find(x=>x.title===b.dataset.ginv);if(!v)return;const g=ginvGame(v);
+  if(b.dataset.a==='no'){gameInvites=gameInvites.filter(x=>x!==v);NSEEN['ginv|'+v.title]=2;try{nSeenSave();}catch(_){}renderInvites();renderGameInvAlerts();try{renderGroups();}catch(_){}toast(`Declined. ${v.from} isn't told.`);return;}
+  if(g){openGame(g.id);setTimeout(()=>{const a=document.querySelector('#rsvpBar [data-v="in"]');if(a)a.click();},450);}});
+function renderGameInvAlerts(){const l=document.getElementById('nList');if(!l)return;l.querySelectorAll('[data-ginvrow]').forEach(x=>(x.closest('.swipe')||x).remove());
+  const IC='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>';
+  const html=liveGInv().filter(v=>NSEEN['ginv|'+v.title]!==2).map(v=>{const g=ginvGame(v);
+    return `<button class="row" data-kind="game" data-ginvrow="1" data-nkey="ginv|${esc(v.title)}" data-open="${g.id}" data-imp="3"><div class="sicon">${IC}</div><div class="main"><b>${esc(v.from)} invited you to ${esc(g.title)}</b><span>${longDate(g)} · ${g.time} · ${esc(g.venue)} · ${spotsText(g)}</span></div><span class="ntime">${esc(v.ago)}</span>${nDot('ginv|'+v.title,'Unread')}</button>`;}).join('');
+  if(html)l.insertAdjacentHTML('afterbegin',html);try{initSwipe();}catch(_){}}
+setTimeout(()=>{renderGameInvAlerts();renderInvites();
+  const sw=document.getElementById('gInvSw');if(sw)sw.onclick=()=>{me.gameInv=me.gameInv===false;sw.setAttribute('aria-checked',String(me.gameInv!==false));renderGameInvAlerts();renderInvites();try{renderGroups();}catch(_){}
+    toast(me.gameInv===false?"Game invites off. Hosts can't invite you on Campa.":'Game invites on.');};},0);
 /* ---- Your games ----
    Filters appear only once the list is actually hard to scan: 8 or more upcoming
    games, or games across 3 or more sports. Filter chips above a two-game list look
@@ -8345,7 +8437,7 @@ function renderRateAlerts(){const l=document.getElementById('nList');if(!l)retur
   const STAR_S='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
   const html=games.filter(g=>canRate(g)&&!gameRatings[g.id]&&NSEEN['rate|'+g.id]!==2).sort((a,b)=>hoursUntil(b)-hoursUntil(a)).map(g=>{const ago=Math.max(1,Math.round(-hoursUntil(g)));
     return `<button class="row" data-kind="game" data-nkey="rate|${g.id}" data-rate="${g.id}" data-open="${g.id}" data-imp="3"><div class="sicon">${STAR_S}</div><div class="main"><b>How was ${esc(g.title)}?</b><span>Rate ${esc(hostOf(g))}\u2019s game. It takes 5 seconds</span></div><span class="ntime">${ago<24?ago+'h':Math.round(ago/24)+'d'}</span>${nDot('rate|'+g.id,'Unread')}</button>`;}).join('');
-  if(html)l.insertAdjacentHTML('afterbegin',html);initSwipe();}
+  if(html)l.insertAdjacentHTML('afterbegin',html);initSwipe();if(typeof renderGameInvAlerts==='function')renderGameInvAlerts();}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rate]');if(!r||r.closest('.swipe.open'))return;e.stopPropagation();{const d=r.querySelector('.unreaddot');if(d)d.remove();}openRate(games.find(x=>x.id===+r.dataset.rate));},true);
 setTimeout(renderRateAlerts,0);
 
@@ -8555,6 +8647,7 @@ function seatsHTML(g,ranked){
   const wl=g.wait.length?` · <button type="button" class="seatwait" id="seeWait">${g.wait.length} waiting</button>`:'';
   return `<div class="seats${vs?' duo':''}" role="group" aria-label="${g.in.length} of ${g.cap} spots taken">${all.join('')}</div>
     <p class="seatline">${g.in.length} of ${g.cap} going${g.cancelled?'':' · '}${g.cancelled?'':full?`<span class="sfull">Full</span>${wl}`:`<span class="${open<=2||big?'snear':''}">${open} spot${open>1?'s':''} left</span>${wl}`}</p>
+    ${isHost(g)&&(g.invited||[]).filter(n=>!g.in.includes(n)).length?`<p class="seatinv">Invited on Campa: ${esc(invNames(g.invited.filter(n=>!g.in.includes(n))))}</p>`:''}
     ${big&&g.in.length?`<button type="button" class="btn btn-secondary btn-block" data-seemore style="margin-top:14px">Show all players</button>`:''}`;}
 /* Get game alerts sits in a full-width bar pinned under the top bar, not inside the page
    where its place moved from game to game (Joseph, 22 Dec 2026). A soft shadow under it,
@@ -8602,7 +8695,7 @@ function renderDetail(){setTimeout(fixHeads,0);
       if(o&&co.length){const yes=[o,...co.filter(h=>h.st==='yes').map(h=>h.n)],pend=co.filter(h=>h.st==='pending').map(h=>h.n);const nm=n=>n==='You'?'you':HOSTS[n]?`<button class="orgname hostname" data-view="host" data-host="${esc(n)}">${esc(n)}</button>`:esc(n);
         const names=yes.length>1?yes.slice(0,-1).map(nm).join(', ')+' and '+nm(yes[yes.length-1]):nm(yes[0]);
         return `<div class="orgline cohost"><span class="avstack">${yes.map(n=>`<span class="avatar sm">${ini(n)}${face(n)}</span>`).join('')}</span><span class="orgtext"><span>Hosted by <b>${names.replace(/^you/,'You')}</b>${pend.length?`<small class="pendnote">${pend.map(esc).join(', ')} invited, waiting to confirm</small>`:''}</span><button class="link orggroup" data-group="${esc(g.group)}">${esc(g.group)}</button></span></div>`;}
-      return o?`<div class="orgline${HOSTS[o]?' tappable':''}" ${HOSTS[o]?`data-view="host" data-host="${o}"`:''}><span class="avatar sm">${ini(o)}${face(o)}</span><span class="orgtext">${HOSTS[o]?`<button class="orgname" data-view="host" data-host="${o}">${g.one?'Posted':'Organised'} by <b>${o}</b></button>`:`<span>${o==='You'?(g.one?'You posted this game':'You organise this game'):`${g.one?'Posted':'Organised'} by <b>${o}</b>`}</span>`}<button class="link orggroup" data-group="${esc(g.group)}">${esc(g.group)}</button></span>${HOSTS[o]?``:''}</div>`:'';})()}
+      return o?`<div class="orgline${HOSTS[o]?' tappable':''}" ${HOSTS[o]?`data-view="host" data-host="${o}"`:''}><span class="avatar sm">${ini(o)}${face(o)}</span><span class="orgtext">${HOSTS[o]?`<button class="orgname" data-view="host" data-host="${o}">${g.one?'Posted':'Organised'} by <b>${o}</b>${(ginvFor(g)||{}).from===o?', who invited you':''}</button>`:`<span>${o==='You'?(g.one?'You posted this game':'You organise this game'):`${g.one?'Posted':'Organised'} by <b>${o}</b>`}</span>`}<button class="link orggroup" data-group="${esc(g.group)}">${esc(g.group)}</button></span>${HOSTS[o]?``:''}</div>`:'';})()}
     ${g.cancelled?`<div class="urgent-card" style="margin:8px 0 12px"><b>Cancelled${g.cancelReason?': '+esc(g.cancelReason):''}</b><br><span style="font-size:var(--text-sm)">Everyone who replied has been told${payOf(g).mode==='fixed'?' and card payments refunded':''}.</span></div>`:''}
     <!-- Alerts and the two urgent notes sit straight under the title while you're playing
          (Joseph, 7 Dec 2026), so they're reachable at short notice. -->
@@ -8863,7 +8956,7 @@ function drawRsvp(g){
   } else {
     /* The price always sits on the left; the button stays short. */
     const payBtn=!host&&paid&&!iPaid(g);
-    info=host?`<b>Hosting</b><span>${g.in.length} of ${g.cap} in</span>`:price;
+    info=host?`<b>Hosting</b><span>${g.in.length} of ${g.cap} in</span>`:ginvFor(g)?`<b>${amt}</b><span>${esc(ginvFor(g).from)} invited you</span>`:price;
     /* Join is for groups now; a game is played (Joseph, 11 Dec 2026). */
     act=btn('in',host?"I'm playing too":payBtn?'Pay &amp; play':"I'm in");
     sub=g.mine==='maybe'?`You said maybe earlier. It does not hold a spot. ${link('maybe','Remove')}`:'';
@@ -11691,7 +11784,7 @@ function unreadTotal(){return msgKeys().reduce((a,k)=>a+(chats[k].unread||0),0);
 function updateMsgBadge(){
   const n=unreadTotal(), fab=document.getElementById('chatFab');
   renderMsgs();
-  const gb=document.getElementById('gBadge');if(gb){const t=n+invites.length;gb.textContent=t;gb.classList.toggle('hidden',!t);gb.closest('button').setAttribute('aria-label',`Groups${t?', '+t+' new':''}`);}
+  const gb=document.getElementById('gBadge');if(gb){const t=n+invites.length+(typeof liveGInv==='function'?liveGInv().length:0);gb.textContent=t;gb.classList.toggle('hidden',!t);gb.closest('button').setAttribute('aria-label',`Groups${t?', '+t+' new':''}`);}
   // The floating button counts what it opens: this game's thread, this group's chats, or everything.
   let f=n,lab='Messages';
   if(fab.dataset.dm){const c=chats['dm-'+fab.dataset.dm];f=(c&&c.unread)||0;lab='Chat with '+fab.dataset.dm;}
@@ -12828,7 +12921,7 @@ const DOCS={
     <h3>Location</h3>
     <p>If you share your location, it is used once to find suburbs near you and is not stored or shown to anyone.</p>
     <h3>Notifications</h3>
-    <p>Only about games you are in or waiting on. You choose per group, and you can turn them off at any time.</p>
+    <p>Only about games you are in or waiting on, and invites to games if you leave game invites on. You choose per group, and you can turn them off at any time.</p>
     <h3>Keeping it</h3>
     <p>We keep your data while your account is open. Delete your account and it is removed, apart from anything we have to keep for tax or legal reasons.</p>
     <h3>Your rights</h3>
@@ -12855,14 +12948,16 @@ function openShare(o){
   shareOpener=document.activeElement;
   const I={copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',sms:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'};
   let title,sub,sport,link,hint,what,srcObj;
-  if(o.type==='game'){const g=games.find(x=>x.id===o.id);srcObj=g;title=g.title;sub=`${DAYS[g.day%7]} ${g.time} · ${g.venue} · ${spotsText(g)}`;sport=g.sport;link=LINK_HOST+'/g/'+tok(g.id);hint='Anyone with the link can reply In with just a name. No account needed.';what='Share game';}
+  if(o.type==='game'){const g=games.find(x=>x.id===o.id);srcObj=g;title=g.title;sub=`${DAYS[g.day%7]} ${g.time} · ${g.venue} · ${spotsText(g)}`;sport=g.sport;link=LINK_HOST+'/g/'+tok(g.id);hint='Anyone with the link can reply In with just a name. No account needed.';what=canInvite(g)?'Invite players':'Share game';}
   else{const g=groups.find(x=>x.name===o.name)||invites.find(x=>x.group===o.name)||{sport:'all',members:''};srcObj=g;title=o.name;sub=`${mem(g.members)} · ${g.privacy||''}`;sport=g.sport;link=LINK_HOST+'/j/'+tok(o.name);hint=g.privacy==='Private'?'People who use this link ask to join. An organiser approves them.':'Anyone with the link can join.';what='Invite people';}
   document.getElementById('shareTitle').textContent=what;
   document.getElementById('shareBody').innerHTML=`<div class="lpv"><div class="th">${ico(sport)}${pic(srcObj)}</div><div class="main"><b>${esc(title)}</b><span>${esc(sub)}</span><span>${link}</span></div></div>
+    ${o.type==='game'&&canInvite(srcObj)?invSection(srcObj)+'<div class="orlink">Or share a link</div>':''}
     <div class="shareopts">${[['copy','Copy link','Link copied.'],['wa','WhatsApp','Would open WhatsApp with the link.'],['sms','Messages','Would open Messages with the link.'],['mail','Email','Would open your email app with the link.']].map(([k,l,m])=>`<button type="button" data-sh="${m}"><span class="ic"><svg class="i" viewBox="0 0 24 24">${I[k]}</svg></span>${l}</button>`).join('')}</div>
     ${o.type==='game'?`<div class="wapreview"><small>What your WhatsApp group sees</small><pre>${esc(waText(srcObj))}</pre><button type="button" class="link" id="seeGuest">See what someone without the app sees</button></div>`:''}
     <p class="hint">${hint}</p>`;
   const sg=document.getElementById('seeGuest'); if(sg) sg.onclick=()=>{closeShare();push({type:'guest',id:o.id});};
+  if(o.type==='game'&&canInvite(srcObj)){invPick=new Set();bindInvSection(srcObj);}
   document.querySelectorAll('#shareBody [data-sh]').forEach(b=>b.onclick=()=>{closeShare();toast(b.dataset.sh);});
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
   document.getElementById('shareClose').focus({preventScroll:true});
@@ -14707,7 +14802,7 @@ const TOUR_STEPS=[
    cta:'Next',
    before(){stack=[];goTab('notifications');}},
   {sel:'#tabs [data-tab="groups"]', t:'Community: the people behind the games',
-   b:'Your groups sit at the top, with all groups near you underneath. Each group has its members, its games and a group chat, and communities hold several groups. People lists the people and venues who run games, so you can follow them. Invites shows groups you have been asked to join.',
+   b:'Your groups sit at the top, with all groups near you underneath. Each group has its members, its games and a group chat, and communities hold several groups. People lists the people and venues who run games, so you can follow them. Invites shows games and groups you have been asked to join.',
    cta:'Next',
    before(){stack=[];goTab('groups');commTab('g-mine');}},
   {sel:'#tab-groups .ttabs [data-pane="g-msg"]', t:'Messages keeps your chats together',
@@ -14737,7 +14832,7 @@ const TOUR_STEPS=[
    before(){tourShut();stack=[];goTab('settings');}},
   /* Organisers only (the list is filtered by who is looking). */
   {host:true, sel:'#createBtn', t:'Post a game',
-   b:'As an organiser, tap + to create a game in one of your groups. Set the time, courts, spots and price, then share the link with your players.',
+   b:'As an organiser, tap + to create a game in one of your groups. Set the time, courts, spots and price, then invite players on Campa or share the link.',
    cta:'Next',
    before(){stack=[];goTab('home');}},
   /* The hosting strip in Alerts was retired when Hosting became a tab on Home, so this step

@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b81 · 22 Dec 2026
+
+- MAIN: hosts can invite people already on Campa to a game from the share sheet (Invite players, with More for the full list). The person invited gets an alert and a card in Community, Invites with Decline and Pay & play, and a Game invites switch in Settings turns them off.
+
 ## main-b80 · 22 Dec 2026
 
 - MAIN: game cards show the price once, at the bottom right, the same as TRIAL. It's no longer on the photo or at the end of the date line.
