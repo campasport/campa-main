@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- MAIN: game cards sit a little tighter: 12 above the going line instead of 16, so the spacing is 16, 12, 8, 12, 16.
+
 ## main-b74 · 22 Dec 2026
 
 - MAIN: game card spacing matches TRIAL: 16 from the photo to the title, 12 to the date, 8 to the level line, 16 to the going line and 16 to the bottom of the card, measured to the full letters.
