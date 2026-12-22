@@ -950,7 +950,12 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
    carries the distinction from the rows below, not a nested border. */
 /* Settings lead cards (Hosting, profile): the Home outline, so they stand out from the plain settings sections. 15px side padding keeps content aligned with the borderless cards. */
 /* Hosting card removed from Settings (Joseph, 5 Dec 2026): host to-dos live in Alerts, the hub opens from Home. */
-#tab-settings .setprofile{border:1px solid var(--border-secondary);padding-left:15px;padding-right:15px}
+/* Your name row and Finish your profile both open Your profile, so they share one box, one fill, with a line
+   between (Joseph, 22 Dec 2026). With the profile complete, only the name row shows. */
+#tab-settings .setpbox{margin:8px 0 16px;border:1px solid var(--green-200);border-radius:var(--radius-xl);background:var(--green-50);overflow:hidden}
+#tab-settings .setpbox .setprofile{margin:0;border:0;border-radius:0;background:none;padding-left:15px;padding-right:15px}
+#tab-settings .setpbox .setprofile .row{background:none}
+#tab-settings .setpbox .pfnudge{margin:0;border:0;border-top:1px solid var(--green-200);border-radius:0;background:none}
 #tab-settings .row[data-view="profile"]{background:transparent;border:0;border-radius:0}
 .bookcta .sicon,.feed .sicon{width:40px;height:40px;border-radius:var(--radius-xl);background:var(--bg-brand-solid);color:var(--text-on-brand)}
 .soon{font-size:var(--text-xs);font-weight:700;background:var(--bg-primary);color:var(--fg-brand);border:1px solid var(--green-200);border-radius:var(--radius-full);padding:4px 8px;white-space:nowrap}
@@ -5364,7 +5369,7 @@ window.SPLASH_PHOTO='img/splash.webp';
   <!-- SETTINGS -->
   <section class="screen hidden" id="tab-settings" aria-label="Settings">
     <div class="detail-head"><button class="icon-btn" id="setBack" data-go="profile" aria-label="Back to Profile"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span class="title" role="heading" aria-level="1">Settings</span><span style="width:40px"></span></div>
-    <div class="list setprofile" style="margin:8px 0 16px"><button class="row" data-view="profile"><div class="avatar">JS</div><div class="main"><b id="setName">Joseph S.</b><span id="setSub">Gold Coast · Tennis 3.5, Padel 3.0</span></div></button></div><button type="button" class="pfnudge hidden" id="pfNudge" data-view="profile"><span class="pfring" id="pfRing" aria-hidden="true"></span><span class="pftx"><b id="pfNudgeT">Finish your profile</b><small id="pfNudgeSub"></small></span><span class="pfgo">Finish</span></button>
+    <div class="setpbox"><div class="list setprofile"><button class="row" data-view="profile"><div class="avatar">JS</div><div class="main"><b id="setName">Joseph S.</b><span id="setSub">Gold Coast · Tennis 3.5, Padel 3.0</span></div></button></div><button type="button" class="pfnudge hidden" id="pfNudge" data-view="profile"><span class="pfring" id="pfRing" aria-hidden="true"></span><span class="pftx"><b id="pfNudgeT">Finish your profile</b><small id="pfNudgeSub"></small></span><span class="pfgo">Finish</span></button></div>
     <div class="set-group">
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Area<small id="setArea">Gold Coast</small></span><button class="btn btn-secondary btn-sm" id="setAreaBtn">Edit</button></div>
       <div class="toggle"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email and phone<small>joe@example.com · 0491 570 110</small></span><button class="btn btn-secondary btn-sm" data-act="Would let you change your contact details.">Edit</button></div>
@@ -6327,18 +6332,24 @@ function pfCards(){
     card('Tuesday is your day','You’ve played 14 games on a Tuesday, more than any other day.',
       bars('d7',[[15,'Mon'],[72,'Tue','on'],[21,'Wed'],[31,'Thu'],[10,'Fri'],[26,'Sat'],[41,'Sun']])+key('Other days','Your top day'))];
 }
-function renderProfile(){
-  const w=document.getElementById('pfPage');if(!w)return;
-  const ks=Object.keys(me.levels),cards=pfCards(),ph=PF_PHOTOS;
-  const pimg=(p,alt)=>`<img src="${esc(p.src)}" alt="${alt?esc(alt):''}" loading="lazy" style="object-position:${p.pos||'50% 50%'}">`;
-  w.innerHTML=`
-  <div class="pf-ban">${pfCoverImg()}
+/* The banner and round photo, each with a camera that changes it in place. Profile and Your profile share it. */
+function pfBanHTML(){return `<div class="pf-ban">${pfCoverImg()}
     <button type="button" class="pf-cam ban" data-pfcam="cover" aria-label="Change your banner photo">${PF_CAM}</button>
     <div class="pf-in"><div class="pf-av"><div class="pf-face">${me.photo?`<img src="${esc(me.photo)}" alt="">`:esc(myIni())}</div>
       <button type="button" class="pf-cam face" data-pfcam="face" aria-label="${me.photo?'Change':'Add'} your profile photo">${PF_CAM}</button></div>
       <div class="pf-nm"><b>${esc(me.name)}</b><span>${esc(me.area)}</span></div></div>
-  </div>
+  </div>`;}
+function renderProfile(){
+  {const eb=document.getElementById('pfEdBan');if(eb)eb.innerHTML=pfBanHTML();}
+  const w=document.getElementById('pfPage');if(!w)return;
+  const ks=Object.keys(me.levels),cards=pfCards(),ph=PF_PHOTOS;
+  const pimg=(p,alt)=>`<img src="${esc(p.src)}" alt="${alt?esc(alt):''}" loading="lazy" style="object-position:${p.pos||'50% 50%'}">`;
+  w.innerHTML=`
+  ${pfBanHTML()}
   <div class="pf-st"><div><i>${pfSvg(PF_I.games)}</i><b>${ME_STATS.games}</b>Games</div><div><i>${pfSvg(PF_I.met)}</i><b>${ME_STATS.met}</b>Players met</div><div><i>${pfSvg(PF_I.pin)}</i><b>${ME_STATS.places}</b>Locations</div></div>
+  <div class="relcard"><b class="relnum">${Math.round(ME_STATS.came/ME_STATS.games*100)}%</b><div><b>Reliable</b><span>You turned up to ${ME_STATS.came} of ${ME_STATS.games} games. Only you and organisers see this.</span></div></div>
+  <h2 class="sec">Milestones</h2>
+  <button type="button" class="msrow" data-milestones aria-label="Milestones. See all">${msRow()}</button>
   ${ks.length?`<h2 class="sec">Your sports</h2>
   <div class="pf-row pf-sp">${ks.map(k=>`<button type="button" data-view="sport" data-sport="${k}"><i>${ico(k,'i')}</i><span>${label(k)}<b>${lvlShow(me.levels[k],k)}</b></span></button>`).join('')}</div>`:''}
   <h2 class="sec">People you've played <button type="button" class="link more" data-view="pfplayed">See all ${ME_STATS.played}</button></h2>
@@ -11516,24 +11527,14 @@ const VIEWS={
     const mine=Object.keys(me.levels), others=SPORTS.filter(x=>x!=='all'&&!(x in me.levels));
     const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], P=[['Morn','Morning'],['Day','Daytime'],['Eve','Evening']];
     return {title:'Your profile',html:`
-      <div class="ttabs" role="tablist" aria-label="Profile"><button role="tab" data-pane="pf-edit" aria-selected="true" aria-controls="pf-edit">Edit</button><button role="tab" data-pane="pf-view" aria-selected="false" aria-controls="pf-view">Preview</button></div>
-      <div class="tpane hidden" id="pf-view" role="tabpanel">${profilePreview()}</div>
-      <div class="tpane" id="pf-edit" role="tabpanel">
-      <div class="profhero">
-        <button type="button" class="avatar xl addph" id="addPhoto" aria-label="Add a profile photo">${esc(myIni())}${face(me.name)}<span class="cam"><svg class="i sm" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span></button>
-        <div><b class="pname">${esc(me.name)}</b><span>${esc(me.area)} · plays within ${me.radius} km</span><span>${me.style} player</span></div>
-      </div>
-      <div class="pstats"><div><b>${ME_STATS.games}</b><span>Games played</span></div><div><b>${ME_STATS.streak}</b><span>Week streak</span></div><div><b>${ME_STATS.met}</b><span>Players met</span></div></div>
-      <div class="relcard"><b class="relnum">${Math.round(ME_STATS.came/ME_STATS.games*100)}%</b><div><b>Reliable</b><span>You turned up to ${ME_STATS.came} of ${ME_STATS.games} games. Only you and organisers see this.</span></div></div>
-      <h2 class="sec">Milestones</h2>
-      <button type="button" class="msrow" data-milestones aria-label="Milestones. See all">${msRow()}</button>
-
+      <!-- Only what you can change (Joseph, 22 Dec 2026). Stats, Reliable and Milestones live on Profile, so no Preview tab. -->
+      <div id="pf-edit">
+      <div id="pfEdBan">${pfBanHTML()}</div>
+      <p class="hint" style="margin:8px 0 0">Tap a camera to change your banner or your photo.</p>
       <h2 class="sec">My sports and levels</h2>
       <div class="list">${mine.map(k=>{const i=me.info[k]||{};return `<button class="row" data-view="sport" data-sport="${k}"><div class="sicon">${ico(k)}</div><div class="main"><b>${label(k)}</b><span>${lvlName(me.levels[k],k)} · ${i.format||i.pos||'Any format'}${i.years?' · '+i.years:''}</span></div><span class="lvlbadge">${lvlShow(me.levels[k],k)}</span></button>`;}).join('')||'<p class="hint notice">Add a sport so organisers can match you to the right games.</p>'}</div>
       ${others.length?`<div class="pkwrap pilot-hide" style="margin-top:16px"><h3 class="fh">Add a sport</h3>${sportPickerHTML({pool:others,selected:[],attr:'data-view="sport" data-sport',hint:'Tap a sport to add it and set your level.',label:'Add a sport'})}<div style="margin-top:8px"><button type="button" class="chip chipadd" style="margin:0" data-pfother="1" aria-label="Add your own sport"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your own</button></div></div>`:''}
 
-      <h2 class="sec">Cover photo</h2>
-      <div id="pfCover">${pfCoverHTML()}</div>
       <h2 class="sec">About you</h2>
       <form id="profForm">
         <label class="field req"><span>Display name</span><input name="name" value="${esc(me.name)}" autocomplete="nickname" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
@@ -11569,7 +11570,6 @@ const VIEWS={
         document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{const g=b.dataset.goal,on=!me.goals.includes(g);me.goals=on?[...me.goals,g]:me.goals.filter(x=>x!==g);b.setAttribute('aria-pressed',on);});
         document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const k=b.dataset.av,on=!me.avail.includes(k);me.avail=on?[...me.avail,k]:me.avail.filter(x=>x!==k);b.setAttribute('aria-pressed',on);});
         document.getElementById('flexSw').onclick=e=>{me.flex=!me.flex;e.currentTarget.setAttribute('aria-checked',me.flex);};
-        document.getElementById('addPhoto').onclick=()=>openPicker({max:1,nocrop:true,existing:[],done:l=>{if(l&&l[0]){me.photo=l[0].src;syncMe();const a=document.getElementById('addPhoto');if(a)a.innerHTML=esc(myIni())+face(me.name)+a.innerHTML.slice(a.innerHTML.indexOf('<span class="cam"'));toast('Profile photo updated.');}}});
         document.getElementById('profSave').onclick=()=>{syncMe();pop();};
       }};},
   /* New or edit community. Only groups you organise can go in; a group already in another
@@ -15111,7 +15111,7 @@ const TOUR_STEPS=[
    cta:'Next',
    before(){tourShut();stack=[];goTab('home');const g=games.find(x=>!isPast(x)&&!x.cancelled&&!isHost(x)&&x.mine==='in'&&payOf(x).mode!=='free')||games.find(x=>!isPast(x)&&!x.cancelled&&!isHost(x)&&x.mine==='in');if(g)openGame(g.id);}},
   {sel:'#tabs [data-tab="profile"]', t:'Profile is you',
-   b:'Your stats, sports, photos and the people you\'ve played. Tap a camera to change a photo. The cog at the top opens Settings, where you change your details and alerts, and replay this tour.',
+   b:'Your stats, milestones, sports, photos and the people you\'ve played. Tap a camera to change a photo. The cog at the top opens Settings, where you change your details and alerts, and replay this tour.',
    cta:'Next',
    before(){tourShut();stack=[];goTab('profile');}},
   /* Organisers only (the list is filtered by who is looking). */
