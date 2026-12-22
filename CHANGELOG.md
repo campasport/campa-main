@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b94 · 22 Dec 2026
+
+- MAIN: Profile: your round photo is bigger (88) and its camera sits at its top right.
+
 ## main-b93 · 22 Dec 2026
 
 - MAIN: Profile, People you've played: every person has the same three-dot menu as in Community, People (Message, View profile, Follow, Report, Block). Tapping the name still opens their profile.
