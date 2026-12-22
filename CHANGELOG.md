@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b93 · 22 Dec 2026
+
+- MAIN: Profile, People you've played: every person has the same three-dot menu as in Community, People (Message, View profile, Follow, Report, Block). Tapping the name still opens their profile.
+
 ## main-b92 · 22 Dec 2026
 
 - MAIN: Soccer photos Joseph chose: boots from above on Tuesday seven-a-side, a goal net at sunset on the sunset kick-about, and the stadium tackle back on Friday 5-a-side. The ball-on-head photo is gone. Four photos move to futsal (two indoor games, a boot and ball close-up, a turf game), and the Friday Futsal group now has an indoor futsal cover.

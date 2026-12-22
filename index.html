@@ -570,6 +570,7 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-secondary);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;cursor:pointer}
 .row:last-child{border-bottom:0}
 .row .main{flex:1;min-width:0}
+.pprow{cursor:default}.pprow .orgmain{padding:0}
 .row .main b{display:block;font-size:var(--text-md);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .main span{display:block;font-size:var(--text-sm);color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .end{text-align:right;font-size:var(--text-sm);white-space:nowrap}
@@ -7375,6 +7376,7 @@ function hostSports(n){return [...new Set(hostGroups(n).flatMap(g=>gSports(g)))]
 function hostCover(n){const h=HOSTS[n]||{};if(h.cover)return `<img class="ph loaded" src="${h.cover}" alt="">`;
   const g=hostGroups(n).find(x=>x.img||x.photo||x.photos)||hostGames(n).find(x=>x.img||x.photo||x.photos);return g?pic(g):ico((hostGroups(n)[0]||{}).sport||'tennis');}
 const followLabel=on=>on?TICK+'Following':'Follow';
+function toggleFollow(n){following.has(n)?following.delete(n):following.add(n);document.querySelectorAll(`[data-follow="${CSS.escape(n)}"]`).forEach(b=>{b.setAttribute('aria-pressed',following.has(n));b.innerHTML=followLabel(following.has(n));});{const sf=document.getElementById('setFollow');if(sf)sf.textContent=`${following.size} following · ${FOLLOWERS.length} followers`;}renderFollowNotes();toast(following.has(n)?`Following ${n}. Their new games show first.`:`Unfollowed ${n}.`);}
 function followBtn(n){const on=following.has(n);return `<button type="button" class="btn btn-outline btn-sm followbtn" data-follow="${esc(n)}" aria-pressed="${on}">${followLabel(on)}</button>`;}
 /* ---- People (Joseph Spanti, 18 Dec 2026, concept B) ----
    Community > People lists hosts, coaches and players who chose to be listed. Venues live
@@ -7442,10 +7444,11 @@ function personMenu(title,acts,opener){shareOpener=opener;document.getElementByI
   document.getElementById('shareBody').innerHTML=`<div class="lhsheet">${acts.map((a,i)=>`<button type="button" class="act${a.red?' red':''}" data-pm="${i}"${a.attr||''}><span class="ic">${a.ic}</span><span>${a.t}<small>${a.s}</small></span></button>`).join('')}</div>`;
   document.querySelectorAll('#shareBody [data-pm]').forEach(b=>{const a=acts[+b.dataset.pm];if(a.go)b.onclick=()=>{closeShare();a.go();};});
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');document.getElementById('shareClose').focus({preventScroll:true});}
-document.getElementById('orgList').addEventListener('click',e=>{const k=e.target.closest('[data-pkeb]');if(!k)return;const n=k.dataset.pkeb,fo=following.has(n),bl=blocked.has(n),key='dm-'+n,had=!!(chats[key]&&chats[key].msgs.length);
+/* Also on Profile, People you've played (Joseph, 22 Dec 2026, MAIN). */
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('[data-pkeb]');if(!k)return;const n=k.dataset.pkeb,fo=following.has(n),bl=blocked.has(n),key='dm-'+n,had=!!(chats[key]&&chats[key].msgs.length);
   personMenu(n,[...(connected(n)?[{t:'Message',s:had?'Open your chat':'Just the two of you',ic:LH_I.msg,go:()=>{had?openSheet(key,null):openMsgPop(key,n);}}]:[]),
     {t:'View profile',s:'Their games, groups and details',ic:PM_I('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),go:()=>push({type:'host',host:n})},
-    {t:fo?'Unfollow':'Follow',s:fo?'Stop seeing their new games first':'See their new games first',ic:PM_I(fo?'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11h6"/>':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11h6"/><path d="M20 8v6"/>'),go:()=>{const b=document.querySelector(`#orgList [data-follow="${CSS.escape(n)}"]`);if(b)b.click();}},
+    {t:fo?'Unfollow':'Follow',s:fo?'Stop seeing their new games first':'See their new games first',ic:PM_I(fo?'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11h6"/>':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11h6"/><path d="M20 8v6"/>'),go:()=>toggleFollow(n)},
     {t:'Report',s:'Tell Campa about a problem',ic:PM_I('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'),attr:` data-ctreport="${esc(n)}"`},
     {t:bl?'Unblock':'Block',s:bl?'They can message you again':'They can\'t message you or see you in search',ic:PM_I('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),attr:` data-ctblock="${esc(n)}"`,red:!bl}],k);});
 function renderOrgs(){const el=document.getElementById('orgList');if(!el)return;
@@ -12586,7 +12589,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#nTrashBtn')){push({type:'trash'});return;}
 
   const da=e.target.closest('#tab-settings [data-act]'); if(da){toast(da.dataset.act);return;}
-  const fl=e.target.closest('[data-follow]'); if(fl){const n=fl.dataset.follow;following.has(n)?following.delete(n):following.add(n);document.querySelectorAll(`[data-follow="${CSS.escape(n)}"]`).forEach(b=>{b.setAttribute('aria-pressed',following.has(n));b.innerHTML=followLabel(following.has(n));});{const sf=document.getElementById('setFollow');if(sf)sf.textContent=`${following.size} following · ${FOLLOWERS.length} followers`;}renderFollowNotes();toast(following.has(n)?`Following ${n}. Their new games show first.`:`Unfollowed ${n}.`);return;}
+  const fl=e.target.closest('[data-follow]'); if(fl){toggleFollow(fl.dataset.follow);return;}
   const iv=e.target.closest('[data-inv]'); if(iv){const v=invites[+iv.dataset.inv];if(!v)return;if(iv.dataset.a==='yes'){acceptInvite(v.group);renderGroups();toast(`You joined ${v.group}.`);}else{invites.splice(+iv.dataset.inv,1);toast('Invite declined.');}renderInvites();return;}
   const sh=e.target.closest('[data-share]'); if(sh){e.stopPropagation();openShare({type:'game',id:+sh.dataset.share});return;}
   const shg=e.target.closest('[data-share-group]'); if(shg){openShare({type:'group',name:shg.dataset.shareGroup});return;}
@@ -14835,7 +14838,7 @@ function renderNeedsYou(){const el=document.getElementById('needsYou');if(!el)re
 /* 1 on 1 games: a hit for two is a normal game with two spots, posted from New game and found with the Game type filter. Proposed for after the pilot. */
 
 /* Profile's See all screens (MAIN, 22 Dec 2026). */
-VIEWS.pfplayed=function(){return {title:"People you've played",html:`<p class="hint" style="margin-top:0">People you've played with or against, most games first.</p><div class="list">${PF_PLAYED.map(([n,c])=>`<button type="button" class="row" data-view="host" data-host="${esc(n)}"><div class="avatar">${ini(n)}${face(n)}</div><div class="main"><b>${esc(n)}</b><span>${c} game${c>1?'s':''} together</span></div></button>`).join('')}</div>`};};
+VIEWS.pfplayed=function(){return {title:"People you've played",html:`<p class="hint" style="margin-top:0">People you've played with or against, most games first.</p><div class="list">${PF_PLAYED.map(([n,c])=>`<div class="row pprow"><button type="button" class="orgmain" data-view="host" data-host="${esc(n)}"><div class="avatar">${ini(n)}${face(n)}</div><div class="main"><b>${esc(n)}</b><span>${c} game${c>1?'s':''} together</span></div></button><button type="button" class="lhkeb" data-pkeb="${esc(n)}" aria-haspopup="dialog" aria-label="More for ${esc(n)}">${LH_I.kebab}</button></div>`).join('')}</div>`};};
 VIEWS.pfphotos=function(){return {title:'Photos',html:`<div class="pf-all">${PF_PHOTOS.map((p,i)=>`<button type="button" data-pfshare="${i}" aria-label="Share ${esc(p.t)}, ${esc(p.d)}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${p.pos||'50% 50%'}"><span class="cap"><b>${esc(p.t)}</b>${esc(p.d)}</span></button>`).join('')}</div>`};};
 VIEWS.lfg=function(){
   /* Real inputs, not a fixed set of chips: any sport, any date, any time, any area. */
