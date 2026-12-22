@@ -4,6 +4,9 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b111 · 23 Dec 2026
+- Cancelled games: a soft red strip under the top bar says it's cancelled, why, and what happens to your money, and stays while you scroll. It replaces the box in the page.
+
 ## main-b110 · 23 Dec 2026
 - Get game alerts: the strip under the top bar is now grey, with the green Turn on.
 
