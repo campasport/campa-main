@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b102 · 23 Dec 2026
+
+- BOTH: New game and Edit game: Things to know is one main text box, then a tick list (Item 1, + Add item). Nothing is moved into the list by itself, and anything left empty doesn't show on the game page.
+
 ## main-b101 · 23 Dec 2026
 
 - MAIN: Settings, Your area works like the filter's Location: type the place, a still map, the distance slider and Save area.
