@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b95 · 22 Dec 2026
+
+- MAIN: the first onboarding screens show the globe beside CAMPA, with lines as heavy as the stacked logo.
+
 ## main-b94 · 22 Dec 2026
 
 - MAIN: Profile: your round photo is bigger (88) and its camera sits at its top right.
