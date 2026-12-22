@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b91 · 22 Dec 2026
+
+- MAIN: Two soccer games have new hosts, so it isn't always Ben: Alex runs Tuesday seven-a-side and Ava runs the Sunday kick-about. Their profiles mention it.
+
 ## main-b90 · 22 Dec 2026
 
 - MAIN: 14 new soccer photos Joseph picked are in the photo picker (20 soccer photos now), and four soccer sample games show new ones: a stadium tackle, a header under lights, a team huddle and a jumping celebration. The two games that shared a photo no longer do.
