@@ -5129,7 +5129,10 @@ details.vmore .vacts4{margin:0 0 12px}
 .pf-pp small{display:block;font-size:13px;line-height:18px;color:var(--text-secondary);white-space:nowrap}
 /* Statistics: four cards of one size, swiped like a carousel. */
 .pf-sc{scroll-snap-type:x mandatory;align-items:stretch}
-.pf-card{flex:0 0 310px;scroll-snap-align:start;display:flex;flex-direction:column;box-sizing:border-box;padding:16px;background:#FAFEFD;border:1px solid #E2F6F0;border-radius:var(--radius-3xl)}
+/* Centred, with the cards beside it faded and a little smaller (Joseph, 22 Dec 2026, option B): about 8px of each
+   shows. Fade and size follow the swipe, set in pfDotsWire. */
+#pfCards.pf-sc{padding:0 32px 2px;gap:8px;scroll-padding:0}
+.pf-card{flex:0 0 100%;scroll-snap-align:center;transform-origin:50% 50%;display:flex;flex-direction:column;box-sizing:border-box;padding:16px;background:#FAFEFD;border:1px solid #E2F6F0;border-radius:var(--radius-3xl)}
 .pf-card .t b{display:block;font:700 20px/26px var(--display);font-variation-settings:"wdth" 82;color:var(--text-strong)}
 .pf-card .t span{display:block;font-size:14px;line-height:20px;color:var(--text-secondary);margin-top:2px;min-height:40px;text-wrap:balance}
 .pf-bars{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;align-items:end;height:94px;margin-top:16px}
@@ -6350,8 +6353,10 @@ function renderProfile(){
 }
 function pfDotsWire(){const sc=document.getElementById('pfCards');if(!sc)return;
   const set=()=>{const c=sc.querySelector('.pf-card');if(!c)return;const step=c.offsetWidth+12;const i=Math.min(Math.round(sc.scrollLeft/step),sc.children.length-1);
-    document.querySelectorAll('#pfDots [data-pfdot]').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);});};
-  sc.addEventListener('scroll',()=>requestAnimationFrame(set),{passive:true});}
+    document.querySelectorAll('#pfDots [data-pfdot]').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);});
+    const mid=sc.scrollLeft+sc.clientWidth/2;
+    [...sc.children].forEach(el=>{const d=Math.min(1,Math.abs(el.offsetLeft+el.offsetWidth/2-mid)/step);el.style.opacity=(1-.5*d).toFixed(3);el.style.transform=`scale(${(1-.08*d).toFixed(4)})`;});};
+  sc.addEventListener('scroll',()=>requestAnimationFrame(set),{passive:true});set();}
 /* Photos change in place. The banner and your round photo open the photo picker;
    the banner keeps its free stock option and a way back to your sport photo. */
 function pfPickFace(){openPicker({max:1,nocrop:true,existing:[],done:l=>{if(l&&l[0]){me.photo=l[0].src;syncMe();renderProfile();toast('Profile photo updated.');}}});}
@@ -6416,7 +6421,7 @@ document.addEventListener('click',e=>{
     return;}
   if(e.target.closest('[data-pfsave]')){closeShare();toast('Saved to your photos.');return;}
   const d=e.target.closest('[data-pfdot]');
-  if(d){const sc=document.getElementById('pfCards'),c=sc&&sc.children[+d.dataset.pfdot];if(c)sc.scrollTo({left:c.offsetLeft-16,behavior:RM()?'auto':'smooth'});return;}
+  if(d){const sc=document.getElementById('pfCards'),c=sc&&sc.children[+d.dataset.pfdot];if(c)sc.scrollTo({left:c.offsetLeft+c.offsetWidth/2-sc.clientWidth/2,behavior:RM()?'auto':'smooth'});return;}
 });
 function profilePreview(){
   const ks=Object.keys(me.levels);

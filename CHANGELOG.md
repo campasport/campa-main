@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b97 · 22 Dec 2026
+
+- MAIN: Profile Statistics cards sit in the centre, with the cards beside them faded and a little smaller.
+
 ## main-b96 · 22 Dec 2026
 
 - MAIN: Share photo fits on screen without scrolling, and Share opens the phone's own share options with the photo and Campa's logo.
