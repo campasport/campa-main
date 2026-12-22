@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- MAIN: game cards a little tighter: 16 from the photo to the title, 10 to the date, 8 to the place, 10 to the going line and 16 to the bottom.
+
 ## main-b75 · 22 Dec 2026
 
 - MAIN: game cards sit a little tighter: 12 above the going line instead of 16, so the spacing is 16, 12, 8, 12, 16.
