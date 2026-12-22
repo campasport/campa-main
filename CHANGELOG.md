@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b82 · 22 Dec 2026
+
+- MAIN: one block list. Someone blocked from People, a profile or a chat now shows in Settings, Privacy and blocking, and unblocking there works everywhere.
+
 ## main-b81 · 22 Dec 2026
 
 - MAIN: hosts can invite people already on Campa to a game from the share sheet (Invite players, with More for the full list). The person invited gets an alert and a card in Community, Invites with Decline and Pay & play, and a Game invites switch in Settings turns them off.
