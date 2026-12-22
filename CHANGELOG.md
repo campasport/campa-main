@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- MAIN: photo picker tidy-up, Joseph's picks: the rugby photo filed under AFL is now under rugby, and the badminton photo with Asian Games branding and the close-up rugby ball are gone.
+
 ## main-b111 · 23 Dec 2026
 - Cancelled games: a soft red strip under the top bar says it's cancelled, why, and what happens to your money, and stays while you scroll. It replaces the box in the page.
 
