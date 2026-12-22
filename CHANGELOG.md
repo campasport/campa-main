@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b101 · 23 Dec 2026
+
+- MAIN: Settings, Your area works like the filter's Location: type the place, a still map, the distance slider and Save area.
+- BOTH: Community tabs are now People, Messages, Groups, Invites, and Community opens on People.
+
 ## main-b100 · 22 Dec 2026
 
 - MAIN: on a computer, the photo gallery opens inside the phone frame instead of filling the whole window.
