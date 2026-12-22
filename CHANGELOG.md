@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b80 · 22 Dec 2026
+
+- MAIN: game cards show the price once, at the bottom right, the same as TRIAL. It's no longer on the photo or at the end of the date line.
+
 ## main-b79 · 22 Dec 2026
 
 - MAIN: on the opening screen the tagline and Loading wait for their font, so they no longer appear in the phone's own font and then switch to a slightly bigger one.

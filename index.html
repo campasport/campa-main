@@ -4580,8 +4580,11 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
    The margins below are those gaps less each line's built-in leading, measured in the browser. */
 .ecard h3{margin-top:10.6px;margin-bottom:4.73px}
 .ecard .lvl{margin-top:1.2px}
-.ecard .going{margin-top:1.65px}
+.ecard .going{margin-top:1.65px;align-items:baseline}
+.ecard .going .stack{align-self:center}
 .ecard{padding-bottom:13.45px}
+/* Card price at the bottom right, as in TRIAL (Joseph, 22 Dec 2026): Inter bold 16, one step above the 13 and 14 lines and under the 20 title. "0 going" and the price share one baseline. */
+.ecard .going .gprice{margin-left:auto;flex:none;padding-left:8px;font-family:var(--body);font-size:16px;line-height:24px;font-weight:700;font-variation-settings:normal;letter-spacing:0;color:var(--text-strong)}
 /* With faces in the going row, the 24px faces are its top and bottom edge, so the 10 and 16 are measured to them. */
 .ecard:has(.going .stack span) .going{margin-top:8px}
 .ecard:has(.going .stack span){padding-bottom:16px}
@@ -7017,17 +7020,18 @@ function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button 
              state, so Hosting and Playing are told apart by the word alone. */
           mark=hst&&inn?'Hosting &amp; Playing':hst?'Hosting':inn?'Playing':'',
           st=mark?'':(g.one&&!myTag(g)&&!isHost(g)&&!g.cancelled&&g.in.length<g.cap?'<span class="tag low">1 on 1</span>':cardStatus(g)),
-          pr=`<span class="price${payOf(g).mode==='free'?' free':''}">${priceText(g)}</span>`;
+          /* No price on the photo: it sits once, at the bottom right of the card, as in TRIAL (Joseph, 22 Dec 2026). */
+          pr='';
           /* One tag only, top-left (Joseph, 6 Dec 2026): your part in the game first (Hosting,
-             Playing), then a status (Full, Cancelled, waitlist), otherwise the price. The price
-             is always on the date line too. The save ribbon owns the top-right corner. */
+             Playing), then a status (Full, Cancelled, waitlist), otherwise nothing. The price
+             is at the bottom right of the card. The save ribbon owns the top-right corner. */
           const st1=st&&st!==HOSTING_TAG?st.replace(HOSTING_TAG,''):st;
           return (mark?`<span class="price mark">${TICK}${mark}</span>`:st1?`<span class="on tl">${st1}</span>`:pr)+saveBtn(g);})()}
       </div>
       <h3>${esc(g.title)}</h3>
-      <div class="when">${longDate(g)} · ${g.time} · ${cardRate(g)}<span class="cprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
+      <div class="when">${longDate(g)} · ${g.time}${cardRate(g)?' · '+cardRate(g).replace(/ · $/,''):''}</div>
       <div class="lvl">${cardLevel(g)}</div>
-      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span class="${spotsCls(g)}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}</div>
+      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span class="${spotsCls(g)}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}<span class="gprice">${payOf(g).mode==='free'?'FREE':money(dueOf(g))}</span></div>
     </button>`;}
 /* Game card, version B (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): title; day · time · venue · price;
    the level as plain grey text; faces with "4 going · 8 spots left". No description. "Spots left" is grey,
