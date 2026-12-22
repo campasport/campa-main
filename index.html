@@ -7275,7 +7275,7 @@ function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button 
       <h3>${esc(g.title)}</h3>
       <div class="when">${longDate(g)} · ${g.time}${cardRate(g)?' · '+cardRate(g).replace(/ · $/,''):''}</div>
       <div class="lvl">${cardLevel(g)}</div>
-      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span class="${spotsCls(g)}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}<span class="gprice">${payOf(g).mode==='free'?'FREE':money(dueOf(g))}</span></div>
+      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span class="${spotsCls(g)}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}<span class="gprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
     </button>`;}
 /* Game card, version B (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): title; day · time · venue · price;
    the level as plain grey text; faces with "4 going · 8 spots left". No description. "Spots left" is grey,

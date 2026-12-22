@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b84 · 22 Dec 2026
+
+- MAIN: free games say "Free" on cards, not "FREE", matching the title case on buttons.
+
 ## main-b83 · 22 Dec 2026
 
 - MAIN: Profile is the fifth tab, in place of Settings (person and cog icon). It has your banner and photo with small cameras to change them, Games, Players met and Locations, Your sports, People you've played, a Statistics carousel and Photos with Share (Campa's logo and web address go small in the corner). Settings opens from the cog at the top right, with a back button to Profile.
