@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b86 · 22 Dec 2026
+
+- MAIN: the Campa globe is refreshed everywhere: lines about a sixth thicker and the curved inner lines a little shorter, on the opening screen (globe a quarter smaller there) and the app icons.
+
 ## main-b85 · 22 Dec 2026
 
 - MAIN: pop-ups no longer have a line on top. They fade in rising a little, and swipe or tap still closes them. Undo in a pop-up is now a white button with a green outline.
