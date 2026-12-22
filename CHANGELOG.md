@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- MAIN: initials in photo circles are smaller in the small circles (about a third of the circle), so two-letter initials like SA and PR no longer look squashed. Big circles barely change.
+
 ## main-b72 · 22 Dec 2026
 
 - MAIN: Getting there is taller, so Apple Maps, Google Maps, Waze and Copy address all show without scrolling. On short phones the map gets slightly shorter to make room.
