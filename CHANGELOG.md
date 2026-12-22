@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b87 · 22 Dec 2026
+
 - MAIN: Calendar's title is the month and a short year, such as "November 26", in both week and month views (a week across two months shows the month with most of its days). You can now go 12 months back and 12 forward, and the arrows grey out at each end.
 
 ## main-b86 · 22 Dec 2026
