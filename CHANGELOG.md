@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b100 · 22 Dec 2026
+
+- MAIN: on a computer, the photo gallery opens inside the phone frame instead of filling the whole window.
+
 ## main-b99 · 22 Dec 2026
 
 - MAIN: Settings goes back to your name and Finish your profile as two separate boxes.
