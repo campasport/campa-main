@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b90 · 22 Dec 2026
+
 - MAIN: 14 new soccer photos Joseph picked are in the photo picker (20 soccer photos now), and four soccer sample games show new ones: a stadium tackle, a header under lights, a team huddle and a jumping celebration. The two games that shared a photo no longer do.
 
 ## main-b89 · 22 Dec 2026
