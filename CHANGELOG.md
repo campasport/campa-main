@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b79 · 22 Dec 2026
+
+- MAIN: on the opening screen the tagline and Loading wait for their font, so they no longer appear in the phone's own font and then switch to a slightly bigger one.
+
 ## main-b78 · 22 Dec 2026
 
 - MAIN: Get game alerts is now a full-width bar pinned under the top of the game page, with a soft shadow and an ×, instead of a row whose place moved from game to game. Pop-up messages now come up from the bottom, just above the menu or Playing bar, and swipe down to close. Chat and Map move up out of their way.
