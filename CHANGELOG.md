@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b85 · 22 Dec 2026
+
+- MAIN: pop-ups no longer have a line on top. They fade in rising a little, and swipe or tap still closes them. Undo in a pop-up is now a white button with a green outline.
+
 ## main-b84 · 22 Dec 2026
 
 - MAIN: free games say "Free" on cards, not "FREE", matching the title case on buttons.
