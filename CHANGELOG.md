@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b99 · 22 Dec 2026
+
+- MAIN: Settings goes back to your name and Finish your profile as two separate boxes.
+
 ## main-b98 · 22 Dec 2026
 
 - MAIN: Your profile in Settings shows only what you can change, with the banner and photo at the top and no Preview tab. Reliable and Milestones move to Profile. In Settings, your name and Finish your profile are one box.
