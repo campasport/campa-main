@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b121 · 23 Dec 2026
+
+- BOTH: Your game on a game page has a line and a "Your game" heading above the card, like Poll. The small title inside the card is gone.
+
 ## main-b119 · 23 Dec 2026
 
 - Southport Pickle Courts takes its court times and bookings through a SportLogic connection, built to SportLogic's published API and running on sample courts until SportLogic gives access. Its Court hire card says SportLogic.
