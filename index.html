@@ -13943,7 +13943,10 @@ function arPaint(m){if(m._g){const z=m._g.map.getZoom(),a=m.querySelector('[data
   const o=[cl(p[0],(MAP_W-bw/z)/2),cl(p[1],(MAP_H-bh/z)/2)];
   m.querySelectorAll('.arring,.ardot').forEach(n=>n.style.translate=`${((o[0]-p[0])*z).toFixed(1)}px ${((o[1]-p[1])*z).toFixed(1)}px`);
   if(img){img.style.translate='';img.style.transform=`translate(-50%,-50%) scale(${z.toFixed(3)}) translate(${o[0].toFixed(1)}px,${o[1].toFixed(1)}px)`;}
-  const ring=m.querySelector('.arring');if(ring&&m._km)ring.style.setProperty('--ar',Math.round(2*m._km*AR_PXKM*z)+'px');
+  /* The picture only covers about 17 km, so past about 6 km the true circle would run off the box.
+     It then stays inside the box with a margin, so its edge always shows; the label gives the real distance
+     (Joseph Spanti, 24 Dec 2026). The Google map zooms out to fit instead. */
+  const ring=m.querySelector('.arring');if(ring&&m._km)ring.style.setProperty('--ar',Math.round(Math.min(2*m._km*AR_PXKM*z,Math.min(bw,bh)-36))+'px');
   const a=m.querySelector('[data-arz="in"]'),b=m.querySelector('[data-arz="out"]');
   if(a)a.disabled=z>=AR_ZMAX-.001;if(b)b.disabled=z<=zMin+.001;}
 function arCenter(m,ll){if(!ll)return;m._ll=ll;if(m._g){arGPlace(m);return;}const [px,py]=mapXY(ll);m._o=[-(px-50)/100*MAP_W,-(py-50)/100*MAP_H];arPaint(m);}
@@ -13958,7 +13961,7 @@ function arZoomBy(m,f){if(m._g){const g=m._g.map;g.setZoom(Math.max(AR_GMIN,Math
 const AR_GMIN=3,AR_GMAX=18;
 function arGPlace(m,fit){const g=m._g;if(!g||!m._ll)return;const c=new g.G.LatLng(+m._ll[0],+m._ll[1]);
   g.at=c;g.circle.setCenter(c);g.circle.setRadius((m._km||10)*1000);if(g.ov.getProjection())g.ov.draw();
-  if(fit)g.map.fitBounds(g.circle.getBounds(),16);else g.map.panTo(c);}
+  if(fit)g.map.fitBounds(g.circle.getBounds(),20);else g.map.panTo(c);}
 function arGoogle(m){
   if(!GMAP_KEY||window.__gmBad||m._g||!m.querySelector('.armapimg'))return;
   loadGmaps().then(G=>{
