@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b143 · 24 Dec 2026
+
+- MAIN: the Location field (filter and Settings) no longer draws a second green box around the text when you type in it; it uses the same green line and soft glow as every other field.
+- BOTH: fields with an icon or a clear button inside only show the focus line and glow on the outer box, never on the text inside.
+
 ## main-b142 · 24 Dec 2026
 
 - MAIN: the Location map (filter and Settings) zooms so the circle fills about 85% of the map at every distance from 5 to 100 km, instead of jumping between half and full size. The map still can't be moved or zoomed by hand.
