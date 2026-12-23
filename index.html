@@ -4476,6 +4476,8 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 /* Spacing: 6px under the title, the two info lines close together, 6px before the faces row. */
 .ecard h3{margin-bottom:6px}
 .ecard .going{margin-top:6px}
+/* The dot in "4 going · 8 spots left" is its own item, so the row's gap puts the same space either side of it (Joseph, 23 Dec 2026). */
+.going .gdot{flex:none}
 .going .sl{color:var(--text-tertiary);font-weight:500}
 .going .sl.near{color:var(--green-500);font-weight:700}
 .going .sl.full{color:var(--text-primary);font-weight:600}
@@ -5460,7 +5462,8 @@ window.SPLASH_PHOTO='img/splash.webp';
     </div>
     <div id="calGrid"></div>
     <div id="calList"></div>
-    
+    <!-- Calendar sync is the same card as TRIAL, under the list, in place of the banner at the top (design audit F08, Joseph 23 Dec 2026). -->
+    <button class="feed calsync" data-view="calfeed"><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg></span><span style="flex:1"><b>Sync my games to my phone calendar</b><span>Updates automatically when games change</span></span></button>
   </section>
 
   <!-- PROFILE (MAIN, Joseph Spanti, 22 Dec 2026): the fifth tab. Settings opens from the cog. -->
@@ -7519,7 +7522,7 @@ function ecard(g){ if(g.one && !g.cancelled) return onecard(g); return `<button 
       <h3>${esc(g.title)}</h3>
       <div class="when">${longDate(g)} · ${g.time}${cardRate(g)?' · '+cardRate(g).replace(/ · $/,''):''}</div>
       <div class="lvl">${cardLevel(g)}</div>
-      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:` · <span class="${spotsCls(g)}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}<span class="gprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
+      <div class="going">${avStack(g.in)}${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${(g.mine==='in'&&!iPending(g)&&!g.cancelled&&!isHost(g))?''/* spots left is for someone deciding whether to join, and you already have. Who else is coming stays, because that is what you check before a game. A host keeps it either way: the fill rate is the thing they are watching. */:`<span class="gdot" aria-hidden="true">·</span><span class="${spotsCls(g)}">${g.one&&!g.cancelled&&g.in.length<g.cap?'Looking for 1 more':spotsText(g)}</span>`}<span class="gprice">${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span></div>
     </button>`;}
 /* Game card, version B (Joseph Spanti, 17 Dec 2026, MAIN and TRIAL): title; day · time · venue · price;
    the level as plain grey text; faces with "4 going · 8 spots left". No description. "Spots left" is grey,
@@ -9130,7 +9133,7 @@ function seatsHTML(g,ranked){
   const all=[...filled,...opens];if(vs)all.splice(vs,0,'<span class="seatvs" aria-hidden="true">vs</span>');
   const wl=g.wait.length?` · <button type="button" class="seatwait" id="seeWait">${g.wait.length} waiting</button>`:'';
   return `<div class="seats${vs?' duo':''}" role="group" aria-label="${g.in.length} of ${g.cap} spots taken">${all.join('')}</div>
-    <p class="seatline">${g.in.length} of ${g.cap} going${g.cancelled?'':' · '}${g.cancelled?'':full?`<span class="sfull">Full</span>${wl}`:`<span class="${open<=2||big?'snear':''}">${open} spot${open>1?'s':''} left</span>${wl}`}</p>
+    <p class="seatline">${g.in.length} of ${g.cap} going${g.cancelled||isPast(g)?'':' · '}${g.cancelled||isPast(g)?'':full?`<span class="sfull">Full</span>${wl}`:`<span class="${open<=2||big?'snear':''}">${open} spot${open>1?'s':''} left</span>${wl}`}</p>
     ${isHost(g)&&(g.invited||[]).filter(n=>!g.in.includes(n)).length?`<p class="seatinv">Invited on Campa: ${esc(invNames(g.invited.filter(n=>!g.in.includes(n))))}</p>`:''}
     ${big&&g.in.length?`<button type="button" class="btn btn-secondary btn-block" data-seemore style="margin-top:14px">Show all players</button>`:''}`;}
 /* Get game alerts sits in a full-width bar pinned under the top bar, not inside the page
@@ -9179,7 +9182,7 @@ function renderDetail(){setTimeout(fixHeads,0);
       return `<div class="o1top"><div class="o1head${H?' tappable':''}"${H?` data-view="host" data-host="${esc(o)}"`:''}><span class="avatar o1ph">${ini(o)}${face(o)}</span><span class="o1tx"><span class="o1nm">${o==='You'?'You':esc(o)}</span>${bits.length?`<span class="o1mt">${bits.join(' \u00b7 ')}</span>`:''}${H?`<button type="button" class="o1lk" data-view="host" data-host="${esc(o)}">See profile</button>`:''}</span></div><span class="o1wx">${(w=>w?`<button type="button" class="tag wxtag${w[2]>=50?' wet':''}" data-wx="${g.id}" aria-label="${w[2]>=50?'Rain likely. ':''}Forecast ${w[1]} degrees, ${w[0]}, ${w[2]} percent chance of rain. Show details">${wxIcon(w).replace('class="i"','class="i sm"')}${w[1]}°${w[2]>=50?' · '+w[2]+'% rain':''}${INFO_I}</button>`:'')(wxOf(g))}</span></div>`;})()
     :`<div class="dbanner hero-bleed ${bcls}">${ico(g.sport)}${picCar(g)}<span class="btags">${(w=>w?`<button type="button" class="tag wxtag${w[2]>=50?' wet':''}" data-wx="${g.id}" aria-label="${w[2]>=50?'Rain likely. ':''}Forecast ${w[1]} degrees, ${w[0]}, ${w[2]} percent chance of rain. Show details">${wxIcon(w).replace('class="i"','class="i sm"')}${w[1]}°${w[2]>=50?' · '+w[2]+'% rain':''}${INFO_I}</button>`:'')(wxOf(g))}</span></div>`}
     <h1 class="dtitle">${esc(g.title)}</h1>
-    <p class="dsum">${label(g.sport)} · ${vibeName(vibeOf(g))} · ${bandText(g)}${glevelStd(g)!=null?' ('+esc(lvlName(glevelStd(g)))+')':''}${g.format?' · '+esc(g.format):''}${g.cancelled?'':` · <span class="dspots${g.in.length>=g.cap?' full':''}">${spotsText(g)}</span>`}</p>
+    <p class="dsum">${label(g.sport)} · ${vibeName(vibeOf(g))} · ${bandText(g)}${glevelStd(g)!=null?' ('+esc(lvlName(glevelStd(g)))+')':''}${g.format?' · '+esc(g.format):''}${g.cancelled||isPast(g)?'':` · <span class="dspots${g.in.length>=g.cap?' full':''}">${spotsText(g)}</span>`}</p>
     ${g.one?'':(()=>{const o=g.poster||(groups.find(x=>x.name===g.group)||{}).organiser||(invites.find(x=>x.group===g.group)||{}).from;const co=(g.hosts||[]).filter(h=>h.n!==o);
       if(o&&co.length){const yes=[o,...co.filter(h=>h.st==='yes').map(h=>h.n)],pend=co.filter(h=>h.st==='pending').map(h=>h.n);const nm=n=>n==='You'?'you':HOSTS[n]?`<button class="orgname hostname" data-view="host" data-host="${esc(n)}">${esc(n)}</button>`:esc(n);
         const names=yes.length>1?yes.slice(0,-1).map(nm).join(', ')+' and '+nm(yes[yes.length-1]):nm(yes[0]);
@@ -9201,7 +9204,7 @@ function renderDetail(){setTimeout(fixHeads,0);
     ${isSched(g)?`<div class="schednote"><span class="badge-s new">Scheduled</span><p>The invite for this week goes out <b>${sendText(g)}</b>. Players can't see or reply to it until then.</p>${isHost(g)?'<button type="button" class="btn btn-secondary btn-sm" id="sendNow">Send invite now</button>':''}</div>`:''}
     ${nightHTML(g)}
     <div class="gprog">
-    ${g.cancelled||g.in.length<g.cap?'':`<p class="rule">Full. Join the waitlist${payOf(g).mode!=='free'?", it's free":''}. If someone drops out, everyone on the list is told at the same time and the first to claim the spot${payOf(g).mode!=='free'?' and pay':''} gets it. Nobody is added or charged automatically.</p>`}
+    ${g.cancelled||isPast(g)||g.in.length<g.cap?'':`<p class="rule">Full. Join the waitlist${payOf(g).mode!=='free'?", it's free":''}. If someone drops out, everyone on the list is told at the same time and the first to claim the spot${payOf(g).mode!=='free'?' and pay':''} gets it. Nobody is added or charged automatically.</p>`}
     </div>
     <div class="drule"></div>
     ${g.poll?pollHTML(g)+'<div class="drule"></div>':''}
@@ -10941,7 +10944,7 @@ function venueSlots(ven,day){return venueTimes(ven).map(t=>{let free=0;for(let c
 function venueGroups(ven){const names=[...new Set(games.filter(g=>g.venue===ven.area&&ven.sports.includes(g.sport)&&!g.one&&g.group).map(g=>g.group))];return names.map(n=>groups.find(x=>x.name===n)).filter(Boolean);}
 function venueRow(g){const left=g.cap-g.in.length;
   return `<button class="row gcs vgrow" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${g.time} · ${g.one?'Open match':esc(label(g.sport))} · ${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span>
-    <span class="going">${avStack(g.in)}${g.in.length} going · <span class="${spotsCls(g)}">${left<=0?'Full · waitlist':spotsText(g)}</span></span></div></button>`;}
+    <span class="going">${avStack(g.in)}${g.in.length} going<span class="gdot" aria-hidden="true">·</span><span class="${spotsCls(g)}">${left<=0?'Full · waitlist':spotsText(g)}</span></span></div></button>`;}
 const VO_I={dir:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',call:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',save:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',report:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',claim:'<path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>'};
 function venueAct(ven,k){
   if(k==='dir')openDirections({venue:ven.area,place:{custom:true,name:ven.name,street:venueStreet(ven)}});
@@ -12755,7 +12758,7 @@ function renderCalendar(){
   const daysHtml=anyDay?daysToShow.map(dayBlock).join(''):'';
   /* Calendar sync banner (Joseph, 17 Dec 2026, option B): one line under My games while sync is
      off, grey like an action, dark icon tile. Turn on opens the feed; the x hides it for good. */
-  const syncBan=(!calSynced&&!calSyncOff)?`<div class="commprompt cpgrey" role="region" aria-label="Calendar sync">
+  const syncBan=false?`<div class="commprompt cpgrey" role="region" aria-label="Calendar sync">
     <span class="cpico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg></span>
     <span class="cptx">Add your games to your phone calendar</span>
     <button type="button" class="btn btn-secondary btn-sm" id="csOn">Turn on</button>
@@ -15281,12 +15284,16 @@ function renderNeedsYou(){const el=document.getElementById('needsYou');if(!el)re
      line, and the slot on the right carries when the game is, since one of these is a
      standing state rather than something that happened at a time (Joseph, 9 Dec 2026). */
   const keyOf=it=>nKey(it.g.id,it.t,it.x);
+  /* Every alert row shows a short age at the top right, like Messages; the game's day and
+     time move into the line under the title (design audit F07, Joseph 23 Dec 2026).
+     Sample ages, since these to-dos have no arrival time in the prototype. */
+  const nyAgo=it=>it.ago||({'Payments to confirm':'1h','Below the minimum':'3h','Spots to fill':'1d'})[it.t]||'1d';
   const html=items.filter(it=>NSEEN[keyOf(it)]!==2).map(it=>{const g=it.g,[pl]=whenPill(g);
     const count=it.bar?`${it.bar[0]} of ${it.bar[1]} in, ${it.x.toLowerCase()}`:it.x;
     return `<button class="row nyrow" data-ny="1" data-nkey="${esc(keyOf(it))}" data-kind="game" data-role="host" data-imp="${imps[it.t]||3}" data-open="${g.id}">
       <span class="sicon ny-${it.i||'users'}">${nyIcon(it.i)}</span>
-      <span class="main"><b>${esc(it.t)}</b><span>${esc(count)} \u00b7 ${esc(g.title)}</span></span>
-      <span class="ntime nwhen" data-t="">${esc(pl)} ${esc(g.time)}</span>
+      <span class="main"><b>${esc(it.t)}</b><span>${esc(count)} \u00b7 ${esc(g.title)} \u00b7 ${esc(pl)} ${esc(g.time)}</span></span>
+      <span class="ntime" data-t="${esc(nyAgo(it))}">${esc(nyAgo(it))}</span>
       ${nDot(keyOf(it),'Needs you')}
     </button>`;}).join('');
   if(html)hl.insertAdjacentHTML('afterbegin',html);initSwipe();
