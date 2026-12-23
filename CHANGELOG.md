@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b136 · 24 Dec 2026
+
+- BOTH: once the courts are shared, Share courts stays in the row as a pressed "Shared" button with a tick, instead of disappearing. Tapping it says to use Edit courts to share again.
+
 ## main-b135 · 24 Dec 2026
 
 - BOTH: courts have no outline when you're only looking; the green outline shows in Edit courts. Hosts see every court; players still see their own, then See more.
