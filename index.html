@@ -14000,7 +14000,11 @@ function arZoomBy(m,f){if(m._g){const g=m._g.map;g.setZoom(Math.max(AR_GMIN,Math
 const AR_GMIN=3,AR_GMAX=18;
 function arGPlace(m,fit){const g=m._g;if(!g||!m._ll)return;const c=new g.G.LatLng(+m._ll[0],+m._ll[1]);
   g.at=c;g.circle.setCenter(c);g.circle.setRadius((m._km||10)*1000);if(g.ov.getProjection())g.ov.draw();
-  if(fit)g.map.fitBounds(g.circle.getBounds(),20);else g.map.panTo(c);}
+  /* The circle fills the same share of the map at every distance: about 85% of the map's shorter side, with the
+     zoom in between Google's whole steps, so 18 km no longer shows at half size (Joseph Spanti, 24 Dec 2026). */
+  if(fit){const el=g.map.getDiv(),s=Math.min(el.clientWidth||342,el.clientHeight||262)*.85,km=m._km||10;
+    const z=Math.log2(s*156543.03392*Math.cos(+m._ll[0]*Math.PI/180)/(2000*km));
+    g.map.setCenter(c);g.map.setZoom(Math.max(AR_GMIN,Math.min(AR_GMAX,z)));}else g.map.panTo(c);}
 function arGoogle(m){
   if(!GMAP_KEY||window.__gmBad||m._g||!m.querySelector('.armapimg'))return;
   loadGmaps().then(G=>{
@@ -14008,7 +14012,7 @@ function arGoogle(m){
     const el=document.createElement('div');el.className='argmap';el.setAttribute('role','application');el.setAttribute('aria-label','Map of your area');
     m.prepend(el);
     const ll=m._ll||[-28.0545,153.4335],at=new G.LatLng(+ll[0],+ll[1]);
-    const map=new G.Map(el,{center:at,zoom:11,minZoom:AR_GMIN,maxZoom:AR_GMAX,disableDefaultUI:true,gestureHandling:m.classList.contains('fixed')?'none':'greedy',clickableIcons:false,keyboardShortcuts:false});
+    const map=new G.Map(el,{center:at,zoom:11,isFractionalZoomEnabled:true,minZoom:AR_GMIN,maxZoom:AR_GMAX,disableDefaultUI:true,gestureHandling:m.classList.contains('fixed')?'none':'greedy',clickableIcons:false,keyboardShortcuts:false});
     const circle=new G.Circle({map,center:at,radius:(m._km||10)*1000,strokeColor:'#287D6B',strokeWeight:2,strokeOpacity:1,fillColor:'#287D6B',fillOpacity:.14,clickable:false});
     const dot=m.querySelector('.ardot');
     class Pin extends G.OverlayView{
