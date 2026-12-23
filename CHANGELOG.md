@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b129 · 23 Dec 2026
+
+- BOTH: design audit fixes Joseph answered on 23 Dec. Host instead of Organiser everywhere players read it; zeros with a slash (as TRIAL); even space either side of the dot in "4 going · 8 spots left"; alerts show a short age at the top right; TRIAL's calendar sync card replaces the banner; played games drop Full and the waitlist note; the host ⋮ menu follows the Manage list; a host not playing a full game never sees Join waitlist; "Courts coming soon"; fee breakdown with cents and TRIAL's labels; Get paid and credit wording; long choices end in …; number boxes typed with no arrows; Social / Mixed / Competitive as a segmented control on Your profile; distance 5 to 100 km; "Version 0.2"; "Recommended" in People; terms point 2 reworded.
+
 ## main-b128 · 23 Dec 2026
 
 - BOTH: one focus style for every field you type in (form fields, code boxes, message boxes, search bars, the handle field and the New game title): a 2px green line with a soft green glow. Errors show the same in red.
