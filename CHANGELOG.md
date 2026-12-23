@@ -4,6 +4,14 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b145 · 24 Dec 2026
+
+- MAIN: every game has its own cover photo, no repeats (the third AFL game waits on one more AFL photo).
+- MAIN: Follow and Following are a smaller pill, so the name and details beside them have more room.
+- MAIN: the venue page uses the same section headings and lines as a game page ("Or book a court", "Groups that play here").
+- MAIN: on a venue page the bottom bar only comes up once you pick a time, with the price, day and time and Book.
+- BOTH: Playtomic is gone everywhere: Bounce's member card says "Link your membership", and Linked ratings is UTR only.
+
 ## main-b144 · 24 Dec 2026
 
 - BOTH: on the 3D court map, "Clubhouse" now reads upright when the map zooms in to the entry, instead of looking squashed. It stays hidden on the zoomed-out venue view.
