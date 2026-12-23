@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b132 · 24 Dec 2026
+
+- BOTH: "Edit photo" instead of "Change photo" (audit F32); a long PayID or email drops under its label on narrow screens (F33); the place you play from is called Location everywhere, as in the filter: Settings row, screen title, Edit location, Save location, Your profile and the sign-up step.
+
 ## main-b131 · 24 Dec 2026
 
 - BOTH: Edit courts: players just swapped or moved flash light green, then fade back to white.
