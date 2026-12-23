@@ -4435,6 +4435,9 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
 .edbtn.btn{display:inline-flex;flex:0 0 auto!important;width:auto;margin:0 0 0 auto;align-self:center;pointer-events:none}
 .lhset .main span.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .lhav{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green-100);color:var(--green-800);font-weight:700;font-size:var(--text-md);flex:none}
+/* Hosts, option A (24 Dec 2026): the radio list in the Paid to pop-up, and photos in the host rows. */
+.lhtx .avatar.lhface,.lhset .avatar.lhface{width:40px;height:40px;font-size:13px;flex:none}
+.ptpick .lhset{cursor:pointer}.ptpick input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--action)}
 .lhright{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.lhright b{font-size:var(--text-md);font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-primary)}
 .lhpill{font-size:var(--text-xs);font-weight:600;padding:1px 8px;border-radius:99px}.lhpill.ok{background:var(--green-100);color:var(--green-800)}.lhpill.wait{background:#FEF0C7;color:#7A4A0E}
 .lhmark{min-height:36px;padding:4px 16px;margin-left:52px;font-size:var(--text-sm)}.lhtx>.lhmark{order:5}.lhtx::after{content:"";flex-basis:100%;order:4;height:0}
@@ -9372,7 +9375,7 @@ function renderDetail(){setTimeout(fixHeads,0);
      the host confirms by hand; card payments are refunds, not undo. */
   document.querySelectorAll('[data-unpaid]').forEach(b=>b.addEventListener('click',()=>{const p=payOf(g),n=b.dataset.unpaid;
     confirmBox(`Undo ${n}'s payment?`,`${esc(n)} goes back to waiting for you to confirm their transfer. They keep their spot for now, and nothing is sent to them.`,'Undo payment',()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast(`${n} marked as not paid yet.`);renderDetail();});}));
-  const ptr=document.querySelector('#detail [data-payto]'); if(ptr) ptr.addEventListener('click',()=>{orgTool(g,'hosts');const pn=document.getElementById('otPanel');if(pn&&pn.innerHTML.trim())pn.scrollIntoView({behavior:'smooth',block:'center'});});
+  const ptr=document.querySelector('#detail [data-payto]'); if(ptr) ptr.addEventListener('click',()=>hmOpenHosts(g));
   hmBindMain(g);
   const dp=document.getElementById('declinePay'); if(dp) dp.addEventListener('click',()=>{const p=payOf(g);const n=g.in.find(x=>(p.pending||[]).includes(x));if(!n)return;confirmBox(`Release ${n}'s spot?`,`${esc(n)} said they transferred but nothing has arrived. They will be told, and everyone on the waitlist is told the spot is free.`,'Release spot',()=>{g.in=g.in.filter(x=>x!==n);p.pending=p.pending.filter(x=>x!==n);offerNext(g);renderDetail();},true);});
   
@@ -10239,7 +10242,38 @@ function hmSheetMain(g,k){const m=hmPay(g),pt=payToOf(g);let t,h;
   body.querySelectorAll('[data-mhm-give]').forEach(b=>b.onclick=()=>{closeShare();toast(`${money(m.each)} credit given to ${b.dataset.mhmGive}.`);});
   body.querySelectorAll('[data-mhm-go="hosts"]').forEach(b=>b.onclick=()=>{closeShare();hmOpenHosts(g);});
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');}
-function hmOpenHosts(g){orgTool(g,'hosts');const pn=document.getElementById('otPanel');if(pn&&pn.innerHTML.trim())pn.scrollIntoView({behavior:'smooth',block:'center'});}
+/* Hosts, option A (Joseph Spanti, 24 Dec 2026, BOTH): its own page, as in TRIAL. Paid to with Edit, then Hosts with
+   Remove in each row's three-dot menu, then the dashed Add a co-host card. */
+function hmOpenHosts(g){push({type:'hosts',gid:g.id});}
+function hostsView(v){const g=games.find(x=>x.id===v.gid);if(!g)return {title:'Hosts',html:''};
+  const grp=groups.find(x=>x.name===g.group)||{},hs=hostsOf(g);if(!hs.includes('You')&&isHost(g))hs.push('You');
+  const inv=(g.hosts||[]).filter(h=>h.st!=='yes').map(h=>h.n),pt=payToOf(g);
+  const role=n=>n===grp.organiser?'Host':n===g.poster?'Made the game':'Co-host';
+  const canGo=n=>(g.hosts||[]).some(h=>h.n===n)&&n!==grp.organiser&&n!==g.poster;
+  const fc=n=>`<span class="avatar lhface">${ini(n)}${face(n)}</span>`;
+  const keb=(n,lab)=>`<button type="button" class="lhkeb" data-hkeb="${esc(n)}" aria-haspopup="dialog" aria-label="More for ${esc(lab)}">${LH_I.kebab}</button>`;
+  return {title:'Hosts',html:`<h2 class="sec" style="margin-top:0">Paid to</h2>
+    <div class="lhcard" style="margin-top:0"><div class="lhtx">${fc(pt)}<div class="main"><b>${esc(pt)}</b><span>${role(pt)}</span></div>${hs.length>1?'<button type="button" class="btn btn-secondary btn-sm" id="ptEdit" aria-label="Edit who players pay">Edit</button>':''}</div></div>
+    <h2 class="sec" style="margin-top:22px">Hosts</h2>
+    <div class="lhcard" style="margin-top:0">${hs.map(n=>`<div class="lhtx">${fc(n)}<div class="main"><b>${esc(n)}</b><span>${role(n)}</span></div>${canGo(n)?keb(n,n):''}</div>`).join('')}${inv.map(n=>`<div class="lhtx">${fc(n)}<div class="main"><b>${esc(n)}</b><span>Invited to co-host</span></div>${keb(n,n)}</div>`).join('')}</div>
+    ${hmDash('id="hsAdd"','host','Add a co-host','They can manage players and payments')}`,
+  after(){
+    const ed=document.getElementById('ptEdit');
+    if(ed)ed.onclick=()=>{shareOpener=ed;document.getElementById('shareTitle').textContent='Paid to';
+      document.getElementById('shareBody').innerHTML=`<p class="hint" style="margin:0 0 6px">Players who join from now pay this host. Anyone who's already paid stays paid to who they paid.</p>
+        <div class="lhcard ptpick" style="margin-top:0">${hs.map(n=>`<label class="lhset">${fc(n)}<div class="main"><b>${esc(n)}</b><span>${role(n)}</span></div><input type="radio" name="ptPick" value="${esc(n)}"${n===pt?' checked':''} aria-label="Players pay ${n==='You'?'you':esc(n)}"></label>`).join('')}</div>
+        <button type="button" class="btn btn-primary btn-block" id="ptSave" style="margin-top:16px">Save</button>`;
+      document.getElementById('ptSave').onclick=()=>{const v=(document.querySelector('[name="ptPick"]:checked')||{}).value;closeShare();if(!v||v===pt)return;
+        g.payTo=v;toast(`Players now pay ${v==='You'?'you':v.replace(/\.$/,'')}.`);route();try{renderHome();}catch(_){}};
+      document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');};
+    document.querySelectorAll('[data-hkeb]').forEach(k=>k.onclick=()=>{const n=k.dataset.hkeb,me=n==='You',iv=inv.includes(n);
+      personMenu(n,[{t:iv?'Cancel invite':me?'Stop hosting':'Remove as co-host',s:iv?"They won't be able to accept it":me?"You won't see this game's payments any more":"They won't be able to manage this game",red:true,
+        ic:PM_I('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),
+        go:()=>confirmBox(iv?`Cancel ${esc(n)}'s invite?`:me?'Stop hosting?':`Remove ${esc(n)}?`,iv?`${esc(n)} won't be able to co-host ${esc(g.title)}.`:me?`You won't see ${esc(g.title)}'s players or payments any more.`:`${esc(n)} won't be able to manage ${esc(g.title)} any more.${g.payTo===n?' Players will pay the host again.':''}`,iv?'Cancel invite':me?'Stop hosting':'Remove',()=>{
+          g.hosts=(g.hosts||[]).filter(h=>h.n!==n);if(g.payTo===n)delete g.payTo;toast(iv?'Invite cancelled.':me?"You've stopped hosting this game.":`${n} removed.`);
+          if(me){stack.pop();route();}else route();try{renderHome();}catch(_){}},true)}],k);});
+    const add=document.getElementById('hsAdd');if(add)add.onclick=()=>openHostPicker(grp,g.hosts||[],h=>{g.hosts=h;route();});
+  }};}
 function hmBindMain(g){const box=document.querySelector('#detail [data-mhm]');if(!box)return;
   box.querySelectorAll('[data-mhm-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.mhmK;
     if(k==='hosts')hmOpenHosts(g);
@@ -10311,14 +10345,7 @@ function orgTool(g,k){
       p.paid=[...(p.paid||[]),...ch];p.pending=(p.pending||[]).filter(n=>!ch.includes(n));panel.innerHTML='';
       toast(ch.length===1?`${ch[0]}'s payment confirmed.`:`${ch.length} payments confirmed.`);try{renderDetail();renderHome();}catch(_){}};
     return;}
-  if(k==='hosts'){const grp=groups.find(x=>x.name===g.group)||{};const hs=hostsOf(g);if(!hs.includes('You')&&isHost(g))hs.push('You');
-    const inv=(g.hosts||[]).filter(h=>h.st!=='yes').map(h=>h.n);const pt=payToOf(g);
-    const role=n=>n===grp.organiser?'Host':n===g.poster?'Made the game':'Co-host';
-    panel.innerHTML=`<div class="otbox"><b>Hosts and Paid to</b><p>Hosts can manage players and payments, for example while you're away. Players pay the host you pick. Anyone who has already paid stays paid to who they paid.</p><div class="list">${hs.map(n=>`<label class="row" style="cursor:pointer"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${n==='You'?'You':esc(n)}</b><span>${role(n)}${n===pt?' · Paid to':''}</span></div><input type="radio" name="htPay" value="${esc(n)}" ${n===pt?'checked':''} style="width:20px;height:20px;accent-color:var(--action)" aria-label="Players pay ${n==='You'?'you':esc(n)}"></label>`).join('')}${inv.map(n=>`<div class="row" style="cursor:default"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${esc(n)}</b><span>Invited to co-host · can be Paid to once they accept</span></div></div>`).join('')}</div><button class="btn btn-secondary btn-block" id="htEdit" style="margin-top:12px">Add or remove co-hosts</button><button class="btn btn-primary btn-block" id="htSave" style="margin-top:8px">Save</button></div>`;
-    document.getElementById('htEdit').onclick=()=>openHostPicker(grp,g.hosts||[],h=>{g.hosts=h;orgTool(g,'hosts');});
-    document.getElementById('htSave').onclick=()=>{const v=(panel.querySelector('[name=htPay]:checked')||{}).value;if(!v)return;const was=payToOf(g);g.payTo=v;panel.innerHTML='';
-      toast(v===was?'Saved.':`Players now pay ${v==='You'?'you':v}.`);try{renderDetail();renderHome();}catch(_){}};
-    return;}
+  if(k==='hosts'){hmOpenHosts(g);return;}
   if(k==='results'){g.noshow=g.noshow||[];const played=g.in.filter(n=>!g.noshow.includes(n)).length;
     panel.innerHTML=`<div class="otbox"><b>Results</b><p>${played} of ${g.in.length} played. A short recap for the group is optional. No scores are kept.</p><textarea id="rcText" class="otta" placeholder="e.g. Great turnout. Thanks everyone, see you next week">${esc(g.recap||'')}</textarea><button class="btn btn-primary btn-block" id="rcSave">Share recap</button></div>`;
     document.getElementById('rcSave').onclick=()=>{const t=clean(document.getElementById('rcText').value);if(!t){toast('Write a line first, or skip it. Recaps are optional.');return;}g.recap=t;panel.innerHTML='';toast('Recap shared with the group.');};
@@ -11211,6 +11238,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
         const hg=document.getElementById('vHost');if(hg)hg.onclick=()=>push({type:'create-game'});};
         if(jb){if(bookable)slotPicker({ven,sp,day:dayIdx,dur:60,price:rate,court:0,idle,get:()=>v.pick&&v.pick.d===dayIdx?v.pick.t:'',set:t=>{v.pick=t?{d:dayIdx,t}:null;}});else idle();}}}};}
 const VIEWS={
+  hosts:v=>hostsView(v),
   starred(){const all=Object.entries(chats).flatMap(([k,c])=>c.msgs.filter(m=>m.star&&!m.deleted).map(m=>({k,c,m})));
     return {title:'Starred messages',html:all.length?`<div class="list">${all.map(({k,c,m})=>`<button class="row" data-chat="${esc(k)}" data-mjump="${c.msgs.indexOf(m)}"><div class="avatar">${ini(m.who)}${face(m.who)}</div><div class="main"><b>${esc(m.who)} · ${esc(c.title)}</b><span>${esc(m.text)}</span></div></button>`).join('')}</div>`
       :emptyState(EI.chat||EI.users,'No starred messages','Press and hold a message in a group chat, then tap Star to keep it here.')};},
