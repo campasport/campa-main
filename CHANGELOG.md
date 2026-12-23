@@ -4,6 +4,7 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- BOTH: messages that pop up after an action (such as "Saved") stay at the top of the screen under the top bar, even with a pop-up open, instead of sitting inside the pop-up.
 ## main-b150 · 24 Dec 2026
 
 - BOTH: in the courts row, Check in replaces Post to chat. Hosts tick who has arrived, and Rebuild courts with who's here balances the courts by level from them; anyone not here sits out until they're ticked and the courts are rebuilt.
