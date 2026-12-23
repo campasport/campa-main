@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b150 · 24 Dec 2026
+
+- BOTH: in the courts row, Check in replaces Post to chat. Hosts tick who has arrived, and Rebuild courts with who's here balances the courts by level from them; anyone not here sits out until they're ticked and the courts are rebuilt.
+
 ## main-b149 · 24 Dec 2026
 
 - BOTH: in Edit courts, a player turns light green as soon as you press it, stays green while you drag it, and fades back to white 0.2 seconds after it lands. Tapping one player then another to swap them works as before.
