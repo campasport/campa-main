@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b149 · 24 Dec 2026
+
+- BOTH: in Edit courts, a player turns light green as soon as you press it, stays green while you drag it, and fades back to white 0.2 seconds after it lands. Tapping one player then another to swap them works as before.
+
 ## main-b148 · 24 Dec 2026
 
 - BOTH: small photo boxes (Calendar, lists, map cards, the pay sheet) load a 240px copy of the photo, about 25KB instead of 300KB, so they show straight away on a phone.
