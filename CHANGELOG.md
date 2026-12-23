@@ -4,6 +4,12 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b138 · 24 Dec 2026
+
+- MAIN: Edit courts opens the same editor as TRIAL (round switches, court cards, tap to swap, drag to move along, Undo) with Ask Campa folded on top. Court map stays for looking.
+- BOTH: the game summary line keeps one swipeable line but goes back to space, dot, space between the parts instead of grey lines.
+- BOTH: Edit courts help text says what tap and drag do now: tap two to swap, drag onto someone to move everyone in between along one.
+
 ## main-b137 · 24 Dec 2026
 
 - BOTH: the line under a game's title (sport, vibe, level, spots) stays on one line you swipe across, like Hinge, with thin grey lines between the parts. It fades at the right only while there's more to see (audit F05, option B).
