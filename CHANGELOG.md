@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b115 · 23 Dec 2026
+- The game's bottom bar is solid white instead of see-through glass.
+- The host's courts actions are one row of round buttons: Court map, Post to chat, and Share courts on the right.
+
 ## main-b114 · 23 Dec 2026
 - The venue logo square now sits exactly half over the cover photo, like the group header.
 
