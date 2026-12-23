@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b119 · 23 Dec 2026
+
 - Southport Pickle Courts takes its court times and bookings through a SportLogic connection, built to SportLogic's published API and running on sample courts until SportLogic gives access. Its Court hire card says SportLogic.
 
 ## main-b118 · 23 Dec 2026
