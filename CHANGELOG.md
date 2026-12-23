@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b147 · 24 Dec 2026
+
+- BOTH: the three circles under Collected in Manage game are the very light grey of the filled boxes, not a mid grey.
+
 ## main-b146 · 24 Dec 2026
 
 - BOTH: in Manage game, the three circles under Collected (Spots left, To check, Waitlist) are light grey, so the green card leads.
