@@ -6556,8 +6556,84 @@ function venueInfo(g){
   return {name:vo.name,area,street,sports,sp,cover,alt:look.alt||'',logo:look.logo||'',logoBg:look.logoBg||'',mono:venueMono(vo.name),stats};
 }
 const SLOTS=['6:00am','7:00am','8:00am','9:00am','10:00am','4:00pm','5:00pm','6:00pm','7:00pm','8:00pm'];
-const slotTaken=(v,day,slot,court)=>{const i=SLOTS.indexOf(slot);return ((v.id.charCodeAt(1)*7+day*13+i*7+court*11+i*i)%5)<2;};
+const slotTakenSample=(v,day,slot,court)=>{const i=SLOTS.indexOf(slot);return ((v.id.charCodeAt(1)*7+day*13+i*7+court*11+i*i)%5)<2;};
 const bookings=[];
+/* SportLogic connection (Joseph Spanti, 23 Dec 2026). Venues listed in SPORTLOGIC.linked take their court times and
+   bookings from SportLogic's API (api.sportlogic.net.au/api/v1): GET /venues, GET /venue/{id}, GET /venue/{id}/resources,
+   GET /bookings/get-availability, POST /bookings/webbookings, GET /bookings/cancel-webbooking and
+   GET /bookings/update-webbooking, with the request and reply fields exactly as SportLogic publishes them.
+   Until SportLogic or the venue gives Campa access, the sample answers in those same shapes from the prototype's
+   court data, so the screens work the same. To go live, set proxy to a Campa server address that holds the key
+   and passes requests on to SportLogic. The key never goes in this page. */
+const SPORTLOGIC={
+  proxy:null,
+  linked:{v3:{venueId:3}},
+  cache:{},
+  on(ven){return !!(ven&&this.linked[ven.id]);},
+  venueOf(venueId){const k=Object.keys(this.linked).find(x=>this.linked[x].venueId===venueId);return VENUES.find(x=>x.id===k)||null;},
+  /* Day 0 is Monday 9 November 2026 in the prototype. SportLogic dates are yyyy-MM-dd and times HH:mm:ss. */
+  date(day){const d=new Date(2026,10,9+day);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;},
+  dayOf(date){const [y,m,d]=date.split('-').map(Number);return Math.round((new Date(y,m-1,d)-new Date(2026,10,9))/864e5);},
+  hms(t){const m=/^(\d+):(\d+)(am|pm)$/.exec(t);const h=+m[1]%12+(m[3]==='pm'?12:0);return `${String(h).padStart(2,'0')}:${m[2]}:00`;},
+  plus(hms,min){const [h,m]=hms.split(':').map(Number),t=h*60+m+min;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}:00`;},
+  /* Sample answers, in SportLogic's own reply shapes. Courts are resources named Court 1, Court 2 and so on. */
+  sample:{
+    web:[],
+    venue(id){const v=SPORTLOGIC.venueOf(id);return v?{id,name:v.name,active:true,email:VENUE_EMAIL[v.id]||'',phone:VENUE_PHONE[v.id]||''}:null;},
+    resources(id){const v=SPORTLOGIC.venueOf(id);return v?[...Array(v.courts)].map((_,i)=>({id:`${v.id.toUpperCase()}C${i+1}`,venueId:id,name:`Court ${i+1}`})):null;},
+    court(resourceId){const m=/^(V\d+)C(\d+)$/.exec(resourceId||'');const v=m&&VENUES.find(x=>x.id===m[1].toLowerCase()&&SPORTLOGIC.on(x));return v&&+m[2]<=v.courts?{v,court:+m[2]}:null;},
+    availability(q){const rc=this.court(q.resourceId);if(!rc||!/^\d{4}-\d\d-\d\d$/.test(q.date||''))return {error:{code:400,message:'Bad input'}};
+      const day=SPORTLOGIC.dayOf(q.date);
+      return venueTimes(rc.v).filter(t=>{const h=SPORTLOGIC.hms(t);return h>=q.from&&h<q.to&&!slotTakenSample(rc.v,day,t,rc.court)
+        &&!this.web.some(b=>b.resourceId===q.resourceId&&b.date===q.date&&b.timeFrom<=h&&h<b.timeTo);})
+        .map(t=>({resourceId:q.resourceId,date:q.date,time:SPORTLOGIC.hms(t)}));},
+    book(r){if(!r||!this.court(r.resourceId)||!r.date||!r.timeFrom||!r.timeTo||!r.bookingName)return {error:{code:400,message:'Bad input'}};
+      const day=SPORTLOGIC.dayOf(r.date),free=this.availability({resourceId:r.resourceId,date:r.date,from:'00:00:00',to:'23:59:59',interval:60});
+      if(!free.some(x=>x.time===r.timeFrom))return {error:{code:400,message:'That time is not available'}};
+      const wb={id:r.date.replace(/-/g,'')+r.timeFrom.replace(/:/g,'').slice(0,4)+String(this.web.length+1).padStart(4,'0'),resourceId:r.resourceId,date:r.date,timeFrom:r.timeFrom,timeTo:r.timeTo,
+        bookingActivityId:(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())),bookingName:r.bookingName,bookingContactPhone:r.bookingContactPhone||'',bookingEmail:r.bookingEmail||''};
+      this.web.push(wb);return wb;},
+    cancel(q){const i=this.web.findIndex(b=>b.id===q.webBookingId);if(i<0)return {error:{code:400,message:'Bad input'}};this.web.splice(i,1);return null;},
+    update(q){const b=this.web.find(x=>x.id===q.webBookingId);if(!b||!this.court(q.resourceId))return {error:{code:400,message:'Bad input'}};
+      Object.assign(b,{resourceId:q.resourceId,date:q.date,timeFrom:q.timeFrom,timeTo:q.timeTo});return null;}
+  },
+  /* Sample: answers straight away. Errors are thrown as SportLogic's {code,message}. */
+  sampleCall(method,path,query,body){const s=this.sample,m=path.match(/^\/venue\/(\d+)(\/resources)?$/);let r;
+    if(method==='GET'&&path==='/venues')r=Object.values(this.linked).map(x=>s.venue(x.venueId));
+    else if(method==='GET'&&m){r=m[2]?s.resources(+m[1]):s.venue(+m[1]);if(!r)r={error:{code:404,message:'Record not found'}};}
+    else if(method==='GET'&&path==='/bookings/get-availability')r=s.availability(query||{});
+    else if(method==='POST'&&path==='/bookings/webbookings')r=s.book(body);
+    else if(method==='GET'&&path==='/bookings/cancel-webbooking')r=s.cancel(query||{});
+    else if(method==='GET'&&path==='/bookings/update-webbooking')r=s.update(query||{});
+    else r={error:{code:404,message:'Record not found'}};
+    if(r&&r.error)throw r.error;return r;},
+  /* One request. Live goes through Campa's server, which adds the key. A 204 comes back as null. */
+  async call(method,path,query,body){
+    if(!this.proxy)return this.sampleCall(method,path,query,body);
+    const qs=query?'?'+new URLSearchParams(query).toString():'';
+    const res=await fetch(this.proxy+path+qs,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+    if(res.status===204)return null;const j=await res.json().catch(()=>({code:res.status,message:res.statusText}));if(!res.ok)throw j;return j;},
+  listVenues(){return this.call('GET','/venues');},
+  venue(id){return this.call('GET',`/venue/${id}`);},
+  book(req){return this.call('POST','/bookings/webbookings',null,req);},
+  cancel(webBookingId,enforceCancellationPolicy=true){return this.call('GET','/bookings/cancel-webbooking',{webBookingId,enforceCancellationPolicy});},
+  update(webBookingId,resourceId,date,timeFrom,timeTo){return this.call('GET','/bookings/update-webbooking',{webBookingId,resourceId,date,timeFrom,timeTo});},
+  /* The screens ask for court times without waiting, so each venue's courts and each court's day are kept here.
+     Sample fills them at once. Live fills them in the background and redraws the screen when they arrive. */
+  load(key,path,query){if(key in this.cache)return this.cache[key];
+    if(!this.proxy){try{this.cache[key]=this.sampleCall('GET',path,query);}catch(e){this.cache[key]=null;console.warn('SportLogic',e);}return this.cache[key];}
+    this.cache[key]=undefined;
+    this.call('GET',path,query).then(r=>{this.cache[key]=r;route();}).catch(e=>{this.cache[key]=null;console.warn('SportLogic',e);});
+    return undefined;},
+  courts(ven){return this.load('r:'+ven.id,`/venue/${this.linked[ven.id].venueId}/resources`);},
+  resourceOf(ven,court){const rs=this.courts(ven);return rs&&rs[court-1]?rs[court-1].id:null;},
+  freeAt(ven,day,slot,court){const rid=this.resourceOf(ven,court);if(!rid)return false;const date=this.date(day);
+    const av=this.load(`a:${rid}:${date}`,'/bookings/get-availability',{resourceId:rid,date,from:'00:00:00',to:'23:59:59',interval:60});
+    return !!(av&&av.some(x=>x.time===this.hms(slot)));},
+  forget(rid,date){delete this.cache[`a:${rid}:${date}`];}
+};
+/* A court is taken when SportLogic has no free time for it, at SportLogic venues, or by the prototype's sample pattern elsewhere. */
+const slotTaken=(v,day,slot,court)=>SPORTLOGIC.on(v)?!SPORTLOGIC.freeAt(v,day,slot,court):slotTakenSample(v,day,slot,court);
 let bookSport='tennis';
 /* Same options for every sport now. Each value is a key into LVL_BAND. */
 const levelOpts=()=>[['All levels','All levels'],['2.0 to 3.0','Beginner to Amateur'],
@@ -10717,7 +10793,7 @@ function opts(arr,sel){return arr.map(([v,l])=>`<option value="${esc(v)}"${v==se
    shows "Claim it" in place of court hire. Booking can open spare spots: the booker pays
    the whole court and players who join pay them back their share. */
 const VENUE_CLAIMED={v20:1,v1:1,v2:1,v3:1,v4:1,v8:1,v11:1,v14:1};
-const VENUE_SYS={v20:'Clubspark',v1:'Clubspark',v2:'Playtomic',v3:'Clubspark',v4:'their booking site',v8:'Clubspark',v11:'their booking site'};
+const VENUE_SYS={v20:'Clubspark',v1:'Clubspark',v2:'Playtomic',v3:'SportLogic',v4:'their booking site',v8:'Clubspark',v11:'their booking site'};
 const VENUE_EMAIL={v20:'bookings@lakesidetennis.com.au',v1:'hello@coastlinetennis.com.au',v2:'play@bouncepadel.com.au',v3:'courts@southportpickle.com.au',v4:'info@nerangsportshall.com.au',v8:'office@mermaidracquet.com.au',v11:'info@southportaquatic.com.au'};
 const VENUE_PHONE={v15:'07 5534 9900',v20:'07 5520 1144',v1:'07 5535 2210',v2:'07 5578 9900',v3:'07 5591 4402',v4:'07 5596 3300',v8:'07 5572 6611',v11:'07 5532 8800',v14:'1300 008 442'};
 let venueSaved=new Set();
@@ -13294,9 +13370,18 @@ function openBooking(ven,sp,day,court,dur,time,price){
   if(!my.length){const t=document.getElementById('bPost');t.setAttribute('aria-checked','false');t.disabled=true;document.getElementById('bGroupRow').classList.add('hidden');}
   go.onclick=()=>{
     if(price&&pm==='card'&&!wallet.card){const c=cardRead(document.getElementById('bCard'));if(!c){const er=document.getElementById('bErr');er.textContent='Check the card details above, then try again.';er.hidden=false;return;}if(c.save){wallet.card=c.label;wallet.exp=c.exp;}}
-    busy(go,price?'Paying…':'Booking…',()=>btnDone(go,price?'Paid':'Booked',book));};
+    /* At a SportLogic venue the court is booked through SportLogic first, so a time someone else just took
+       is caught before anything is paid (Joseph Spanti, 23 Dec 2026). */
+    busy(go,price?'Paying…':'Booking…',()=>{
+      if(!SPORTLOGIC.on(ven)){btnDone(go,price?'Paid':'Booked',book);return;}
+      const rid=SPORTLOGIC.resourceOf(ven,court),date=SPORTLOGIC.date(day),from=SPORTLOGIC.hms(time);
+      SPORTLOGIC.book({resourceId:rid,date,timeFrom:from,timeTo:SPORTLOGIC.plus(from,dur),bookingName:me.name,bookingContactPhone:me.phone||'',bookingEmail:me.email||''})
+        .then(wb=>{slBooking=wb;SPORTLOGIC.forget(rid,date);btnDone(go,price?'Paid':'Booked',book);})
+        .catch(e=>{console.warn('SportLogic',e);SPORTLOGIC.forget(rid,date);go.classList.remove('is-loading');go.removeAttribute('aria-busy');go.disabled=false;draw();
+          const er=document.getElementById('bErr');er.textContent=`${ven.name} couldn't book that ${vU(ven)}. Pick another time and try again.`;er.hidden=false;});});};
+  let slBooking=null;
   const book=()=>{const post=document.getElementById('bPost').getAttribute('aria-checked')==='true';
-    bookings.push({ven:ven.name,day,time,court,deal:!!off});
+    bookings.push({ven:ven.name,day,time,court,deal:!!off,...(slBooking?{sportlogic:slBooking.id}:{})});
     wallet.history.unshift({t:`${vUC(ven)} ${court}, ${ven.name}`,a:-(price?price+FEE:0),d:'Today'});
     closePay();
     if(!post){toast(`${vUC(ven)} ${court} booked for ${DAYS[day%7]} ${time}.`);stack=[];goTab(tab);return;}
@@ -13304,7 +13389,7 @@ function openBooking(ven,sp,day,court,dur,time,price){
     if(!post||!my.length){toast(`${vUC(ven)} ${court} booked at ${ven.name}.`);return;}
     const grp=document.getElementById('bGroup')?document.getElementById('bGroup').value:my[0].name;
     /* You booked it, so you run it, even in a group someone else organises. */
-    const g={id:nextId++,hosts:[{n:'You',st:'yes'}],sport:sp,title:`${DAYS[day%7]} ${label(sp).toLowerCase()} at ${ven.area}`,day,time,dur,venue:ven.area,level:'All levels',cap,group:grp,in:['You'],maybe:[],wait:[],mine:'in',desc:`${vUC(ven)} ${court} booked at ${ven.name}, ${dur/60} hour${dur>60?'s':''}.`,booked:{ven:ven.name,court}};
+    const g={id:nextId++,hosts:[{n:'You',st:'yes'}],sport:sp,title:`${DAYS[day%7]} ${label(sp).toLowerCase()} at ${ven.area}`,day,time,dur,venue:ven.area,level:'All levels',cap,group:grp,in:['You'],maybe:[],wait:[],mine:'in',desc:`${vUC(ven)} ${court} booked at ${ven.name}, ${dur/60} hour${dur>60?'s':''}.`,booked:{ven:ven.name,court,...(slBooking?{sportlogic:slBooking.id}:{})}};
     PAY[g.id]=price?{mode:'fixed',amt:Math.round(price/cap*100)/100,paid:['You'],pending:[]}:{mode:'free'};
     games.push(g); renderHome(); stack=[]; push({type:'game',id:g.id}); toast(`${vUC(ven)} booked and game posted to ${grp}.`);};
   document.getElementById('payBg').classList.remove('hidden');document.getElementById('payPop').classList.remove('hidden');document.getElementById('payPop').focus({preventScroll:true});
