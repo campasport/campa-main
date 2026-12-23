@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="img/splash.webp" type="image/webp">
 <link rel="preload" as="font" type="font/woff" href="fonts/inter-regular.woff" crossorigin>
 <title>Campa preview, scrim applied</title>
-<meta name="claude:search" content="A clickable phone prototype of a social sport app for finding games, joining groups, chatting with players and booking courts. Green and white mobile screens with game cards, group pages, venue pages with cover photos and club badges, and host profiles. Similar to Spond, Playtomic or a sports meetup app.">
+<meta name="claude:search" content="A clickable phone prototype of a social sport app for finding games, joining groups, chatting with players and booking courts. Green and white mobile screens with game cards, group pages, venue pages with cover photos and club badges, and host profiles. Similar to Spond or a sports meetup app.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <!-- The fonts live in this site (same files as TRIAL). From Google they could be slow or blocked, as
@@ -1058,6 +1058,9 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 .btn-block+.btn-block{margin-top:8px}
 .btn-md{height:var(--btn-md);padding:0 16px;font-size:var(--text-sm)}
 .btn-sm{height:var(--btn-sm);padding:0 16px;font-size:var(--text-sm);flex:0 0 auto;font-weight:600}.btn-sm svg{width:15px;height:15px}
+/* Follow and Following are a smaller pill, so they leave the name and details beside them room and never push the text onto more lines (Joseph Spanti, 24 Dec 2026). */
+.btn.followbtn{height:30px;padding:0 12px;font-size:13px;gap:4px}
+.btn.followbtn svg{width:13px;height:13px}
 .btn-primary{background:var(--action);color:var(--text-on-brand)}
 .btn-primary:hover{background:var(--action-hover)}
 .btn-secondary{background:var(--action-soft);color:var(--action)}
@@ -1798,7 +1801,7 @@ h1.hasic{display:flex;align-items:center;gap:12px}
 /* ---- Level picker ----
    One band at a time with its description, rather than five rows to compare.
    Five stops, not ten: PRD D4 rejects a 1-to-10 scale because it "invites
-   gaming", and the research notes Playtomic's numeric levels draw complaints. */
+   gaming", and the research notes that numeric levels in other apps draw complaints. */
 /* ---- Handle field ----
    The @ sits inside the box so the field reads as a handle rather than a name,
    and the hint doubles as the live validation message (role="status"). */
@@ -5007,6 +5010,10 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 .vpills{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
 .fxpill.on{background:var(--bg-brand-solid);border-color:var(--bg-brand-solid);color:#fff}
 .sec.vday{margin-top:16px}.sec.vor{margin-top:20px}
+/* The venue page is a details page like a game page, so its sections use the same 18px heading with a line above, not the small grey capitals used for lists (Joseph Spanti, 24 Dec 2026). */
+:is(#vp-play,#vp-about) .dsec{font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);font-size:var(--text-lg);line-height:var(--lh-lg);margin:0 0 14px;color:var(--text-primary)}
+:is(#vp-play,#vp-about) .drule{height:1px;background:var(--border-secondary);margin:20px 0}
+:is(#vp-play,#vp-about) .dsec.vor{margin-top:0}:is(#vp-play,#vp-about) .dsec.vday{margin:16px 0 12px}
 .vnone{margin:4px 0 8px}
 .row.vgrow .going{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;line-height:20px;font-weight:600;color:var(--text-primary)}
 .row.vgrow .going .stack{display:inline-flex}.row.vgrow .going .stack>span{width:22px;height:22px;border-radius:50%;margin-left:-6px;overflow:hidden;border:2px solid var(--bg-primary);background:var(--grey-100);display:inline-flex;align-items:center;justify-content:center;font-size:9px;position:relative}
@@ -5549,7 +5556,7 @@ window.SPLASH_PHOTO='img/splash.webp';
     <div class="set-group">
       <button class="toggle" data-view="levels" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-6M9 20V8M15 20v-9M21 20V4"/></svg><span>Sports and levels<small>Your level for each sport</small></span></button>
       <button class="toggle" data-view="oneinv" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>1 on 1 invites<small id="setOne">Off</small></span><span class="btn btn-secondary btn-sm edbtn">Edit</span></button>
-      <button class="toggle" data-view="ratings" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Linked ratings<small>UTR or Playtomic, optional</small></span></button>
+      <button class="toggle" data-view="ratings" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Linked ratings<small>UTR, optional</small></span></button>
       <button class="toggle" data-view="wallet" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Payments and wallet<small>Cards, credit and payouts</small></span></button>
       <button class="toggle" data-view="getpaid" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M12 3 3 8h18Z"/><path d="M9 21v-7M15 21v-7"/></svg><span>Get paid<small>How players pay you, payouts and PayID</small></span></button>
       <button class="toggle" data-view="hstats" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg><span>Hosting stats<small>Spots filled, regulars and busiest nights</small></span></button>
@@ -6165,14 +6172,14 @@ const games=[
   {id:902,one:true,venueOpen:true,poster:'Tom',sport:'tennis',title:'After-work hit, looking for 1',vibe:'social',desc:'Rally and a set if we feel like it. I can bring balls.',day:3,time:'6:00pm',venue:'Burleigh Heads',level:'3.0 to 4.0',cap:2,group:'',in:['Tom'],maybe:[],wait:[],mine:null},
   {id:903,one:true,venueOpen:true,poster:'Mia',sport:'pickleball',title:'Pickleball singles, looking for 1',vibe:'social',desc:'Early game before work. Any level welcome.',day:4,time:'7:00am',venue:'Broadbeach',level:'All levels',cap:2,group:'',in:['Mia'],maybe:[],wait:[],mine:null,img:'st-pickleball-11'},
   {id:904,one:true,venueOpen:true,poster:'Kai',sport:'tennis',title:'Weekend hit, looking for 1',vibe:'social',desc:'New to the Gold Coast and keen to meet people to play with.',day:6,time:'4:00pm',venue:'Miami',level:'3.0 to 4.0',cap:2,group:'',in:['Kai'],maybe:[],wait:[],mine:null},
-  {id:1,img:'g1',series:true,venueNote:'Courts 3 and 4. Park and enter via Matilda Street.',desc:'Relaxed social doubles, we rotate partners every set so everyone mixes.',sport:'tennis',title:'Sat doubles',vibe:'social',day:5,time:'8:00am',venue:'Burleigh Heads',level:'3.0 to 4.0',cap:4,group:'Tennis Social',in:['Sam','Jo'],maybe:['Lou'],wait:[],mine:null},
+  {id:1,img:'s4',series:true,venueNote:'Courts 3 and 4. Park and enter via Matilda Street.',desc:'Relaxed social doubles, we rotate partners every set so everyone mixes.',sport:'tennis',title:'Sat doubles',vibe:'social',day:5,time:'8:00am',venue:'Burleigh Heads',level:'3.0 to 4.0',cap:4,group:'Tennis Social',in:['Sam','Jo'],maybe:['Lou'],wait:[],mine:null},
   {id:8,img:'g8',series:true,desc:'Midweek hit under lights. Rallies, serves and a few tiebreak sets.',sport:'tennis',title:'Wed night hit',vibe:'social',day:2,time:'6:30pm',venue:'Burleigh Heads',level:'3.5 to 4.5',cap:4,group:'Tennis Social',in:['Sam','Priya','Liam'],maybe:[],wait:[],mine:null},
   {id:15,img:'g15',series:true,desc:'Early hit before the heat. Mixed doubles, partners swap each set.',sport:'tennis',title:'Sunrise mixed doubles',vibe:'social',day:5,time:'6:30am',venue:'Mermaid Beach',level:'3.0 to 4.0',cap:8,group:'Mermaid Beach Tennis',in:['Priya','Zoe','Alex','Grace','Jo'],maybe:['Ava'],wait:[],mine:null},
   {id:16,series:true,desc:'Casual hit-and-giggle doubles. All welcome, balls provided.',sport:'tennis',title:'Thursday tennis',vibe:'social',day:3,time:'5:30pm',venue:'Mermaid Beach',level:'2.5 to 3.5',cap:8,group:'Mermaid Beach Tennis',in:['Ava','Grace','Zoe'],maybe:[],wait:[],mine:null},
   /* Venue-run (Joseph, 5 Dec 2026): Bounce Padel Club, a fictional venue, runs its own
      community, groups and games, to show how a venue would use the app. */
   {id:41,img:'s11',series:true,desc:'Run by the venue. Mixed levels, new partner every round, rackets to borrow at the desk.',sport:'padel',title:'Friday night padel mixer',vibe:'social',day:4,time:'6:30pm',venue:'Robina',level:'All levels',cap:16,group:'Padel Social',in:['Ella','Noah','Grace','Liam','Zoe','Ava','Jo','Lou','Kai','Ben','Mia'],maybe:[],wait:[],mine:null},
-  {id:42,series:true,desc:'Never played? One hour with a coach, then a friendly match. Racket and balls included.',sport:'padel',title:'Beginner padel clinic',vibe:'social',day:5,time:'9:00am',venue:'Robina',level:'2.0 to 3.0',cap:8,group:'Padel Beginners',in:['Grace','Lou','Zoe'],maybe:[],wait:[],mine:null},
+  {id:42,series:true,desc:'Never played? One hour with a coach, then a friendly match. Racket and balls included.',sport:'padel',title:'Beginner padel clinic',vibe:'social',day:5,time:'9:00am',venue:'Robina',level:'2.0 to 3.0',cap:8,group:'Padel Beginners',in:['Grace','Lou','Zoe'],maybe:[],wait:[],mine:null,img:'st-padel-3'},
   {id:43,img:'st-padel-11',desc:'Four teams, three rounds, prizes from the café. Sign up as a pair or on your own.',sport:'padel',title:'Sunday Americano cup',vibe:'competitive',day:6,time:'2:00pm',venue:'Robina',level:'3.0 to 4.0',cap:16,group:'Padel Social',in:['Tom','Mia','Noah','Sam','Ella','Ava','Ben','Kai','Liam'],maybe:[],wait:[],mine:null},
   {id:44,img:'s13',series:true,desc:'Run by the venue. Pickleball on the two converted courts, paddles at the desk.',sport:'pickleball',title:'Wednesday pickleball social',vibe:'social',day:2,time:'7:00pm',venue:'Robina',level:'All levels',cap:8,group:'Padel Social',in:['Lou','Grace','Noah','Ava'],maybe:[],wait:[],mine:null},
   {id:17,series:true,desc:'Americano format, new partner every round. Paddles to borrow.',sport:'padel',title:'Padel Americano night',vibe:'social',day:4,time:'7:00pm',venue:'Robina',level:'2.5 to 3.5',cap:8,group:'Thursday Padel',in:['Tom','Mia','Kai','Ella','Noah'],maybe:[],wait:[],mine:null},
@@ -6183,44 +6190,44 @@ const games=[
   {id:22,series:true,desc:'Kings of the court style, quick games, lots of rotation.',sport:'volleyball',title:'Beach volleyball kings court',vibe:'comp',day:3,time:'5:00pm',venue:'Broadbeach',level:'2.5 to 3.5',cap:12,group:'Beach Volleyball Social',in:['Mia','Zoe','Noah','Ella'],maybe:[],wait:[],mine:null,img:'g6'},
   {id:23,series:true,desc:'Kick-to-kick and a light game of 9s. All ages and abilities.',sport:'afl',title:'Sunday kick-to-kick',vibe:'social',day:6,time:'9:00am',venue:'Miami',level:'All levels',cap:18,group:'Weekend Mixed Sports',in:['Ben','Max','Leo','Jo','Liam'],maybe:[],wait:[],mine:null},
   {id:24,series:true,desc:'Touch footy, mixed teams, six a side. Bring a light and a dark top.',sport:'nrl',title:'Wednesday touch footy',vibe:'social',day:2,time:'6:00pm',venue:'Broadbeach',level:'All levels',cap:12,group:'Beach Volleyball Social',in:['Noah','Ella','Max','Isla'],maybe:[],wait:[],mine:null},
-  {id:2,img:'g2',series:true,desc:'Twilight padel under lights. Intermediate pace, bring your own racket if you have one.',sport:'padel',title:'Tue twilight padel',vibe:'social',day:1,time:'6:00pm',venue:'Robina',level:'2.5 to 3.5',cap:4,group:'Thursday Padel',in:['Priya','Tom','Alex','Mia'],maybe:[],wait:['Kai'],mine:null,cancelled:true,cancelReason:'Courts unavailable'},
+  {id:2,img:'st-padel-8',series:true,desc:'Twilight padel under lights. Intermediate pace, bring your own racket if you have one.',sport:'padel',title:'Tue twilight padel',vibe:'social',day:1,time:'6:00pm',venue:'Robina',level:'2.5 to 3.5',cap:4,group:'Thursday Padel',in:['Priya','Tom','Alex','Mia'],maybe:[],wait:['Kai'],mine:null,cancelled:true,cancelReason:'Courts unavailable'},
   {id:10,img:'g10',series:true,desc:'Our regular Thursday session. Two courts, winners stay on.',sport:'padel',title:'Thursday padel night',vibe:'social',day:3,time:'7:30pm',venue:'Robina',level:'3.0 to 3.5',cap:8,group:'Thursday Padel',in:['Tom','Mia','Noah','Sam','Ella','Ava'],maybe:['Ben'],wait:[],mine:null},
-  {id:3,img:'g3',series:true,desc:'Weeknight mixer for all levels. Paddles to borrow, first-timers very welcome.',sport:'pickleball',title:'Thu pickleball mixer',vibe:'social',day:3,time:'7:00pm',venue:'Southport',level:'All levels',cap:8,group:'Pickleball Social',in:['Ben','Ava','Grace','Priya','You'],maybe:[],wait:[],mine:'in'},
+  {id:3,img:'s15',series:true,desc:'Weeknight mixer for all levels. Paddles to borrow, first-timers very welcome.',sport:'pickleball',title:'Thu pickleball mixer',vibe:'social',day:3,time:'7:00pm',venue:'Southport',level:'All levels',cap:8,group:'Pickleball Social',in:['Ben','Ava','Grace','Priya','You'],maybe:[],wait:[],mine:'in'},
   {id:9,img:'st-pickleball-14',series:true,desc:'Slow-paced Sunday dinking session. Great for practising soft game.',sport:'pickleball',title:'Sunday dink and drill',vibe:'social',day:6,time:'8:00am',venue:'Southport',level:'2.5 to 3.5',cap:8,group:'Pickleball Social',in:['You','Lou','Ella'],maybe:['Jo'],wait:[],mine:'in'},
-  {id:4,img:'g4',series:true,desc:'Pick-up basketball at the beach courts. Teams picked on the day.',sport:'basketball',title:'Sunday pick-up',vibe:'social',day:6,time:'9:00am',venue:'Palm Beach',level:'Social',cap:10,group:'Hoops Night',in:['Tom','Alex','Sam','Jo','Ben','Mia','Lou'],maybe:['Ava'],wait:[],mine:null},
+  {id:4,img:'s17',series:true,desc:'Pick-up basketball at the beach courts. Teams picked on the day.',sport:'basketball',title:'Sunday pick-up',vibe:'social',day:6,time:'9:00am',venue:'Palm Beach',level:'Social',cap:10,group:'Hoops Night',in:['Tom','Alex','Sam','Jo','Ben','Mia','Lou'],maybe:['Ava'],wait:[],mine:null},
   {id:11,img:'g11',series:true,desc:'Fast 3 on 3 games to 21. Winners stay on, everyone gets plenty of court time.',sport:'basketball',title:'Wednesday 3x3',vibe:'comp',day:2,time:'6:00pm',venue:'Palm Beach',level:'Intermediate',cap:9,group:'Hoops Night',in:['Alex','Kai','Ben','Tom','Liam','Noah','Mia','Zoe','Ava'],maybe:[],wait:['Priya'],mine:null},
   {id:5,img:'st-football-9',series:true,desc:'Casual 5-a-side on grass. Bring a light and a dark shirt.',sport:'football',title:'Friday 5-a-side',vibe:'comp',day:4,time:'6:30pm',venue:'Miami',level:'Social',cap:10,group:'Weekend Mixed Sports',in:['Kai','Ben','Tom','Sam','Alex','Jo'],maybe:[],wait:[],mine:null},
   {id:12,img:'st-football-22',series:true,desc:'Small-sided kick-around as the sun goes down. All abilities.',sport:'football',title:'Tuesday sunset kick-about',vibe:'social',day:1,time:'5:30pm',venue:'Miami',level:'All levels',cap:12,group:'Weekend Mixed Sports',in:['Ben','Liam','Tom'],maybe:['Sam'],wait:[],mine:null},
-  {id:6,img:'g6',series:true,desc:'Social beach volleyball, teams of four. Bring sunscreen and water.',sport:'volleyball',title:'Sunday beach volley',vibe:'social',day:6,time:'7:00am',venue:'Broadbeach',level:'All levels',cap:12,group:'Beach Volleyball Social',in:['Mia','Kai','Ava','Ben','Jo'],maybe:[],wait:[],mine:null},
+  {id:6,img:'s19',series:true,desc:'Social beach volleyball, teams of four. Bring sunscreen and water.',sport:'volleyball',title:'Sunday beach volley',vibe:'social',day:6,time:'7:00am',venue:'Broadbeach',level:'All levels',cap:12,group:'Beach Volleyball Social',in:['Mia','Kai','Ava','Ben','Jo'],maybe:[],wait:[],mine:null},
   {id:13,img:'g13',series:true,desc:'After-work doubles on the sand until the light goes.',sport:'volleyball',title:'Thursday sunset doubles',vibe:'social',day:3,time:'5:30pm',venue:'Broadbeach',level:'Intermediate',cap:8,group:'Beach Volleyball Social',in:['Mia','Zoe','Priya','Grace','Ava','Kai'],maybe:[],wait:[],mine:null},
-  {id:7,img:'g7',series:true,desc:'Indoor doubles on four courts. Rackets and shuttles provided.',sport:'badminton',title:'Wed badminton',vibe:'social',day:2,time:'7:30pm',venue:'Nerang',level:'2.5 to 3.5',cap:8,group:'Badminton Social',in:['Kai','Priya','Lou'],maybe:['Sam'],wait:[],mine:null},
+  {id:7,img:'st-badminton-6',series:true,desc:'Indoor doubles on four courts. Rackets and shuttles provided.',sport:'badminton',title:'Wed badminton',vibe:'social',day:2,time:'7:30pm',venue:'Nerang',level:'2.5 to 3.5',cap:8,group:'Badminton Social',in:['Kai','Priya','Lou'],maybe:['Sam'],wait:[],mine:null},
   {id:14,img:'g14',series:true,desc:'Saturday afternoon doubles. Stronger rallies, rotating partners.',sport:'badminton',title:'Saturday doubles',vibe:'social',day:5,time:'2:00pm',venue:'Nerang',level:'3.5 and up',cap:8,group:'Badminton Social',in:['Kai','Alex','Mia','Ben','Tom','Ella','Sam','Noah'],maybe:[],wait:['Ava'],mine:null},
   /* ---- Weeks ahead ----
      Every live game sat in week 0, so Calendar's Next week was empty and the
      beyond-a-week date format had nothing to show (Joseph, 8 Dec 2026). */
-  {id:150,sport:'tennis',title:'Sunday social doubles',vibe:'social',desc:'Doubles on the lakeside courts. Partners rotate each round.',day:6,week:0,time:'8:00am',venue:'Burleigh Waters',level:'3.0 to 4.0',cap:8,price:12,group:'Tennis Social',in:['You','Kai','Alex','Mia','Ben','Tom','Ella','Sam'],maybe:[],wait:[],mine:'in',img:'g17'},
+  {id:150,sport:'tennis',title:'Sunday social doubles',vibe:'social',desc:'Doubles on the lakeside courts. Partners rotate each round.',day:6,week:0,time:'8:00am',venue:'Burleigh Waters',level:'3.0 to 4.0',cap:8,price:12,group:'Tennis Social',in:['You','Kai','Alex','Mia','Ben','Tom','Ella','Sam'],maybe:[],wait:[],mine:'in',img:'s1'},
   {id:120,sport:'tennis',title:'Tuesday night rally',vibe:'social',desc:'Doubles rotation under lights. Levels 3.0 to 4.0, balls provided.',day:1,week:1,time:'7:00pm',venue:'Burleigh Heads',level:'3.0 to 4.0',cap:8,price:12,group:'Tennis Social',in:['Sam','Jo','Priya'],maybe:[],wait:[],mine:null},
   {id:121,sport:'pickleball',title:'Midweek dinks',vibe:'social',desc:'Round robin, partners rotate every eight points.',day:2,week:1,time:'9:30am',venue:'Southport',level:'All levels',cap:12,price:8,group:'Pickleball Social',in:['Mia','Tom','Ava'],maybe:[],wait:[],mine:null},
   {id:122,img:'st-padel-9',sport:'padel',title:'Padel under lights',vibe:'competitive',desc:'Two courts booked. Intermediate and up, we keep score.',day:3,week:1,time:'8:00pm',venue:'Robina',level:'Intermediate',cap:8,price:18,group:'Thursday Padel',in:['Tom','Kai'],maybe:[],wait:[],mine:null},
   {id:123,sport:'basketball',title:'Friday run',vibe:'social',desc:'Full court, teams made on the night. Bring a light and dark shirt.',day:4,week:1,time:'6:00pm',venue:'Palm Beach',level:'All levels',cap:10,price:0,group:'Hoops Night',in:['Alex','Ben'],maybe:[],wait:[],mine:null},
   {id:124,sport:'volleyball',title:'Sunset beach volley',vibe:'social',desc:'Four-a-side on the sand. Beginners welcome.',day:5,week:1,time:'5:00pm',venue:'Broadbeach',level:'All levels',cap:16,price:6,group:'Beach Volleyball Social',in:['Mia','Jo','Ava','Kai'],maybe:[],wait:[],mine:null},
-  {id:125,sport:'afl',title:'Kick-to-kick and drills',vibe:'social',desc:'Handball drills then a short game. No contact.',day:6,week:1,time:'8:00am',venue:'Miami',level:'All levels',cap:18,price:5,group:'Weekend Mixed Sports',in:['Ben','Alex'],maybe:[],wait:[],mine:null},
+  {id:125,sport:'afl',title:'Kick-to-kick and drills',vibe:'social',desc:'Handball drills then a short game. No contact.',day:6,week:1,time:'8:00am',venue:'Miami',level:'All levels',cap:18,price:5,group:'Weekend Mixed Sports',in:['Ben','Alex'],maybe:[],wait:[],mine:null,img:'st-afl-3'},
   {id:126,sport:'nrl',title:'Touch footy run',vibe:'social',desc:'Touch rules, six again, nobody takes it too seriously.',day:6,week:1,time:'4:00pm',venue:'Nerang',level:'All levels',cap:14,price:5,group:'Weekend Mixed Sports',in:['Kai','Tom','Ben'],maybe:[],wait:[],mine:null},
-  {id:127,sport:'badminton',title:'Indoor social doubles',vibe:'social',desc:'Five courts, rackets and shuttles provided.',day:0,week:1,time:'7:00pm',venue:'Nerang',level:'All levels',cap:16,price:10,group:'Badminton Social',in:['Kai','Priya'],maybe:[],wait:[],mine:null},
+  {id:127,sport:'badminton',title:'Indoor social doubles',vibe:'social',desc:'Five courts, rackets and shuttles provided.',day:0,week:1,time:'7:00pm',venue:'Nerang',level:'All levels',cap:16,price:10,group:'Badminton Social',in:['Kai','Priya'],maybe:[],wait:[],mine:null,img:'st-badminton-1'},
   {id:128,img:'st-football-15',sport:'football',title:'Tuesday five-a-side',vibe:'competitive',desc:'Rolling subs, two 20-minute halves.',day:1,week:1,time:'6:30pm',venue:'Miami',level:'Intermediate',cap:12,price:9,group:'Weekend Mixed Sports',in:['Ben','Alex','Jo'],maybe:[],wait:[],mine:null},
   {id:129,sport:'tennis',title:'Saturday morning hit',vibe:'social',desc:'Early sets before the heat. Levels 3.0 to 4.0.',day:5,week:1,time:'7:00am',venue:'Mermaid Beach',level:'3.0 to 4.0',cap:8,price:12,group:'Mermaid Beach Tennis',in:['Priya','Sam'],maybe:[],wait:[],mine:null},
 
-  {id:140,sport:'pickleball',title:'Beginners clinic',vibe:'social',desc:'Half an hour of coaching, then games. Paddles provided.',day:1,week:2,time:'9:30am',venue:'Southport',level:'Beginner',cap:12,price:15,group:'Pickleball Social',in:['Ava'],maybe:[],wait:[],mine:null},
+  {id:140,sport:'pickleball',title:'Beginners clinic',vibe:'social',desc:'Half an hour of coaching, then games. Paddles provided.',day:1,week:2,time:'9:30am',venue:'Southport',level:'Beginner',cap:12,price:15,group:'Pickleball Social',in:['Ava'],maybe:[],wait:[],mine:null,img:'st-pickleball-1'},
   /* Golf lessons at Burleigh Driving Range (Joseph Spanti, 21 Dec 2026): real coaches and prices, one-to-one. */
   {id:960,sport:'golf',title:'1 hour golf lesson with Grant',vibe:'social',desc:'One-to-one with Grant G., PGA Golf Professional. All abilities. No clubs? Hire three at the counter for $10.',day:1,time:'7:00am',dur:60,venue:'Tallebudgera',venueNote:'24 hitting bays, 10 of them covered. Food, coffee and a licensed bar on site.',level:'All levels',cap:1,price:130,group:'',poster:'Grant G.',in:[],maybe:[],wait:[],mine:null,photo:'img/ev/bdr-lesson.webp'},
   {id:961,sport:'golf',title:'1 hour golf lesson with James',vibe:'social',desc:'One-to-one with James D., PGA Community Coach. Clear fundamentals, better contact and more confidence. All abilities. Club hire $10 at the counter.',day:3,time:'4:30pm',dur:60,venue:'Tallebudgera',venueNote:'24 hitting bays, 10 of them covered. Food, coffee and a licensed bar on site.',level:'All levels',cap:1,price:110,group:'',poster:'James D.',in:[],maybe:[],wait:[],mine:null,photo:'img/ev/bdr-lesson-2.webp'},
   {id:962,sport:'golf',title:'30 minute golf lesson with Grant',vibe:'social',desc:'A short one-to-one with Grant G. to work on one part of your game. All abilities. Club hire $10 at the counter.',day:5,time:'8:00am',dur:30,venue:'Tallebudgera',venueNote:'24 hitting bays, 10 of them covered. Food, coffee and a licensed bar on site.',level:'All levels',cap:1,price:70,group:'',poster:'Grant G.',in:[],maybe:[],wait:[],mine:null,photo:'img/ev/bdr-range.webp'},
   {id:141,img:'st-padel-17',sport:'padel',title:'Padel ladder night',vibe:'competitive',desc:'Winners move up a court, losers move down.',day:3,week:2,time:'7:00pm',venue:'Robina',level:'Intermediate',cap:8,price:18,group:'Padel Social',in:['Tom'],maybe:[],wait:[],mine:null},
-  {id:142,sport:'tennis',title:'Mixed doubles social',vibe:'social',desc:'Partners drawn at random each round.',day:5,week:2,time:'8:00am',venue:'Burleigh Heads',level:'All levels',cap:12,price:12,group:'Tennis Social',in:['Sam','Jo'],maybe:[],wait:[],mine:null,img:'g17'},
-  {id:143,sport:'basketball',title:'Sunday 3x3',vibe:'competitive',desc:'First to eleven, win stays on.',day:6,week:2,time:'9:00am',venue:'Palm Beach',level:'Intermediate',cap:12,price:0,group:'Hoops Night',in:['Alex'],maybe:[],wait:[],mine:null},
+  {id:142,sport:'tennis',title:'Mixed doubles social',vibe:'social',desc:'Partners drawn at random each round.',day:5,week:2,time:'8:00am',venue:'Burleigh Heads',level:'All levels',cap:12,price:12,group:'Tennis Social',in:['Sam','Jo'],maybe:[],wait:[],mine:null,img:'s2'},
+  {id:143,sport:'basketball',title:'Sunday 3x3',vibe:'competitive',desc:'First to eleven, win stays on.',day:6,week:2,time:'9:00am',venue:'Palm Beach',level:'Intermediate',cap:12,price:0,group:'Hoops Night',in:['Alex'],maybe:[],wait:[],mine:null,img:'st-basketball-1'},
   {id:144,sport:'volleyball',title:'Sand doubles',vibe:'competitive',desc:'Two-a-side, best of three sets.',day:6,week:2,time:'7:00am',venue:'Broadbeach',level:'Advanced',cap:8,price:6,group:'Beach Volleyball Social',in:['Mia','Kai'],maybe:[],wait:[],mine:null},
-  {id:145,sport:'badminton',title:'Shuttle night',vibe:'social',desc:'Casual doubles, all levels, five courts.',day:2,week:2,time:'7:30pm',venue:'Nerang',level:'All levels',cap:16,price:10,group:'Badminton Social',in:['Kai'],maybe:[],wait:[],mine:null},
-  {id:146,sport:'nrl',title:'Mixed touch comp',vibe:'competitive',desc:'Six-a-side, mixed teams, forty minutes.',day:4,week:2,time:'6:00pm',venue:'Nerang',level:'Intermediate',cap:16,price:8,group:'Weekend Mixed Sports',in:['Ben'],maybe:[],wait:[],mine:null},
+  {id:145,sport:'badminton',title:'Shuttle night',vibe:'social',desc:'Casual doubles, all levels, five courts.',day:2,week:2,time:'7:30pm',venue:'Nerang',level:'All levels',cap:16,price:10,group:'Badminton Social',in:['Kai'],maybe:[],wait:[],mine:null,img:'st-badminton-3'},
+  {id:146,sport:'nrl',title:'Mixed touch comp',vibe:'competitive',desc:'Six-a-side, mixed teams, forty minutes.',day:4,week:2,time:'6:00pm',venue:'Nerang',level:'Intermediate',cap:16,price:8,group:'Weekend Mixed Sports',in:['Ben'],maybe:[],wait:[],mine:null,img:'st-nrl-1'},
   {id:147,sport:'afl',title:'Women\'s footy run',vibe:'social',desc:'Skills and a light game. New players welcome.',day:0,week:2,time:'6:00pm',venue:'Miami',level:'All levels',cap:18,price:5,group:'Weekend Mixed Sports',in:['Ava','Priya'],maybe:[],wait:[],mine:null},
 
   {id:160,sport:'tennis',title:'Twilight doubles',vibe:'social',desc:'Two courts under lights, rotating partners.',day:2,week:3,time:'6:30pm',venue:'Burleigh Heads',level:'3.0 to 4.0',cap:8,price:12,group:'Tennis Social',in:['Sam'],maybe:[],wait:[],mine:null},
@@ -6298,7 +6305,7 @@ const chats={
    joined from a shared link). Old announcement links land in the group's chat. */
 function chatKey(k){if(!k)return k;if(k.startsWith('ann-'))return 'grp-'+k.slice(4);return k;}
 const AREAS=['Gold Coast','Brisbane','Sunshine Coast','Tweed Coast'];
-let me={name:'Joseph S.',area:'Gold Coast',levels:{tennis:3,padel:2,pickleball:2},utr:'',playtomic:'',showLevel:true,blocked:['Lou'],
+let me={name:'Joseph S.',area:'Gold Coast',levels:{tennis:3,padel:2,pickleball:2},utr:'',showLevel:true,blocked:['Lou'],
   bio:'Saturday doubles regular. Keen to get better at padel.',radius:'15',style:'Mixed',goals:['Regular group','Meeting new people'],
   avail:['Mon-Eve','Wed-Eve','Sat-Morn','Sun-Morn'],flex:true,
   info:{tennis:{years:'5 to 10 years',format:'Doubles',hand:'Right'},padel:{years:'Under 1 year',format:'Doubles',hand:'Right'},pickleball:{years:'1 to 2 years',format:'Doubles',hand:'Right'}}};
@@ -6889,7 +6896,7 @@ function seedDemo15(){const G=n=>groups.find(x=>x.name===n),GM=id=>games.find(x=
    [[11,6],[11,9],[8,11],[11,4]].forEach(([a,b],i)=>{const m=g161.tour.matches[i];if(m){m.sa=a;m.sb=b;}});}
  const g141=GM(141);if(g141){g141.in=['You','Alex','Mia','Ben','Tom','Ella','Sam','Priya'];g141.mine='in';g141.title='King of the Court night';g141.tour={fmt:'kotc',sides:[],matches:[]};makeDraw(g141);
    const r0=g141.tour.kotc[0];if(r0[0]){r0[0].sa=6;r0[0].sb=3;}if(r0[1]){r0[1].sa=4;r0[1].sb=6;}kotcAdvance(g141);}
- games.push({id:151,sport:'tennis',title:'Summer doubles knockout',vibe:'competitive',desc:'Eight players, four pairs. Lose and you are out. Final on court 1.',day:4,week:1,time:'6:00pm',venue:'Burleigh Waters',level:'3.0 to 4.0',cap:8,group:'Tennis Social',in:['You','Sam','Jo','Priya','Kai','Mia','Tom','Ella'],maybe:[],wait:[],mine:'in',img:'g17',glevel:'Social A'});
+ games.push({id:151,sport:'tennis',title:'Summer doubles knockout',vibe:'competitive',desc:'Eight players, four pairs. Lose and you are out. Final on court 1.',day:4,week:1,time:'6:00pm',venue:'Burleigh Waters',level:'3.0 to 4.0',cap:8,group:'Tennis Social',in:['You','Sam','Jo','Priya','Kai','Mia','Tom','Ella'],maybe:[],wait:[],mine:'in',img:'s3',glevel:'Social A'});
  const g151=GM(151);g151.tour={fmt:'ko',sides:[],matches:[]};makeDraw(g151);{const m=g151.tour.matches[0];m.sa=6;m.sb=4;koAdvance(g151);}
 /* Alert for a player when the host shares courts (15 Dec 2026). */
 {const g=games.find(x=>x.id===150),l=document.getElementById('nList');
@@ -11043,7 +11050,7 @@ function opts(arr,sel){return arr.map(([v,l])=>`<option value="${esc(v)}"${v==se
    shows "Claim it" in place of court hire. Booking can open spare spots: the booker pays
    the whole court and players who join pay them back their share. */
 const VENUE_CLAIMED={v20:1,v1:1,v2:1,v3:1,v4:1,v8:1,v11:1,v14:1};
-const VENUE_SYS={v20:'Clubspark',v1:'Clubspark',v2:'Playtomic',v3:'SportLogic',v4:'their booking site',v8:'Clubspark',v11:'their booking site'};
+const VENUE_SYS={v20:'Clubspark',v1:'Clubspark',v2:'their booking site',v3:'SportLogic',v4:'their booking site',v8:'Clubspark',v11:'their booking site'};
 const VENUE_EMAIL={v20:'bookings@lakesidetennis.com.au',v1:'hello@coastlinetennis.com.au',v2:'play@bouncepadel.com.au',v3:'courts@southportpickle.com.au',v4:'info@nerangsportshall.com.au',v8:'office@mermaidracquet.com.au',v11:'info@southportaquatic.com.au'};
 const VENUE_PHONE={v15:'07 5534 9900',v20:'07 5520 1144',v1:'07 5535 2210',v2:'07 5578 9900',v3:'07 5591 4402',v4:'07 5596 3300',v8:'07 5572 6611',v11:'07 5532 8800',v14:'1300 008 442'};
 let venueSaved=new Set();
@@ -11099,10 +11106,10 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const gamesHTML=dayGames.length?`<div class="list">${dayGames.map(venueRow).join('')}</div>`:`<p class="hint vnone">No games here on ${DAYS[v.d]} yet.</p>`;
   const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${x.free} ${vUs(ven,x.free)} free"><b>${x.t}</b><span>${x.free} free</span>${dealTile(rate,dealOff(ven,dayIdx,x.t,60,rate))}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No ${vUs(ven,2)} free on ${DAYS[v.d]}.</p>`;
   const vg=venueGroups(ven);
-  const play=`<h2 class="sec vday">${dayName}</h2>
-    ${v.deal&&bookable?`${courtsHTML}<h2 class="sec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}
-    ${bookable?`<h2 class="sec vor">Or book a ${vU(ven)}</h2>${courtsHTML}`:''}`}
-    ${vg.length?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div></button>`).join('')}</div>`:''}`;
+  const play=`<h2 class="dsec vday">${dayName}</h2>
+    ${v.deal&&bookable?`${courtsHTML}<div class="drule"></div><h2 class="dsec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}
+    ${bookable?`<div class="drule"></div><h2 class="dsec vor">Or book a ${vU(ven)}</h2>${courtsHTML}`:''}`}
+    ${vg.length?`<div class="drule"></div><h2 class="dsec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div></button>`).join('')}</div>`:''}`;
   const actBtn=(k,l,on)=>`<button type="button" class="vabtn" data-vact="${k}"${k==='save'?` aria-pressed="${!!on}"`:''}><span class="vaic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg></span><span class="val">${l}</span></button>`;
   const about=`<div class="vmore vinfo">
     <button type="button" class="irow vtap" data-vact="dir" aria-label="${esc(venueStreet(ven))}. Directions">${DI.pin}<div class="it"><b>${esc(venueStreet(ven))}</b><span>Directions</span></div></button>
@@ -11113,7 +11120,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
 </div>`;
   const hire=bookable&&VENUE_SYS[ven.id]?`<div class="memcard vhire"><div class="memtop"><b>Court hire</b></div>
       <div class="memprices"><div><b>${money(venueMember(ven))}</b><span>Members, per hour</span></div><div><b>${money(rate)}</b><span>Non-members, per hour</span></div></div>
-      <button type="button" class="bookcta vmemcta" data-vlink><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="bt"><b>Member at ${esc(ven.name.split(' ')[0])}?</b><small>Link your ${esc(VENUE_SYS[ven.id])} account for member prices</small></span></button></div>`
+      <button type="button" class="bookcta vmemcta" data-vlink><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="bt"><b>Member at ${esc(ven.name.split(' ')[0])}?</b><small>${/^their /.test(VENUE_SYS[ven.id])?'Link your membership for member prices':`Link your ${esc(VENUE_SYS[ven.id])} account for member prices`}</small></span></button></div>`
     :ven.buckets?`<div class="memcard vhire"><div class="memtop"><b>Walk in and hit</b></div>
       <div class="memprices">${ven.buckets.map(([a,l])=>`<div><b>${money(a)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>`
     :'';
@@ -11149,6 +11156,8 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       {const l=document.querySelector('[data-vlink]');if(l)l.onclick=()=>toast(`Would open ${VENUE_SYS[ven.id]} to link your membership.`);}
       {const m=document.getElementById('venueMenu');if(m)m.onclick=()=>openVenueMenu(ven);}
       {const jb=document.getElementById('joinBar');const idle=()=>{
+        /* No bar until a time is picked: the time tiles are the way in, so the bar only comes up with the price and time once there's something to book (Joseph Spanti, 24 Dec 2026). */
+        if(bookable){jb.innerHTML='';jb.classList.add('hidden');jb.removeAttribute('aria-label');return;}
         jb.innerHTML=bookable?`<div class="rbar"><div class="rinfo"><b>From ${money(dealOf(ven)?Math.min(venueMember(ven),rate*(1-dealOf(ven).deal.pct)):venueMember(ven))}/hr</b><span class="vfree"><span class="nw">${free?free+' time'+(free===1?'':'s')+' free':'Fully booked'}</span> <span class="nw">${dayWord}</span></span></div><div class="ract"><button class="btn btn-primary" id="vBook">Book a ${vU(ven)}</button></div></div>`
           :`<div class="rbar"><div class="rinfo"><b>${ven.walkin?'Walk in':claimed?'Free courts':'Public venue'}</b><span>${ven.walkin||claimed?'No booking needed':'Host a game here'}</span></div><div class="ract"><button class="btn btn-primary" id="vHost">Host a game</button></div></div>`;
         jb.setAttribute('aria-label',bookable?'Book a '+vU(ven)+' at '+ven.name:'Host a game at '+ven.name);jb.classList.remove('hidden');
@@ -12068,7 +12077,7 @@ const VIEWS={
 
       <button class="btn btn-primary btn-block" id="profSave" style="margin-top:24px">Done</button>
       <p class="hint" style="margin:8px 0 0;text-align:center">Changes save as you go.</p>
-      <button class="btn btn-secondary btn-block" data-view="ratings">Linked ratings (UTR, Playtomic)</button>
+      <button class="btn btn-secondary btn-block" data-view="ratings">Linked ratings (UTR)</button>
       <div style="height:20px"></div></div>`,
       after(){
         const f=document.getElementById('profForm');
@@ -12402,10 +12411,9 @@ const VIEWS={
   levels(){return VIEWS.profile();},
   ratings(){return {title:'Linked ratings',html:`<form id="ratForm">
       <label class="field"><span>UTR (optional)</span><input name="utr" inputmode="decimal" value="${esc(me.utr)}" placeholder="e.g. 5.2"></label>
-      <label class="field"><span>Playtomic level (optional)</span><input name="pt" inputmode="decimal" value="${esc(me.playtomic)}" placeholder="e.g. 2.8"></label>
       <div class="toggle" style="padding:8px 0 16px"><span>Show next to my level</span><button type="button" class="switch" role="switch" aria-checked="${me.showLevel}" aria-label="Show ratings next to my level" id="showLvl"></button></div>
       <div class="vfoot"><button class="btn btn-primary btn-block">Save</button></div><i class="vsent" aria-hidden="true"></i></form>`,
-      after(){document.getElementById('ratForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);me.utr=f.get('utr').trim();me.playtomic=f.get('pt').trim();me.showLevel=document.getElementById('showLvl').getAttribute('aria-checked')==='true';toast('Ratings saved.');pop();};}};},
+      after(){document.getElementById('ratForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);me.utr=f.get('utr').trim();me.showLevel=document.getElementById('showLvl').getAttribute('aria-checked')==='true';toast('Ratings saved.');pop();};}};},
   /* Account deletion. Required by Apple and Google for any app that creates accounts,
      and it has to actually delete, not deactivate. Groups you own are handed over first,
      otherwise deleting an account would silently strand everyone in them. */
