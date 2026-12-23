@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b146 · 24 Dec 2026
+
+- BOTH: in Manage game, the three circles under Collected (Spots left, To check, Waitlist) are light grey, so the green card leads.
+
 ## main-b145 · 24 Dec 2026
 
 - MAIN: every game has its own cover photo, no repeats (the third AFL game waits on one more AFL photo).
