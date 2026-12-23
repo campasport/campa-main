@@ -2560,6 +2560,9 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .hmap:not(.edit) .hmp{-webkit-touch-callout:none}
 .hmap.edit .hmp::after,.hmbench.edit .hmp::after{content:"";flex:none;width:8px;height:12px;margin-left:-2px;background:radial-gradient(circle,#7d8f8a 1.4px,transparent 1.7px) 0 0/4px 4px}
 .hmap.edit .hmp.pick{outline:2.5px solid var(--green-500);outline-offset:1px}
+/* Picked and just-moved players turn light green, the same for both (Joseph Spanti, 23 Dec 2026). */
+.hmap.edit .hmp.pick,.hmbench .hmp.pick,.hmap.edit .hmp.lit,.hmbench .hmp.lit{background:var(--bg-brand-secondary);outline:none;box-shadow:0 2px 6px rgba(2,30,25,.2)}
+.hmap.edit .hmp.lit,.hmbench .hmp.lit{animation:none}
 .cmpop.hmed .cmvenue,.cmpop.hmed .cmrnd,.cmpop.hmed .cmhint,.cmpop.hmed #cmDone{display:none}
 .hmap.edit .hmp,.hmbench.edit .hmp{transition:translate .2s cubic-bezier(.2,.8,.2,1)}
 .hmap.edit .hmp.tgt,.hmbench .hmp.tgt{outline:2.5px solid var(--green-500);outline-offset:1px;animation:none;transform:scale(1.04);z-index:2;box-shadow:0 6px 14px rgba(2,30,25,.25)}
@@ -2567,7 +2570,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .hmbench{margin:12px 0 0;padding:10px 12px;border:1.5px dashed var(--border-primary);border-radius:var(--radius-xl);background:#fff}
 .hmbench b{display:block;font-size:12.5px;font-weight:600;color:var(--text-secondary);margin:0 0 8px}
 .hmbl{display:flex;flex-wrap:wrap;gap:10px 8px}.hmbl .hmp{width:calc(50% - 4px);border:1px solid var(--border-secondary)}.hmap .plrgap.tgt{border-color:var(--green-500);background:#fff}.hmbe{font-size:13px;color:var(--text-tertiary)}
-.hmbench .hmp.pick{outline:2.5px solid var(--green-500);outline-offset:1px}
+
 .hmai{margin:0 0 12px}
 .hmai .asug button.on{background:var(--bg-brand-solid);border-color:var(--bg-brand-solid);color:var(--text-on-brand)}
 .hmai .asug button:disabled{opacity:1;cursor:default}
@@ -3275,6 +3278,8 @@ h3{font-family:var(--display);font-size:var(--text-md);font-weight:700;line-heig
 #editTeams .plr{cursor:grab;touch-action:pan-y;box-shadow:0 2px 6px rgba(2,30,25,.2)}
 .plr .grip{width:9px;height:14px;fill:#7d8f8a;margin-left:-2px}
 .plr.picked{background:#fff;color:var(--text-primary);box-shadow:0 0 0 2.5px var(--green-500)}.plr.picked i{color:var(--text-tertiary)}
+/* Picked and just-moved players are light green, like a player making room during a drag (Joseph Spanti, 23 Dec 2026). */
+.plr.picked,.plr.lit{background:var(--bg-brand-secondary);color:var(--fg-brand);box-shadow:0 2px 6px rgba(2,30,25,.2)}.plr.picked i,.plr.lit i{color:var(--fg-brand)}
 .plr.aimoved{background:#fff;box-shadow:0 0 0 2px #f0a35e}
 .plr.dragging{box-shadow:0 8px 20px rgba(2,30,24,.25)}
 .newtag{position:absolute;top:-8px;right:8px;background:var(--green-700);color:#fff;font-size:11px;font-weight:700;line-height:18px;padding:0 8px;border-radius:99px;box-shadow:0 0 0 2px #fff;pointer-events:none}
@@ -8652,11 +8657,22 @@ function c3Mount(g,r,plan,N,stage){
    one pair either side of the net. Move players: drag a name onto another, or tap two, to swap.
    The map keeps its scroll position while you move people. */
 let hmEdit=false,hmPick=null,hmAiOpen=false,hmSnap=null,hmAiChip=null;
+/* Players just moved stay light green until the next move, like a picked player (Joseph Spanti, 23 Dec 2026). */
+let hmLit=new Set();
+const hmUnlit=()=>{hmLit=new Set();document.querySelectorAll('#hmMap .hmp.lit,#hmBench .hmp.lit').forEach(x=>x.classList.remove('lit'));};
+/* Drop a dragged player on someone: they take that spot and everyone in between moves along one,
+   like reordering a list, instead of the two swapping (Joseph Spanti, 23 Dec 2026). list is every chip
+   of the round in reading order, the bench last. */
+function hmInsert(list,i,j){if(i<0||j<0||i===j)return false;
+  const refs=list.map(el=>({ri:+el.dataset.ri,ci:+el.dataset.ci,sd:el.dataset.sd,n:el.dataset.n}));
+  const slots=refs.map(r=>{const z=zoneOf(r);return [z,z?z.indexOf(r.n):-1];});if(slots.some(([z,k])=>!z||k<0))return false;
+  const names=refs.map(r=>r.n),[m]=names.splice(i,1);names.splice(j,0,m);
+  slots.forEach(([z,k],x)=>{z[k]=names[x];});teamPlan.edited=true;return true;}
 function hmOrder(g,N){const v=VENUES.find(x=>x.area===g.venue)||{};
   if(v.layout){const row=v.layout.rows.flat();const o=row.slice().reverse();return o[0]===1||o.indexOf(1)<o.indexOf(row[0])?o:row;}
   return Array.from({length:N},(_,i)=>i+1);}
 function hmHTML(g,r,plan,N){const cs=plan&&plan.rounds[r.ri]||[];const news=courtNews(g);
-  const pl=(nm,ci,sd)=>`<span class="hmp${hmEdit&&aiMoved.has(nm+'|'+r.ri)?' aimoved':''}" data-ri="${r.ri}" data-ci="${ci}" data-sd="${sd}" data-n="${esc(nm)}">${courtFace(nm)}<span class="hmnm">${esc(pFirst(nm))}</span><i class="hmlv" aria-label="level ${lvlOf(nm)}">${lvlOf(nm)}</i>${news.has(nm)?NEWTAG:''}</span>`;
+  const pl=(nm,ci,sd)=>`<span class="hmp${hmEdit&&aiMoved.has(nm+'|'+r.ri)?' aimoved':''}${hmEdit&&hmLit.has(nm)?' lit':''}" data-ri="${r.ri}" data-ci="${ci}" data-sd="${sd}" data-n="${esc(nm)}">${courtFace(nm)}<span class="hmnm">${esc(pFirst(nm))}</span><i class="hmlv" aria-label="level ${lvlOf(nm)}">${lvlOf(nm)}</i>${news.has(nm)?NEWTAG:''}</span>`;
   hmHTML._pl=pl;
   /* Only the courts in use this round (Joseph Spanti, 17 Dec 2026): empty courts, the clubhouse and car park took space
      and the game page already has the venue map and directions. */
@@ -8671,7 +8687,7 @@ function hmHTML(g,r,plan,N){const cs=plan&&plan.rounds[r.ri]||[];const news=cour
       <div class="athread hidden" id="aiThread" tabindex="0" role="log" aria-live="polite" aria-label="Campa's suggestions"></div>
       <form class="ainp" id="hmAiForm" autocomplete="off"><input type="text" id="hmAiText" maxlength="160" placeholder='e.g. "Keep Mia and Liam apart"' aria-label="Ask Campa"><button type="submit" aria-label="Send">${SEND_I}</button></form></div>`
     :`<button type="button" class="hmaibar" id="hmAiMin" aria-expanded="false">${SPARK_I}<span>Ask Campa to arrange the courts</span><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`):'';
-  return ai+`<div class="hmap${hmEdit?' edit':''}" id="hmMap" aria-label="${esc(venueOf(g).name)} courts">${hmEdit?`<p class="hmtip"><b>Round ${r.ri+1} · ${esc(r.t)}</b> · Drag or tap two to swap</p>`:''}<div class="hmlist">${row}</div></div>`+(hmEdit&&aiMoved.size?'<p class="aimlegend"><span class="aimsw" aria-hidden="true"></span>Moved by Campa</p>':'')+bench;}
+  return ai+`<div class="hmap${hmEdit?' edit':''}" id="hmMap" aria-label="${esc(venueOf(g).name)} courts">${hmEdit?`<p class="hmtip"><b>Round ${r.ri+1} · ${esc(r.t)}</b> · Tap two to swap them, or drag to move one along</p>`:''}<div class="hmlist">${row}</div></div>`+(hmEdit&&aiMoved.size?'<p class="aimlegend"><span class="aimsw" aria-hidden="true"></span>Moved by Campa</p>':'')+bench;}
 /* Undo puts the saved plan back into the same object, so the open map keeps pointing at it. */
 function hmRestore(json){const o=JSON.parse(json);Object.keys(teamPlan).forEach(k=>delete teamPlan[k]);Object.assign(teamPlan,o);}
 function hmWire(onSwap){const m=document.getElementById('hmMap');if(!m)return;
@@ -8684,8 +8700,8 @@ function hmWire(onSwap){const m=document.getElementById('hmMap');if(!m)return;
       addEventListener('pointermove',mv);addEventListener('pointerup',stop);addEventListener('pointercancel',stop);};});return;}
   const ref=el=>({ri:+el.dataset.ri,ci:+el.dataset.ci,sd:el.dataset.sd,n:el.dataset.n});
   const swap=(a,b)=>{if(!a||!b||a===b)return;const before=JSON.stringify(teamPlan);
-    if(b.classList.contains('hmgap')){if(movePlayer(ref(a),{ri:+b.dataset.ri,ci:+b.dataset.ci,sd:b.dataset.sd})){hmAiChip=null;haptic('success');onSwap();toastUndo(`${pFirst(a.dataset.n)} moved.`,()=>{hmRestore(before);onSwap();});}return;}
-    if(swapPlayers(ref(a),ref(b))){hmAiChip=null;haptic('success');const A=pFirst(a.dataset.n),B=pFirst(b.dataset.n);onSwap();
+    if(b.classList.contains('hmgap')){if(movePlayer(ref(a),{ri:+b.dataset.ri,ci:+b.dataset.ci,sd:b.dataset.sd})){hmAiChip=null;hmLit=new Set([a.dataset.n]);haptic('success');onSwap();toastUndo(`${pFirst(a.dataset.n)} moved.`,()=>{hmRestore(before);onSwap();});}return;}
+    if(swapPlayers(ref(a),ref(b))){hmAiChip=null;hmLit=new Set([a.dataset.n,b.dataset.n]);haptic('success');const A=pFirst(a.dataset.n),B=pFirst(b.dataset.n);onSwap();
     toastUndo(`Swapped ${A} and ${B}.`,()=>{hmRestore(before);onSwap();});}};
   m.addEventListener('dragstart',e=>e.preventDefault());
   /* Drag a player onto another to swap them, or tap one then the other (Joseph Spanti, 17 Dec 2026:
@@ -8694,26 +8710,40 @@ function hmWire(onSwap){const m=document.getElementById('hmMap');if(!m)return;
   const scroller=()=>document.getElementById('shareBody');
   const bz=document.getElementById('hmBench');
   if(bz)bz.onclick=e=>{if(e.target.closest('.hmp')||!hmPick)return;const a=ref(hmPick),before=JSON.stringify(teamPlan);hmPick=null;
-    if(movePlayer(a,{ri:a.ri,sd:'BENCH'})){haptic('success');onSwap();toastUndo(`${pFirst(a.n)} is sitting out this round.`,()=>{hmRestore(before);onSwap();});}};
+    if(movePlayer(a,{ri:a.ri,sd:'BENCH'})){hmLit=new Set([a.n]);haptic('success');onSwap();toastUndo(`${pFirst(a.n)} is sitting out this round.`,()=>{hmRestore(before);onSwap();});}};
   document.querySelectorAll('#hmMap .hmgap').forEach(q=>{q.onclick=()=>{if(!hmPick)return;const a=hmPick;hmPick=null;swap(a,q);};});
-  document.querySelectorAll('#hmMap .hmp,#hmBench .hmp').forEach(p=>{p.onpointerdown=e=>{e.preventDefault();const sx=e.clientX,sy=e.clientY;let gh=null,moved=false,tg=null;
+  document.querySelectorAll('#hmMap .hmp,#hmBench .hmp').forEach(p=>{p.onpointerdown=e=>{e.preventDefault();const sx=e.clientX,sy=e.clientY;let gh=null,moved=false,tg=null,list=null,rs=null,i0=-1,j=-1,sc=null,st0=0;
+    /* Where every chip sat when the drag began, so the chips sliding aside never move the targets. */
+    const at=(x,y)=>{const dy=sc?sc.scrollTop-st0:0;return rs.findIndex(r=>x>=r.left&&x<=r.right&&y+dy>=r.top&&y+dy<=r.bottom);};
+    const nudge=(el,a,b)=>{el.style.translate=`${b.left-a.left}px ${b.top-a.top}px`;el.style.zIndex='4';};
+    const unnudge=el=>{el.style.translate='';el.style.zIndex='';};
+    const preview=()=>{list.forEach((el,x)=>{if(x===i0){if(j>=0)nudge(el,rs[i0],rs[j]);else unnudge(el);return;}
+      if(j>=0&&i0<j&&x>i0&&x<=j)nudge(el,rs[x],rs[x-1]);else if(j>=0&&j<i0&&x>=j&&x<i0)nudge(el,rs[x],rs[x+1]);else unnudge(el);});};
     const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<8)return;
-      if(!moved){moved=true;gh=p.cloneNode(true);gh.classList.remove('pick');gh.classList.add('hmghost');document.body.appendChild(gh);p.classList.add('lift');if(hmPick){hmPick.classList.remove('pick');hmPick=null;}}
+      if(!moved){moved=true;hmUnlit();if(hmPick){hmPick.classList.remove('pick');hmPick=null;}
+        /* Reading order: across each row, then down, so players move over and then down to make room. */
+        list=[...document.querySelectorAll('#hmMap .hmp,#hmBench .hmp')].map(x=>[x,x.getBoundingClientRect()]).sort((u,v)=>Math.abs(u[1].top-v[1].top)>8?u[1].top-v[1].top:u[1].left-v[1].left).map(x=>x[0]);rs=list.map(x=>x.getBoundingClientRect());i0=list.indexOf(p);sc=scroller();st0=sc?sc.scrollTop:0;
+        gh=p.cloneNode(true);gh.classList.remove('pick','lit');gh.classList.add('hmghost');gh.style.translate='';gh.style.width=p.offsetWidth+'px';document.body.appendChild(gh);p.classList.add('lift');}
       gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px';
-      const sc=scroller(),r=sc.getBoundingClientRect();if(ev.clientY<r.top+40)sc.scrollTop-=10;else if(ev.clientY>r.bottom-120)sc.scrollTop+=10;
-      const t=document.elementFromPoint(ev.clientX,ev.clientY),q=t&&t.closest('.hmp,.hmgap');const nt=q&&q!==p?q:null;
-      if(nt!==tg){if(tg){tg.classList.remove('tgt');tg.style.translate='';}tg=nt;
-        /* Like the Edit courts screen: the player under your finger slides into your empty spot, so you see the swap before you let go. */
-        if(tg){tg.classList.add('tgt');const h=p.getBoundingClientRect(),q2=tg.getBoundingClientRect();tg.style.translate=`${(h.left+h.width/2)-(q2.left+q2.width/2)}px ${(h.top+h.height/2)-(q2.top+q2.height/2)}px`;haptic('tap');}}};
+      if(sc){const r=sc.getBoundingClientRect();if(ev.clientY<r.top+40)sc.scrollTop-=10;else if(ev.clientY>r.bottom-120)sc.scrollTop+=10;}
+      /* An open spot still takes the player on its own; over a player, everyone between makes room. */
+      const t=document.elementFromPoint(ev.clientX,ev.clientY),gp=t&&t.closest('.hmgap');
+      const nj=gp?-1:(k=>k===i0?-1:k)(at(ev.clientX,ev.clientY));
+      if(gp!==tg){if(tg)tg.classList.remove('tgt');tg=gp||null;if(tg){tg.classList.add('tgt');haptic('tap');}}
+      if(nj!==j){j=nj;preview();if(j>=0)haptic('tap');}};
     const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
-      if(moved){gh.remove();p.classList.remove('lift');if(tg){tg.classList.remove('tgt');tg.style.translate='';if(ev.type!=='pointercancel')swap(p,tg);}return;}
-      if(hmPick&&hmPick!==p){const a=hmPick;hmPick=null;swap(a,p);}else if(hmPick===p){hmPick=null;p.classList.remove('pick');}else{hmPick=p;p.classList.add('pick');haptic('tap');}};
+      if(moved){gh.remove();p.classList.remove('lift');if(tg)tg.classList.remove('tgt');
+        if(ev.type!=='pointercancel'&&tg){list.forEach(unnudge);swap(p,tg);return;}
+        if(ev.type!=='pointercancel'&&j>=0){const before=JSON.stringify(teamPlan),A=pFirst(p.dataset.n);
+          if(hmInsert(list,i0,j)){hmAiChip=null;hmLit=new Set([p.dataset.n]);haptic('success');onSwap();toastUndo(`${A} moved. Everyone in between moved along one.`,()=>{hmRestore(before);hmLit=new Set();onSwap();});return;}}
+        list.forEach(unnudge);return;}
+      if(hmPick&&hmPick!==p){const a=hmPick;hmPick=null;swap(a,p);}else if(hmPick===p){hmPick=null;p.classList.remove('pick');}else{hmUnlit();hmPick=p;p.classList.add('pick');haptic('tap');}};
     addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);};});}
 
 /* Court line (Joseph Spanti, 18 Dec 2026): "You & Ella vs Kai & Ben", replacing "With Ella. Against Kai and Ben." */
 function vsLine(r){const a=['You'].concat(r.partner||[]).join(' & '),b=(r.opp||[]).join(' & ');return b?a+' vs '+b:(r.partner&&r.partner.length?a:'');}
 function openCourtMap(g,ri=0,edit=false){
-  hmEdit=!!edit;hmPick=null;hmSnap=null;hmAiChip=null;openCourtMap._st=null;openCourtMap._sb=0;aiMoved=new Set();aiThread=[];
+  hmEdit=!!edit;hmPick=null;hmSnap=null;hmAiChip=null;hmLit=new Set();openCourtMap._st=null;openCourtMap._sb=0;aiMoved=new Set();aiThread=[];
   /* Hosts see the map too, with every court in the game marked (Joseph, 6 Dec 2026). */
   /* A host who is also playing gets the player's map from Court map, but Edit courts always opens the host's one
      (Joseph Spanti, 21 Dec 2026): before this they had no way to move anyone. */
@@ -8780,7 +8810,7 @@ function openCourtMap(g,ri=0,edit=false){
       /* Cancel or Save courts while moving players, as on the old Edit courts screen (Joseph Spanti, 17 Dec 2026).
          Nothing reaches players until the courts are shared, so Save keeps the draft and Cancel throws it away. */
       const leave=save=>{const changed=hmSnap&&hmSnap!==JSON.stringify(teamPlan);if(!save&&changed)hmRestore(hmSnap);
-        hmEdit=false;hmPick=null;hmSnap=null;hmAiChip=null;aiMoved=new Set();aiThread=[];
+        hmEdit=false;hmPick=null;hmSnap=null;hmAiChip=null;hmLit=new Set();aiMoved=new Set();aiThread=[];
         /* Opened from Edit courts: Save and Cancel go back to the game page, which shows the same courts. */
         if(direct){closeShare();paintTeams();}else redraw();
         if(save&&changed){teamPlan.edited=true;toast(g.courtsShared?'Courts saved. Players still see the old draw until you share the changes.':'Courts saved. Players see them once you share the courts.');}
@@ -9052,7 +9082,7 @@ const SEND_I='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22
 const UNDO_I='<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
 const PEN_I='<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
 const AI_CHIPS=['Match by level','Random mix','No repeat partners','Beginners together','Keep couples together'];
-function leaveCourtEdit(save){if(!teamEdit)return;const changed=teamSnap&&teamSnap!==JSON.stringify(teamPlan);teamEdit=false;
+function leaveCourtEdit(save){if(!teamEdit)return;const changed=teamSnap&&teamSnap!==JSON.stringify(teamPlan);teamEdit=false;teamLit=new Set();
   if(!save&&teamSnap){teamPlan=JSON.parse(teamSnap);if(changed)setTimeout(()=>toast('Changes discarded.'),380);}
   teamSnap=null;teamUndo=[];aiMoved=new Set();aiThread=[];teamPick=null;}
 function drawThread(){const el=document.getElementById('aiThread');if(!el)return;
@@ -10288,6 +10318,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pfother]')
 document.addEventListener('change',e=>{const sel=e.target;if(sel instanceof HTMLSelectElement&&sel.value&&sel.value!=='__custom')sel.dataset.prev=sel.value;});
 document.addEventListener('focusin',e=>{const sel=e.target;if(sel instanceof HTMLSelectElement&&sel.value!=='__custom')sel.dataset.prev=sel.value;});
 let teamPlan=null, teamPick=null, teamRound=0, teamEdit=false, teamUndo=[], teamSnap=null, aiMoved=new Set(), aiThread=[];
+/* Players just moved stay light green until the next move (Joseph Spanti, 23 Dec 2026). Keys are name|round. */
+let teamLit=new Set();
 /* Court names, per venue (Joseph, 6 Dec 2026): hosts can call courts "Centre court" or a pitch
    by its name. Unnamed courts fall back to Court 1, Court 2 and so on. */
 const COURT_NAMES={'Southport':['Centre court','Court 2','Court 3','Back court']};
@@ -10485,7 +10517,7 @@ function teamsHTML(g){
   const k=g.sport, pl=isHost(g)?teamPlan:(sharedPlanOf(g)||teamPlan), golf=k==='golf';
   const unit=golf?'Group':RACKET[k]?'Court':'Team';
   const ed=isHost(g)&&teamEdit,news=isHost(g)?courtNews(g):new Set(),half=(pl.per||4)/2;
-  const chip=(n,ri,ci,sd)=>{const mv=ed&&aiMoved.has(n+'|'+ri);return `<button type="button" class="plr${ed&&teamPick&&teamPick.n===n&&teamPick.ri===ri?' picked':''}${mv?' aimoved':''}" data-p="${esc(n)}" data-ri="${ri}" data-ci="${ci}" data-sd="${sd}" aria-pressed="${!!(ed&&teamPick&&teamPick.n===n&&teamPick.ri===ri)}" aria-label="${esc(n)}, level ${lvlOf(n)}${mv?', moved by Campa':''}${ed?'. Swap with another player':''}">${courtFace(n)}<span class="pn">${esc(pFirst(n))}</span><i>${lvlOf(n)}</i>${ed?GRIP:''}${news.has(n)?NEWTAG:''}</button>`;};
+  const chip=(n,ri,ci,sd)=>{const mv=ed&&aiMoved.has(n+'|'+ri);return `<button type="button" class="plr${ed&&teamPick&&teamPick.n===n&&teamPick.ri===ri?' picked':''}${ed&&teamLit.has(n+'|'+ri)?' lit':''}${mv?' aimoved':''}" data-p="${esc(n)}" data-ri="${ri}" data-ci="${ci}" data-sd="${sd}" aria-pressed="${!!(ed&&teamPick&&teamPick.n===n&&teamPick.ri===ri)}" aria-label="${esc(n)}, level ${lvlOf(n)}${mv?', moved by Campa':''}${ed?'. Swap with another player':''}">${courtFace(n)}<span class="pn">${esc(pFirst(n))}</span><i>${lvlOf(n)}</i>${ed?GRIP:''}${news.has(n)?NEWTAG:''}</button>`;};
   const side=(arr,ri,ci,sd)=>`<div class="side" data-zone="1" data-ri="${ri}" data-ci="${ci}" data-sd="${sd}">${arr.map(n=>chip(n,ri,ci,sd)).join('')}${isHost(g)&&sd!=='BENCH'?'<span class="plrgap">Open spot</span>'.repeat(Math.max(0,half-arr.length)):''}</div>`;
   const noun=golf?'groups':RACKET[k]?'courts':'teams';
   let html=`<div class="teams"><div class="teamtop">${ed?`<b>${pl.edited?'Edited by you':'Balanced by level'}</b><span class="ttacts"><button type="button" class="link" id="teamUndo"${teamUndo.length?'':' disabled'}>${UNDO_I}Undo</button>${pl.edited?'<button type="button" class="link" id="teamReset">Reset</button>':''}</span>`
@@ -10578,15 +10610,15 @@ function paintTeams(){
   /* Looked up inside this block: the game page keeps its own copy in the DOM while the
      edit screen is open, and the two share ids. */
   const rs=host.querySelector('#teamReset');
-  if(rs)rs.onclick=()=>{teamUndo.push(JSON.stringify(teamPlan));teamPlan=planTeams(g);teamPick=null;aiMoved=new Set();paintTeams();};
+  if(rs)rs.onclick=()=>{teamUndo.push(JSON.stringify(teamPlan));teamPlan=planTeams(g);teamPick=null;teamLit=new Set();aiMoved=new Set();paintTeams();};
   const un=host.querySelector('#teamUndo');
-  if(un)un.onclick=()=>{if(!teamUndo.length)return;const rects={};host.querySelectorAll('.plr').forEach(el=>rects[el.dataset.p]=el.getBoundingClientRect());teamPlan=JSON.parse(teamUndo.pop());teamPick=null;aiMoved=new Set();paintTeams();flipChips(Object.keys(rects).map(n=>({n,ri:teamRound,from:rects[n]})));toast('Undone.');};
+  if(un)un.onclick=()=>{if(!teamUndo.length)return;const rects={};host.querySelectorAll('.plr').forEach(el=>rects[el.dataset.p]=el.getBoundingClientRect());teamPlan=JSON.parse(teamUndo.pop());teamPick=null;teamLit=new Set();aiMoved=new Set();paintTeams();flipChips(Object.keys(rects).map(n=>({n,ri:teamRound,from:rects[n]})));toast('Undone.');};
   const ec=host.querySelector('#editCourts');
-  if(ec)ec.onclick=()=>{teamEdit=false;teamPick=null;openCourtMap(g,teamRound,true);};
+  if(ec)ec.onclick=()=>{teamEdit=false;teamLit=new Set();teamPick=null;openCourtMap(g,teamRound,true);};
   const st=host.querySelector('#shareTeams');
   if(st)st.onclick=()=>{const c=ensureChat('game-'+g.id);c.msgs.push({who:'You',text:(g.sport==='golf'?'Groups':'Teams')+' for tonight are up in the app.'});toast('Posted to the group chat.');};
   host.querySelectorAll('[data-tmatch]').forEach(b=>b.onclick=()=>{teamMatch=+b.dataset.tmatch;paintTeams();const nb=host.querySelector(`[data-tmatch="${teamMatch}"]`);if(nb)nb.focus({preventScroll:true});});
-  host.querySelectorAll('[data-tround]').forEach(b=>b.onclick=()=>{teamRound=+b.dataset.tround;teamPick=null;paintTeams();const nb=host.querySelector(`[data-tround="${teamRound}"]`);if(nb)nb.focus({preventScroll:true});});
+  host.querySelectorAll('[data-tround]').forEach(b=>b.onclick=()=>{teamRound=+b.dataset.tround;teamPick=null;teamLit=new Set();paintTeams();const nb=host.querySelector(`[data-tround="${teamRound}"]`);if(nb)nb.focus({preventScroll:true});});
   const cn=host.querySelector('#courtNames');if(cn)cn.onclick=()=>openCourtNames(g);
   const hm=host.querySelector('#hostMap');if(hm)hm.onclick=()=>openCourtMap(g,teamRound);
   const rb=host.querySelector('#reTeams');
@@ -10633,6 +10665,17 @@ function movePlayer(from,to){
   if(teamEdit)teamUndo.push(JSON.stringify(teamPlan));
   src.splice(i,1); dst.push(from.n); teamPlan.edited=true; return true;
 }
+/* Drag a player onto someone: they take that spot and everyone in between moves along one, like
+   reordering a list, instead of the two swapping (Joseph Spanti, 23 Dec 2026). refs are one round's
+   players in reading order. */
+function insertAlong(refs,i,j){
+  if(i<0||j<0||i===j)return false;
+  const slots=refs.map(r=>{const z=zoneOf(r);return [z,z?z.indexOf(r.n):-1];});
+  if(slots.some(([z,k])=>!z||k<0))return false;
+  if(teamEdit)teamUndo.push(JSON.stringify(teamPlan));
+  const names=refs.map(r=>r.n),[m]=names.splice(i,1);names.splice(j,0,m);
+  slots.forEach(([z,k],x)=>{z[k]=names[x];});teamPlan.edited=true;return true;
+}
 /* How many a side holds. Golf and other no-side formats keep the whole group in A. */
 function sideCap(){return (current&&current.sport==='golf')?teamPlan.per:teamPlan.per/2;}
 /* Courts that are short or lopsided after a hand edit. Joseph chose to allow these
@@ -10670,34 +10713,37 @@ function flipChips(list){
 }
 function wireTeamSwap(host){
   const HOLD=160, SLOP=10;
+  const lit=(...r)=>{teamLit=new Set(r.map(x=>x.n+'|'+x.ri));};
   host.querySelectorAll('[data-zone]').forEach(z=>{
     z.onclick=e=>{
       if(e.target.closest('.plr'))return;
       if(!teamPick)return;
       const to={ri:+z.dataset.ri,ci:+z.dataset.ci,sd:z.dataset.sd};
       const a=chipEl(teamPick.n,teamPick.ri), ra=a&&a.getBoundingClientRect(), pick=teamPick;
-      if(movePlayer(pick,to)){teamPick=null;paintTeams();flipChips([{n:pick.n,ri:to.ri,from:ra}]);}
-      else {toast(to.sd==='BENCH'?'They are already sitting out.':'That side is full. Drop them onto a player to swap instead.');}
+      if(movePlayer(pick,to)){teamPick=null;lit({n:pick.n,ri:to.ri});paintTeams();flipChips([{n:pick.n,ri:to.ri,from:ra}]);}
+      else {toast(to.sd==='BENCH'?'They are already sitting out.':'That side is full. Drop them onto a player to move them in.');}
     };
   });
   host.querySelectorAll('.plr').forEach(el=>{
+    /* Tap one player (light green), then another: the two swap and both stay light green. */
     el.onclick=e=>{
       if(el._dragged){el._dragged=false;return;}
       const me=chipRef(el);
-      if(!teamPick){teamPick=me;paintTeams();return;}
+      if(!teamPick){teamPick=me;teamLit=new Set();paintTeams();return;}
       if(teamPick.n===me.n){teamPick=null;paintTeams();return;}
       const a=chipEl(teamPick.n,teamPick.ri), ra=a&&a.getBoundingClientRect(), rb=el.getBoundingClientRect(), pick=teamPick;
-      swapPlayers(pick,me); teamPick=null; paintTeams();
+      if(swapPlayers(pick,me))lit(pick,me); teamPick=null; paintTeams();
       flipChips([{n:pick.n,ri:pick.ri,from:ra},{n:me.n,ri:me.ri,from:rb}]);
     };
     el.onpointerdown=e=>{
       if(e.button)return;
-      const sx=e.clientX, sy=e.clientY, mine=chipRef(el); let live=false, t=null, slots=null, zones=null, home=null, ghost=null, tgt=null, ztgt=null;
-      /* Slots are measured once, before anything moves, so the chip being pushed
-         aside does not slide out from under the finger and flicker back. */
+      const sx=e.clientX, sy=e.clientY, mine=chipRef(el); let live=false, t=null, order=null, rs=null, i0=-1, j=-1, zones=null, home=null, ghost=null, ztgt=null;
+      /* Every slot is measured once, before anything moves, so the players sliding aside never move the targets. */
       const start=()=>{
-        live=true; home=el.getBoundingClientRect();
-        slots=[...host.querySelectorAll('.plr')].filter(x=>x!==el).map(x=>({el:x,r:x.getBoundingClientRect()}));
+        live=true; home=el.getBoundingClientRect(); teamLit=new Set(); host.querySelectorAll('.plr.lit').forEach(x=>x.classList.remove('lit'));
+        order=[...host.querySelectorAll('.plr')].filter(x=>+x.dataset.ri===mine.ri).map(x=>[x,x.getBoundingClientRect()])
+          .sort((u,v)=>Math.abs(u[1].top-v[1].top)>8?u[1].top-v[1].top:u[1].left-v[1].left);
+        rs=order.map(x=>x[1]); order=order.map(x=>x[0]); i0=order.indexOf(el);
         zones=[...host.querySelectorAll('[data-zone]')].map(x=>({el:x,r:x.getBoundingClientRect()}));
         ghost=document.createElement('div'); ghost.className='plr-slot'; ghost.setAttribute('aria-hidden','true');
         Object.assign(ghost.style,{left:home.left+'px',top:home.top+'px',width:home.width+'px',height:home.height+'px'});
@@ -10705,61 +10751,58 @@ function wireTeamSwap(host){
         el.classList.add('dragging');
       };
       t=setTimeout(start,HOLD);
-      const hit=(x,y)=>slots.find(o=>x>=o.r.left&&x<=o.r.right&&y>=o.r.top&&y<=o.r.bottom)||null;
-      /* Players are tested first: dropping onto somebody means swap, and only the
-         empty part of a zone means move. Zones are the fallback, not the priority. */
+      const at=(x,y)=>rs.findIndex(r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
       const hitZone=(x,y)=>zones.find(o=>x>=o.r.left&&x<=o.r.right&&y>=o.r.top&&y<=o.r.bottom)||null;
-      const release=o=>{if(!o)return;o.el.classList.remove('over','shift');o.el.style.transform='';};
+      const nudge=(o,a,b)=>{o.style.transition='transform .2s cubic-bezier(.2,.8,.2,1)';o.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px)`;o.style.zIndex='4';};
+      const rest=o=>{o.style.transform='';o.style.zIndex='';};
+      /* Everyone between the player's old spot and the new one slides one place to make room. */
+      const preview=()=>{
+        order.forEach((o,x)=>{if(x===i0)return;
+          if(j>=0&&i0<j&&x>i0&&x<=j)nudge(o,rs[x],rs[x-1]);else if(j>=0&&j<i0&&x>=j&&x<i0)nudge(o,rs[x],rs[x+1]);else rest(o);});
+        const r=j>=0?rs[j]:home; Object.assign(ghost.style,{left:r.left+'px',top:r.top+'px'});
+      };
       const move=ev=>{
         if(!live){ if(Math.abs(ev.clientX-sx)>SLOP||Math.abs(ev.clientY-sy)>SLOP){clearTimeout(t);cleanup();} return; }
         ev.preventDefault();
         el.style.transform=`translate(${ev.clientX-sx}px,${ev.clientY-sy}px)`;
-        const f=hit(ev.clientX,ev.clientY);
-        const z=f?null:hitZone(ev.clientX,ev.clientY);
+        const k=at(ev.clientX,ev.clientY), nj=k===i0?-1:k;
+        const z=k>=0?null:hitZone(ev.clientX,ev.clientY);
         if(ztgt&&ztgt!==z){ztgt.el.classList.remove('zover');ztgt=null;}
         if(z&&z!==ztgt){ztgt=z;ztgt.el.classList.add('zover');haptic('tap');}
-        if(f===tgt)return;
-        release(tgt); tgt=f;
-        if(tgt){
-          haptic('tap');
-          tgt.el.classList.add('over','shift');
-          tgt.el.style.transform=`translate(${home.left-tgt.r.left}px,${home.top-tgt.r.top}px)`;
-          ghost.classList.add('filled');
-        } else ghost.classList.remove('filled');
+        if(nj!==j){j=nj;preview();if(j>=0)haptic('tap');}
       };
       const up=ev=>{
         clearTimeout(t);
         if(live){
           /* Swallow only the click that this drag itself produces. */
           el._dragged=true; setTimeout(()=>{el._dragged=false;},60);
-          const f=hit(ev.clientX,ev.clientY);
-          if(f){
-            const other=chipRef(f.el), dropAt=el.getBoundingClientRect();
-            if(swapPlayers(mine,other)){
-              haptic('tap');cleanup(true); teamPick=null; paintTeams();
-              flipChips([{n:mine.n,ri:mine.ri,from:dropAt},{n:other.n,ri:other.ri,from:home}]);
+          const dropAt=el.getBoundingClientRect();
+          if(ev.type!=='pointercancel'&&j>=0){
+            if(insertAlong(order.map(chipRef),i0,j)){
+              haptic('tap');cleanup(true); teamPick=null; lit(mine); paintTeams();
+              flipChips([{n:mine.n,ri:mine.ri,from:dropAt}]);
               return;
             }
-          } else {
+          } else if(ev.type!=='pointercancel'){
             const z=hitZone(ev.clientX,ev.clientY);
             if(z){
               const to={ri:+z.el.dataset.ri,ci:+z.el.dataset.ci,sd:z.el.dataset.sd};
               if(movePlayer(mine,to)){
-                haptic('tap');cleanup(true); teamPick=null; paintTeams();
+                haptic('tap');cleanup(true); teamPick=null; lit({n:mine.n,ri:to.ri}); paintTeams();
                 flipChips([{n:mine.n,ri:to.ri,from:home}]);
                 return;
               }
               if(to.sd!=='BENCH'&&zoneOf(to)&&zoneOf(to).indexOf(mine.n)<0)
-                toast('That side is full. Drop them onto a player to swap instead.');
+                toast('That side is full. Drop them onto a player to move them in.');
             }
           }
         }
         cleanup();
       };
-      function cleanup(swapped){
+      function cleanup(done){
         if(ztgt){ztgt.el.classList.remove('zover');ztgt=null;}
-        if(!swapped&&tgt)release(tgt);
-        if(live&&!swapped&&!RM()){
+        if(order&&!done)order.forEach(o=>{if(o!==el)rest(o);});
+        if(live&&!done&&!RM()){
           /* Dropped nowhere: the chip glides back to its own slot. */
           el.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';
           setTimeout(()=>{el.style.transition='';},260);
@@ -10769,7 +10812,7 @@ function wireTeamSwap(host){
         window.removeEventListener('pointermove',move);
         window.removeEventListener('pointerup',up);
         window.removeEventListener('pointercancel',up);
-        live=false; tgt=null;
+        live=false; j=-1;
       }
       window.addEventListener('pointermove',move,{passive:false});
       window.addEventListener('pointerup',up);
@@ -12177,7 +12220,7 @@ const VIEWS={
       <div id="editTeams"></div>
       <div class="vfoot ecfoot"><button type="button" class="btn btn-secondary" id="ecCancel">Cancel</button><button type="button" class="btn btn-primary" id="ecSave">Save ${noun}</button></div>`,
       after(){ensurePlan(g);
-        if(!teamEdit){teamEdit=true;teamSnap=JSON.stringify(teamPlan);teamUndo=[];aiMoved=new Set();aiThread=[];}
+        if(!teamEdit){teamEdit=true;teamLit=new Set();teamSnap=JSON.stringify(teamPlan);teamUndo=[];aiMoved=new Set();aiThread=[];}
         paintTeams();drawThread();
         document.querySelectorAll('[data-aichip]').forEach(b=>b.onclick=()=>aiAsk(b.dataset.aichip));
         document.getElementById('aiForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('aiText');const t=i.value.trim();if(!t)return;i.value='';aiAsk(t);};
