@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="img/splash.webp" type="image/webp">
 <link rel="preload" as="font" type="font/woff" href="fonts/inter-regular.woff" crossorigin>
 <title>Campa preview, scrim applied</title>
-<meta name="claude:search" content="A clickable phone prototype of a social sport app for finding games, joining groups, chatting with players and booking courts. Green and white mobile screens with game cards, group pages, venue pages with cover photos and club badges, and host profiles. Similar to Spond, Playtomic or a sports meetup app.">
+<meta name="claude:search" content="A clickable phone prototype of a social sport app for finding games, joining groups, chatting with players and booking courts. Green and white mobile screens with game cards, group pages, venue pages with cover photos and club badges, and host profiles. Similar to Spond or a sports meetup app.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <!-- The fonts live in this site (same files as TRIAL). From Google they could be slow or blocked, as
@@ -1801,7 +1801,7 @@ h1.hasic{display:flex;align-items:center;gap:12px}
 /* ---- Level picker ----
    One band at a time with its description, rather than five rows to compare.
    Five stops, not ten: PRD D4 rejects a 1-to-10 scale because it "invites
-   gaming", and the research notes Playtomic's numeric levels draw complaints. */
+   gaming", and the research notes that numeric levels in other apps draw complaints. */
 /* ---- Handle field ----
    The @ sits inside the box so the field reads as a handle rather than a name,
    and the hint doubles as the live validation message (role="status"). */
@@ -5010,6 +5010,10 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 .vpills{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
 .fxpill.on{background:var(--bg-brand-solid);border-color:var(--bg-brand-solid);color:#fff}
 .sec.vday{margin-top:16px}.sec.vor{margin-top:20px}
+/* The venue page is a details page like a game page, so its sections use the same 18px heading with a line above, not the small grey capitals used for lists (Joseph Spanti, 24 Dec 2026). */
+:is(#vp-play,#vp-about) .dsec{font-family:var(--display);font-variation-settings:'wdth' var(--wdth-title);font-size:var(--text-lg);line-height:var(--lh-lg);margin:0 0 14px;color:var(--text-primary)}
+:is(#vp-play,#vp-about) .drule{height:1px;background:var(--border-secondary);margin:20px 0}
+:is(#vp-play,#vp-about) .dsec.vor{margin-top:0}:is(#vp-play,#vp-about) .dsec.vday{margin:16px 0 12px}
 .vnone{margin:4px 0 8px}
 .row.vgrow .going{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;line-height:20px;font-weight:600;color:var(--text-primary)}
 .row.vgrow .going .stack{display:inline-flex}.row.vgrow .going .stack>span{width:22px;height:22px;border-radius:50%;margin-left:-6px;overflow:hidden;border:2px solid var(--bg-primary);background:var(--grey-100);display:inline-flex;align-items:center;justify-content:center;font-size:9px;position:relative}
@@ -5552,7 +5556,7 @@ window.SPLASH_PHOTO='img/splash.webp';
     <div class="set-group">
       <button class="toggle" data-view="levels" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-6M9 20V8M15 20v-9M21 20V4"/></svg><span>Sports and levels<small>Your level for each sport</small></span></button>
       <button class="toggle" data-view="oneinv" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>1 on 1 invites<small id="setOne">Off</small></span><span class="btn btn-secondary btn-sm edbtn">Edit</span></button>
-      <button class="toggle" data-view="ratings" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Linked ratings<small>UTR or Playtomic, optional</small></span></button>
+      <button class="toggle" data-view="ratings" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Linked ratings<small>UTR, optional</small></span></button>
       <button class="toggle" data-view="wallet" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Payments and wallet<small>Cards, credit and payouts</small></span></button>
       <button class="toggle" data-view="getpaid" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M12 3 3 8h18Z"/><path d="M9 21v-7M15 21v-7"/></svg><span>Get paid<small>How players pay you, payouts and PayID</small></span></button>
       <button class="toggle" data-view="hstats" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg><span>Hosting stats<small>Spots filled, regulars and busiest nights</small></span></button>
@@ -6301,7 +6305,7 @@ const chats={
    joined from a shared link). Old announcement links land in the group's chat. */
 function chatKey(k){if(!k)return k;if(k.startsWith('ann-'))return 'grp-'+k.slice(4);return k;}
 const AREAS=['Gold Coast','Brisbane','Sunshine Coast','Tweed Coast'];
-let me={name:'Joseph S.',area:'Gold Coast',levels:{tennis:3,padel:2,pickleball:2},utr:'',playtomic:'',showLevel:true,blocked:['Lou'],
+let me={name:'Joseph S.',area:'Gold Coast',levels:{tennis:3,padel:2,pickleball:2},utr:'',showLevel:true,blocked:['Lou'],
   bio:'Saturday doubles regular. Keen to get better at padel.',radius:'15',style:'Mixed',goals:['Regular group','Meeting new people'],
   avail:['Mon-Eve','Wed-Eve','Sat-Morn','Sun-Morn'],flex:true,
   info:{tennis:{years:'5 to 10 years',format:'Doubles',hand:'Right'},padel:{years:'Under 1 year',format:'Doubles',hand:'Right'},pickleball:{years:'1 to 2 years',format:'Doubles',hand:'Right'}}};
@@ -11046,7 +11050,7 @@ function opts(arr,sel){return arr.map(([v,l])=>`<option value="${esc(v)}"${v==se
    shows "Claim it" in place of court hire. Booking can open spare spots: the booker pays
    the whole court and players who join pay them back their share. */
 const VENUE_CLAIMED={v20:1,v1:1,v2:1,v3:1,v4:1,v8:1,v11:1,v14:1};
-const VENUE_SYS={v20:'Clubspark',v1:'Clubspark',v2:'Playtomic',v3:'SportLogic',v4:'their booking site',v8:'Clubspark',v11:'their booking site'};
+const VENUE_SYS={v20:'Clubspark',v1:'Clubspark',v2:'their booking site',v3:'SportLogic',v4:'their booking site',v8:'Clubspark',v11:'their booking site'};
 const VENUE_EMAIL={v20:'bookings@lakesidetennis.com.au',v1:'hello@coastlinetennis.com.au',v2:'play@bouncepadel.com.au',v3:'courts@southportpickle.com.au',v4:'info@nerangsportshall.com.au',v8:'office@mermaidracquet.com.au',v11:'info@southportaquatic.com.au'};
 const VENUE_PHONE={v15:'07 5534 9900',v20:'07 5520 1144',v1:'07 5535 2210',v2:'07 5578 9900',v3:'07 5591 4402',v4:'07 5596 3300',v8:'07 5572 6611',v11:'07 5532 8800',v14:'1300 008 442'};
 let venueSaved=new Set();
@@ -11102,10 +11106,10 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const gamesHTML=dayGames.length?`<div class="list">${dayGames.map(venueRow).join('')}</div>`:`<p class="hint vnone">No games here on ${DAYS[v.d]} yet.</p>`;
   const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${x.free} ${vUs(ven,x.free)} free"><b>${x.t}</b><span>${x.free} free</span>${dealTile(rate,dealOff(ven,dayIdx,x.t,60,rate))}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No ${vUs(ven,2)} free on ${DAYS[v.d]}.</p>`;
   const vg=venueGroups(ven);
-  const play=`<h2 class="sec vday">${dayName}</h2>
-    ${v.deal&&bookable?`${courtsHTML}<h2 class="sec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}
-    ${bookable?`<h2 class="sec vor">Or book a ${vU(ven)}</h2>${courtsHTML}`:''}`}
-    ${vg.length?`<div class="drule"></div><h2 class="sec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div></button>`).join('')}</div>`:''}`;
+  const play=`<h2 class="dsec vday">${dayName}</h2>
+    ${v.deal&&bookable?`${courtsHTML}<div class="drule"></div><h2 class="dsec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}
+    ${bookable?`<div class="drule"></div><h2 class="dsec vor">Or book a ${vU(ven)}</h2>${courtsHTML}`:''}`}
+    ${vg.length?`<div class="drule"></div><h2 class="dsec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div></button>`).join('')}</div>`:''}`;
   const actBtn=(k,l,on)=>`<button type="button" class="vabtn" data-vact="${k}"${k==='save'?` aria-pressed="${!!on}"`:''}><span class="vaic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg></span><span class="val">${l}</span></button>`;
   const about=`<div class="vmore vinfo">
     <button type="button" class="irow vtap" data-vact="dir" aria-label="${esc(venueStreet(ven))}. Directions">${DI.pin}<div class="it"><b>${esc(venueStreet(ven))}</b><span>Directions</span></div></button>
@@ -11116,7 +11120,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
 </div>`;
   const hire=bookable&&VENUE_SYS[ven.id]?`<div class="memcard vhire"><div class="memtop"><b>Court hire</b></div>
       <div class="memprices"><div><b>${money(venueMember(ven))}</b><span>Members, per hour</span></div><div><b>${money(rate)}</b><span>Non-members, per hour</span></div></div>
-      <button type="button" class="bookcta vmemcta" data-vlink><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="bt"><b>Member at ${esc(ven.name.split(' ')[0])}?</b><small>Link your ${esc(VENUE_SYS[ven.id])} account for member prices</small></span></button></div>`
+      <button type="button" class="bookcta vmemcta" data-vlink><span class="sicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="bt"><b>Member at ${esc(ven.name.split(' ')[0])}?</b><small>${/^their /.test(VENUE_SYS[ven.id])?'Link your membership for member prices':`Link your ${esc(VENUE_SYS[ven.id])} account for member prices`}</small></span></button></div>`
     :ven.buckets?`<div class="memcard vhire"><div class="memtop"><b>Walk in and hit</b></div>
       <div class="memprices">${ven.buckets.map(([a,l])=>`<div><b>${money(a)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>`
     :'';
@@ -11152,6 +11156,8 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
       {const l=document.querySelector('[data-vlink]');if(l)l.onclick=()=>toast(`Would open ${VENUE_SYS[ven.id]} to link your membership.`);}
       {const m=document.getElementById('venueMenu');if(m)m.onclick=()=>openVenueMenu(ven);}
       {const jb=document.getElementById('joinBar');const idle=()=>{
+        /* No bar until a time is picked: the time tiles are the way in, so the bar only comes up with the price and time once there's something to book (Joseph Spanti, 24 Dec 2026). */
+        if(bookable){jb.innerHTML='';jb.classList.add('hidden');jb.removeAttribute('aria-label');return;}
         jb.innerHTML=bookable?`<div class="rbar"><div class="rinfo"><b>From ${money(dealOf(ven)?Math.min(venueMember(ven),rate*(1-dealOf(ven).deal.pct)):venueMember(ven))}/hr</b><span class="vfree"><span class="nw">${free?free+' time'+(free===1?'':'s')+' free':'Fully booked'}</span> <span class="nw">${dayWord}</span></span></div><div class="ract"><button class="btn btn-primary" id="vBook">Book a ${vU(ven)}</button></div></div>`
           :`<div class="rbar"><div class="rinfo"><b>${ven.walkin?'Walk in':claimed?'Free courts':'Public venue'}</b><span>${ven.walkin||claimed?'No booking needed':'Host a game here'}</span></div><div class="ract"><button class="btn btn-primary" id="vHost">Host a game</button></div></div>`;
         jb.setAttribute('aria-label',bookable?'Book a '+vU(ven)+' at '+ven.name:'Host a game at '+ven.name);jb.classList.remove('hidden');
@@ -12071,7 +12077,7 @@ const VIEWS={
 
       <button class="btn btn-primary btn-block" id="profSave" style="margin-top:24px">Done</button>
       <p class="hint" style="margin:8px 0 0;text-align:center">Changes save as you go.</p>
-      <button class="btn btn-secondary btn-block" data-view="ratings">Linked ratings (UTR, Playtomic)</button>
+      <button class="btn btn-secondary btn-block" data-view="ratings">Linked ratings (UTR)</button>
       <div style="height:20px"></div></div>`,
       after(){
         const f=document.getElementById('profForm');
@@ -12405,10 +12411,9 @@ const VIEWS={
   levels(){return VIEWS.profile();},
   ratings(){return {title:'Linked ratings',html:`<form id="ratForm">
       <label class="field"><span>UTR (optional)</span><input name="utr" inputmode="decimal" value="${esc(me.utr)}" placeholder="e.g. 5.2"></label>
-      <label class="field"><span>Playtomic level (optional)</span><input name="pt" inputmode="decimal" value="${esc(me.playtomic)}" placeholder="e.g. 2.8"></label>
       <div class="toggle" style="padding:8px 0 16px"><span>Show next to my level</span><button type="button" class="switch" role="switch" aria-checked="${me.showLevel}" aria-label="Show ratings next to my level" id="showLvl"></button></div>
       <div class="vfoot"><button class="btn btn-primary btn-block">Save</button></div><i class="vsent" aria-hidden="true"></i></form>`,
-      after(){document.getElementById('ratForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);me.utr=f.get('utr').trim();me.playtomic=f.get('pt').trim();me.showLevel=document.getElementById('showLvl').getAttribute('aria-checked')==='true';toast('Ratings saved.');pop();};}};},
+      after(){document.getElementById('ratForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);me.utr=f.get('utr').trim();me.showLevel=document.getElementById('showLvl').getAttribute('aria-checked')==='true';toast('Ratings saved.');pop();};}};},
   /* Account deletion. Required by Apple and Google for any app that creates accounts,
      and it has to actually delete, not deactivate. Groups you own are handed over first,
      otherwise deleting an account would silently strand everyone in them. */
