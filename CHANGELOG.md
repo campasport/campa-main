@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b139 · 24 Dec 2026
+
+- BOTH: Players pop-up: a little more room under the search bar. A player's ⋮ menu slides in from the right, and Back slides the list in from the left.
+
 ## main-b138 · 24 Dec 2026
 
 - MAIN: Edit courts opens the same editor as TRIAL (round switches, court cards, tap to swap, drag to move along, Undo) with Ask Campa folded on top. Court map stays for looking.
