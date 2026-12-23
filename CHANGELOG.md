@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b142 · 24 Dec 2026
+
+- MAIN: the Location map (filter and Settings) zooms so the circle fills about 85% of the map at every distance from 5 to 100 km, instead of jumping between half and full size. The map still can't be moved or zoomed by hand.
+
 ## main-b141 · 24 Dec 2026
 
 - BOTH: in Players, the Paid tag sits on the right where Confirm is, lined up with it. Not received stays as a tag after how they paid, because Confirm still shows.
