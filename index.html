@@ -2095,6 +2095,11 @@ h2.sec + .hint{margin-top:0!important}
 .frow .fv{color:var(--text-tertiary);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
 .frow select,.frow input{border:0;background:transparent;font:inherit;color:var(--text-tertiary);text-align:right;text-align-last:right;padding:0;height:44px;min-width:0;max-width:62%;-webkit-appearance:none;appearance:none;cursor:pointer}
 .frow select{padding-right:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23287D6B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center/16px no-repeat}
+/* A long choice ends in … rather than being cut mid-word (design audit F21, 23 Dec 2026). */
+.frow select{text-overflow:ellipsis}
+/* Number boxes are typed, with no browser up and down arrows (design audit F22, Joseph 23 Dec 2026). */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .frow input[type=number]{width:64px}
 /* Focus ring only for keyboard focus or a field being typed in, never after a tap that
    opens a row: that left a half-box outline cut off by the panel opening under it
@@ -6882,6 +6887,8 @@ function dropCase(g){const r=refOf(g);if(r.as==='none')return 'none';if(hoursUnt
 function reclaimSpot(g){const r=g.refundIfFilled||[];if(!r.includes('You'))return false;g.refundIfFilled=r.filter(n=>n!=='You');
   const p=payOf(g);p.paid=(p.paid||[]).filter(n=>n!=='You').concat('You');p.pending=(p.pending||[]).filter(n=>n!=='You');p.how=g.fillHow||'card';g.fillHow=null;return true;}
 const money=n=>'$'+(Math.round(n*100)/100).toFixed(Number.isInteger(n)?0:2);
+/* Money in a breakdown always shows cents, $15.00, so the lines read as sums (design audit F15, Joseph 23 Dec 2026). Cards and game pages keep $15. */
+const money2=n=>'$'+(Math.round(n*100)/100).toFixed(2);
 function share(g){const p=payOf(g);return p.mode==='split'?p.amt/Math.max(g.cap,1):p.amt||0;}
 function priceText(g,long){const p=payOf(g);
   if(p.mode==='free')return long?'<b>Free</b>':'Free';
@@ -9010,7 +9017,7 @@ function hubHTML(){const gp=wallet.gp,hosted=games.filter(isHost).filter(g=>payO
   const how=[gp.defApp?'In-app payments':'',gp.defBank?'Bank transfer':''].filter(Boolean).join(' and ')||'Not set up';
   return `<div class="walletcard"><span>Next payout · Mon 16 Nov</span><b>${money(next)}</b><small>To your bank account ending ${gp.bank} · <span class="gpst">${st}</span></small></div>
   <h2 class="sec">What you get from a $16 game</h2>
-  <div class="feelines"><div><span>Your price</span><b>$16.00</b></div><div><span>Service fee, paid by the player</span><b>+${money(svcFee(16))}</b></div><div><span>Player pays</span><b>${money(16+svcFee(16))}</b></div><div class="t"><span>You get</span><b>$16.00</b></div></div>
+  <div class="feelines"><div><span>Your price</span><b>${money2(16)}</b></div><div><span>Service fee, paid by the player on top</span><b>+${money2(svcFee(16))}</b></div><div><span>Player pays in the app</span><b>${money2(16+svcFee(16))}</b></div><div class="t"><span>You get</span><b>${money2(16)}</b></div></div>
   <h2 class="sec">Bank transfers to confirm${pend.length?` <span class="tdot">${pend.length}</span>`:''}</h2>
   ${pend.length?`<div class="list">${pend.map(([g,n])=>`<div class="row" style="cursor:default"><div class="avatar">${ini(n)}${face(n)}</div><div class="main"><b>${esc(n)} · ${money(dueOf(g))}</b><span>${esc(g.title)} · says they've sent it</span></div><button type="button" class="btn btn-secondary btn-sm" data-hubpaid="${g.id}|${esc(n)}">Mark paid</button></div>`).join('')}</div>`:`<p class="hint">Nothing to confirm. Transfers players say they've sent show here.</p>`}
   <h2 class="sec">Your paid games</h2>
