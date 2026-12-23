@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b123 · 23 Dec 2026
+
+- The Live label beside a game's tournament heading says LIVE in small capitals.
+
 ## main-b122 · 23 Dec 2026
 
 - BOTH: with a pop-up open, messages like "Swapped You and Priya" show just under the pop-up's header, not partway down it.
