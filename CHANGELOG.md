@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b144 · 24 Dec 2026
+
+- BOTH: on the 3D court map, "Clubhouse" now reads upright when the map zooms in to the entry, instead of looking squashed. It stays hidden on the zoomed-out venue view.
+
 ## main-b143 · 24 Dec 2026
 
 - MAIN: the Location field (filter and Settings) no longer draws a second green box around the text when you type in it; it uses the same green line and soft glow as every other field.
