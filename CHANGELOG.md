@@ -4,6 +4,14 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b127 · 23 Dec 2026
+
+- BOTH: Calendar days with no games show just the date, without "No games".
+- BOTH: game page maps use the same teardrop pin as the area maps.
+- BOTH: on sign-in and sign-up steps, Back and Continue ride on top of the iPhone keyboard.
+- BOTH: a search field at the top of a pop-up (Where is it?) no longer has its focus ring cut off.
+- MAIN: Court map shows the venue for a host who isn't playing; moving players stays in Edit courts (no Move players button).
+
 ## main-b126 · 23 Dec 2026
 
 - Book a court (option B): the same sport tabs as Home, then a photo card for each venue with the price on the photo, the details on one line and the next free times. Tapping a time opens the venue with that time picked and the Book bar ready.

@@ -196,6 +196,8 @@ h2.sec .more{margin-left:auto;font-family:var(--body);font-size:var(--text-sm);p
    text input alone, and those buttons carry their own ring below. */
 .search input:focus,.search input:focus-visible{outline:none}
 .search:has(input:focus-visible){border-color:var(--green-500);box-shadow:0 0 0 2px var(--green-500)}
+/* A search field at the very top of a scrolling pop-up keeps room for its focus ring, which was clipped (Joseph Spanti, 23 Dec 2026). */
+:is(#shareBody,.popbody)>.search:first-child{margin-top:3px!important}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-control);background:var(--bg-primary);border-radius:var(--radius-full);height:var(--btn-sm);padding:0 12px;font-size:var(--text-sm);font-weight:600;cursor:pointer}
@@ -798,6 +800,9 @@ fieldset.q legend{font-weight:700;font-size:var(--text-sm);padding:0 4px}
    pop-up or chat sheet that's being typed in sits above it while it's open (Joseph Spanti, 23 Dec 2026). */
 .phone.kbup :is(.share-pop,.sheet):not(.hidden){bottom:var(--kb,0px);max-height:calc(100% - var(--kb,0px) - 12px)}
 .phone.kbup .share-pop:not(.hidden){padding-bottom:16px}
+/* Sign-in and sign-up steps: the page stops at the top of the keyboard, so Back and Continue ride on it
+   (Joseph Spanti, 23 Dec 2026, option A, as the Message pop-up does). */
+.phone.kbup .onb{bottom:var(--kb,0px);box-shadow:0 0 0 100vmax var(--bg-primary)} /* the shadow keeps the screen behind hidden under the keyboard */
 #sportPickBg{z-index:12}
 #sportPickPop{z-index:13}
 /* ---- Overlay headers: one pattern for every popup ----
@@ -3862,6 +3867,7 @@ body .rsvp-bar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none
 #detail .vcopy{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;flex:none;border:0;background:none;padding:0;border-radius:50%;color:var(--action);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #detail .vcopy:focus-visible{outline:2px solid var(--action);outline-offset:2px}
 #detail .dmap .dpin{background:var(--green-800)} /* dark green so the pin never blends into the green Chat button (Joseph Spanti, 19 Dec 2026) */
+#detail .dmap .dpin{width:34px;height:38px;margin:-38px 0 0 -17px;border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 38'%3E%3Cpath d='M31 15c0 10.5-14 21-14 21S3 25.5 3 15a14 14 0 0 1 28 0Z' fill='%230E322B' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='15' r='5.25' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}#detail .dmap .dpin .di{display:none} /* the same teardrop as the area maps, tip on the venue (Joseph Spanti, 23 Dec 2026, option A) */
 #detail .dexp{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--text-primary);box-shadow:0 2px 8px rgba(2,30,25,.18);pointer-events:none}
 #detail .dplace{margin:14px 0 0}
 #detail .dplace b{display:block;font-size:var(--text-md);line-height:22px;font-weight:600}
@@ -8713,6 +8719,9 @@ function openCourtMap(g,ri=0,edit=false){
         x+=cw+gp;});});
     o+=`<text class="clubt lay" x="${LW/2}" y="${LH-4}">${esc(LAY.bottom||'Entrance and car park')}</text></svg>`;return o;};
   const draw=()=>{const r=rs[ri];
+    /* A host who isn't playing sees the venue in Court map, like players do; the flat host map only shows while editing,
+       from Edit courts (Joseph Spanti, 23 Dec 2026, option A: Move players turned down as a second way to do the same job). */
+    const flat=r.host&&hmEdit;
     let svg=`<svg class="cm" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(venueOf(g).name)}: ${N} courts. ${r.court?'Your court, '+r.court+', is highlighted.':'You are sitting out this round.'}">`;
     svg+=`<rect class="club" x="${P}" y="12" width="${VW-P*2}" height="24" rx="6"/><text class="clubt" x="${VW/2}" y="28">Clubhouse</text><circle class="meet" cx="${VW-P-14}" cy="24" r="6"/>`;
     for(let i=0;i<N;i++){const cx=P+(i%cols)*(W+G),cy=top+Math.floor(i/cols)*(H+G),n=i+1,me=r.court===n,grp=n<=r.courts;
@@ -8727,10 +8736,10 @@ function openCourtMap(g,ri=0,edit=false){
     document.getElementById('shareBody').innerHTML=`<p class="cmvenue" style="margin:0 0 12px;color:var(--text-secondary)">${esc(venueOf(g).name)} · ${longDate(g)}</p>
       ${rs.length>1?`<div class="cmrnd${rs.length>2?' more':''}"><div class="cmrrow" id="cmRounds" role="group" aria-label="Round">${rs.map((x,xi)=>{const lb=x.mi!=null?`R${x.ri+1} match ${x.mi+1}`:`Round ${x.ri+1}`;return `<button type="button" data-cmr="${xi}" aria-pressed="${xi===ri}" aria-label="Round ${x.ri+1}${x.mi!=null?`, match ${x.mi+1}`:''}, ${x.t}">${lb}<small>· ${esc(x.t)}</small></button>`;}).join('')}</div></div>`:''}
       ${r.host?'':`<div class="cmsum"><div class="ncourt${r.court?'':' off'}"><small>${r.court?'Court':'Rest'}</small><b>${r.court||'–'}</b></div><div class="nt"><b>${r.court?esc(courtName(g,r.court-1)):'Sitting out'}${rs.length>1?' · Round '+(r.ri+1)+(r.mi!=null?', match '+(r.mi+1):''):''} · ${r.t}</b>${r.court?`<span>${esc(vsLine(r))}</span>`:`<span>You're first on next round.</span>`}</div></div>`}
-      ${r.host?hmHTML(g,r,plan,N):'<div class="c3stage" id="c3Stage"></div>'}${(()=>{if(!plan||r.host)return '';const bn=(plan.bench||[])[r.ri]||[];
+      ${flat?hmHTML(g,r,plan,N):'<div class="c3stage" id="c3Stage"></div>'}${(()=>{if(!plan||r.host)return '';const bn=(plan.bench||[])[r.ri]||[];
         return bn.length?`<p class="cmbench">Sitting out: ${esc(andList(bn.map(pFirst)))}</p>`:'';})()}
-      ${r.host?`<p class="hint cmhint" style="margin:12px 0 16px">${r.courts} court${r.courts===1?'':'s'} in round ${r.ri+1} at ${r.t}. ${g.courtsShared?'Everyone in the game sees this map with their own court highlighted.':'Players see this once you share the courts.'} ${isHost(g)&&plan===teamPlan?'Hold a player to move them. ':''}Levels, payments, check-in and notes are in Manage game › Player list.</p><div class="cmfoot${hmEdit?' row':''}">${hmEdit?`<button type="button" class="btn btn-secondary" id="hmCancel">Cancel</button><button type="button" class="btn btn-primary" id="hmSave">Save courts</button>`:isHost(g)&&plan===teamPlan?`<button type="button" class="btn btn-secondary btn-block hmbtn" id="hmEd">Move players</button>`:''}<button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button></div>`:`
-      <p class="hint cmhint" style="margin:8px 0 16px">${rs.length>1&&r.courts===1?'One court tonight, so you stay on it. Your partner changes each round. ':''}Meet at the clubhouse before your first round. Courts can change if the organiser moves players.</p>
+      ${flat?`<p class="hint cmhint" style="margin:12px 0 16px">${r.courts} court${r.courts===1?'':'s'} in round ${r.ri+1} at ${r.t}. ${g.courtsShared?'Everyone in the game sees this map with their own court highlighted.':'Players see this once you share the courts.'} ${isHost(g)&&plan===teamPlan?'Hold a player to move them. ':''}Levels, payments, check-in and notes are in Manage game › Player list.</p><div class="cmfoot${hmEdit?' row':''}">${hmEdit?`<button type="button" class="btn btn-secondary" id="hmCancel">Cancel</button><button type="button" class="btn btn-primary" id="hmSave">Save courts</button>`:isHost(g)&&plan===teamPlan?`<button type="button" class="btn btn-secondary btn-block hmbtn" id="hmEd">Move players</button>`:''}<button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button></div>`:`
+      <p class="hint cmhint" style="margin:8px 0 16px">${r.host?`${r.courts} court${r.courts===1?'':'s'} in round ${r.ri+1} at ${r.t}, in green. ${g.courtsShared?'Players see this map with their own court highlighted.':'Players see this map with their own court once you share the courts.'} To move players, use Edit courts.`:`${rs.length>1&&r.courts===1?'One court tonight, so you stay on it. Your partner changes each round. ':''}Meet at the clubhouse before your first round. Courts can change if the organiser moves players.`}</p>
       <div class="cmfoot"><button type="button" class="btn btn-primary btn-block" id="cmDone">Done</button></div>`}`;
     document.querySelectorAll('[data-cmr]').forEach(b=>b.onclick=()=>{ri=+b.dataset.cmr;draw();const nb=document.querySelector(`[data-cmr="${ri}"]`);if(nb)nb.focus();});
     document.getElementById('cmDone').onclick=closeShare;document.getElementById('sharePop').classList.toggle('hmed',!!(r.host&&hmEdit));document.getElementById('shareTitle').textContent=r.host&&hmEdit?`Edit ${RACKET[g.sport]?'courts':g.sport==='golf'?'groups':'teams'}`:'Court map';
@@ -8739,7 +8748,7 @@ function openCourtMap(g,ri=0,edit=false){
     {const rr=document.getElementById('cmRounds');const on=rr&&rr.querySelector('[aria-pressed="true"]');
      if(on&&rr.scrollWidth>rr.clientWidth)rr.scrollLeft=Math.max(0,on.offsetLeft-(rr.clientWidth-on.offsetWidth)/2);
      if(rr)rr.scrollLeft=openCourtMap._rl!=null&&!on?openCourtMap._rl:rr.scrollLeft;}
-    if(r.host){if(hmEdit&&hmSnap==null&&teamPlan)hmSnap=JSON.stringify(teamPlan);const m=document.getElementById('hmMap');if(m&&openCourtMap._st!=null)m.scrollTop=openCourtMap._st;
+    if(flat){if(hmEdit&&hmSnap==null&&teamPlan)hmSnap=JSON.stringify(teamPlan);const m=document.getElementById('hmMap');if(m&&openCourtMap._st!=null)m.scrollTop=openCourtMap._st;
       const redraw=()=>{const m2=document.getElementById('hmMap'),sb=document.getElementById('shareBody');openCourtMap._st=m2?m2.scrollTop:null;openCourtMap._sb=sb?sb.scrollTop:0;draw();{const sb2=document.getElementById('shareBody');if(sb2)sb2.scrollTop=openCourtMap._sb;}try{paintTeams&&paintTeams();}catch(err){}};
       const eb=document.getElementById('hmEd');if(eb)eb.onclick=()=>{haptic('tap');hmEdit=true;hmPick=null;redraw();};
       /* Cancel or Save courts while moving players, as on the old Edit courts screen (Joseph Spanti, 17 Dec 2026).
@@ -8768,7 +8777,7 @@ function openCourtMap(g,ri=0,edit=false){
       document.querySelectorAll('[data-hmai]').forEach(b=>b.onclick=()=>{if(b.dataset.hmai===hmAiChip)return;haptic('tap');ask(b.dataset.hmai,b.dataset.hmai);});
       const af=document.getElementById('hmAiForm');if(af)af.onsubmit=e=>{e.preventDefault();const i=document.getElementById('hmAiText');const t=i.value.trim();if(!t)return;i.value='';hmAiChip=null;ask(t);};}
     else{const st=document.getElementById('c3Stage');const c3=c3Mount(g,r,plan,N,st);
-     const canEdit=r.host&&isHost(g)&&plan===teamPlan;
+     const canEdit=!!document.getElementById('c3Ed')&&r.host&&isHost(g)&&plan===teamPlan;
      st.parentElement.querySelectorAll(':scope>.c3way,:scope>.c3car').forEach(e=>e.remove());
      /* Carousel (Joseph Spanti, 18 Dec 2026, proposal): three slides, the venue, the entry, your court. It plays
         on its own, moving on every 5 seconds and looping back to the start; pause sits left of the dots and play
@@ -12461,7 +12470,7 @@ async function sendDM(key,title,t){const c=ensureChat(key);c.title=title;c.dm=tr
    that much. Only while a text box inside one has focus (Joseph Spanti, 23 Dec 2026, BOTH). */
 (function(){const vv=window.visualViewport;if(!vv)return;let raf=0;
   const fit=()=>{raf=0;const ph=document.querySelector('.phone');if(!ph)return;const a=document.activeElement;
-    const typing=a&&a.matches&&a.matches('input,textarea,[contenteditable="true"]')&&a.closest('.share-pop,.sheet');
+    const typing=a&&a.matches&&a.matches('input,textarea,[contenteditable="true"]')&&a.closest('.share-pop,.sheet,.onb');
     const kb=typing?Math.max(0,Math.round(ph.getBoundingClientRect().bottom-(vv.offsetTop+vv.height))):0;
     ph.style.setProperty('--kb',kb+'px');ph.classList.toggle('kbup',kb>0);};
   const q=()=>{if(!raf)raf=requestAnimationFrame(fit);};
@@ -12727,7 +12736,7 @@ function renderCalendar(){
     return `<p class="dayhead" data-dayk="${k}">${DAYS[(dt.getDay()+6)%7]} ${d} ${MONTHS[m].slice(0,3)}${k===dayKey(BASE)?' · Today':''}</p>`
       +(gs.length?mine.map(card).join('')+oth.slice(0,cap).map(card).join('')
         +(oth.length>cap?`<button type="button" class="link cmore" data-cmore="${k}">See ${oth.length-cap} more ${oth.length-cap===1?'game':'games'} on ${DAYS[(dt.getDay()+6)%7]}</button>`:'')
-        :'<p class="cnone">No games</p>');};
+        :'');}; /* an empty day keeps its date and nothing else (Joseph Spanti, 23 Dec 2026, option A) */
   const anyDay=daysToShow.some(k=>{const [y,m,d]=k.split('-').map(Number);return gamesOn(new Date(y,m,d)).length;});
   const daysHtml=anyDay?daysToShow.map(dayBlock).join(''):'';
   /* Calendar sync banner (Joseph, 17 Dec 2026, option B): one line under My games while sync is
