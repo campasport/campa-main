@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b148 · 24 Dec 2026
+
+- BOTH: small photo boxes (Calendar, lists, map cards, the pay sheet) load a 240px copy of the photo, about 25KB instead of 300KB, so they show straight away on a phone.
+
 ## main-b147 · 24 Dec 2026
 
 - BOTH: the three circles under Collected in Manage game are the very light grey of the filled boxes, not a mid grey.

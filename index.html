@@ -5855,6 +5855,10 @@ const ILL_SPORTS=['tennis','padel','pickleball','badminton','basketball','footba
 const illus=o=>{const f=stockPick(o.sport,o.id!=null?o.id:(o.name||o.title||''));if(!f)return photo(o.sport);
   return `<img class="ph" src="img/ev/${f}.webp" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()">`;};
 const pic=o=>(o&&Array.isArray(o.photos)&&o.photos.length)?`<figure class="pframe">${photoImg(o.photos[0])}</figure><span class="shade"></span>`:o&&o.photo?`<img class="ph loaded" src="${o.photo}" alt=""><span class="shade"></span>`:o&&o.img?`<img class="ph" src="img/ev/${o.img}.webp" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()"><span class="shade"></span>`:(o&&stockOf(o.sport).length?illus(o):photo(o&&o.sport));
+/* Small boxes (Calendar, lists, map cards, the pay sheet) load a 240px copy of the photo, about 25KB instead of 300KB,
+   so they show at once on a phone. A missing copy falls back to the full photo (Joseph Spanti, 24 Dec 2026). */
+const SM_ERR="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}else this.remove()";
+const picSm=o=>pic(o).replace(/src="img\/ev\/([\w-]+)\.webp"([^>]*?)onerror="this\.remove\(\)"/,(m,f,mid)=>`src="img/ev/sm/${f}.jpg" data-full="img/ev/${f}.webp"${mid}onerror="${SM_ERR}"`);
 
 /* ===== Photos =====
    A photo is {src,w,px,py}: w is its width as a percentage of the banner frame,
@@ -7645,7 +7649,7 @@ function renderList(){
        (filtCount()||query||sport!=='all')?'Try a different day or sport, or clear your filters.':'Nothing is on yet. Start one and invite your group.',
        ((filtCount()||query||sport!=='all')?`<button class="btn btn-secondary btn-md" id="gameClear">Clear search and filters</button>`:'')+`<button class="btn btn-primary btn-md" data-view="create-game">Create a game</button>`);
   if(query){const gs=groups.filter(g=>g.name.toLowerCase().includes(query)||g.sport.includes(query));
-    if(gs.length) el.innerHTML+='<h2 class="sec">Groups</h2><div class="list">'+gs.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}<span class="gsport">${ico(g.sport,'i sm')}</span></div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${g.member?'Member':'Not joined'} · ${mem(g.members)}</span></div></button>`).join('')+'</div>';}
+    if(gs.length) el.innerHTML+='<h2 class="sec">Groups</h2><div class="list">'+gs.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${picSm(g)}<span class="gsport">${ico(g.sport,'i sm')}</span></div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${g.member?'Member':'Not joined'} · ${mem(g.members)}</span></div></button>`).join('')+'</div>';}
   if(mapRefresh&&document.getElementById('mapInner'))mapRefresh();
 }
 const invites=[{group:'Mermaid Beach Tennis',img:'grp-mermaid',sport:'tennis',from:'Priya',members:11,about:'Early Saturday hit at Mermaid Beach courts.'}];
@@ -8007,7 +8011,7 @@ const ucountHTML=u=>u?`<span class="ucount" aria-label="${u} unread message${u>1
 const RUN_BADGE='<span class="runbadge" role="img" aria-label="You host this group"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>';
 const gThumbRun=g=>`<div class="gthumb${runsGroup(g)?' isrun':''}">${pic(g)}${runsGroup(g)?RUN_BADGE:''}</div>`;
 const gNoGames=g=>/^No /.test(gUpcoming(g));
-const commOtherRow=g=>`<button class="row notin" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gNoGames(g)?'Not joined':'Not joined · '+gUpcoming(g)}</span></div></button>`;
+const commOtherRow=g=>`<button class="row notin" data-group="${esc(g.name)}"><div class="gthumb">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gNoGames(g)?'Not joined':'Not joined · '+gUpcoming(g)}</span></div></button>`;
 const myGroupRow=g=>`<button class="row" data-group="${esc(g.name)}"${runsGroup(g)?' data-run="1"':''}>${gThumbRun(g)}<div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)}</span><span class="rnext">${gUpcoming(g)}</span></div>${ucountHTML(unreadOf(g))}</button>`;
 /* Your groups, with each community as one row that opens to show its groups. A community
    sits where its first group would sort. While a search or filter is on, communities with
@@ -8053,7 +8057,7 @@ function myGroupsHTML(list){
    own photos underneath. */
 const commImg=c=>c.photo||c.logo||(c.venue&&HOSTS[c.owner]&&HOSTS[c.owner].logo)||'';
 function commStack(c){const im=commImg(c);const gs=commGroups(c).slice().sort((a,b)=>(a.member?1:0)-(b.member?1:0)).slice(0,im?2:3);
-  const sp=(gs[0]||{}).sport||'all';const tiles=gs.map(x=>`<div class="gthumb">${pic(x)}</div>`);
+  const sp=(gs[0]||{}).sport||'all';const tiles=gs.map(x=>`<div class="gthumb">${picSm(x)}</div>`);
   if(im)tiles.unshift(`<div class="gthumb commlogo"><img class="ph loaded" src="${esc(im)}" alt=""></div>`);
   while(tiles.length<3)tiles.push(`<div class="gthumb cspare">${ico(sp)}</div>`);
   return `<div class="commstack" aria-hidden="true">${tiles.join('')}</div>`;}
@@ -8203,7 +8207,7 @@ function renderGroups(){
   listSearch('gq',groups.length);
   const mine=groups.filter(g=>g.member&&gPass(g)).sort(GSORTS[gSortBy]),disc=groups.filter(g=>!g.member&&gPass(g)).sort(GSORTS[gSortBy]);
   document.getElementById('groupList').innerHTML=!groups.some(g=>g.member)?emptyState(EI.users,'No groups yet','Groups you join will show up here.','<button class="btn btn-secondary btn-md" data-allgroups>See all groups</button>'):mine.length?myGroupsHTML(mine):gEmpty();
-  document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gUpcoming(g)}</span></div></button>`).join(''):gEmpty();
+  document.getElementById('groupDisc').innerHTML=disc.length?disc.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${gSportLabel(g)} · ${mem(g.members)}</span><span class="rnext">${gUpcoming(g)}</span></div></button>`).join(''):gEmpty();
   /* While searching, a section with no match steps aside, so the other one's matches aren't pushed down. */
   {const no=!!gQuery&&!mine.length&&!!disc.length,nd=!!gQuery&&!disc.length;
    ['myGroupsTitle','groupList'].forEach(i=>document.getElementById(i).classList.toggle('hidden',no));
@@ -8998,7 +9002,7 @@ function openRate(g){if(!g||!canRate(g))return;const h=hostOf(g),st={n:0,tags:[]
   const STAR_BIG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
   document.getElementById('shareTitle').textContent='Rate your game';
   const draw=()=>{const note=document.getElementById('rtNote');const keep=note?note.value:'';
-    document.getElementById('shareBody').innerHTML=`<div class="rtgame"><div class="gthumb">${pic(g)}</div><div><b>${esc(g.title)}</b><span>${longDate(g)} \u00b7 ${esc(g.venue)} \u00b7 Hosted by ${esc(h)}</span></div></div>
+    document.getElementById('shareBody').innerHTML=`<div class="rtgame"><div class="gthumb">${picSm(g)}</div><div><b>${esc(g.title)}</b><span>${longDate(g)} \u00b7 ${esc(g.venue)} \u00b7 Hosted by ${esc(h)}</span></div></div>
     <p class="rtq">How was it?</p><div class="rtstars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===st.n}" class="${i<=st.n?'on':''}" data-rt="${i}" aria-label="${i} star${i>1?'s':''}">${STAR_BIG}</button>`).join('')}</div>
     <p class="rtlab">${st.n?RATE_WORD[st.n]:'Tap a star'}</p>
     ${st.n?`<p class="rth">What went well? <span>Optional</span></p><div class="rttags">${RATE_TAGS.map(t=>`<button type="button" class="${st.tags.includes(t)?'on':''}" aria-pressed="${st.tags.includes(t)}" data-rtag="${esc(t)}">${t}</button>`).join('')}</div>
@@ -11011,7 +11015,7 @@ function mapVenueCard(v){const im=VENUE_IMG[v.id],rates=v.sports.map(k=>v.rate[k
   const n=v.sports.map((k,i)=>i?label(k).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()):label(k)),sp=n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0];
   return `<button type="button" class="mcard mcven" data-view="court" data-venue="${v.id}"><div class="mtext"><span class="mvtag">${COURT_I}Venue</span><h3>${esc(v.name)}</h3><span class="mwhen">${sp} \u00b7 ${v.km} km</span><span class="mwhen">${v.courts} ${vUs(v,v.courts)}${times?` \u00b7 from ${money(Math.min(...rates))} an hour`:''}</span><span class="mgo"><b>${times?'See court times':'See venue'}</b></span></div><div class="mph"><img src="${im}" alt="" onerror="this.remove()"></div></button>`;}
 function mapCard(g){const left=g.cap-g.in.length;return `<button class="mcard" data-open="${g.id}"><div class="mtext"><h3>${esc(g.title)}</h3><span class="mwhen">${DAYS[g.day%7]} · ${g.time} · ${priceText(g)}</span><span class="mby">${g.one?esc(g.venue)+' area · 1 on 1':esc(g.group||g.venue)+' · '+esc(g.venue)}</span>
-  <span class="mgo">${avStack(g.in.slice(0,3))}<span class="mgot">${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${g.cancelled?' · <b style="color:var(--alert)">Off</b>':g.one&&left>0?'':left>0?` · <b>${left} left</b>`:' · Full'}</span></span></div><div class="mph">${ico(g.sport)}${pic(g)}</div></button>`;}
+  <span class="mgo">${avStack(g.in.slice(0,3))}<span class="mgot">${g.one?g.in.length+'/'+g.cap+' players':g.in.length+' going'}${g.cancelled?' · <b style="color:var(--alert)">Off</b>':g.one&&left>0?'':left>0?` · <b>${left} left</b>`:' · Full'}</span></span></div><div class="mph">${ico(g.sport)}${picSm(g)}</div></button>`;}
 /* Small game card: your reply (Going, Maybe, Waitlist) takes the right-hand spot; spots and price move to a quiet third line. */
 /* Hosting leads with the same tick as Playing (Joseph Spanti, 18 Dec 2026): the tick means 'yours', the word says how. Was a star. */
 const HOSTING_TAG='<span class="tag host">'+TICK+'Hosting</span>';
@@ -11023,12 +11027,12 @@ function pastRow(g){
   const att=attendedOf(g), n=att?att.length:g.in.length;
   const who=att?`${n} played`:`${n} were down to play`;
   return `<button class="row gcs past" data-open="${g.id}">
-    <div class="gthumb lg">${pic(g)}</div>
+    <div class="gthumb lg">${picSm(g)}</div>
     <div class="main"><b class="nmt">${esc(g.title)}</b>
       <span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span>
       <span class="gcs-sub"><span>${g.cancelled?'Cancelled':who}</span></span></div></button>`;
 }
-function gameCardSmall(g){const t=yoursTag(g);return `<button class="row gcs" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span class="gcs-sub">${t?`<span class="gcs-tag">${t}</span>`:''}<span>${t?priceText(g):spotsText(g)+' · '+priceText(g)}</span></span></div></button>`;}
+function gameCardSmall(g){const t=yoursTag(g);return `<button class="row gcs" data-open="${g.id}"><div class="gthumb lg">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span class="gcs-sub">${t?`<span class="gcs-tag">${t}</span>`:''}<span>${t?priceText(g):spotsText(g)+' · '+priceText(g)}</span></span></div></button>`;}
 /* Start and finish times in 15 minute steps (Joseph Spanti, 20 Dec 2026). Lists, not time boxes, because the
    iPhone's own time picker ignores steps. The finish list stores the length in minutes, so moving the start
    keeps the length and moves the finish with it. */
@@ -11064,7 +11068,7 @@ function venueGamesOn(ven,wk,wd){return games.filter(g=>g.venue===ven.area&&ven.
 function venueSlots(ven,day){return venueTimes(ven).map(t=>{let free=0;for(let c=1;c<=ven.courts;c++)if(!slotTaken(ven,day,t,c))free++;return {t,free};}).filter(x=>x.free>0);}
 function venueGroups(ven){const names=[...new Set(games.filter(g=>g.venue===ven.area&&ven.sports.includes(g.sport)&&!g.one&&g.group).map(g=>g.group))];return names.map(n=>groups.find(x=>x.name===n)).filter(Boolean);}
 function venueRow(g){const left=g.cap-g.in.length;
-  return `<button class="row gcs vgrow" data-open="${g.id}"><div class="gthumb lg">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${g.time} · ${g.one?'Open match':esc(label(g.sport))} · ${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span>
+  return `<button class="row gcs vgrow" data-open="${g.id}"><div class="gthumb lg">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${g.time} · ${g.one?'Open match':esc(label(g.sport))} · ${payOf(g).mode==='free'?'Free':money(dueOf(g))}</span>
     <span class="going">${avStack(g.in)}${g.in.length} going<span class="gdot" aria-hidden="true">·</span><span class="${spotsCls(g)}">${left<=0?'Full · waitlist':spotsText(g)}</span></span></div></button>`;}
 const VO_I={dir:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',call:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',save:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',report:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',claim:'<path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>'};
 function venueAct(ven,k){
@@ -11110,7 +11114,7 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const play=`<h2 class="dsec vday">${dayName}</h2>
     ${v.deal&&bookable?`${courtsHTML}<div class="drule"></div><h2 class="dsec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}
     ${bookable?`<div class="drule"></div><h2 class="dsec vor">Or book a ${vU(ven)}</h2>${courtsHTML}`:''}`}
-    ${vg.length?`<div class="drule"></div><h2 class="dsec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div></button>`).join('')}</div>`:''}`;
+    ${vg.length?`<div class="drule"></div><h2 class="dsec">Groups that play here</h2><div class="list">${vg.map(g=>`<button class="row" data-vgroup="${esc(g.name)}"><div class="gthumb">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${esc(label(g.sport))} · ${mem(g.members)}${g.next?' · '+esc(g.next):''}</span></div></button>`).join('')}</div>`:''}`;
   const actBtn=(k,l,on)=>`<button type="button" class="vabtn" data-vact="${k}"${k==='save'?` aria-pressed="${!!on}"`:''}><span class="vaic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VO_I[k]}</svg></span><span class="val">${l}</span></button>`;
   const about=`<div class="vmore vinfo">
     <button type="button" class="irow vtap" data-vact="dir" aria-label="${esc(venueStreet(ven))}. Directions">${DI.pin}<div class="it"><b>${esc(venueStreet(ven))}</b><span>Directions</span></div></button>
@@ -12120,7 +12124,7 @@ const VIEWS={
   newcomm(v){const c=v.id?COMMUNITIES.find(x=>x.id===v.id):null,edit=!!c,mine=myRun(),pre=new Set(v.pre||[]);
     const ck=g=>{const other=g.community&&g.community!==(c&&c.id)?COMMUNITIES.find(x=>x.id===g.community):null;
       const on=v.ticks?v.ticks.includes(g.name):edit?g.community===c.id:pre.has(g.name);
-      return `<label class="ckrow"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${other?`Now in ${esc(other.name)}. Ticking moves it.`:`${label(g.sport)} · ${mem(g.members)}`}</span></div><input type="checkbox" name="cg" value="${esc(g.name)}"${on?' checked':''} aria-label="Include ${esc(g.name)}"></label>`;};
+      return `<label class="ckrow"><div class="gthumb">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${other?`Now in ${esc(other.name)}. Ticking moves it.`:`${label(g.sport)} · ${mem(g.members)}`}</span></div><input type="checkbox" name="cg" value="${esc(g.name)}"${on?' checked':''} aria-label="Include ${esc(g.name)}"></label>`;};
     return {title:edit?'Edit community':'New community',html:`
       <form id="ncForm" novalidate>
         <p class="hint" style="margin:0 0 16px">A community brings groups you run together under one name. Each group keeps its own members, games and chat.</p>
@@ -12228,7 +12232,7 @@ const VIEWS={
       <h2 class="sec">Upcoming games</h2>
       ${gs.map(ecard).join('')||emptyState(EI.cal,'No games right now','This host has nothing scheduled. Follow them to hear when they post.')}
       ${(gr.length||hin.length)?`<h2 class="sec">${gr.length?`Groups ${esc(n)} runs`:`Groups ${esc(n)} hosts in`}</h2>`:''}
-      <div class="list">${(gr.length?gr:hin).map(g=>`<button class="row" ${g.invite?'data-go="groups"':`data-group="${esc(g.name)}"`}><div class="gthumb lg">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${mem(g.members)} · ${g.privacy}</span></div></button>`).join('')}</div>
+      <div class="list">${(gr.length?gr:hin).map(g=>`<button class="row" ${g.invite?'data-go="groups"':`data-group="${esc(g.name)}"`}><div class="gthumb lg">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${mem(g.members)} · ${g.privacy}</span></div></button>`).join('')}</div>
       <div style="height:16px"></div>`};},
   getpaid(v){const st=v.step||'choose',gp=wallet.gp;v.m=v.m||(gp.defApp?'app':'bank');
     const bar=`<div class="gpsteps" aria-hidden="true"><i class="on"></i><i class="${st!=='choose'?'on':''}"></i><i></i></div>`;
@@ -12597,7 +12601,7 @@ const commTab=p=>{const b=document.querySelector(`#tab-groups .ttabs [data-pane=
 const msgAgo=ts=>{const m=Math.max(0,Math.round((CHAT_NOW().getTime()-ts)/6e4));return agoHTML(m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d');};
 function msgRow(k){const c=chats[k],m=c.msgs[c.msgs.length-1],gm=k.startsWith('game-')?games.find(x=>'game-'+x.id===k):null,gg=gm||isDM(k)?null:groups.find(x=>'grp-'+x.name===k),o=gm||gg;
   const says=(gg?'Group chat \u00b7 ':gm?'Game chat \u00b7 ':'')+(m.who==='You'?'You: ':isDM(k)?'':esc(m.who)+': ')+(m.deleted?'Message deleted':esc(m.text));
-  return `<button type="button" class="row msgrow${c.unread?' isnew':''}" data-msgchat="${esc(k)}">${o?`<div class="gthumb">${pic(o)}</div>`:`<div class="avatar">${ini(c.title)}${face(c.title)}</div>`}<div class="main"><b>${esc(c.title)}</b><span>${says}</span></div><span class="ntime">${msgAgo(m.ts)}</span>${c.unread?`<span class="unreaddot" role="img" aria-label="${c.unread} unread"></span>`:''}</button>`;}
+  return `<button type="button" class="row msgrow${c.unread?' isnew':''}" data-msgchat="${esc(k)}">${o?`<div class="gthumb">${picSm(o)}</div>`:`<div class="avatar">${ini(c.title)}${face(c.title)}</div>`}<div class="main"><b>${esc(c.title)}</b><span>${says}</span></div><span class="ntime">${msgAgo(m.ts)}</span>${c.unread?`<span class="unreaddot" role="img" aria-label="${c.unread} unread"></span>`:''}</button>`;}
 function renderMsgs(){const el=document.getElementById('msgList');if(!el)return;
   const ks=msgKeys().filter(k=>chats[k].msgs.length);ks.forEach(k=>stampChat(chats[k]));
   const last=k=>chats[k].msgs[chats[k].msgs.length-1].ts;ks.sort((a,b)=>last(b)-last(a));
@@ -13511,7 +13515,7 @@ function openPay(g,mode){
     show2();document.getElementById('payOk').onclick=closePay;return;}
   if(p.mode==='venue'){t.textContent='Pay the host';const grp=groups.find(x=>x.name===g.group)||{};const org=grp.organiser||'the host';
     if(!grp.member){b.innerHTML=`<p style="font-size:var(--text-sm);margin:0 0 16px">This game is paid by bank transfer to the host. For everyone's safety, payment details are only shown to members of <b>${esc(g.group)}</b>.</p><button class="btn btn-primary btn-block" id="payGo" data-group="${esc(g.group)}">Open the group to join</button>`;document.getElementById('payGo').onclick=()=>{closePay();push({type:'group',name:g.group});};show2();return;}
-    b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span>Spot held for 24 hours</span></div></div>
+    b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${picSm(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span>Spot held for 24 hours</span></div></div>
       <div class="paylines"><div><span>Game</span><b>${money(p.amt)}</b></div><div><span>Service fee<button type="button" class="feeinfo" aria-label="What is the service fee?" data-feeinfo>?</button></span><b>${money(svcFee(p.amt))}</b></div><div class="tot"><span>Total</span><b>${money(p.amt+svcFee(p.amt))}</b></div></div>
       <div class="bankbox"><div><span>Amount</span><b>${money(p.amt+svcFee(p.amt))}</b></div><div><span>PayID</span><b>${esc(org.toLowerCase().replace(/[^a-z0-9]+/g,''))}.${esc(g.group.toLowerCase().split(' ')[0])}@payid.example</b></div><div><span>Reference</span><b>CU${1000+g.id}</b></div></div>
       <button class="btn btn-primary btn-block" id="payGo">I've sent ${money(p.amt+svcFee(p.amt))}</button>
@@ -13520,7 +13524,7 @@ function openPay(g,mode){
     show2();return;}
   const total=paidOf(g);
   t.textContent='Join and pay';
-  b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${pic(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span>Spot held while you pay</span></div></div>
+  b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${picSm(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span>Spot held while you pay</span></div></div>
     ${creditFor(g)>0?`<button type="button" class="lcredit" role="switch" id="payCr" aria-checked="true"><span class="pmic">$</span><span class="pmt"><b>Use my Campa credit</b><small id="payCrSub"></small>${creditSplit(g)?`<span class="lcsplit">${creditSplit(g)}</span>`:''}</span><span class="lsw" aria-hidden="true"><i></i></span></button>`:''}
     <p class="fsub" id="payRestHead" hidden></p>
     <div class="paymethods" id="payMethods" role="radiogroup" aria-label="Pay with">
@@ -13777,7 +13781,7 @@ function openShare(o){
   if(o.type==='game'){const g=games.find(x=>x.id===o.id);srcObj=g;title=g.title;sub=`${DAYS[g.day%7]} ${g.time} · ${g.venue} · ${spotsText(g)}`;sport=g.sport;link=LINK_HOST+'/g/'+tok(g.id);hint='Anyone with the link can reply In with just a name. No account needed.';what=canInvite(g)?'Invite players':'Share game';}
   else{const g=groups.find(x=>x.name===o.name)||invites.find(x=>x.group===o.name)||{sport:'all',members:''};srcObj=g;title=o.name;sub=`${mem(g.members)} · ${g.privacy||''}`;sport=g.sport;link=LINK_HOST+'/j/'+tok(o.name);hint=g.privacy==='Private'?'People who use this link ask to join. A host approves them.':'Anyone with the link can join.';what='Invite people';}
   document.getElementById('shareTitle').textContent=what;
-  document.getElementById('shareBody').innerHTML=`<div class="lpv"><div class="th">${ico(sport)}${pic(srcObj)}</div><div class="main"><b>${esc(title)}</b><span>${esc(sub)}</span><span>${link}</span></div></div>
+  document.getElementById('shareBody').innerHTML=`<div class="lpv"><div class="th">${ico(sport)}${picSm(srcObj)}</div><div class="main"><b>${esc(title)}</b><span>${esc(sub)}</span><span>${link}</span></div></div>
     ${o.type==='game'&&canInvite(srcObj)?invSection(srcObj)+'<div class="orlink">Or share a link</div>':''}
     <div class="shareopts">${[['copy','Copy link','Link copied.'],['wa','WhatsApp','Would open WhatsApp with the link.'],['sms','Messages','Would open Messages with the link.'],['mail','Email','Would open your email app with the link.']].map(([k,l,m])=>`<button type="button" data-sh="${m}"><span class="ic"><svg class="i" viewBox="0 0 24 24">${I[k]}</svg></span>${l}</button>`).join('')}</div>
     ${o.type==='game'?`<div class="wapreview"><small>What your WhatsApp group sees</small><pre>${esc(waText(srcObj))}</pre><button type="button" class="link" id="seeGuest">See what someone without the app sees</button></div>`:''}
@@ -15519,9 +15523,9 @@ VIEWS.hosting=function(){const hs=hostedGames(),att=hostAttention(),grps=groups.
     <h2 class="sec lbl">Needs you ${att.length?`<span class="tdot" style="background:var(--apricot-300);color:var(--apricot-900)">${att.length}</span>`:''}</h2>
     ${att.length?`<div class="list">${att.map(a=>`<button class="row attrow" data-open="${a.g.id}"><div class="sicon"><b>${a.i}</b></div><div class="main"><b>${esc(a.t)}</b><span>${esc(a.s)}</span></div></button>`).join('')}</div>`:emptyState(obIcon(OBI.check),'All caught up','Nothing needs you right now.')}
     <h2 class="sec lbl">This week</h2>
-    ${hs.length?`<div class="list" style="padding:0 16px">${hs.map(g=>{const pct=Math.round(g.in.length/g.cap*100),low=g.in.length<Math.ceil(g.cap/2);return `<button class="hgame" data-open="${g.id}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><div class="hbar${low?' low':''}"><i style="width:${pct}%"></i></div></div><span class="hcount">${g.in.length}/${g.cap}</span></button>`;}).join('')}</div>`:emptyState(EI.cal,'No games this week','Post one and your group gets a single notification.',`<button class="btn btn-primary btn-md" data-view="create-game">Post a game</button>`)}
+    ${hs.length?`<div class="list" style="padding:0 16px">${hs.map(g=>{const pct=Math.round(g.in.length/g.cap*100),low=g.in.length<Math.ceil(g.cap/2);return `<button class="hgame" data-open="${g.id}"><div class="gthumb">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><div class="hbar${low?' low':''}"><i style="width:${pct}%"></i></div></div><span class="hcount">${g.in.length}/${g.cap}</span></button>`;}).join('')}</div>`:emptyState(EI.cal,'No games this week','Post one and your group gets a single notification.',`<button class="btn btn-primary btn-md" data-view="create-game">Post a game</button>`)}
     <h2 class="sec lbl">Your groups</h2>
-    <div class="list">${grps.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${pic(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${mem(g.members)} · next ${g.next}</span></div></button>`).join('')}</div>
+    <div class="list">${grps.map(g=>`<button class="row" data-group="${esc(g.name)}"><div class="gthumb">${picSm(g)}</div><div class="main"><b class="nmt">${esc(g.name)}</b><span>${mem(g.members)} · next ${g.next}</span></div></button>`).join('')}</div>
     <div style="height:80px"></div>`,
     after(){document.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq,g1=grps[0];
       if(k==='new')push({type:'create-game'});else if(k==='group')push({type:'create-group'});
@@ -15594,7 +15598,7 @@ function tourPayOpen(g){try{tourPaySheet(g);}catch(e){return;}document.getElemen
 function tourPayShut(){if(!tourPaid)return;tourPaid=false;document.getElementById('payPop').inert=false;closePay();}
 /* Three small game cards, tags where they sit on the real card: open, playing, hosting (Joseph Spanti, 20 Dec 2026). */
 function tourKey(){const g=games.find(x=>!x.preview&&!x.cancelled&&!x.one&&!isPast(x)&&!isHost(x)&&x.mine!=='in');if(!g)return '';
-  const c=(tag,l,on)=>`<div class="tkc${on?' on':''}"><div class="tkp">${pic(g)}<span class="${on?'mk':''}">${on?TICK_SM:''}${tag}</span></div><b>${l}</b></div>`;
+  const c=(tag,l,on)=>`<div class="tkc${on?' on':''}"><div class="tkp">${picSm(g)}<span class="${on?'mk':''}">${on?TICK_SM:''}${tag}</span></div><b>${l}</b></div>`;
   return `<div class="tkey" aria-hidden="true">${c(payOf(g).mode==='free'?'Free':money(dueOf(g)),'Open to join',false)}${c('Playing','You are in',true)}${c('Hosting','You run it',true)}</div>`;}
 /* Shows a real game card as it looks once you are playing, beside nothing else changing: the card itself is hidden, not edited,
    and comes back as soon as the step is left (Joseph Spanti, 20 Dec 2026). */
@@ -15966,7 +15970,7 @@ function agoHTML(t){let v=String(t||'').trim();const m=v.match(/^(\d+)d$/);if(m&
 function decorateNotes(){document.querySelectorAll('#tab-notifications > .list .row').forEach(r=>{
   const av=r.querySelector('.avatar');if(av&&!av.querySelector('img')){const n=(r.querySelector('b')||{}).textContent||'';const who=n.split(' ')[0];if(FACES.includes(who))av.insertAdjacentHTML('beforeend',face(who));}
   const si=r.querySelector(':scope > .sicon');if(si){const oid=(r.dataset.open||(r.querySelector('[data-open]')||{}).dataset?.open);const g=oid&&games.find(x=>x.id==oid);const grp=!g&&r.dataset.group&&groups.find(x=>x.name===r.dataset.group);const obj=g||grp;
-    if(obj){si.outerHTML=`<div class="nthumb"><div class="gthumb">${pic(obj)}</div><span class="nbadge">${si.innerHTML}</span></div>`;}}
+    if(obj){si.outerHTML=`<div class="nthumb"><div class="gthumb">${picSm(obj)}</div><span class="nbadge">${si.innerHTML}</span></div>`;}}
   const en=r.querySelector(':scope > .end');if(en&&!r.querySelector('.ntime')){const t=document.createElement('span');t.className='ntime';t.textContent=en.textContent;en.replaceWith(t);}
   const ln=r.querySelector('.nlink');if(ln&&r.querySelector('.nacts [data-ctreply],.nacts [data-cohost],.nacts [data-joinreq]'))ln.setAttribute('aria-haspopup','dialog');
   /* Where it came from used to be its own line above the title, which made every card
