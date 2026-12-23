@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b126 · 23 Dec 2026
+
+- Book a court (option B): the same sport tabs as Home, then a photo card for each venue with the price on the photo, the details on one line and the next free times. Tapping a time opens the venue with that time picked and the Book bar ready.
+
 ## main-b125 · 23 Dec 2026
 
 - BOTH: a little more space between Collected and the amount in Manage game.
