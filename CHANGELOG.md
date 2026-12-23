@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b118 · 23 Dec 2026
+
+- BOTH: How the night runs drop-downs say "Golden point" and "15 minutes", so they fit on small phones in Safari. Things to know keeps the full wording.
+
 ## main-b117 · 23 Dec 2026
 - The court drawings in the courts box are a lighter green with a softer edge.
 
