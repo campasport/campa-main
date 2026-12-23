@@ -9443,7 +9443,8 @@ function drawRsvp(g){
   } else if(!host&&repliesClosed(g)){
     info=`<div class="rrow"><span class="tag closedtag">${DI.lock}Replies closed</span><span>Message the host if you can still play</span></div>`;
     act=btn('msghost','Message','btn-outline');
-  } else if(left<=0){
+  } else if(left<=0&&!host){
+    /* A host who isn't playing never sees Join waitlist on their own game (design audit F02, 23 Dec 2026). */
     info=`<b>${amt}</b><span>Full · ${g.wait.length} waiting</span>`;
     act=btn('in','Join waitlist');
     sub='';
@@ -9452,7 +9453,7 @@ function drawRsvp(g){
     const payBtn=!host&&paid&&!iPaid(g);
     info=host?`<b>Hosting</b><span>${g.in.length} of ${g.cap} in</span>`:ginvFor(g)?`<b>${amt}</b><span>${esc(ginvFor(g).from)} invited you</span>`:price;
     /* Join is for groups now; a game is played (Joseph, 11 Dec 2026). */
-    act=btn('in',host?"I'm playing too":payBtn?'Pay &amp; play':"I'm in");
+    act=host&&left<=0?'':btn('in',host?"I'm playing too":payBtn?'Pay &amp; play':"I'm in");
     sub=g.mine==='maybe'?`You said maybe earlier. It does not hold a spot. ${link('maybe','Remove')}`:'';
   }
   {const ri=document.getElementById('rInfo'), ra=document.getElementById('rAct');
@@ -15780,10 +15781,13 @@ function openGamePhotos(g){
   document.getElementById('shareClose').focus({preventScroll:true});}
 function openGameMenu(){const g=current;if(!g)return;shareOpener=document.activeElement;const host=isHost(g);
   const I={hosts:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',edit:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',photos:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',guest:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',attend:'<path d="M20 6 9 17l-5-5"/>',send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',nudge:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',dup:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',cancel:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',report:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',group:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',pay:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',results:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',ratings:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',poll:'<path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/>',players:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>'};
+  Object.assign(I,{mplayers:HM_W.users,mpay:HM_W.bank,mdrop:HM_W.undo,mhosts:HM_W.host});
   const opt=(k,l,danger,cnt)=>`<button type="button" class="sheetopt${danger?' danger':''}" data-gmo="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${l}${cnt?`<span class="cnt">${cnt}</span>`:''}</button>`;
   document.getElementById('shareTitle').textContent=host?'Manage game':'Game options';
   document.getElementById('shareBody').innerHTML=host
-    ?(isSched(g)?opt('send','Send invite now'):'')+(canAddPhotos(g)?opt('photos','Add photos'):'')+opt('share','Share game')+opt('edit','Edit game')+opt('msg','Message players')+opt('poll',g.poll?'Edit poll':'Add a poll')+((g.noreply||[]).length?opt('nudge',`Remind ${g.noreply.length} who ${g.noreply.length===1?"hasn't":"haven't"} replied`):'')+opt('guest','Add a guest')+opt('pay','Payments',false,payCount(g))+opt('players','Player list')+opt('hosts','Hosts and Paid to')+opt('attend','Attendance')+opt('results','Results')+(isPast(g)&&!g.cancelled?opt('ratings','Ratings',false,(RATINGS_IN[g.id]||[]).length||''):'')+opt('dup','Duplicate game')+repeatRow(g)+(g.cancelled?'':opt('cancel','Cancel game',true))
+    /* The same names, order and icons as the Manage list on the page, as in TRIAL: game actions, then
+       Players, Payments, Drop-outs and Hosts, then MAIN's extras, Cancel game last (design audit F12, 23 Dec 2026). */
+    ?(isSched(g)?opt('send','Send invite now'):'')+opt('share','Share game')+(g.cancelled?'':opt('edit','Edit game'))+opt('dup','Duplicate game')+(g.cancelled?'':opt('msg','Message all players'))+opt('mplayers','Players',false,payCount(g))+opt('mpay','Payments')+opt('mdrop','Drop-outs')+opt('mhosts','Hosts')+(canAddPhotos(g)?opt('photos','Add photos'):'')+opt('poll',g.poll?'Edit poll':'Add a poll')+((g.noreply||[]).length?opt('nudge',`Remind ${g.noreply.length} who ${g.noreply.length===1?"hasn't":"haven't"} replied`):'')+opt('guest','Add a guest')+opt('attend','Attendance')+opt('results','Results')+(isPast(g)&&!g.cancelled?opt('ratings','Ratings',false,(RATINGS_IN[g.id]||[]).length||''):'')+repeatRow(g)+(g.cancelled?'':opt('cancel','Cancel game',true))
     :(canAddPhotos(g)?opt('photos','Add photos'):'')+opt('share','Share game')+opt('group','Go to group')+opt('report','Report game',true);
   {const rs=document.querySelector('#shareBody [data-repeatsw]');if(rs)rs.onclick=()=>repeatToggle(rs);}
   document.querySelectorAll('#shareBody [data-gmo]').forEach(b=>b.onclick=()=>{const k=b.dataset.gmo;closeShare();
@@ -15792,6 +15796,8 @@ function openGameMenu(){const g=current;if(!g)return;shareOpener=document.active
       else if(k==='report')openReport('game',null);
       else if(k==='photos')openGamePhotos(g);
       else if(k==='dup')push({type:'create-game',edit:Object.assign({},g,{id:undefined,in:[],maybe:[],wait:[],hosts:(g.hosts||[]).map(h=>Object.assign({},h))}),dupOf:g.id,groupname:g.group});
+      else if(k==='mhosts')hmOpenHosts(g);
+      else if(k==='mplayers'||k==='mpay'||k==='mdrop')hmSheetMain(g,k.slice(1)==='players'?'players':k.slice(1));
       else{orgTool(g,k);const p=document.getElementById('otPanel');if(p&&p.innerHTML.trim())p.scrollIntoView({behavior:'smooth',block:'center'});}},280);});
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');document.getElementById('shareClose').focus({preventScroll:true});}
 document.getElementById('gameMenuBtn').addEventListener('click',openGameMenu);
