@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b137 · 24 Dec 2026
+
+- BOTH: the line under a game's title (sport, vibe, level, spots) stays on one line you swipe across, like Hinge, with thin grey lines between the parts. It fades at the right only while there's more to see (audit F05, option B).
+
 ## main-b136 · 24 Dec 2026
 
 - BOTH: once the courts are shared, Share courts stays in the row as a pressed "Shared" button with a tick, instead of disappearing. Tapping it says to use Edit courts to share again.
