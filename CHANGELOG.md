@@ -4,6 +4,9 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b114 · 23 Dec 2026
+- The venue logo square now sits exactly half over the cover photo, like the group header.
+
 ## main-b113 · 23 Dec 2026
 - Pop-ups at the top now sit 8px below the top bar instead of over it, so the back button and title stay clear.
 
