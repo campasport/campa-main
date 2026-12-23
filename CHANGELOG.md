@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b135 · 24 Dec 2026
+
+- BOTH: courts have no outline when you're only looking; the green outline shows in Edit courts. Hosts see every court; players still see their own, then See more.
+- BOTH: in Edit courts, moved players' light green fades twice as fast.
+
 ## main-b134 · 24 Dec 2026
 
 - MAIN: the distance circle on the area maps always shows its edge. The picture map keeps it inside the box; the Google map fits it with a little more room.
