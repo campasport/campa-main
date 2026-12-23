@@ -5338,6 +5338,14 @@ details.vmore .vacts4{margin:0 0 12px}
 #detail .dsum .dsi{flex:none}
 #detail .dsum .dsi+.dsi::before{content:"·";margin:0 .4em;color:var(--text-tertiary);font-weight:400}
 #detail .dsum b.dspots{font-weight:600}
+
+/* Players sheet: room under the search bar, and a slide between the list and a player's menu (Joseph Spanti, 24 Dec 2026). */
+.lhsearch{margin:12px 0}
+@keyframes shSlideR{from{transform:translateX(56px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shSlideL{from{transform:translateX(-56px);opacity:0}to{transform:none;opacity:1}}
+#shareBody.slider{animation:shSlideR .28s cubic-bezier(.2,.8,.2,1)}
+#shareBody.slidel{animation:shSlideL .28s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){#shareBody.slider,#shareBody.slidel{animation:none}}
 </style>
 </head>
 <body>
@@ -10168,7 +10176,9 @@ function hostPayments(g){const m=hmPay(g),hs=hmHostNames(g),pt=payToOf(g),pct=m.
   ${hs.length>1||inv?'':hmDash('data-mhm-k="cohost"','host','Add a co-host','They can confirm payments and edit the game')}
   ${g.cancelled?'':`<button type="button" class="btn btn-primary btn-block hmsharebig" data-mhm-k="share">${HM_SV(HM_W.share)}Share game</button>`}
   ${g.cancelled||hasEnded(g)?'':'<button type="button" class="hmcx" data-mhm-k="cancel">Cancel this game</button>'}</div>`;}
-function shareBackTo(fn){const b=document.getElementById('shareBack');if(!b)return;b.classList.toggle('hidden',!fn);b.onclick=fn?()=>{b.classList.add('hidden');fn();}:null;}
+/* Going into a player's menu slides in from the right; Back slides the list in from the left (Joseph Spanti, 24 Dec 2026). */
+function shareSlide(dir){const b=document.getElementById('shareBody');if(!b)return;b.classList.remove('slidel','slider');void b.offsetWidth;b.classList.add(dir>0?'slider':'slidel');setTimeout(()=>b.classList.remove('slidel','slider'),320);}
+function shareBackTo(fn){const b=document.getElementById('shareBack');if(!b)return;b.classList.toggle('hidden',!fn);b.onclick=fn?()=>{b.classList.add('hidden');fn();shareSlide(-1);}:null;}
 function hmSheetOn(k){const s=document.querySelector('#shareBody .mhmsheet');return !!s&&!document.getElementById('sharePop').classList.contains('hidden')&&(!k||s.dataset.k===k);}
 function hmPaidNow(g,n){const p=payOf(g);p.paid=[...new Set([...(p.paid||[]),n])];p.pending=(p.pending||[]).filter(x=>x!==n);toast(`${n}'s payment confirmed. They're in.`);renderDetail();}
 function hmUnpaidNow(g,n){const p=payOf(g);confirmBox(`Undo ${n}'s payment?`,`${esc(n)} goes back to waiting for you to confirm their transfer. They keep their spot for now, and nothing is sent to them.`,'Undo payment',()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast(`${n} marked as not paid yet.`);renderDetail();});}
@@ -10229,6 +10239,7 @@ function openPlayerPay(g,n){if(!g)return;const back=hmSheetOn('players')?()=>hmS
     n!=='You'?['remove','Remove from game','Their spot goes to the waitlist',LH_I.remove,1]:null].filter(Boolean);
   document.getElementById('shareTitle').textContent=nm;shareBackTo(back);
   document.getElementById('shareBody').innerHTML=`${payLine(money(each),ok&&!venue?'Card':'Bank transfer',ok?'Paid':late?'Not received':'To check')}<div class="lhsheet">${acts.map(a=>`<button type="button" class="act${a[4]?' red':''}" data-pa="${a[0]}"><span class="ic">${a[3]}</span><span>${a[1]}<small>${a[2]}</small></span></button>`).join('')}</div>`;
+  shareSlide(1);
   document.querySelectorAll('#shareBody [data-pa]').forEach(b=>b.onclick=()=>{const a=b.dataset.pa;closeShare();
     if(a==='msg')openMsgPop('dm-'+n,nm);
     else if(a==='nr')confirmBox('Payment not received?',`${esc(nm)} will be told you haven't received their ${money(each)}. If it still hasn't arrived in 24 hours, their spot goes to the waitlist.`,'Send reminder',()=>{p.nr=[...(p.nr||[]),n];renderDetail();toast('Reminder sent. Their spot is released in 24 hours unless it arrives.');});
