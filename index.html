@@ -5969,7 +5969,9 @@ document.addEventListener('scroll',e=>{const c=e.target.closest&&e.target.closes
 const ROLL=['img/ev/g16','img/ev/g17','img/ev/g1','img/ev/g8','img/ev/g15','img/ev/g10','img/ev/g3','img/ev/g9','img/ev/g4','img/ev/g11','img/ev/g5','img/ev/g6','img/ev/g12','img/ev/g13','img/ev/g2','img/ev/g7','img/ev/g14','img/ev/grp-mermaid','img/ev/grp-nerang','img/ev/grp-burleigh'].map(x=>x+'.webp');
 let _pick={sel:[],max:5,cb:null}; /* 5 photos max everywhere, to keep storage down (Joseph, 6 Dec 2026) */
 function openPicker(opts){
-  _pick={sel:(opts.existing||[]).map(x=>x.src).filter(x=>ROLL.includes(x)),max:opts.max||6,cb:opts.done,up:opts.upload||null,nocrop:!!opts.nocrop};
+  _pick={sel:(opts.existing||[]).map(x=>x.src).filter(x=>ROLL.includes(x)),max:opts.max||6,cb:opts.done,up:opts.upload||null,nocrop:!!opts.nocrop,
+    /* Only a game's or group's photos have a cover. Profile photos, and any one-photo pick, show no Cover label (Joseph, 24 Dec 2026). */
+    nocover:!!opts.nocover||(opts.max||6)===1};
   const w=document.getElementById('pickWrap');
   document.getElementById('pickSrc').innerHTML=['Recents','Albums','Camera'].map((x,i)=>`<button type="button" class="${i?'':'on'}">${x}</button>`).join('');
   document.getElementById('pickGrid').innerHTML=ROLL.map((src,i)=>`<button type="button" class="pickcell" data-pc="${i}"><img src="${src}" alt="Photo ${i+1}" loading="lazy"><span class="pickbadge"></span></button>`).join('');
@@ -5982,8 +5984,8 @@ function drawPick(){
     b.querySelector('.pickbadge').textContent=n>-1?n+1:'';
     b.setAttribute('aria-pressed',n>-1);});
   document.getElementById('pickStrip').innerHTML=_pick.sel.map((src,i)=>
-    `<div class="pickthumb${i?'':' cover'}"><img src="${src}" alt=""><i data-prm="${i}" role="button" tabindex="0" aria-label="Remove photo ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></i></div>`).join('')
-    ||'<p class="hint" style="margin:0;align-self:center">Pick up to '+_pick.max+' photos. The first one is the cover.</p>';
+    `<div class="pickthumb${i||_pick.nocover?'':' cover'}"><img src="${src}" alt=""><i data-prm="${i}" role="button" tabindex="0" aria-label="Remove photo ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></i></div>`).join('')
+    ||'<p class="hint" style="margin:0;align-self:center">Pick up to '+_pick.max+' photos.'+(_pick.nocover?'':' The first one is the cover.')+'</p>';
   const n=_pick.sel.length,go=document.getElementById('pickDone');
   const one=_pick.max===1;
   go.textContent=one?'Add photo':(n?`Add ${n} photo${n>1?'s':''}`:'Add photos'); go.disabled=!n;
@@ -5994,7 +5996,7 @@ function drawPick(){
      choosing the order. Wired after each draw; reorderStrip no-ops if already bound. */
   reorderStrip(document.getElementById('pickStrip'),(from,to)=>{
     _pick.sel=moveItem(_pick.sel,from,to); drawPick();
-    toast(to===0?'That photo is now the cover.':'Order updated.');});
+    toast(to===0&&!_pick.nocover?'That photo is now the cover.':'Order updated.');});
 }
 /* Hiding is deferred until the slide finishes. The hidden attribute still ends up set,
    so every other check of .hidden keeps working unchanged. The timeout is a safety net:
@@ -6519,10 +6521,10 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
    edited in Settings, Your profile. */
 const PF_PLAYED=[['Priya',12],['Sam',9],['Mia',8],['Tom',6],['Jo',5],['Kai',4],['Alex',3],['Ava',3],['Ben',2],['Ella',2],['Zoe',2],['Nina',2],['Grace',1],['Liam',1],['Noah',1],['Rafa',1],['Chris',1],['Hannah',1],['Dan',1]];
 let PF_PHOTOS=[
-  {src:'img/ev/st-pickleball-12.webp',t:'Tuesday doubles',d:'15 Dec',pos:'50% 40%'},
+  {src:'img/ev/st-pickleball-12.webp',t:'Tuesday doubles',d:'15 Dec',pos:'50% 40%',shape:'tall'},
   {src:'img/ev/st-pickleball-14.webp',t:'Sunday social',d:'13 Dec',pos:'50% 40%'},
   {src:'img/ev/st-tennis-23.webp',t:'Saturday hit',d:'12 Dec',pos:'50% 45%'},
-  {src:'img/ev/st-tennis-12.webp',t:'Burleigh mixer',d:'6 Dec',pos:'50% 40%'},
+  {src:'img/ev/st-tennis-12.webp',t:'Burleigh mixer',d:'6 Dec',pos:'50% 40%',shape:'tall'},
   {src:'img/ev/st-padel-12.webp',t:'Friday padel',d:'28 Nov',pos:'50% 50%'},
   {src:'img/ev/grp-burleigh.webp',t:'First game',d:'2 Nov',pos:'50% 50%'}];
 const PF_I={
@@ -6600,25 +6602,32 @@ function pfPickCover(){const k=Object.keys(me.levels)[0]||'tennis';
     <button type="button" class="row" data-pfcov="stock"><div class="main"><b>Free stock photo</b><span>${label(k)} photos you can use</span></div></button>
     ${me.cover?`<button type="button" class="row" data-pfcov="reset"><div class="main"><b>Use my ${label(k).toLowerCase()} photo</b><span>The one Campa shows by default</span></div></button>`:''}</div>`;
   document.getElementById('shareBg').classList.remove('hidden');const p=document.getElementById('sharePop');p.classList.remove('hidden');p.focus({preventScroll:true});}
+/* Each photo keeps its own shape when shared (Joseph, 24 Dec 2026): a tall photo stays 4:5, a wide one stays wide,
+   kept between 4:5 and 1.91:1, the shapes Instagram's feed takes. Sample photos marked tall stand in for ones taken upright. */
+const pfRatio=(p,w,h)=>p.shape==='tall'?.8:Math.min(1.91,Math.max(.8,(w||4)/(h||5)));
 function pfShare(i){const p=PF_PHOTOS[i];if(!p)return;shareOpener=document.activeElement;
   document.getElementById('shareTitle').textContent='Share photo';
   document.getElementById('shareBody').innerHTML=`<div class="pf-shot"><img src="${esc(p.src)}" alt="${esc(p.t)}, ${esc(p.d)}" style="object-position:${p.pos||'50% 50%'}"><div class="pf-wm" aria-hidden="true"><span class="hz">${PF_GLOBE}${WORDMARK}</span><span class="url">www.${LINK_HOST}</span></div></div>
     <p class="hint" style="margin:10px 0 0">Campa's logo and web address go small in the corner.</p>
     <div class="pf-shbtns"><button type="button" class="btn btn-secondary btn-md" data-pfsave>Save</button><button type="button" class="btn btn-primary btn-md" data-pfsend>${pfSvg(PF_I.share,'i sm')}Share</button></div>`;
   document.getElementById('shareBg').classList.remove('hidden');const s=document.getElementById('sharePop');s.classList.remove('hidden');s.focus({preventScroll:true});if(typeof haptic==='function')haptic('tap');
+  const sh=document.querySelector('#shareBody .pf-shot'),im=sh&&sh.querySelector('img');
+  const shape=()=>{if(!sh||!im.naturalWidth)return;sh.style.aspectRatio=String(pfRatio(p,im.naturalWidth,im.naturalHeight));pfShotFit();};
+  if(im&&im.complete)shape();else if(im)im.addEventListener('load',shape,{once:true});
   pfShotFit();pfFile=null;pfMakeFile(p).then(f=>{pfFile=f;}).catch(()=>{});}
 /* The whole sheet shows without scrolling (Joseph, 22 Dec 2026): the photo keeps its 4:5 shape but shrinks
    until Save and Share sit on screen, however short the phone is. */
 function pfShotFit(){const s=document.getElementById('sharePop'),b=document.getElementById('shareBody'),sh=b&&b.querySelector('.pf-shot');if(!sh)return;
   sh.style.width='';const over=Math.max(s.scrollHeight-s.clientHeight,b.scrollHeight-b.clientHeight);
-  if(over>0){const h=sh.getBoundingClientRect().height-over-4;sh.style.width=Math.max(160,Math.floor(h*.8))+'px';}}
+  if(over>0){const r=sh.getBoundingClientRect(),h=r.height-over-4;sh.style.width=Math.max(160,Math.floor(h*r.width/r.height))+'px';}}
 addEventListener('resize',()=>{const t=document.getElementById('shareTitle');if(t&&t.textContent==='Share photo'&&!document.getElementById('sharePop').classList.contains('hidden'))pfShotFit();});
 /* Share opens the phone's own share options, with its recent apps (Instagram, WhatsApp, Messages and the rest),
    holding the photo with Campa's logo and web address in the corner (Joseph, 22 Dec 2026). The picture is made
    when the sheet opens, because a phone only opens its share options straight after a tap. */
 let pfFile=null;
-function pfMakeFile(p){return new Promise((res,rej)=>{const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+function pfMakeFile(p){return new Promise((res,rej)=>{const W=1080,c=document.createElement('canvas');let H=1350;const x=c.getContext('2d');
   const im=new Image();im.onload=async()=>{try{
+    H=Math.round(W/pfRatio(p,im.naturalWidth,im.naturalHeight));c.width=W;c.height=H;
     const r=Math.max(W/im.naturalWidth,H/im.naturalHeight),dw=im.naturalWidth*r,dh=im.naturalHeight*r,pos=String(p.pos||'50% 50%').split(' ').map(v=>parseFloat(v)/100);
     x.drawImage(im,(W-dw)*(isNaN(pos[0])?.5:pos[0]),(H-dh)*(isNaN(pos[1])?.5:pos[1]),dw,dh);
     const svg=t=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);});
@@ -6636,7 +6645,8 @@ document.addEventListener('click',e=>{
   if(cam){const k=cam.dataset.pfcam;
     if(k==='face')pfPickFace();
     else if(k==='cover')pfPickCover();
-    else openPicker({max:1,nocrop:true,existing:[],done:l=>{if(l&&l[0]){PF_PHOTOS.unshift({src:l[0].src,t:'New photo',d:'Today'});renderProfile();toast('Photo added.');}}});
+    /* Several photos at once (Joseph, 24 Dec 2026). They go in at the front, in the order picked. */
+    else openPicker({max:10,nocrop:true,nocover:true,existing:[],done:l=>{if(l&&l.length){PF_PHOTOS.unshift(...l.map(x=>({src:x.src,t:'New photo',d:'Today'})));renderProfile();toast(l.length>1?l.length+' photos added.':'Photo added.');}}});
     return;}
   const cv=e.target.closest('[data-pfcov]');
   if(cv){const k=cv.dataset.pfcov,done=m=>{renderProfile();const pv=document.getElementById('pf-view');if(pv)pv.innerHTML=profilePreview();const pc=document.getElementById('pfCover');if(pc)pc.innerHTML=pfCoverHTML();toast(m);};closeShare();
