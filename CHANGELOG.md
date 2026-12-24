@@ -4,6 +4,7 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- BOTH: on the opening screen, Sport is better shared is as wide as the CAMPA wordmark at every screen size.
 ## main-b152 · 24 Dec 2026
 
 - MAIN: Manage game, Hosts comes up from the bottom like the other Manage rows, not as its own page. Edit on Paid to and each three-dot menu slide in with Back to Hosts.
