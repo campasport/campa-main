@@ -3491,7 +3491,8 @@ body{font-variant-numeric:slashed-zero}
 /* Held opaque for the length of a content swap, whatever colour the bar is. */
 .rsvp-bar.past{background:var(--bg-secondary)!important;border-top:1px solid var(--border-secondary)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* Played games: the text stays muted, but Rate game is a live action and keeps full colour (Joseph Spanti, 19 Dec 2026). */
-.rsvp-bar.past .rinfo{opacity:.6}
+/* Past games: only the grey tick circle is faded. "Played" and the line under it stay full strength so they pass 4.5:1 (WCAG 1.4.3, W7, Joseph Spanti, 24 Dec 2026). */
+.rsvp-bar.past .rinfo .pring{opacity:.6}
 .rsvp-bar.past .pring{background:var(--grey-400)!important}
 .rsvp-bar.past .ptxt{display:flex;flex-direction:column;min-width:0}.rsvp-bar.past .ptxt b{font-family:var(--display);font-size:var(--text-lg);line-height:1.15;color:var(--text-primary)}
 .rsvp-bar.past .ptxt > span{font-size:var(--text-xs);color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
