@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b158 · 24 Dec 2026
+
+- BOTH: in Edit courts, Sitting out ends with an empty dotted Drag here card the size of a player, so it's clear you can drop someone there.
+
 ## main-b157 · 24 Dec 2026
 
 - BOTH: the court net line is dark green again, so it's clear which side of the court each player is on.
