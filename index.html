@@ -5048,7 +5048,7 @@ html.mzlock body{touch-action:pan-x pan-y}html.mzlock #gmap{touch-action:none}
 .vplogo{position:absolute;left:12px;bottom:12px;z-index:3;width:52px;height:52px;border-radius:12px;border:2px solid var(--grey-200);background:var(--bg-brand-solid);box-shadow:0 1px 4px rgba(2,30,24,.22);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .vplogo img{width:100%;height:100%;object-fit:cover}
 .vplogo b{color:#fff;font:700 16px var(--display);font-variation-settings:'wdth' var(--wdth-title)}
-.gline .vopen{color:var(--text-brand);font-weight:600}
+
 .vhire .vlink{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid var(--grey-100);background:none;text-align:left;font:400 var(--text-sm)/1.35 var(--body);color:var(--text-secondary);cursor:pointer}
 .vhire .vlink b{display:block;color:var(--text-primary);font-size:var(--text-md);font-weight:600}
 .vhire .vlink .o{flex:0 0 36px;height:36px;border-radius:9px;border:1px solid var(--grey-200);display:flex;align-items:center;justify-content:center;font:800 11px var(--display);color:var(--text-brand-secondary,var(--bg-brand-solid))}
@@ -11382,6 +11382,8 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
   const gamesHTML=dg.length?`<div class="list">${dg.map(venueRow).join('')}</div>`:`<p class="hint vnone">No games here on ${DAYS[v.d]} yet.</p>`;
   const courtsHTML=!bookable?'':slots.length?`<div class="vslots">${slots.map(x=>`<button type="button" class="vslot" data-slot="${x.t}" aria-pressed="false" aria-label="${x.t}, ${x.free} ${vUs(ven,x.free)} free"><b>${x.t}</b><span>${x.free} free</span>${dealTile(rate,dealOff(ven,dayIdx,x.t,60,rate))}</button>`).join('')}</div><p class="hint" style="margin-top:10px">${money(rate)} an hour. Open the spare spots when you book and players pay you back their share.</p>`:`<p class="hint vnone">No ${vUs(ven,2)} free on ${DAYS[v.d]}.</p>`;
   const vg=venueGroups(ven);
+  /* Venue page leads like the venue's own profile: "Venue · area · sports · Hosting since", then rating, games run and regulars when the venue hosts on Campa (audit F26, Joseph Spanti, 25 Dec 2026). */
+  const vh=HOSTS[ven.name]&&HOSTS[ven.name].venue?HOSTS[ven.name]:{};
   const play=`<h2 class="dsec vday">${dayName}</h2>
     ${v.deal&&bookable?`${courtsHTML}<div class="drule"></div><h2 class="dsec vor">Or join a game</h2>${gamesHTML}`:`${gamesHTML}${ocHTML}
     ${bookable?`<div class="drule"></div><h2 class="dsec vor">Or book a ${vU(ven)}</h2>${courtsHTML}`:''}`}
@@ -11407,8 +11409,9 @@ function venueView(v){const ven=VENUES.find(x=>x.id===v.venue);if(!ven)return {t
     <div class="gbanner hero-bleed vcollage vcar">${ico(sp)}${ims.length?picCar({photos:ims.slice(0,6).map(src=>({src}))},1):''}
       <span class="vplogo">${lg?`<img src="${lg}" alt="${esc(ven.name)} logo">`:`<b>${esc(venueIni(ven.name))}</b>`}</span></div>
     <div class="gsum"><h1 class="gtitle">${esc(ven.name)}</h1>
-      <p class="gline"><b>${esc(sports)}</b> · ${esc(ven.area)} · ${ven.km} km${hours?` · <span class="vopen">${hours}</span>`:''}</p>
+      <p class="gline"><b>Venue</b> · ${esc(ven.area)} · ${esc([...new Set(ven.sports.map(label).concat(vg.flatMap(x=>gSports(x).map(label))))].join(', '))}${vh.since?` · Hosting since ${vh.since}`:''}</p>
 </div>
+    ${vh.hosted!=null?`<div class="pstats vstats">${(r=>r?`<div class="prate"><b>${CARD_STAR}${r.avg.toFixed(1)}</b><span>${r.n} ratings</span></div>`:`<div class="prate"><b>New</b><span>Not rated yet</span></div>`)(hostRating(ven.name))}<div><b>${vh.hosted}</b><span>Games run</span></div><div><b>${vh.regulars}</b><span>Regulars</span></div></div>`:''}
     <div id="vp-about">${about}</div>
     <div class="vsticky" id="vSticky">${wkStrip}</div>
     <div id="vp-play">${v.deal?play+hire:hire+play}</div>`,

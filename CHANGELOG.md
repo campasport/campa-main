@@ -4,9 +4,13 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
-## main-b172 · 25 Dec 2026
+## main-b173 · 25 Dec 2026
 
 - Report in a venue's menu opens the report sheet instead of doing nothing.
+
+## main-b172 · 25 Dec 2026
+
+- Venue page leads like the venue's own profile: "Venue · Robina · Padel, Pickleball · Hosting since 2024", then rating, games run and regulars (BOTH, audit F26).
 
 ## main-b171 · 25 Dec 2026
 
