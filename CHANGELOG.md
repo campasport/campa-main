@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b156 · 24 Dec 2026
+
+- MAIN: Settings, Your profile, Add a sport shows every sport as a box, the same as the filter sheet. Your sports come first, light green with a tick; tapping one opens its level. New group's Other sports uses the same boxes.
+
 ## main-b155 · 24 Dec 2026
 
 - BOTH: the court net line is white and a little thicker, matching the court lines, instead of mid green.
