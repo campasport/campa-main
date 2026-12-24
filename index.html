@@ -13810,15 +13810,13 @@ function openBooking(ven,sp,day,court,dur,time,price){
   document.getElementById('payTitle').textContent='Confirm booking';
   const b=document.getElementById('payBody');
   b.innerHTML=`<div class="bankbox" style="margin-top:4px"><div><span>Venue</span><b>${esc(ven.name)}</b></div><div><span>When</span><b>${(d=>`${DAYS[day%7]} ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}`)(new Date(2026,10,9+day))}, ${time} · ${dur/60} hr</b></div><div><span>${vUC(ven)}</span>${(()=>{const fc=[...Array(ven.courts)].map((_,i)=>i+1).filter(c=>c===court||!slotTaken(ven,day,time,c));return fc.length>1?`<select id="bCourt" class="bkcourt" aria-label="${vUC(ven)}">${fc.map(c=>`<option value="${c}"${c===court?' selected':''}>${vUC(ven)} ${c}</option>`).join('')}</select>`:`<b>${vUC(ven)} ${court}</b>`;})()}</div></div>
-    <p class="fsub" style="margin-top:16px">Who's playing</p><div class="paymethods" role="radiogroup" aria-label="Who's playing">
-      <button type="button" role="radio" data-bwho="us" aria-checked="true"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="pmt"><b>Just us</b><small>You, or you and the people you bring</small></span></button>
-      <button type="button" role="radio" data-bwho="open" aria-checked="false"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span><span class="pmt"><b>Open spare spots</b><small>${price?`Players join and pay you back ${money(Math.round(price/cap*100)/100)} each`:'Players on Campa can join you'}</small></span></button>
-    </div>
+    <!-- One Spare spots field (Joseph, 24 Dec 2026): Just us to start, then each of your groups (this sport's first) and anyone on Campa. -->
+    <label class="field" style="margin-top:16px"><span>Spare spots</span><select id="bWho"><option value="us">Just us, keep them</option>${[...my].sort((a,c)=>(c.sport===sp)-(a.sport===sp)).map(g=>`<option value="g:${esc(g.name)}">Open to ${esc(g.name)}</option>`).join('')}<option value="any">Open to anyone on Campa</option></select></label>
     <div id="bOpen" class="hidden">
-      <label class="field" style="margin-top:12px"><span>Spare spots</span><select id="bSpots">${[...Array(cap-1)].map((_,i)=>i+1).reverse().map(n=>`<option value="${n}">${n} spot${n===1?'':'s'}</option>`).join('')}</select></label>
+      <p class="hint" id="bShare" style="margin:-6px 0 14px;text-align:left"></p>
+      <label class="field"><span>How many spots</span><select id="bSpots">${[...Array(cap-1)].map((_,i)=>i+1).reverse().map(n=>`<option value="${n}">${n} spot${n===1?'':'s'}</option>`).join('')}</select></label>
       <label class="field"><span>Level</span><select id="bLevel">${opts(levelOpts())}</select></label>
-      <label class="field"><span>Who can join</span><select id="bGroup"><option value="">Anyone on Campa</option>${my.map(g=>`<option value="${esc(g.name)}">Only ${esc(g.name)}</option>`).join('')}</select></label>
-      <p class="hint" style="margin:0">Open courts show on ${esc(ven.name)}'s page and on Home, so players nearby can find them.</p>
+      <p class="hint" id="bWhere" style="margin:0;text-align:left"></p>
     </div>
     ${price?`<p class="fsub" style="margin-top:16px">Pay with</p><div class="paymethods" role="radiogroup" aria-label="Pay with">
       <button type="button" role="radio" data-bpm="apple" aria-checked="true"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><span class="pmt"><b>${PHONE_PAY.name}</b><small>${PHONE_PAY.sub}</small></span></button>
@@ -13843,7 +13841,12 @@ function openBooking(ven,sp,day,court,dur,time,price){
   b.querySelectorAll('[data-bpm]').forEach(x=>x.onclick=()=>{pm=x.dataset.bpm;b.querySelectorAll('[data-bpm]').forEach(y=>y.setAttribute('aria-checked',y===x));haptic('tap');draw();});
     /* Just us is picked to start, so booking solo is one tap (proposal, 24 Dec 2026). */
   let who='us';
-  b.querySelectorAll('[data-bwho]').forEach(x=>x.onclick=()=>{who=x.dataset.bwho;b.querySelectorAll('[data-bwho]').forEach(y=>y.setAttribute('aria-checked',y===x));document.getElementById('bOpen').classList.toggle('hidden',who!=='open');haptic('tap');draw();});
+  const bw=document.getElementById('bWho'),bs=document.getElementById('bSpots');
+  const whoSync=()=>{const v=bw.value,n=+bs.value,each=price?money(Math.round(price/cap*100)/100):'';who=v==='us'?'us':'open';
+    document.getElementById('bOpen').classList.toggle('hidden',who!=='open');
+    document.getElementById('bShare').textContent=price?`Up to ${n} player${n===1?'':'s'} join and pay you back ${each} each.`:`Up to ${n} player${n===1?'':'s'} can join you.`;
+    document.getElementById('bWhere').textContent=v==='any'?`Shows on ${ven.name}'s page and on Home, so players nearby can find it.`:v.startsWith('g:')?`Shows in ${v.slice(2)} and on ${ven.name}'s page, for its members only.`:'';};
+  bw.onchange=()=>{whoSync();haptic('tap');draw();};bs.onchange=whoSync;whoSync();
   go.onclick=()=>{
     if(price&&pm==='card'&&!wallet.card){const c=cardRead(document.getElementById('bCard'));if(!c){const er=document.getElementById('bErr');er.textContent='Check the card details above, then try again.';er.hidden=false;return;}if(c.save){wallet.card=c.label;wallet.exp=c.exp;}}
     /* At a SportLogic venue the court is booked through SportLogic first, so a time someone else just took
@@ -13862,7 +13865,7 @@ function openBooking(ven,sp,day,court,dur,time,price){
     closePay();
     if(!post){toast(`${vUC(ven)} ${court} booked for ${DAYS[day%7]} ${time}.`);stack=[];goTab(tab);return;}
     /* "Post it to a group" was read and then ignored: every booking became a game in a group. */
-    const grp=document.getElementById('bGroup').value,spots=+document.getElementById('bSpots').value,lvl=document.getElementById('bLevel').value;
+    const wv=document.getElementById('bWho').value,grp=wv.startsWith('g:')?wv.slice(2):'',spots=+document.getElementById('bSpots').value,lvl=document.getElementById('bLevel').value;
     /* You booked it, so you run it, even in a group someone else hosts. */
     const g={id:nextId++,oc:!grp,poster:'You',hosts:[{n:'You',st:'yes'}],sport:sp,title:`${DAYS[day%7]} ${label(sp).toLowerCase()} at ${ven.name.split(' ')[0]}`,day,time,dur,venue:ven.area,level:lvl,cap:1+spots,group:grp,in:['You'],maybe:[],wait:[],mine:'in',desc:`${vUC(ven)} ${court} booked at ${ven.name}, ${dur/60} hour${dur>60?'s':''}.`,booked:{ven:ven.name,court,...(slBooking?{sportlogic:slBooking.id}:{})}};
     PAY[g.id]=price?{mode:'fixed',amt:Math.round(price/cap*100)/100,paid:['You'],pending:[]}:{mode:'free'};
