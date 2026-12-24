@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b167 · 24 Dec 2026
+
+- MAIN: a past game's Played bar has darker text: only the grey tick is faded, so "Played" and the line under it are easy to read (WCAG W7).
+
 ## main-b166 · 24 Dec 2026
 
 - BOTH: accessibility (WCAG 2.2): the bottom bar reads out Alerts and Community; Calendar and venue days and the chat button are read out with the words they show; unread dots and counts are read out; the two urgent Alerts rows read out their title. Nothing looks different.
