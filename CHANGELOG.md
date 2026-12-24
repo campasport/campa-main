@@ -6,6 +6,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## main-b165 · 24 Dec 2026
 
+- BOTH: accessibility (WCAG 2.2): the bottom bar reads out Alerts and Community; Calendar and venue days and the chat button are read out with the words they show; unread dots and counts are read out; the two urgent Alerts rows read out their title. Nothing looks different.
+- MAIN: game cards are links that hold their Save button, Profile's Statistics dots are one tap target, and the venue and game photo headers scroll with the arrow keys. Nothing looks different.
+
+## main-b165 · 24 Dec 2026
+
 - BOTH: Ask Campa understands any mix you type, in the order you say it: level, women and men, mixed doubles, similar or mixed ages, regulars or newcomers with regulars, who lives near each other, friends and new faces.
 
 ## main-b164 · 24 Dec 2026
