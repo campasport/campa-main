@@ -4,6 +4,9 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b153 · 24 Dec 2026
+
+- BOTH: the Get game alerts bar's words are semibold instead of bold, so the Turn on button leads.
 ## main-b152 · 24 Dec 2026
 
 - BOTH: on the opening screen, Sport is better shared is as wide as the CAMPA wordmark at every screen size.
