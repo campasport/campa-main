@@ -4,11 +4,14 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b162 · 24 Dec 2026
+
+- BOTH: Get game alerts is smaller: the label is 14px like the message bar, and Turn on is a 30px button like the small Follow buttons.
+
 ## main-b161 · 24 Dec 2026
 
 - MAIN: Profile, Add a photo picks up to 10 photos at once, with no Cover label (one-photo pickers lose it too).
 - MAIN: Share photo keeps each photo's own shape, upright or wide, in the preview and the shared file.
-
 ## main-b160 · 24 Dec 2026
 
 - BOTH: 1 on 1 games show the person's round photo with a thin grey outline wherever a game has a small picture (Calendar, Previous games, venue games, Messages, Alerts, share sheets), since they have no cover photo.
