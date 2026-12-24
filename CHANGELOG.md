@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b172 · 25 Dec 2026
+
+- Venue page leads like the venue's own profile: "Venue · Robina · Padel, Pickleball · Hosting since 2024", then rating, games run and regulars (BOTH, audit F26).
+
 ## main-b171 · 25 Dec 2026
 
 - Pop-up messages at the top only move up when you swipe them, never sideways.
