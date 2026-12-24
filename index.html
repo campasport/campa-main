@@ -16555,8 +16555,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
 <script>
 /* Pop-ups float at the top, 8px below the status bar, over the header, for the few seconds they show
    (Joseph Spanti, 23 Dec 2026, option B; they were at the bottom and pushed Chat and Map up). Nothing
-   else moves for them. Swipe up or to either side, or tap, to close. While a finger is on one it stays
-   put; let go short of the line and it springs back. */
+   else moves for them. Swipe up, or tap, to close: it only moves up and down, never sideways (Joseph
+   Spanti, 25 Dec 2026). While a finger is on one it stays put; let go short of the line and it springs back. */
 (function(){
   const t=document.getElementById('toast');if(!t||typeof toast!=='function')return;
   const st=document.createElement('style');
@@ -16577,10 +16577,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cohost]');
     clearTimeout(t._h);t.style.transition='none';t.classList.add('dragging');try{t.setPointerCapture(e.pointerId);}catch(_){}});
   t.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-sx;dy=e.clientY-sy;if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;
     const y=dy<0?dy:dy*.25; /* resists being pulled down */
-    t.style.transform=`translate(${dx}px,${y}px)`;t.style.opacity=String(Math.max(.2,1-Math.max(Math.abs(dx)/240,Math.max(0,-dy)/80)));});
+    t.style.transform=`translate(0,${y}px)`;t.style.opacity=String(Math.max(.2,1-Math.max(0,-dy)/80));});
   const end=()=>{if(!down)return;down=false;t.classList.remove('dragging');
     if(!moved){close(0,-60);return;}
-    if(dy<-20)close(dx,-120);else if(Math.abs(dx)>80)close(dx>0?480:-480,0);
+    if(dy<-20)close(0,-120);
     else{t.style.transition='transform .2s ease-out,opacity .2s ease-out';t.style.transform='';t.style.opacity='';
       clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2000);}};
   t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);

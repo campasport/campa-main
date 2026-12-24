@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b171 · 25 Dec 2026
+
+- Pop-up messages at the top only move up when you swipe them, never sideways.
+
 ## main-b170 · 24 Dec 2026
 
 - BOTH: Add a sport has "Not sure? Answer three questions" under the levels, the same three questions as sign-up. Use picks the level and fills "How long have you played?" from the first answer (option B).
