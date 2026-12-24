@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b172 · 25 Dec 2026
+
+- Report in a venue's menu opens the report sheet instead of doing nothing.
+
 ## main-b171 · 25 Dec 2026
 
 - Pop-up messages at the top only move up when you swipe them, never sideways.
