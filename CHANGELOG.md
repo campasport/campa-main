@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b160 · 24 Dec 2026
+
+- BOTH: 1 on 1 games show the person's round photo with a thin grey outline wherever a game has a small picture (Calendar, Previous games, venue games, Messages, Alerts, share sheets), since they have no cover photo.
+
 ## main-b159 · 24 Dec 2026
 
 - BOTH: in Edit courts, Ask Campa understands "women together, men together" (girls, boys, ladies, guys too) and "mixed doubles", using the gender people gave at sign-up. Players with no gender saved fill the gaps. The gender wording in Your profile and sign-up now says it also helps hosts arrange courts.
