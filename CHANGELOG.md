@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b154 · 24 Dec 2026
+
+- BOTH: the net line down the middle of each court card is mid green instead of dark green, so the players stand out.
+
 ## main-b153 · 24 Dec 2026
 
 - BOTH: the Get game alerts bar's words are semibold instead of bold, so the Turn on button leads.
