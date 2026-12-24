@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b168 · 24 Dec 2026
+
+- MAIN: Finish your profile in Settings shows a thin bar under the words instead of a ring.
+
 ## main-b167 · 24 Dec 2026
 
 - MAIN: a past game's Played bar has darker text: only the grey tick is faded, so "Played" and the line under it are easy to read (WCAG W7).
