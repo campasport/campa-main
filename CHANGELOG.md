@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- MAIN: booking a court is Just us by default. Open spare spots lets you pick how many spots, the level and who can join, and open courts show on the venue page under Join a court, with a dotted circle for each spare spot.
+- MAIN: a game with no group shows Hosted by centred next to the host's photo.
 ## main-b162 · 24 Dec 2026
 
 - BOTH: Get game alerts is smaller: the label is 14px like the message bar, and Turn on is a 30px button like the small Follow buttons.
