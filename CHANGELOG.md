@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b169 · 24 Dec 2026
+
+- MAIN: Women's footy run has its own cover photo of a women's footy game.
+
 ## main-b168 · 24 Dec 2026
 
 - MAIN: Finish your profile in Settings shows a thin bar under the words instead of a ring.
