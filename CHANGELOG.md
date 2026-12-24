@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b163 · 24 Dec 2026
+
+- BOTH: the message bar (toast) is always 8px under the top bar, on every screen and over pop-ups, never under the Test only, Cancelled or Get game alerts strip.
+
 ## main-b162 · 24 Dec 2026
 
 - MAIN: booking a court is Just us by default. Open spare spots lets you pick how many spots, the level and who can join, and open courts show on the venue page under Join a court, with a dotted circle for each spare spot.
