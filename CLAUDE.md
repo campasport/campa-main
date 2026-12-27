@@ -3,9 +3,9 @@
 Rules for this app only. The shared rules are in `../CLAUDE.md`.
 
 - Product: **MAIN**, the full clickable prototype and the plan for the real app. Sample data only, no Supabase, no real payments.
-- Live: https://main.campasport.com.au, served by GitHub Pages from `main` (root, CNAME file in the repo). Kept out of search engines by `robots.txt`, `.nojekyll` and a noindex meta tag: keep all three.
+- Live: https://main.playcampa.com, served by GitHub Pages from `main` (root, CNAME file in the repo). Kept out of search engines by `robots.txt`, `.nojekyll` and a noindex meta tag: keep all three.
 - Sandbox (test site): https://campa-main-dev.pages.dev shows the `dev` branch.
-- Google Maps key is limited to campasport.com.au addresses, so local previews show the picture map.
+- Google Maps key is limited to playcampa.com addresses, so local previews show the picture map.
 - Nothing goes into MAIN without Joseph's OK, even small extras.
 - Release notes: `CHANGELOG.md`. Build tags: `main-bNN`.
 
@@ -15,7 +15,7 @@ Use this section when `../CLAUDE.md` isn't there. On the Mac, follow the shared 
 
 Start:
 - Run `git fetch origin`, then work from the latest `dev`. Online sessions open on `main`, which is the live version.
-- Commit as `campasport <hello@campasport.com.au>`. No other names, and no session links, in commits, code or page text.
+- Commit as `campasport <hello@playcampa.com>`. No other names, and no session links, in commits, code or page text.
 - Only build what Joseph asked for. If a design choice isn't clear, ask. Say MAIN in replies and commit messages.
 - Plain language, Australian English, no em dashes. Keep replies short, with one next step.
 
@@ -29,7 +29,7 @@ Going live:
 1. Check what else on `dev` isn't live yet. If Joseph hasn't mentioned it, tell him and ask first.
 2. In `CHANGELOG.md`, move "Unreleased" under the next build number (one higher than the newest `main-bNN` there), with the date and one plain line per change. Commit on `dev`.
 3. Merge `dev` into `main`, never with force, and push both. Don't try to send a tag: the Mac adds it later.
-4. Check https://main.campasport.com.au shows the change. It can take a few minutes.
+4. Check https://main.playcampa.com shows the change. It can take a few minutes.
 5. Tell Joseph the build number and that it's live.
 
 If GitHub refuses a push, push a `claude/` branch instead, open a pull request, and tell Joseph to tap Merge. Never say something is live until it shows on the live address.
