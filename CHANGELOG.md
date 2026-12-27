@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+- Alerts: the sample Contact request comes from Ben, host of Weekend Mixed Sports, with his photo, instead of Lou, a player you had blocked. Only hosts can ask, so sharing no longer puts a blocked person under Shared with (Joseph, 27 Dec 2026).
+
 ## main-b173 · 25 Dec 2026
 
 - Report in a venue's menu opens the report sheet instead of doing nothing.
