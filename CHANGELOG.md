@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b175 · 28 Dec 2026
+
+- Campa moves to main.playcampa.com, to match the social handles. Old main.campasport.com.au links forward to the same page on the new address. The shared photo watermark and contact email say playcampa.com (Joseph, 27 Dec 2026, plan approved).
+
 ## main-b174 · 27 Dec 2026
 
 - Alerts: the sample Contact request comes from Ben, host of Weekend Mixed Sports, with his photo, instead of Lou, a player you had blocked. Only hosts can ask, so sharing no longer puts a blocked person under Shared with (Joseph, 27 Dec 2026).
