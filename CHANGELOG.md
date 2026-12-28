@@ -4,6 +4,8 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b176 · 29 Dec 2026
+
 - The message bar (for example "Saved.") now always shows 8px from the top of the screen, in the same place on every screen, over the top bar, pop-ups and the keyboard, as in TRIAL (Joseph, 29 Dec 2026).
 
 ## main-b175 · 28 Dec 2026
