@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b177 · 29 Dec 2026
+
+- Payment for this game: the labels over each answer (Cost, Dropping out, Your spot, Waitlist, Cancelled game) are bold dark headings instead of small grey capitals (Joseph, 29 Dec 2026).
+
 ## main-b176 · 29 Dec 2026
 
 - The message bar (for example "Saved.") now always shows 8px from the top of the screen, in the same place on every screen, over the top bar, pop-ups and the keyboard, as in TRIAL (Joseph, 29 Dec 2026).
