@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b176 · 29 Dec 2026
+
+- The message bar (for example "Saved.") now always shows 8px from the top of the screen, in the same place on every screen, over the top bar, pop-ups and the keyboard, as in TRIAL (Joseph, 29 Dec 2026).
+
 ## main-b175 · 28 Dec 2026
 
 - Campa moves to main.playcampa.com, to match the social handles. Old main.campasport.com.au links forward to the same page on the new address. The shared photo watermark and contact email say playcampa.com (Joseph, 27 Dec 2026, plan approved).
