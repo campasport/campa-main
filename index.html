@@ -4783,6 +4783,8 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 .ecard .going .stack{align-self:center}
 .ecard{padding-bottom:13.45px}
 /* Card price at the bottom right, as in TRIAL (Joseph, 22 Dec 2026): Inter bold 16, one step above the 13 and 14 lines and under the 20 title. "0 going" and the price share one baseline. */
+/* The price in the game page's bottom bar: Inter bold 20, as TRIAL. Prices are Inter everywhere (Joseph Spanti, 22 Dec 2026). */
+.rinfo b.bprice{font-family:var(--body);font-size:20px;line-height:23px;font-variation-settings:normal;letter-spacing:0}
 .ecard .going .gprice{margin-left:auto;flex:none;padding-left:8px;font-family:var(--body);font-size:16px;line-height:24px;font-weight:700;font-variation-settings:normal;letter-spacing:0;color:var(--text-strong)}
 /* With faces in the going row, the 24px faces are its top and bottom edge, so the 10 and 16 are measured to them. */
 .ecard:has(.going .stack span) .going{margin-top:8px}
@@ -9024,6 +9026,8 @@ const STREET_NO={'Burleigh Heads':'27','Robina':'19','Southport':'12','Nerang':'
 /* Street, suburb and postcode, without the state: everyone here is in Queensland. */
 function addrText(g){const st=venueOf(g).street;if(g.venueOpen)return st;const m=st.match(/^(.*), (.*) [A-Z]{2,3} (\d{4})$/);if(!m)return st.replace(/ QLD\b/,'');const no=STREET_NO[g.venue];return `${no?no+' ':''}${m[1]}, ${m[2]} ${m[3]}`;}
 const durText=g=>lenText(+g.dur||90);
+/* The time row shows the start and finish, "5:00 to 6:30pm", not how long (Joseph Spanti, 20 Dec 2026 rule; as TRIAL, 29 Dec 2026). */
+const timeSpan=g=>{const f=addMins(g.time,+g.dur||90),s=String(g.time);return `${s.slice(-2)===String(f).slice(-2)?s.slice(0,-2):s} to ${f}`;};
 /* Players see the host's flat price here; the service fee is added in the payment step, so this line
    never says fees are included (22 Dec 2026). Players never see the amount Campa keeps
    (Joseph, 8 Dec 2026). Hosts still see the full breakdown on their payout screens. */
@@ -9455,7 +9459,7 @@ function renderDetail(){setTimeout(fixHeads,0);
     <!-- The essentials first: when, where, how much (Joseph, 7 Dec 2026). The going bar is
          gone; spots left sit in the line under the title and in Who's playing. -->
     <div class="drule dtoprule"></div>
-    <div class="irow" data-field="time">${DI.clock}<div class="it"><b>${longDate(g).replace(/ · /,', ')}, ${g.time}</b><span>${durText(g)}${g.series?' · Every week':''}</span></div></div>
+    <div class="irow" data-field="time">${DI.clock}<div class="it"><b>${longDate(g).replace(/ · /,', ')}, ${timeSpan(g)}</b>${g.series?'<span>Every week</span>':''}</div></div>
     <div class="vrow"><button type="button" class="irow venuebtn" data-field="venue" data-view="venue" aria-label="${esc(venueOf(g).name)}, ${esc(addrText(g))}. Venue details">${DI.pin}<div class="it"><b>${esc(venueOf(g).name)}</b><span>${esc(addrText(g))}</span></div></button>${g.venueOpen?'':`<button type="button" class="vcopy" data-copyaddr="${g.id}" aria-label="Copy address">${VCOPY_I}</button>`}</div>
     <div class="irow" data-field="price">${DI.card}<div class="it"><b>${priceParts(g)[0]}</b><span>${paidLine(g)}</span></div>${payOf(g).mode!=='free'?`<button type="button" class="infobtn" id="payInfo" aria-label="How payment works for this game">${INFO_I}</button>`:''}</div>
     ${g.chargeFailed&&g.mine==='in'&&!iPaid(g)&&!iPending(g)?`<div class="payself failnote" role="status"><b>Your payment didn't go through</b><span>${esc(wallet.card||'Your card')} was declined when a spot opened. Pay ${money(dueOf(g))} by ${esc(g.payBy||'11:00am')} to keep your spot, or it goes to ${g.wait[0]?esc(g.wait[0]):'the next person'} on the waitlist.</span></div>`:''}
@@ -9647,14 +9651,14 @@ function drawRsvp(g){
   const btn=(v,label,cls='btn-primary')=>`<button class="btn ${cls} btn-md" data-v="${v}">${label}</button>`;
   const link=(v,label)=>`<button class="link" data-v="${v}">${label}</button>`;
   let info,act,sub='',confirmed=false,pending=false;
-  const price=`<b>${amt}</b><span>${g.in.length} of ${g.cap} in</span>`;
+  const price=`<b class="bprice">${amt}</b><span>${g.in.length} of ${g.cap} in</span>`;
   /* A game that has happened: just the outcome, muted, no buttons (Joseph, 5 Dec 2026). */
   const past=isPast(g)&&!g.cancelled;
   const jg=!past&&!host&&!g.mine&&!g.cancelled?gameGroup(g):null;
   if(jg){const gr=jg.g,org=gr.organiser&&gr.organiser!=='You'?gr.organiser:'the host';
     if(!jg.invited&&gr.privacy==='Private'&&gr.requested){info=`<b>Request sent</b><span>${esc(org)} will let you know</span>`;act='';}
-    else if(!jg.invited&&gr.privacy==='Private'){info=`<b>${amt}</b><span>Members only. Ask to join first</span>`;act=btn('joingrp','Ask to join');}
-    else{info=`<b>${amt}</b><span>Join the group to play</span>`;act=btn('joingrp',jg.invited?'Accept invite':'Join group');}
+    else if(!jg.invited&&gr.privacy==='Private'){info=`<b class="bprice">${amt}</b><span>Members only. Ask to join first</span>`;act=btn('joingrp','Ask to join');}
+    else{info=`<b class="bprice">${amt}</b><span>Join the group to play</span>`;act=btn('joingrp',jg.invited?'Accept invite':'Join group');}
   } else if(past){const wasIn=g.in.includes('You')||g.mine==='in';
     const myR=gameRatings[g.id];
     info=wasIn?`<span class="pring">${TICK}</span><span class="ptxt"><b>Played</b><span>${myR?`You rated ${CARD_STAR}${myR.stars}`:`${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}`}</span></span>`
@@ -9705,13 +9709,13 @@ function drawRsvp(g){
     act=btn('msghost','Message','btn-outline');
   } else if(left<=0&&!host){
     /* A host who isn't playing never sees Join waitlist on their own game (design audit F02, 23 Dec 2026). */
-    info=`<b>${amt}</b><span>Full · ${g.wait.length} waiting</span>`;
+    info=`<b class="bprice">${amt}</b><span>Full · ${g.wait.length} waiting</span>`;
     act=btn('in','Join waitlist');
     sub='';
   } else {
     /* The price always sits on the left; the button stays short. */
     const payBtn=!host&&paid&&!iPaid(g);
-    info=host?`<b>Hosting</b><span>${g.in.length} of ${g.cap} in</span>`:ginvFor(g)?`<b>${amt}</b><span>${esc(ginvFor(g).from)} invited you</span>`:price;
+    info=host?`<b>Hosting</b><span>${g.in.length} of ${g.cap} in</span>`:ginvFor(g)?`<b class="bprice">${amt}</b><span>${esc(ginvFor(g).from)} invited you</span>`:price;
     /* Join is for groups now; a game is played (Joseph, 11 Dec 2026). */
     act=host&&left<=0?'':btn('in',host?"I'm playing too":payBtn?'Pay &amp; play':"I'm in");
     sub=g.mine==='maybe'?`You said maybe earlier. It does not hold a spot. ${link('maybe','Remove')}`:'';
@@ -14102,12 +14106,15 @@ function openShare(o){
   document.getElementById('shareTitle').textContent=what;
   document.getElementById('shareBody').innerHTML=`<div class="lpv"><div class="th">${ico(sport)}${picSm(srcObj)}</div><div class="main"><b>${esc(title)}</b><span>${esc(sub)}</span><span>${link}</span></div></div>
     ${o.type==='game'&&canInvite(srcObj)?invSection(srcObj)+'<div class="orlink">Or share a link</div>':''}
-    <div class="shareopts">${[['copy','Copy link','Link copied.'],['wa','WhatsApp','Would open WhatsApp with the link.'],['sms','Messages','Would open Messages with the link.'],['mail','Email','Would open your email app with the link.']].map(([k,l,m])=>`<button type="button" data-sh="${m}"><span class="ic"><svg class="i" viewBox="0 0 24 24">${I[k]}</svg></span>${l}</button>`).join('')}</div>
+    <div class="shareopts">${[['copy','Copy link','copy'],['wa','WhatsApp','Would open WhatsApp with the link.'],['sms','Messages','Would open Messages with the link.'],['mail','Email','Would open your email app with the link.']].map(([k,l,m])=>`<button type="button" data-sh="${m}"><span class="ic"><svg class="i" viewBox="0 0 24 24">${I[k]}</svg></span>${l}</button>`).join('')}</div>
     ${o.type==='game'?`<div class="wapreview"><small>What your WhatsApp group sees</small><pre>${esc(waText(srcObj))}</pre><button type="button" class="link" id="seeGuest">See what someone without the app sees</button></div>`:''}
     <p class="hint">${hint}</p>`;
   const sg=document.getElementById('seeGuest'); if(sg) sg.onclick=()=>{closeShare();push({type:'guest',id:o.id});};
   if(o.type==='game'&&canInvite(srcObj)){invPick=new Set();bindInvSection(srcObj);}
-  document.querySelectorAll('#shareBody [data-sh]').forEach(b=>b.onclick=()=>{closeShare();toast(b.dataset.sh);});
+  /* Copy link really copies (as TRIAL). WhatsApp, Messages and Email stay as messages: MAIN's links are samples. */
+  document.querySelectorAll('#shareBody [data-sh]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.sh==='copy'){copyText('https://'+String(link).replace(/^https?:\/\//,'')).then(()=>{closeShare();toast('Link copied.');}).catch(()=>toast('Couldn\'t copy. Press and hold the link to copy it.','warn'));return;}
+    closeShare();toast(b.dataset.sh);});
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
   document.getElementById('shareClose').focus({preventScroll:true});
 }
