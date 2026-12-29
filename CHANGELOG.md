@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b178 · 29 Dec 2026
+
+- Sign-in and sign-up: the box you're typing in now stays in view above Back and Continue when the keyboard is open. On short Android phones it was hidden behind them. While typing, the small link line (New to Campa? Sign up and the like) steps aside to make room (Joseph's Samsung, 29 Dec 2026).
+
 ## main-b177 · 29 Dec 2026
 
 - Payment for this game: the labels over each answer (Cost, Dropping out, Your spot, Waitlist, Cancelled game) are bold dark headings instead of small grey capitals (Joseph, 29 Dec 2026).
