@@ -4497,6 +4497,10 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
 .lhrow .main span .lhmoney{display:inline!important;font-size:inherit!important;font-weight:600!important;color:var(--text-primary)!important;font-variant-numeric:tabular-nums}
 .lhbtn{width:96px;height:36px;border-radius:99px;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;padding:0;cursor:pointer;box-sizing:border-box}
 .lhbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* Hosts, option A (24 Dec 2026): a warning when the Paid to host has no PayID, as TRIAL. */
+.lhtx .main span.ptno{color:var(--apricot-700);font-weight:600}
+.ptwarn{appearance:none;width:100%;display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border:0;border-radius:var(--radius-xl);background:var(--apricot-50);color:var(--apricot-900);font:inherit;font-size:var(--text-sm);text-align:left}
+button.ptwarn{cursor:pointer}.ptwarn svg{flex:none;width:18px;height:18px;margin-top:1px;stroke:var(--apricot-700)}
 .lhbtn.conf{background:var(--green-500);color:#fff;border:0}
 .lhbtn.paid{background:var(--green-50);color:var(--green-700);border:1.5px solid var(--green-200)}
 .lhbtn.wait{background:var(--apricot-50);color:var(--apricot-800);border:1.5px solid var(--apricot-200)}
@@ -9212,7 +9216,8 @@ function hubHTML(){const gp=wallet.gp,hosted=games.filter(isHost).filter(g=>payO
     ${PASSES_ON?`<div class="toggle"><span>Sell a group pass<small>e.g. 10 games for the price of 9</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Sell a group pass"></button></div>`:''}
   </div>`;}
 function wireHub(root,redraw){
-  root.querySelectorAll('[data-hubpaid]').forEach(b=>b.onclick=()=>{const [id,n]=b.dataset.hubpaid.split('|');const g=games.find(x=>x.id===+id);if(!g)return;const p=payOf(g);p.paid=[...(p.paid||[]),n];p.pending=(p.pending||[]).filter(x=>x!==n);toast(`${n}'s payment confirmed. They're in.`);redraw();});
+  root.querySelectorAll('[data-hubpaid]').forEach(b=>b.onclick=()=>{const [id,n]=b.dataset.hubpaid.split('|');const g=games.find(x=>x.id===+id);if(!g)return;const p=payOf(g);p.paid=[...new Set([...(p.paid||[]),n])];p.pending=(p.pending||[]).filter(x=>x!==n);redraw();
+    toastUndo(`${n}'s payment confirmed.`,()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast('Undone.');redraw();});});
   root.querySelectorAll('[data-gpid]').forEach(b=>b.onclick=()=>push({type:'getpaid',step:'payid',m:'bank'}));
   root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>toast(b.dataset.act));}
 
@@ -9529,11 +9534,10 @@ function renderDetail(){setTimeout(fixHeads,0);
   const nm=document.getElementById('nightMap'); if(nm) nm.addEventListener('click',()=>openCourtMap(g));
   document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.note;if(g.sentNotes&&g.sentNotes[k]){unsendNote(g,k);return;}sendNote(g,k);}));
   const sn=document.getElementById('sendNow'); if(sn) sn.addEventListener('click',()=>orgTool(g,'send'));
-  document.querySelectorAll('[data-markpaid]').forEach(b=>b.addEventListener('click',()=>{const p=payOf(g),n=b.dataset.markpaid;p.paid=[...(p.paid||[]),n];p.pending=(p.pending||[]).filter(x=>x!==n);toast(`${n}'s payment confirmed. They're in.`);renderDetail();}));
+  document.querySelectorAll('[data-markpaid]').forEach(b=>b.addEventListener('click',()=>hmPaidNow(g,b.dataset.markpaid)));
   /* Confirmed a transfer by mistake (Joseph, 6 Dec 2026): tap Paid to undo. Only for transfers
      the host confirms by hand; card payments are refunds, not undo. */
-  document.querySelectorAll('[data-unpaid]').forEach(b=>b.addEventListener('click',()=>{const p=payOf(g),n=b.dataset.unpaid;
-    confirmBox(`Undo ${n}'s payment?`,`${esc(n)} goes back to waiting for you to confirm their transfer. They keep their spot for now, and nothing is sent to them.`,'Undo payment',()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast(`${n} marked as not paid yet.`);renderDetail();});}));
+  document.querySelectorAll('[data-unpaid]').forEach(b=>b.addEventListener('click',()=>hmUnpaidNow(g,b.dataset.unpaid)));
   const ptr=document.querySelector('#detail [data-payto]'); if(ptr) ptr.addEventListener('click',()=>hmOpenHosts(g));
   hmBindMain(g);
   const dp=document.getElementById('declinePay'); if(dp) dp.addEventListener('click',()=>{const p=payOf(g);const n=g.in.find(x=>(p.pending||[]).includes(x));if(!n)return;confirmBox(`Release ${n}'s spot?`,`${esc(n)} said they transferred but nothing has arrived. They will be told, and everyone on the waitlist is told the spot is free.`,'Release spot',()=>{g.in=g.in.filter(x=>x!==n);p.pending=p.pending.filter(x=>x!==n);offerNext(g);renderDetail();},true);});
@@ -10375,15 +10379,18 @@ function hostPayments(g){const m=hmPay(g),hs=hmHostNames(g),pt=payToOf(g),pct=m.
 function shareSlide(dir){const b=document.getElementById('shareBody');if(!b)return;b.classList.remove('slidel','slider');void b.offsetWidth;b.classList.add(dir>0?'slider':'slidel');setTimeout(()=>b.classList.remove('slidel','slider'),320);}
 function shareBackTo(fn){const b=document.getElementById('shareBack');if(!b)return;b.classList.toggle('hidden',!fn);b.onclick=fn?()=>{b.classList.add('hidden');fn();shareSlide(-1);}:null;}
 function hmSheetOn(k){const s=document.querySelector('#shareBody .mhmsheet');return !!s&&!document.getElementById('sharePop').classList.contains('hidden')&&(!k||s.dataset.k===k);}
-function hmPaidNow(g,n){const p=payOf(g);p.paid=[...new Set([...(p.paid||[]),n])];p.pending=(p.pending||[]).filter(x=>x!==n);toast(`${n}'s payment confirmed. They're in.`);renderDetail();}
-function hmUnpaidNow(g,n){const p=payOf(g);confirmBox(`Undo ${n}'s payment?`,`${esc(n)} goes back to waiting for you to confirm their transfer. They keep their spot for now, and nothing is sent to them.`,'Undo payment',()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast(`${n} marked as not paid yet.`);renderDetail();});}
+/* Confirm and Paid both offer Undo in the message for 5 seconds, with no question first: the player keeps their spot and isn't told (Joseph Spanti, 24 Dec 2026, Undo everywhere, BOTH; as TRIAL). */
+function hmRepaint(g){renderDetail();if(hmSheetOn('players'))hmSheetMain(g,'players');}
+function hmPaidNow(g,n,quiet){const p=payOf(g);p.paid=[...new Set([...(p.paid||[]),n])];p.pending=(p.pending||[]).filter(x=>x!==n);if(quiet)toast('Undone.');else toastUndo(`${n}'s payment confirmed.`,()=>hmUnpaidNow(g,n,true));hmRepaint(g);}
+function hmUnpaidNow(g,n,quiet){const p=payOf(g);p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];if(quiet)toast('Undone.');else toastUndo(`${n} marked as not paid.`,()=>hmPaidNow(g,n,true));hmRepaint(g);}
 /* The pop-ups behind each Manage row. Players holds the list that used to sit on the page, transfers to check first. */
 function hmSheetMain(g,k){const m=hmPay(g),pt=payToOf(g);let t,h;
   if(k==='players'){t='Players';const rows=[...m.pend,...m.payers.filter(n=>!m.pend.includes(n))];
     h=`${m.payers.length>=10?`<label class="search lhsearch">${LH_I.search}<input type="search" class="lhq" placeholder="Search ${m.payers.length} players" aria-label="Search players" autocomplete="off"></label>`:''}
     ${rows.length?`<div class="lhcard lhplist"><div class="lhhead">Players · <span class="lhcount">${rows.length}</span></div>${rows.map(n=>{const ok=(m.p.paid||[]).includes(n),nm=n==='You'?'You':n;
       /* Paid is a small tag where Confirm sits; undo a bank transfer from the ⋮ menu (Joseph Spanti, 24 Dec 2026). */
-      const tag=ok?'<em class="ptag">Paid</em>':`<button type="button" class="lhbtn conf" data-markpaid="${esc(n)}">Confirm</button>`;
+      /* A bank transfer's Paid is a pressed button, the same size and place as Confirm: tap it to mark as not paid (option B with C, 24 Dec 2026). */
+      const tag=ok?(m.venue?`<button type="button" class="lhbtn paid" style="cursor:pointer" data-unpaid="${esc(n)}" aria-pressed="true" aria-label="${esc(nm)} has paid. Tap to mark as not paid">${LH_TK}Paid</button>`:'<em class="ptag">Paid</em>'):`<button type="button" class="lhbtn conf" style="cursor:pointer" data-markpaid="${esc(n)}">Confirm</button>`;
       return `<div class="lhtx lhrow" data-q="${esc(nm.toLowerCase())}"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${esc(nm)}</b><span><b class="lhmoney">${money(m.each)}</b> · ${ok?(m.venue?'Bank transfer':'Card'):'Bank transfer'}${!ok&&(m.p.nr||[]).includes(n)?'<em class="ptag bad">Not received</em>':''}</span></div>${tag}<button type="button" class="lhkeb" data-lhkeb="${esc(n)}" aria-label="More for ${esc(nm)}">${LH_I.kebab}</button>${!ok&&(m.p.nr||[]).includes(n)?'<p class="lhnr">Not received. Their spot is released in 24 hours unless it arrives.</p>':''}</div>`;}).join('')}<p class="lhempty lhnone hidden">No player matches that.</p></div>`:'<p class="hmlead">Nobody has joined yet. Players show here as they join.</p>'}
     ${m.pend.length?'<p class="hint" style="margin:12px 0 0">Confirm each transfer once it\'s in your account. If one doesn\'t arrive, use the player\'s ⋮ menu.</p>':''}`;}
   else if(k==='pay'){t='Payments';h=`<button type="button" class="lhset lhpayto" data-mhm-go="hosts"><span class="lhic sm">${LH_I.hosts}</span><div class="main"><b>Players pay ${pt==='You'?'you':esc(pt)}</b><span>Hosts and Paid to</span></div>${edBtn()}</button>
@@ -10395,7 +10402,7 @@ function hmSheetMain(g,k){const m=hmPay(g),pt=payToOf(g);let t,h;
   if(!hmSheetOn())shareOpener=document.activeElement;shareBackTo(null);
   document.getElementById('shareTitle').textContent=t;
   const body=document.getElementById('shareBody');body.innerHTML=`<div class="mhmsheet" data-k="${k}">${h}</div>`;
-  body.querySelectorAll('[data-markpaid]').forEach(b=>b.onclick=()=>{hmPaidNow(g,b.dataset.markpaid);hmSheetMain(g,'players');});
+  body.querySelectorAll('[data-markpaid]').forEach(b=>b.onclick=()=>hmPaidNow(g,b.dataset.markpaid));
   body.querySelectorAll('[data-unpaid]').forEach(b=>b.onclick=()=>hmUnpaidNow(g,b.dataset.unpaid));
   body.querySelectorAll('[data-mhm-give]').forEach(b=>b.onclick=()=>{closeShare();toast(`${money(m.each)} credit given to ${b.dataset.mhmGive}.`);});
   body.querySelectorAll('[data-mhm-go="hosts"]').forEach(b=>b.onclick=()=>{closeShare();hmOpenHosts(g);});
@@ -10416,15 +10423,18 @@ function hostsView(v){const g=games.find(x=>x.id===v.gid);if(!g)return {title:'H
   const canGo=n=>(g.hosts||[]).some(h=>h.n===n)&&n!==grp.organiser&&n!==g.poster;
   const fc=n=>`<span class="avatar lhface">${ini(n)}${face(n)}</span>`;
   const sh=!!v.sheet,again=()=>{route();try{renderHome();}catch(_){}if(sh)hmOpenHosts(g);};
+  /* Paid to warning (Hosts option A, Joseph Spanti, 24 Dec 2026, BOTH): the game takes bank transfers, they go to you, and you have no PayID yet. Other hosts are sample people, taken as set up. */
+  const pm=payOf(g),noPayid=pt==='You'&&(pm.mode==='venue'||(pm.mode!=='free'&&pm.bank))&&!wallet.gp.payid;
   const keb=(n,lab)=>`<button type="button" class="lhkeb" data-hkeb="${esc(n)}" aria-haspopup="dialog" aria-label="More for ${esc(lab)}">${LH_I.kebab}</button>`;
   return {title:'Hosts',html:`<h2 class="sec" style="margin-top:0">Paid to</h2>
-    <div class="lhcard" style="margin-top:0"><div class="lhtx">${fc(pt)}<div class="main"><b>${esc(pt)}</b><span>${role(pt)}</span></div>${hs.length>1?'<button type="button" class="btn btn-secondary btn-sm" id="ptEdit" aria-label="Edit who players pay">Edit</button>':''}</div></div>
+    <div class="lhcard" style="margin-top:0"><div class="lhtx">${fc(pt)}<div class="main"><b>${esc(pt)}</b><span${noPayid?' class="ptno"':''}>${noPayid?'No PayID yet':role(pt)}</span></div>${hs.length>1?'<button type="button" class="btn btn-secondary btn-sm" id="ptEdit" aria-label="Edit who players pay">Edit</button>':''}</div></div>${noPayid?`<button type="button" class="ptwarn" id="ptGetpaid">${LH_WARN}<span>Add your PayID in Settings, Get paid, so players can pay you by bank transfer.</span></button>`:''}
     <h2 class="sec" style="margin-top:22px">Hosts</h2>
     <div class="lhcard" style="margin-top:0">${hs.map(n=>`<div class="lhtx">${fc(n)}<div class="main"><b>${esc(n)}</b><span>${role(n)}</span></div>${canGo(n)?keb(n,n):''}</div>`).join('')}${inv.map(n=>`<div class="lhtx">${fc(n)}<div class="main"><b>${esc(n)}</b><span>Invited to co-host</span></div>${keb(n,n)}</div>`).join('')}</div>
     <h2 class="sec" style="margin-top:22px">Add a co-host</h2>
     <label class="search" style="margin:0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="hsQ" type="search" autocomplete="off" placeholder="Search by name" aria-label="Search everyone on Campa by name" maxlength="40"></label>
     <div id="hsRes"></div>`,
   after(){
+    const gpw=document.getElementById('ptGetpaid');if(gpw)gpw.onclick=()=>{if(sh)closeShare();push({type:'getpaid',step:'payid',m:'bank'});};
     const ed=document.getElementById('ptEdit');
     if(ed)ed.onclick=()=>{if(!sh)shareOpener=ed;document.getElementById('shareTitle').textContent='Paid to';
       document.getElementById('shareBody').innerHTML=`<p class="hint" style="margin:0 0 6px">Players who join from now pay this host. Anyone who's already paid stays paid to who they paid.</p>
@@ -10469,6 +10479,7 @@ function hmBindMain(g){const box=document.querySelector('#detail [data-mhm]');if
   /* An open Players pop-up shows the new numbers after a change. */
   if(hmSheetOn('players'))hmSheetMain(g,'players');}
 const LH_TK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const LH_WARN='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>';
 const LH_I=(()=>{const i=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;return {
   msg:i('<path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5z"/>'),late:i('<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>'),
   hosts:i('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
