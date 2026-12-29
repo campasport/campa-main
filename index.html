@@ -2241,7 +2241,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .nyrow .nydbar .bar-label>span:last-child{flex:0 0 auto;margin-left:auto;padding-left:10px}
 #tab-notifications .nyrow .nydbar .bar-label>span:last-child{color:var(--fg-brand);font-weight:600}
 
-#tab-notifications .swipe-row{align-items:center}
+#tab-notifications .swipe-row{align-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform}
 /* Today in calendars: grey fill (no outline). The selected date's green style always wins. */
 .md.today,.wd.today{outline:none!important;background:rgba(2,30,24,.07)}
 .md.today[aria-pressed="true"],.wd.today[aria-pressed="true"]{background:var(--sel-bg)}
@@ -7374,16 +7374,37 @@ function restoreNote(tw){const src=TRASH_SRC.get(tw.dataset.tid),list=document.g
   else{const ic=tw.querySelector('.sicon,.avatar'),b=tw.querySelector('.main b'),sp=tw.querySelector('.main span');addNote(`<button class="row" data-kind="game">${ic?ic.outerHTML:''}<div class="main"><b>${esc(b.textContent)}</b><span>${esc(sp.textContent.split(' · ')[0])}</span></div></button>`);const d=list.querySelector('.swipe .unreaddot');if(d&&d.closest('.swipe')===list.querySelector('.swipe')){d.remove();swipeActs(list.querySelector('.swipe'));}}
   tw.remove();const t=TRASH_EL.querySelector('#trashList');if(t&&!t.children.length)t.outerHTML=`<div id="trashList">${emptyState(EI.search,'Trash is empty','Deleted alerts show here for 30 days.')}</div>`;
   updateNBadge();if(typeof applyNoteFilter==='function')applyNoteFilter();toast('Restored to Alerts.');}
+/* Swipe gesture, shared by Alerts and Trash (Joseph, 16 Dec 2026: the old one felt clunky).
+   It locks to sideways only after a clear sideways move, so scrolling never drags a row; it
+   follows the finger with a little give past the end; a quick flick opens or closes; and the
+   tap that ends a swipe never opens the alert or presses a button underneath. */
+function swipeGesture(root,widthOf){
+  const EASE='transform .26s cubic-bezier(.2,.8,.2,1)';
+  let cur=null,id=null,x0=0,y0=0,base=0,dx=0,axis=null,lastX=0,lastT=0,vel=0,quietUntil=0;
+  const set=(w,x,anim)=>{const r=w.querySelector('.swipe-row');if(!r)return;r.style.transition=anim?EASE:'none';r.style.transform=x?`translateX(${x}px)`:'';w.classList.toggle('open',x<0);};
+  const closeAll=ex=>root.querySelectorAll('.swipe.open').forEach(w=>{if(w!==ex)set(w,0,true);});
+  root.addEventListener('pointerdown',e=>{if(e.button>0)return;const w=e.target.closest('.swipe');if(!w||!root.contains(w)||e.target.closest('.swipe-acts'))return;
+    cur=w;id=e.pointerId;x0=lastX=e.clientX;y0=e.clientY;lastT=e.timeStamp;vel=0;dx=0;axis=null;base=w.classList.contains('open')?-widthOf(w):0;});
+  root.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==id)return;const mx=e.clientX-x0,my=e.clientY-y0;
+    if(!axis){if(Math.abs(mx)<8&&Math.abs(my)<8)return;axis=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';
+      if(axis==='y'){cur=null;return;}closeAll(cur);try{cur.setPointerCapture(id);}catch(_){}}
+    const W=widthOf(cur);let x=base+mx;
+    if(x<-W)x=-W-(-W-x)*0.25; if(x>0)x=x*0.15; dx=x;
+    const dt=e.timeStamp-lastT;if(dt>0)vel=0.7*((e.clientX-lastX)/dt)+0.3*vel;lastX=e.clientX;lastT=e.timeStamp;
+    set(cur,x,false);e.preventDefault();});
+  const end=e=>{if(!cur||(e&&e.pointerId!==id))return;const w=cur;cur=null;if(axis!=='x')return;
+    quietUntil=root._quiet=performance.now()+250;const W=widthOf(w);
+    const open=vel<-0.35?true:vel>0.35?false:dx<-W*0.4;set(w,open?-W:0,true);};
+  root.addEventListener('pointerup',end);root.addEventListener('pointercancel',end);
+  /* A tap on an open row just closes it. */
+  root.addEventListener('click',e=>{if(performance.now()<quietUntil){e.stopPropagation();e.preventDefault();return;}
+    const w=e.target.closest('.swipe.open');if(w&&!e.target.closest('.swipe-acts')){e.stopPropagation();e.preventDefault();set(w,0,true);}},true);
+  root.addEventListener('focusin',e=>{const w=e.target.closest('.swipe');if(w&&e.target.closest('.sa')){closeAll(w);set(w,-widthOf(w),true);}});
+  return {set,closeAll};
+}
 function initTrashSwipe(){const t0=TRASH_EL.querySelector('#trashList');if(t0)[...t0.children].filter(r=>r.classList.contains('row')).forEach(r=>{const ic=r.querySelector('.sicon'),b=r.querySelector('.main b'),sp=r.querySelector('.main span');r.outerHTML=trashRowHtml(ic?ic.outerHTML:'',b.textContent,sp.textContent);});
-  const W=88;let cur=null,x0=0,dx=0,drag=false,moved=false;
-  const set=(w,x,anim)=>{const r=w.querySelector('.swipe-row');r.style.transition=anim?'transform .2s ease':'none';r.style.transform=`translateX(${x}px)`;w.classList.toggle('open',x<0);};
-  const closeAll=ex=>TRASH_EL.querySelectorAll('.swipe.open').forEach(w=>{if(w!==ex)set(w,0,true);});
-  TRASH_EL.addEventListener('pointerdown',e=>{const w=e.target.closest('.swipe');if(!w||e.target.closest('.swipe-acts'))return;cur=w;x0=e.clientX;dx=0;drag=true;moved=false;closeAll(w);});
-  TRASH_EL.addEventListener('pointermove',e=>{if(!drag||!cur)return;dx=e.clientX-x0+(cur.classList.contains('open')?-W:0);if(Math.abs(e.clientX-x0)>6)moved=true;if(moved)set(cur,Math.max(-W,Math.min(0,dx)),false);});
-  const end=()=>{if(!drag||!cur)return;drag=false;if(moved)set(cur,dx<-W/2.5?-W:0,true);cur=null;};
-  TRASH_EL.addEventListener('pointerup',end);TRASH_EL.addEventListener('pointercancel',end);TRASH_EL.addEventListener('pointerleave',end);
-  TRASH_EL.addEventListener('click',e=>{const b=e.target.closest('[data-restore]');if(b){e.stopPropagation();restoreNote(b.closest('.swipe'));}});
-  TRASH_EL.addEventListener('focusin',e=>{const w=e.target.closest('.swipe');if(w&&e.target.closest('.sa')){closeAll(w);set(w,-W,true);}});}
+  if(TRASH_EL.dataset.swipewire)return;TRASH_EL.dataset.swipewire=1;swipeGesture(TRASH_EL,()=>88);
+  TRASH_EL.addEventListener('click',e=>{const b=e.target.closest('[data-restore]');if(b){e.stopPropagation();restoreNote(b.closest('.swipe'));}});}
 /* Alerts the app works out itself (payments to confirm, spots to fill, rate a game) are drawn again whenever anything
    changes, which used to bring back their unread dot and any you had deleted, so the badge got stuck. They now remember
    what you did, by a key that includes the detail: if the detail changes (another player to confirm), it's a new alert
@@ -7409,26 +7430,19 @@ function initSwipeList(list){if(!list)return;
      own Accept and Decline handlers, or by swiping to mark read. Every other alert, needs-you ones included, is read
      once opened (Joseph Spanti, 20 Dec 2026). */
   if(!list.dataset.readwire){list.dataset.readwire=1;list.addEventListener('click',e=>{
-    if(e.target.closest('.swipe-acts'))return;const row=e.target.closest('.swipe-row');if(!row||!e.target.closest('button'))return;
+    if(e.target.closest('.swipe-acts')||performance.now()<(list._quiet||0)||e.target.closest('.swipe.open'))return;const row=e.target.closest('.swipe-row');if(!row||!e.target.closest('button'))return;
     const w=row.closest('.swipe')||row;
     if(row.querySelector('.nacts'))return;
     const dot=row.querySelector('.unreaddot');if(!dot)return;dot.remove();swipeActs(row.parentElement);},true);}
   if(list.dataset.swipewire)return;list.dataset.swipewire=1;
-  const WW=w=>w.querySelector('.swipe-acts').offsetWidth||160;let cur=null,x0=0,dx=0,drag=false,moved=false;
-  const set=(w,x,anim)=>{const r=w.querySelector('.swipe-row');r.style.transition=anim?'transform .2s ease':'none';r.style.transform=`translateX(${x}px)`;w.classList.toggle('open',x<0);};
-  const closeAll=ex=>list.querySelectorAll('.swipe.open').forEach(w=>{if(w!==ex)set(w,0,true);});
-  list.addEventListener('pointerdown',e=>{const w=e.target.closest('.swipe');if(!w||e.target.closest('.swipe-acts'))return;cur=w;x0=e.clientX;dx=0;drag=true;moved=false;closeAll(w);});
-  list.addEventListener('pointermove',e=>{if(!drag||!cur)return;const W=WW(cur);dx=e.clientX-x0+(cur.classList.contains('open')?-W:0);if(Math.abs(e.clientX-x0)>6)moved=true;if(moved)set(cur,Math.max(-W,Math.min(0,dx)),false);});
-  const end=()=>{if(!drag||!cur)return;drag=false;const W=WW(cur);if(moved)set(cur,dx<-W/2.5?-W:0,true);cur=null;};
-  list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);list.addEventListener('pointerleave',end);
-  list.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;return;}
+  const WW=w=>w.querySelector('.swipe-acts').offsetWidth||160;const {set,closeAll}=swipeGesture(list,WW);
+  list.addEventListener('click',e=>{
     const b=e.target.closest('.sa');if(!b)return;e.stopPropagation();const w=b.closest('.swipe'),row=w.querySelector('.swipe-row');
     if(b.classList.contains('sa-del')){if(row.dataset.nkey){NSEEN[row.dataset.nkey]=2;nSeenSave();}if(row.dataset.nid&&window.__campaAlertGone)window.__campaAlertGone(row.dataset.nid,true);w.style.transition='opacity .2s';w.style.opacity='0';setTimeout(()=>{const t=TRASH_EL.querySelector('#trashList');
       if(t){if(!t.classList.contains('list')){t.outerHTML='<div class="list" id="trashList"></div>';}const t2=TRASH_EL.querySelector('#trashList'),b2=row.querySelector('.main b'),sp=row.querySelector('.main span'),ic=row.querySelector('.sicon,.avatar'),tid='t'+(++trashSeq);TRASH_SRC.set(tid,w);t2.insertAdjacentHTML('afterbegin',trashRowHtml(ic?ic.outerHTML:'',b2?b2.textContent:'',(sp?sp.textContent.split(' · ')[0]:'')+' · deletes in 30 days',tid));}
       w.remove();updateNBadge();applyNoteFilter();toast('Moved to Trash.');},200);return;}
     const dot=row.querySelector('.unreaddot');if(dot){dot.remove();}else{row.insertAdjacentHTML('beforeend','<span class="unreaddot" role="img" aria-label="Unread"></span>');}
     swipeActs(w);set(w,0,true);updateNBadge();toast(dot?'Marked as read.':'Marked as unread.');});
-  list.addEventListener('focusin',e=>{const w=e.target.closest('.swipe');if(w&&e.target.closest('.sa')){closeAll(w);set(w,-WW(w),true);}});
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tab-notifications .swipe'))closeAll(null);});
 }
 function matchWhen(g){
@@ -16350,6 +16364,49 @@ function menuMore(){const b=document.getElementById('shareBody'),pop=document.ge
     const paint=()=>{const n=hidden(),end=b.scrollTop+b.clientHeight>=b.scrollHeight-2;chip.innerHTML='<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'+n+' more';chip.hidden=b.scrollTop>8||!n;b.classList.toggle('mmend',end);};
     chip.onclick=()=>{b.scrollTo({top:b.scrollHeight,behavior:'smooth'});haptic('tap');};
     pop.appendChild(chip);paint();b.addEventListener('scroll',paint,{passive:true});});}
+/* Swipe down to close (Joseph Spanti, 26 Dec 2026, design 5; tried on his iPhone and approved for every sheet, 27 Dec 2026; MAIN from audit M14, 29 Dec 2026). On a phone, drag a
+   sheet down from anywhere once it's scrolled to the top (or from its grey bar or header at any time), or flick it, and it
+   slides away the same way × closes it. A short drag springs back. While you drag, the sheet's own bounce is stopped.
+   Things you drag inside a sheet (Edit courts players, maps, sliders) keep working: a drag that starts on them is left alone. */
+(function(){
+  let st=null;const E='cubic-bezier(.2,.8,.2,1)';
+  const SKIP='input,textarea,select,[contenteditable],.plr,.court,.cmap,.armap,.gm-style,canvas,iframe,[draggable="true"],.noswipe,.hmp,.hmap,.hmbench,.c3stage,.c3ground,#edRow,.swipe,.dw-col,.stage';
+  const closeBtn=pop=>pop.querySelector('.share-head [id$="Close"],.sheet-head [id$="Close"]')||pop.querySelector('[aria-label^="Close"]');
+  const begin=(target,x,y,touch)=>{
+    const pop=target.closest&&target.closest('.share-pop,.sheet');if(!pop||pop.classList.contains('hidden'))return null;
+    if(target.closest(SKIP))return null;
+    if(!closeBtn(pop))return null;
+    const head=!!target.closest('.sheet-grip,.share-head,.sheet-head');
+    if(!head&&!touch)return null;                       // with a mouse, only the bar and header drag
+    if(!touch&&target.closest('button,a'))return null;  // with a mouse, a press on a button stays a click
+    /* Anything between the finger and the sheet that's scrolled down scrolls first, as on iPhone. */
+    let scrolled=false;for(let n=target;n&&n!==pop.parentElement;n=n.parentElement){if(n.scrollTop>0){scrolled=true;break;}}
+    if(scrolled&&!head)return null;
+    return {pop,x0:x,y0:y,ly:y,lt:performance.now(),v:0,moved:false,head};};
+  const move=(x,y,ev)=>{if(!st)return;const dy=y-st.y0,dx=x-st.x0;
+    if(!st.moved){if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>6){st=null;return;}if(dy<-4&&!st.head){st=null;return;}if(dy<8)return;
+      st.moved=true;st.pop.style.transition='none';st.pop.style.willChange='transform';}
+    if(ev&&ev.cancelable)ev.preventDefault();
+    const now=performance.now();st.v=st.v*.3+((y-st.ly)/Math.max(1,now-st.lt))*.7;st.ly=y;st.lt=now;
+    st.pop.style.transform=`translateY(${Math.max(0,dy)}px)`;};
+  const end=cancel=>{if(!st)return;const s=st;st=null;if(!s.moved)return;
+    const dy=Math.max(0,s.ly-s.y0),go=!cancel&&(dy>110||(dy>30&&s.v>.5));
+    s.pop.style.transition=`transform .22s ${E}`;
+    if(go){s.pop.style.transform='translateY(110%)';
+      setTimeout(()=>{const b=closeBtn(s.pop);s.pop.style.transition='none';if(b)b.click();
+        requestAnimationFrame(()=>{s.pop.style.transform='';s.pop.style.willChange='';requestAnimationFrame(()=>{s.pop.style.transition='';});});},210);}
+    else{s.pop.style.transform='';setTimeout(()=>{s.pop.style.transition='';s.pop.style.willChange='';},260);}};
+  /* Touch: the finger. touchmove isn't passive, so the sheet's bounce can be stopped once a drag has started. */
+  document.addEventListener('touchstart',e=>{if(e.touches.length!==1){end(true);return;}const t=e.touches[0];st=begin(e.target,t.clientX,t.clientY,true);},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!st)return;const t=e.touches[0];if(t)move(t.clientX,t.clientY,e);},{passive:false});
+  document.addEventListener('touchend',()=>end(false),{passive:true});
+  document.addEventListener('touchcancel',()=>end(true),{passive:true});
+  /* Mouse, on a computer: the grey bar and the header only. */
+  let mid=null;
+  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button>0)return;st=begin(e.target,e.clientX,e.clientY,false);mid=st?e.pointerId:null;});
+  document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.pointerId===mid)move(e.clientX,e.clientY,null);});
+  document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&e.pointerId===mid){mid=null;end(false);}});
+})();
 document.getElementById('gameMenuBtn').addEventListener('click',openGameMenu);
 /* Repeat every week for a game that already exists (from TRIAL, 15 Dec 2026). Next week's game
    appears once this one is over. This week's payments stay with the past game; next week
