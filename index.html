@@ -2647,7 +2647,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .c3mdot{width:14px;height:14px;border-radius:50%;background:#C8372D;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .c3meet .c3nm{color:#C8372D}
 .c3ground.far .c3pl,.c3ground .c3pl:not(.foc){opacity:0;pointer-events:none}
-.c3ground.edit .c3pl{cursor:grab;touch-action:none}.c3av img{-webkit-user-drag:none;user-select:none;pointer-events:none}.c3pl.pick .c3av{box-shadow:0 0 0 3px var(--green-500),0 4px 10px rgba(2,30,25,.25)}.c3pl.lift{z-index:5;opacity:.9}.c3pl.lift .c3av{transform:scale(1.15)}
+.c3av img{-webkit-user-drag:none;user-select:none;pointer-events:none}.c3pl.pick .c3av{box-shadow:0 0 0 3px var(--green-500),0 4px 10px rgba(2,30,25,.25)}.c3pl.lift{z-index:5;opacity:.9}.c3pl.lift .c3av{transform:scale(1.15)}
 .c3edit{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;justify-content:center;z-index:2}.c3stage.editing .c3way,.c3stage.editing .c3views{display:none}
 .c3ehint{pointer-events:none;z-index:3;position:absolute;top:10px;left:10px;right:10px;text-align:center;font-size:12.5px;color:var(--text-secondary);background:rgba(255,255,255,.92);border-radius:999px;padding:6px 10px}.c3ground.far .c3meet .c3nm{opacity:0}
 .c3walk{position:absolute;width:0;height:0;opacity:0}.c3route{display:none}.c3walk.on{opacity:1}
@@ -8727,21 +8727,16 @@ function c3Html(g,r,plan,N){
   h+=`<div class="c3park" style="left:${cpx}px;top:${cpy}px"></div>`;/* no Car park text: it squashes in the tilted entry view (Joseph Spanti, 18 Dec 2026) */
   const ccx=cl.x+cl.w/2,front=Gm.lastY+18;
   h+=`<div class="c3pin c3meet" style="left:${ccx}px;top:${cl.y+cd+88}px;transform:translateZ(2px)"><div class="c3bb" data-c3bb><span class="c3mdot"></span><span class="c3nm">Meet here</span></div></div>`;
-  /* route: car park, up to the path in front of the courts, along to your court (or the clubhouse when sitting out) */
-  const tx=me&&Gm.pos[me]?Gm.pos[me].x+cw/2:ccx,ty=me&&Gm.pos[me]?Gm.pos[me].y+ch-8:cl.y+cd+30;
-  const pts=[[cpx+150,cpy+10],[cpx+150,front+26],[ccx,front+26],[ccx,front],[tx,front],[tx,ty]];
-  h+=`<svg class="c3route" width="${Gm.W}" height="${Gm.H}"><path id="c3Path" d="${pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ')}"/></svg>`;
   /* players: faces on every court, shown only up close */
   Object.entries(Gm.pos).forEach(([c,p])=>{const cc=cs[+c-1];if(!cc)return;[cc.A,cc.B].forEach((sd,si)=>sd.slice(0,2).forEach((nm,k)=>{
     const px=p.x+(k?42:12),py=p.y+(si?112:44);
     h+=`<div class="c3pin c3pl" data-c3pc="${c}" data-ri="${r.ri}" data-ci="${+c-1}" data-sd="${si?'B':'A'}" data-n="${esc(nm)}" style="left:${px}px;top:${py}px"><span class="c3sh"></span><div class="c3bb" data-c3bb><span class="avatar c3av${nm==='You'?' you':''}">${ini(nm)}${face(nm)}</span><span class="c3nm">${esc(pFirst(nm))}</span><span class="c3stem"></span></div></div>`;}));});
-  h+=`<div class="c3walk" id="c3Walk" style="left:${pts[0][0]}px;top:${pts[0][1]}px"><span></span></div>`;
   return {html:h,Gm,L};}
 function c3Mount(g,r,plan,N,stage){
+  /* Court map is for looking only (Joseph Spanti, 24 Dec 2026, BOTH): the old drag-and-swap editor, the route
+     animation and the unused side views were taken out on 29 Dec 2026. Players are moved in Edit courts. */
   const {html,Gm}=c3Html(g,r,plan,N);hmEdit=false;
-  stage.innerHTML=`<div class="c3cam" id="c3Cam"><div class="c3ground" id="c3Ground" style="width:${Gm.W}px;height:${Gm.H}px;left:${-Gm.W/2}px;top:${-Gm.H/2}px">${html}</div></div>
-    
-    <div class="c3tip" id="c3Tip" hidden><b id="c3Tb"></b><span id="c3Ts"></span></div>`;
+  stage.innerHTML=`<div class="c3cam" id="c3Cam"><div class="c3ground" id="c3Ground" style="width:${Gm.W}px;height:${Gm.H}px;left:${-Gm.W/2}px;top:${-Gm.H/2}px">${html}</div></div>`;
   /* Horizontal only (Joseph Spanti, 18 Dec 2026, proposal): two flat views, Above and Court, in a short wide
      stage sized to the venue; the view switch sits above the stage and Show me the way below it. */
   stage.parentElement.querySelectorAll(':scope>.c3views').forEach(e=>e.remove());
@@ -8750,51 +8745,29 @@ function c3Mount(g,r,plan,N,stage){
   stage.style.height=Math.max(176,Math.min(232,Math.round(Gm.H*fit()+12)))+'px';
   const me=r.court&&Gm.pos[r.court]?r.court:null,focusX=me?Gm.pos[me].x+cw/2:Gm.club.x+Gm.club.w/2,focusY=me?Gm.pos[me].y+ch/2:Gm.club.y+80;
   const near=(Gm.club.x+Gm.club.w/2+focusX)/2;
-  const V={top:()=>({rx:0,rz:0,s:fit(),cx:Gm.W/2,cy:Gm.H/2}),side:()=>({rx:72,rz:0,s:Math.min(1,fit()*1.8),cx:near,cy:focusY+40}),
-    arrive:()=>({rx:58,rz:-18,s:Math.min(1.1,fit()*2.1),cx:near,cy:focusY+80}),edit:()=>{const cs2=Object.entries(Gm.pos).filter(([c])=>+c<=(r.courts||0)).map(([,p])=>p);if(!cs2.length)return V.top();
-      const x0=Math.min(...cs2.map(p=>p.x)),x1=Math.max(...cs2.map(p=>p.x))+cw,y0=Math.min(...cs2.map(p=>p.y)),y1=Math.max(...cs2.map(p=>p.y))+ch;
-      return {rx:0,rz:0,s:Math.min(1.6,sw()/(x1-x0+40),((stage.clientHeight||300)-96)/(y1-y0+16)),cx:(x0+x1)/2,cy:(y0+y1)/2-6};},
+  const V={top:()=>({rx:0,rz:0,s:fit(),cx:Gm.W/2,cy:Gm.H/2}),
     /* The entry (18 Dec 2026): zoomed in on the car park, the way in and the clubhouse, half turned toward your court. */
     /* Faces the entrance (18 Dec 2026): standing in the car park looking up at the clubhouse front. */
     entry:()=>({rx:52,rz:0,s:Math.min(1.1,fit()*2.6),cx:Gm.club.x+Gm.club.w/2,cy:Gm.club.y+190}),
     me:()=>({rx:32,rz:-90,s:Math.min(sw()/(ch*1.08),(stage.clientHeight||190)/(cw*1.3)),cx:focusX,cy:focusY})};
-  let view='arrive',turn=0,focC=null;
-  const set=(k,cxO,cyO)=>{if(k==='arrive'||k==='side')k='top';view=k;const v=V[k]();const cx=cxO??v.cx,cy=cyO??v.cy;
+  let view='top',turn=0,focC=null;
+  const set=(k,cxO,cyO)=>{view=k;const v=V[k]();const cx=cxO??v.cx,cy=cyO??v.cy;
     cam.style.transform=`scale(${v.s}) rotateX(${v.rx}deg) rotateZ(${v.rz+turn}deg) translate(${Gm.W/2-cx}px,${Gm.H/2-cy}px)`;
     G.querySelectorAll('[data-c3bb]').forEach(b=>b.style.transform=`rotateZ(${-(v.rz+turn)}deg) rotateX(${-v.rx}deg) scale(${k==='me'?Math.min(1,1/v.s):k==='entry'?Math.max(1,1.15/v.s):1})`);
-    G.classList.toggle('far',k!=='me'&&k!=='edit');G.classList.toggle('entry',k==='entry');G.classList.toggle('top',k==='top');G.classList.toggle('edit',k==='edit');
+    G.classList.toggle('far',k!=='me');G.classList.toggle('entry',k==='entry');G.classList.toggle('top',k==='top');
     /* Court view shows the faces on the one court you're looking at, not its neighbours (17 Dec 2026). */
-    const foc=k==='me'?(cxO!=null?focC:(me||1)):null;G.querySelectorAll('.c3pl').forEach(p=>p.classList.toggle('foc',k==='edit'||+p.dataset.c3pc===foc));
+    const foc=k==='me'?(cxO!=null?focC:(me||1)):null;G.querySelectorAll('.c3pl').forEach(p=>p.classList.toggle('foc',+p.dataset.c3pc===foc));
     };
   
-  G.addEventListener('click',e=>{if(view==='edit')return;const c=e.target.closest('[data-c3c]');if(!c)return;focC=+c.dataset.c3c;const p=Gm.pos[focC];turn=0;haptic('tap');set('me',p.x+cw/2,p.y+ch/2);
+  G.addEventListener('click',e=>{const c=e.target.closest('[data-c3c]');if(!c)return;focC=+c.dataset.c3c;const p=Gm.pos[focC];turn=0;haptic('tap');set('me',p.x+cw/2,p.y+ch/2);
 });
   /* drag sideways to turn */
-  let dx=null;stage.onpointerdown=e=>{if(view==='edit'||e.target.closest('button'))return;dx=e.clientX;dx0=0;};
+  let dx=null;stage.onpointerdown=e=>{if(e.target.closest('button'))return;dx=e.clientX;dx0=0;};
   let dx0=0;stage.onpointermove=e=>{if(dx==null)return;dx0=e.clientX-dx;};
   stage.onpointerup=stage.onpointercancel=()=>{if(dx==null)return;const d=dx0;dx=null;dx0=0;cam.style.transition='';if(Math.abs(d)>40&&api.onSwipe)api.onSwipe(d<0?1:-1);};
   set('top');
-  /* Host editing (Joseph Spanti, 17 Dec 2026): the plan seen flat from above with every player on the game's
-     courts. Drag a face onto another, or tap one then the other, to swap them. Undo from the toast. */
-  let pick=null,drag=null;
-  const ref=el=>({ri:+el.dataset.ri,ci:+el.dataset.ci,sd:el.dataset.sd,n:el.dataset.n});
-  const doSwap=(a,b)=>{if(!a||!b||a===b)return;const before=JSON.stringify(teamPlan);if(swapPlayers(ref(a),ref(b))){haptic('success');
-      if(g.courtsShared)g.courtsChanged=true;const A=pFirst(a.dataset.n),B=pFirst(b.dataset.n);(opts.onEdit||(()=>{}))();
-      toastUndo(`Swapped ${A} and ${B}.`,()=>{teamPlan=JSON.parse(before);(opts.onEdit||(()=>{}))();});}};
-  const opts={};
   G.addEventListener('dragstart',e=>e.preventDefault());
-  G.addEventListener('pointerdown',e=>{if(view!=='edit')return;const p=e.target.closest('.c3pl');if(!p)return;e.stopPropagation();drag={el:p,x:e.clientX,y:e.clientY,moved:false};});
-  addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const dx2=e.clientX-drag.x,dy2=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx2,dy2)<8)return;drag.moved=true;drag.el.classList.add('lift');drag.el.style.translate=`${dx2/(V.edit().s)}px ${dy2/(V.edit().s)}px`;});
-  addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('lift');d.el.style.translate='';
-    if(d.moved){d.el.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY);d.el.style.pointerEvents='';const to=t&&t.closest('.c3pl');if(to&&to!==d.el)doSwap(d.el,to);return;}
-    if(pick&&pick!==d.el){const a=pick;pick=null;a.classList.remove('pick');doSwap(a,d.el);}else if(pick===d.el){pick=null;d.el.classList.remove('pick');}else{pick=d.el;d.el.classList.add('pick');haptic('tap');}});
-  const api={opts,view(k){turn=0;const t=stage.querySelector('#c3Tip'),p=stage.querySelector('#c3Path'),w=stage.querySelector('#c3Walk');if(t)t.hidden=true;if(p)p.classList.remove('on');if(w)w.classList.remove('on');stage.dataset.run=String(+(stage.dataset.run||0)+1);set(k);},edit(on){turn=0;set(on?'edit':'top');},way(){const p=stage.querySelector('#c3Path'),w=stage.querySelector('#c3Walk'),tip=stage.querySelector('#c3Tip');if(!p)return;turn=0;set('top');
-    const run=String(+(stage.dataset.run||0)+1);stage.dataset.run=run;const L0=p.getTotalLength(),m=Math.round(L0*.15);p.classList.add('on');w.classList.add('on');tip.hidden=false;
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,st=performance.now(),dur=reduce?1:5000;
-    const step=n=>{if(stage.dataset.run!==run)return;const t=Math.min(1,(n-st)/dur),q=p.getPointAtLength(t*L0);w.style.left=q.x+'px';w.style.top=q.y+'px';const left=Math.round((1-t)*m);
-      stage.querySelector('#c3Tb').textContent=me?(left>2?`Court ${me} · ${left} m`:`You're at court ${me}`):(left>2?`Clubhouse · ${left} m`:"You're at the clubhouse");
-      stage.querySelector('#c3Ts').textContent=t<.3?'Head up from the car park':t<.6?'Past the clubhouse, the meet point':me&&left>2?`Court ${me} is ahead`:me?(r.partner.length?`${andList(r.partner.map(pFirst))} is on your side`:'This is your court'):'Wait here for the next round';
-      if(t<1)requestAnimationFrame(step);else if(api.onWayDone)api.onWayDone();};requestAnimationFrame(step);}};return api;}
+  const api={view(k){turn=0;set(k);}};return api;}
 
 
 /* Host court map (Joseph Spanti, 17 Dec 2026): hosts get a simple flat map, players keep the 3D view.
@@ -8979,7 +8952,6 @@ function openCourtMap(g,ri=0,edit=false){
       document.querySelectorAll('[data-hmai]').forEach(b=>b.onclick=()=>{if(b.dataset.hmai===hmAiChip)return;haptic('tap');ask(b.dataset.hmai,b.dataset.hmai);});
       const af=document.getElementById('hmAiForm');if(af)af.onsubmit=e=>{e.preventDefault();const i=document.getElementById('hmAiText');const t=i.value.trim();if(!t)return;i.value='';hmAiChip=null;ask(t);};}
     else{const st=document.getElementById('c3Stage');const c3=c3Mount(g,r,plan,N,st);
-     const canEdit=!!document.getElementById('c3Ed')&&r.host&&isHost(g)&&plan===teamPlan;
      st.parentElement.querySelectorAll(':scope>.c3way,:scope>.c3car').forEach(e=>e.remove());
      /* Carousel (Joseph Spanti, 18 Dec 2026, proposal): three slides, the venue, the entry, your court. It plays
         on its own, moving on every 5 seconds and looping back to the start; pause sits left of the dots and play
@@ -9000,11 +8972,7 @@ function openCourtMap(g,ri=0,edit=false){
      document.getElementById('c3Pause').onclick=()=>{haptic('tap');playing=false;clearTimeout(timer);paint();};
      document.getElementById('c3Play').onclick=()=>{haptic('tap');if(playing)return;playing=true;go(si+1);};
      go(0);
-     if(canEdit){const ed=document.getElementById('c3Ed');
-       const enter=()=>{st.classList.add('editing');c3.edit(true);st.insertAdjacentHTML('beforeend',`<p class="c3ehint" id="c3Eh">Drag or tap two players to swap them</p><div class="c3edit" id="c3Eb"><button type="button" class="btn btn-primary btn-sm" id="c3Done">Done moving</button></div>`);
-         document.getElementById('c3Done').onclick=()=>{st.classList.remove('editing');document.getElementById('c3Eh').remove();document.getElementById('c3Eb').remove();c3.edit(false);};};
-       ed.onclick=()=>{haptic('tap');enter();};
-       c3.opts.onEdit=()=>{draw();const st2=document.getElementById('c3Stage');if(st2&&!st2.classList.contains('editing'))document.getElementById('c3Ed').click();try{paintTeams&&paintTeams();}catch(err){}};}}
+     }
     const sc=document.getElementById('cmScroll');if(sc){const m=sc.querySelector('[data-mine]');const x=m?+m.getAttribute('x')+37:sc.scrollWidth/2;sc.scrollLeft=Math.max(0,x-sc.clientWidth/2);}};
   draw();
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
