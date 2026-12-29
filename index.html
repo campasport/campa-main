@@ -8059,7 +8059,7 @@ function renderMyGames(){const el=document.getElementById('myGames');if(!el)retu
        empty state here just pushes them down. The section goes quiet and All games leads.
        The button is only for a sport with nothing at all in it (Joseph, 8 Dec 2026). */
     const anyOther=games.some(g=>!isSched(g)&&!isPast(g)&&!isYours(g)&&inArea(g)&&(sport==='all'||g.sport===sport)&&matchWhen(g)&&passFilt(g));
-    el.innerHTML=anyOther?'':`<div class="list">${emptyState(EI.cal,'No games yet','Games you join will show up here.','<button class="btn btn-secondary btn-md" data-scrollto="listTitle">Discover games</button>')}</div>`;
+    el.innerHTML=anyOther?'':`<div class="list">${emptyState(EI.cal,'No games yet','Games you join will show up here.','<button class="btn btn-secondary btn-md" data-scrollto="listTitle">Show all games</button>')}</div>`;
     el.dataset.quiet=anyOther?'1':'';}
   else if(!mine.length)
     el.innerHTML=out+`<div class="list">${emptyState(EI.search,'Nothing matches','Try another sport, or clear the filter.','<button class="btn btn-secondary btn-md" id="myClear">Clear filter</button>')}</div>`;
@@ -9415,7 +9415,7 @@ function syncAlertBar(g){
    to your money. */
 function syncCancelBar(g){const hd=document.querySelector('#screen-game .detail-head');if(!hd)return;hd.querySelectorAll('.cxbar').forEach(x=>x.remove());
   if(!g.cancelled)return;const paid=g.mine==='in'&&!iPending(g)&&payOf(g).mode!=='free';
-  hd.insertAdjacentHTML('beforeend',`<div class="cxbar" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span><b>Cancelled${g.cancelReason?': '+esc(g.cancelReason):''}</b><small>${paid?'Your payment is refunded automatically.':'Everyone who replied has been told.'}</small></span></div>`);}
+  hd.insertAdjacentHTML('beforeend',`<div class="cxbar" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span><b>Cancelled${g.cancelReason?': '+esc(g.cancelReason):''}</b><small>${paid?'You got Campa credit, or ask for a refund.':payOf(g).mode==='free'?'Everyone who replied has been told.':'Everyone who paid got Campa credit.'}</small></span></div>`);}
 function renderDetail(){setTimeout(fixHeads,0);
   const g=current; if(!g) return;
   syncAlertBar(g);syncCancelBar(g);
@@ -10153,7 +10153,7 @@ const NOTIF_LEAD=`Only games you're in or waiting on, and only when something im
    offer expires in 2 hours (g.offered.expires), so email genuinely does arrive too late
    to act on. That asymmetry is the honest argument for saying yes, and it is a stronger
    one than pressure. No guilt, no fake urgency, no hiding the way out. */
-const ALERT_FINE=`Leave them off and the urgent ones go to your email only, nothing to your phone. A spot offer lasts 2 hours, so email often arrives after it has gone.`;
+const ALERT_FINE=`Leave them off and urgent alerts come by email only. An open spot goes to whoever claims it first, so email can be too late.`;
 /* iPhone web push only works once the app is on the Home Screen. That instruction
    used to sit above the button, where it read as an objection and cost 187px of
    height. It belongs after the tap, when it is the next step rather than a reason
@@ -10324,8 +10324,7 @@ function cancelGame(g,reason,note){
     c.msgs.push({who:'You',text:'Game cancelled: '+reason+(note?'. '+note:'')});}
   const p=payOf(g);
   const paid=(p.paid||[]).filter(n=>n!=='You');
-  if(p.mode!=='free'&&p.mode!=='venue'&&paid.length) toast(`Cancelled. ${paid.length} payment${paid.length>1?'s':''} refunded to the original card.`);
-  else if(p.mode==='venue'&&paid.length) toast(`Cancelled. Everyone has been told. Remember to send back the ${paid.length} transfer${paid.length>1?'s':''} you received.`,'warn');
+  if(p.mode!=='free'&&paid.length) toast('Game cancelled. Everyone who paid got Campa credit.');
   else toast('Cancelled. Everyone has been told.');
   if((p.paid||[]).includes('You')&&p.mode!=='venue'){/* host's own share is not a payment */}
   p.paid=[];p.pending=[];
@@ -10797,7 +10796,7 @@ function teamsHTML(g){
   const side=(arr,ri,ci,sd)=>`<div class="side" data-zone="1" data-ri="${ri}" data-ci="${ci}" data-sd="${sd}">${arr.map(n=>chip(n,ri,ci,sd)).join('')}${isHost(g)&&sd!=='BENCH'?'<span class="plrgap">Open spot</span>'.repeat(Math.max(0,half-arr.length)):''}</div>`;
   const noun=golf?'groups':RACKET[k]?'courts':'teams';
   let html=`<div class="teams${ed?' editing':''}"><div class="teamtop">${ed?`<b>${pl.edited?'Edited by you':'Balanced by level'}</b><span class="ttacts"><button type="button" class="link" id="teamUndo"${teamUndo.length?'':' disabled'}>${UNDO_I}Undo</button>${pl.edited?'<button type="button" class="link" id="teamReset">Reset</button>':''}</span>`
-    :isHost(g)?`<b>${pl.edited?'Set by you':'Drafted by level'}</b>`
+    :isHost(g)?`<b>${pl.edited?'Set by you':'Balanced by level'}</b>`
     :`<b>${pl.edited?'Set by the host':'Balanced by level'}</b>`}</div>${isHost(g)&&!ed&&!g.courtsShared?'<p class="draftnote">Only you can see these until you share them.</p>':''}${isHost(g)&&!ed?`<button type="button" class="btn btn-secondary" id="editCourts">${PEN_I}Edit ${noun}</button>`:''}`;
   /* Courts first, one round at a time, with the rounds as a switch on top (Joseph, 6 Dec 2026). */
   if(teamRound>=pl.rounds.length)teamRound=0;
@@ -12269,7 +12268,7 @@ const VIEWS={
       <button class="sheetopt" data-act="Link copied.">${'<svg class="i" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'}Copy link</button>
       <button class="sheetopt" data-act="Would open WhatsApp with the link.">${'<svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'}WhatsApp</button>
       <button class="sheetopt" data-act="Would open Messages with the link.">${'<svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'}Messages</button>
-      <p class="hint" style="margin-top:12px">People who open the link can reply In with just a name, no account needed.</p>`,
+      <p class="hint" style="margin-top:12px">The link opens the game. New people sign up first, then land on it.</p>`,
       after(){document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>toast(b.dataset.act));}};
   },
   'share-group'(v){return {title:'Invite people',html:`<p style="margin:0 0 12px"><b>${esc(v.name)}</b></p>
@@ -12338,7 +12337,7 @@ const VIEWS={
         <label class="field req"><span>Display name</span><input name="name" value="${esc(me.name)}" autocomplete="nickname" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
         <label class="field"><span>Location</span><select name="area">${opts(AREAS.map(a=>[a,a]),me.area)}</select></label>
         <label class="field"><span>Gender (optional)</span><select name="gender" aria-describedby="genderHint">${opts([['','Choose'],['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['none','Prefer not to say']],me.gender||'')}</select></label>
-        <p class="hint" id="genderHint" style="margin:-4px 0 12px">Used to suggest women's, men's or mixed games, and to help hosts arrange courts. Never shown on your profile.</p>
+        <p class="hint" id="genderHint" style="margin:-4px 0 12px">Only the hosts of games you join use this, to help arrange courts, like mixed doubles. It's never shown to anyone. You can skip it.</p>
         <label class="field"><span>Short bio <em class="count" id="bioCount">${me.bio.length}/140</em></span><textarea name="bio" maxlength="140">${esc(me.bio)}</textarea></label>
         <label class="field"><span>How far will you travel?</span><select name="radius">${opts([['5','Up to 5 km'],['10','Up to 10 km'],['15','Up to 15 km'],['25','Up to 25 km'],['50','Up to 50 km'],['100','Up to 100 km']],me.radius)}</select></label>
       </form>
@@ -12864,7 +12863,7 @@ function syncMe(){
    const nd=document.getElementById('pfNudge');if(nd){nd.classList.toggle('hidden',!miss.length);
     document.getElementById('pfRing').innerHTML=`<i style="width:${pct}%"></i>`;
     document.getElementById('pfNudgeT').textContent=`Your profile is ${pct}% done`;
-    document.getElementById('pfNudgeSub').textContent=miss.length?`Add ${miss.join(' and ')} for better game matches.`:'';
+    document.getElementById('pfNudgeSub').textContent=miss.length===1&&miss[0]==='gender'?'Add your gender to help hosts arrange courts.':miss.length?`Add ${miss.join(' and ').replace('gender','your gender')} to finish your profile.`:'';
     nd.setAttribute('aria-label',`Your profile is ${pct}% done. Finish your profile`);}}
   {const sa=document.querySelector('#tab-settings .setprofile .avatar');if(sa)sa.innerHTML=esc(myIni())+face(me.name);}
   try{const tp=document.getElementById('tab-profile');if(tp&&!tp.classList.contains('hidden'))renderProfile();}catch(e){}
@@ -13819,7 +13818,7 @@ function openPay(g,mode){
     b.innerHTML=`<div class="paylines infolist"><div><span>Cost</span><b>${priceText(g,true).replace(/<\/?b>/g,'')}</b></div>
       <div><span>Dropping out</span><b>${isHost(g)?'Players let you know, or drop out in the app.':p.mode!=='venue'?refText(g):'Let the host know as early as you can.'}</b></div>
       <div><span>${isHost(g)?'Player spots':'Your spot'}</span><b>${isHost(g)?'A player is in once their payment is confirmed.':p.mode==='venue'?'Only once the host confirms your transfer.':'Only once your payment has gone through.'}</b></div><div><span>Waitlist</span><b>${isHost(g)?'Free to join. Players are only charged if they claim a spot. When one opens, everyone waiting is told and the first to claim it gets it.':'Free to join. You\'re never charged unless you claim a spot. If one opens, everyone waiting is told and the first to claim it gets it.'}</b></div>
-      <div><span>Cancelled game</span><b>Everyone is refunded automatically.</b></div></div>
+      <div><span>Cancelled game</span><b>Everyone who paid gets Campa credit, or a refund if they ask.</b></div></div>
       <button class="btn btn-primary btn-block" id="payOk">Got it</button>`;
     show2();document.getElementById('payOk').onclick=closePay;return;}
   if(p.mode==='venue'){t.textContent='Pay the host';const grp=groups.find(x=>x.name===g.group)||{};const org=grp.organiser||'the host';
@@ -14098,7 +14097,7 @@ function openShare(o){
   shareOpener=document.activeElement;
   const I={copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',sms:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'};
   let title,sub,sport,link,hint,what,srcObj;
-  if(o.type==='game'){const g=games.find(x=>x.id===o.id);srcObj=g;title=g.title;sub=`${DAYS[g.day%7]} ${g.time} · ${g.venue} · ${spotsText(g)}`;sport=g.sport;link=LINK_HOST+'/g/'+tok(g.id);hint='Anyone with the link can reply In with just a name. No account needed.';what=canInvite(g)?'Invite players':'Share game';}
+  if(o.type==='game'){const g=games.find(x=>x.id===o.id);srcObj=g;title=g.title;sub=`${DAYS[g.day%7]} ${g.time} · ${g.venue} · ${spotsText(g)}`;sport=g.sport;link=LINK_HOST+'/g/'+tok(g.id);hint='The link opens this game. New people sign up first, then land on it.';what=canInvite(g)?'Invite players':'Share game';}
   else{const g=groups.find(x=>x.name===o.name)||invites.find(x=>x.group===o.name)||{sport:'all',members:''};srcObj=g;title=o.name;sub=`${mem(g.members)} · ${g.privacy||''}`;sport=g.sport;link=LINK_HOST+'/j/'+tok(o.name);hint=g.privacy==='Private'?'People who use this link ask to join. A host approves them.':'Anyone with the link can join.';what='Invite people';}
   document.getElementById('shareTitle').textContent=what;
   document.getElementById('shareBody').innerHTML=`<div class="lpv"><div class="th">${ico(sport)}${picSm(srcObj)}</div><div class="main"><b>${esc(title)}</b><span>${esc(sub)}</span><span>${link}</span></div></div>
@@ -14535,7 +14534,7 @@ function openCancelSheet(g){
   document.getElementById('shareBody').innerHTML=
     `<p class="rpintro"><b>${esc(g.title)}</b>, ${esc(longDate(g))} ${esc(g.time)}.<br>`+
     `${told} player${told===1?'':'s'} who replied ${told===1?'is':'are'} told straight away`+
-    `${paid?', and card payments are refunded to the original card':xfer?'. Players paid you by transfer, so you will need to send that money back yourself':''}. This cannot be undone.</p>`+
+    `${paid||xfer?', and everyone who paid gets Campa credit, or a refund if they ask':''}. This can't be undone.</p>`+
     `<div role="radiogroup" aria-label="Reason">`+
     CXR.concat('Something else').map((r,i)=>
       `<button type="button" class="sheetopt rpopt" role="radio" aria-checked="false" data-cx="${i}"`+
@@ -15106,8 +15105,8 @@ function obRender(){
   let h='';
   if(key==='intro'){const SL=[
       ['tennis-2','Find a game near you','Social games near you, posted by local hosts. Filter by level and time.',['Sat 8:00am · Burleigh','2 spots left']],
-      ['pickleball-3','Tap In. That\'s it.','Skip the group chat scroll.<br>One tap and your spot is saved.',['You\'re in','4 of 4 going']],
-      ['basketball-2','Dropouts, sorted','Someone drops out and everyone<br>on the waitlist hears straight away.',['A spot just opened','Claim it']],
+      ['pickleball-3','Pay and you\'re in','Skip the group chat scroll.<br>Pay in the app and your spot is saved.',['You\'re in','4 of 4 going']],
+      ['basketball-2','Drop-outs, sorted','Someone drops out and everyone<br>on the waitlist hears straight away.',['A spot just opened','Claim it']],
       ['volleyball-1','Host, no chasing','Post once. Numbers, reminders,<br>payments and courts are handled.',['Courts by level','Paid $10']]];
     /* Photos, not illustrations (Joseph Spanti, 20 Dec 2026): option B, one photo per message, in img/onb. */
     const IMGS=['1','2','3','4'];
@@ -15234,7 +15233,7 @@ function obRender(){
     ${dobWheelHtml(dob)}
     <p class="dobage${ahead||(under&&ob.dobSet)?' bad':''}" id="obDobAge" role="status">${dobNote(age,ahead,ob.dobSet,under)}</p>
     <div class="onb-foot">${next('Continue',!ok)}</div>`;}
-  if(key==='gender') h=`<h1 id="onbTitle">What's your gender?</h1><p class="lead">This is how a host fills a women's, men's or mixed game and arranges courts. It never shows on your profile, and you can skip it.</p>
+  if(key==='gender') h=`<h1 id="onbTitle">What's your gender?</h1><p class="lead">Only the hosts of games you join use this, to help arrange courts, like mixed doubles. It's never shown to anyone. You can skip it.</p>
     <div class="obradios" role="radiogroup" aria-labelledby="onbTitle">${GENDERS.map(([v,t],i)=>`<button type="button" class="obradio" role="radio" aria-checked="${ob.gender===v}" tabindex="${ob.gender?(ob.gender===v?0:-1):(i===0?0:-1)}" data-ob="gender" data-v="${v}"><span class="rmark" aria-hidden="true"></span><span class="rtxt"><b>${t}</b></span></button>`).join('')}</div>
     <p class="hint" style="margin:14px 0 0">You can change this any time in Settings.</p>
     <div class="onb-foot">${next('Continue')}</div>`;
@@ -15293,7 +15292,7 @@ function obRender(){
   if(key==='invite') h=`<h1 id="onbTitle">Bring your players across</h1><p class="lead">Drop the link in your WhatsApp group. Players can reply In without making an account.</p>
     <div class="lpv" style="margin-bottom:16px"><div class="th">${ob.grpImg?`<img src="${esc(ob.grpImg)}" alt="">`:ico(document.getElementById('obGrpSport')?document.getElementById('obGrpSport').value:(ob.sports[0]||'tennis'))}</div><div class="main"><b>${esc(ob.grp||'Your group')}</b><span>${LINK_HOST}/j/${(ob.grp||'group').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,18)}</span></div></div>
     <div class="onb-foot"><button class="btn btn-secondary btn-block" data-ob="toast" data-v="Would open WhatsApp with the link.">${obIcon(OBI.wa)}Share to WhatsApp</button><button class="btn btn-secondary btn-block" data-ob="toast" data-v="Link copied.">${obIcon(OBI.link)}Copy link</button>${next('Continue')}</div>`;
-  if(key==='done'){const host=ob.role!=='player';const hs=ob.sports[0]||'tennis';h=`<div class="donehero"><img src="img/ev/${stockPick(hs,0)||'s6'}.webp" alt="" onerror="this.src='img/ev/s6.webp'"><span class="donetick">${obIcon(OBI.check)}</span></div><h1 id="onbTitle">You're all set${ob.name?', '+esc(ob.name.split(' ')[0]):''}</h1><p class="lead">${host?'Post your first game and the waitlist, reminders and courts are handled for you.':`We found games near you${ob.sports.length?' for '+ob.sports.slice(0,2).map(label).join(' and '):''}. Tap In on one to try it.`}</p>
+  if(key==='done'){const host=ob.role!=='player';const hs=ob.sports[0]||'tennis';h=`<div class="donehero"><img src="img/ev/${stockPick(hs,0)||'s6'}.webp" alt="" onerror="this.src='img/ev/s6.webp'"><span class="donetick">${obIcon(OBI.check)}</span></div><h1 id="onbTitle">You're all set${ob.name?', '+esc(ob.name.split(' ')[0]):''}</h1><p class="lead">${host?'Post your first game and the waitlist, reminders and courts are handled for you.':`We found games near you${ob.sports.length?' for '+ob.sports.slice(0,2).map(label).join(' and '):''}. Open one and tap Pay&nbsp;&amp;&nbsp;play. Your games show in Calendar.`}</p>
     <div class="onb-foot"><button class="btn btn-primary btn-block" data-ob="finish" data-v="tour">Start using ${BRAND}</button></div>`;}
   const same=ob._last===key,st=el.scrollTop,act=document.activeElement,actSel=act&&act.dataset&&act.dataset.ob?`[data-ob="${act.dataset.ob}"]${act.dataset.v?`[data-v="${act.dataset.v}"]`:''}${act.dataset.k?`[data-k="${act.dataset.k}"]`:''}`:null;ob._last=key;
   el.className='onb'+(key==='done'?' center':'')+((key==='intro'||key==='welcome')?' fb':'');
