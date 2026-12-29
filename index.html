@@ -1544,6 +1544,10 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 .tourdots{display:flex;gap:5px;margin-bottom:14px}
 .tourdots i{width:6px;height:6px;border-radius:var(--radius-full);background:var(--grey-300)}
 .tourdots i.on{width:18px;background:var(--action)}
+/* Walkthrough progress is a bar that fills, for players and hosts alike, instead of dots (Joseph Spanti, 24 Dec 2026; MAIN from 29 Dec 2026). */
+.tourbar{height:6px;border-radius:var(--radius-full);background:var(--grey-300);margin-bottom:14px;overflow:hidden}
+.tourbar i{display:block;height:100%;border-radius:inherit;background:var(--action);transition:width .25s ease}
+@media (prefers-reduced-motion:reduce){.tourbar i{transition:none}}
 .tourtap{display:inline-flex;align-items:center;gap:7px;margin-top:14px;
   font-size:var(--text-sm);font-weight:700;color:var(--action)}
 .tourtap .i{width:17px;height:17px}
@@ -16040,7 +16044,7 @@ let tourAt=-1, tourTapTarget=null;
 function tourEl(st){ if(!st||!st.sel)return null;
   return [...document.querySelectorAll(st.sel)].find(n=>n.getBoundingClientRect().width>0)||null; }
 function tourEnd(){tourAt=-1;tourTapTarget=null;tourPayShut();tourGreenOff();
-  document.querySelectorAll('.tour-lift').forEach(n=>n.classList.remove('tour-lift'));
+  document.querySelectorAll('.tour-lift').forEach(n=>{n.style.clipPath='';n.classList.remove('tour-lift');});
   document.getElementById('tour').classList.add('hidden');
   window.removeEventListener('resize',tourPlace);
   window.removeEventListener('scroll',tourPlace,true);
@@ -16055,8 +16059,9 @@ function tourGo(i){
   tourAt=i;const st=TOUR()[i];tourPayShut();tourGreenOff();
   if(st.before)try{st.before();}catch(e){}
   const card=document.getElementById('tourCard');
-  const dots=TOUR().map((_,n)=>`<i class="${n===i?'on':''}"></i>`).join('');
-  card.innerHTML=`<div class="tourdots" aria-hidden="true">${dots}</div>
+  const N=TOUR().length,was=card.querySelector('.tourbar i'),from=was?was.style.width:null;
+  const prog=`<div class="tourbar" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${i+1}"><i style="width:${from||Math.round((i+1)/N*100)+'%'}"></i></div>`;
+  card.innerHTML=`${prog}
     <h2 id="tourTitle">${esc(st.t)}</h2>${st.html?st.html():''}<p>${esc(typeof st.b==='function'?st.b():st.b)}</p>
     ${st.tap?`<span class="tourtap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5a2 2 0 1 1 4 0v6"/><path d="M12 11V4a2 2 0 1 1 4 0v7"/><path d="M16 11V6a2 2 0 1 1 4 0v9a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-1l-2-3a1.6 1.6 0 0 1 2.6-1.9L8 13"/></svg>${esc(st.tap)}</span>`:''}
     <div class="tourfoot">
@@ -16064,8 +16069,12 @@ function tourGo(i){
       ${i>0?`<button type="button" class="tourback" id="tourBack" aria-label="Previous step"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>`:''}
       ${st.cta?`<button type="button" class="btn btn-primary" id="tourNext">${esc(st.cta)}</button>`:''}
     </div>`;
-  card.querySelector('#tourSkip').onclick=()=>{tourEnd();toast('Tour skipped. It is in Settings if you want it later.');};
-  const nx=card.querySelector('#tourNext'); if(nx)nx.onclick=()=>{tourGo(i+1);if(st.finish&&i+1>=TOUR().length)st.finish();};
+  card.querySelector('#tourSkip').onclick=()=>{tourEnd();toast('Tour skipped. You\'ll find it in Settings, under Show me around.');};
+  /* Next answers on the finger lifting as well as on the click, once, so one tap can't skip two steps (as TRIAL, Safari checks, 25 Dec 2026). */
+  const nx=card.querySelector('#tourNext'); if(nx){let done=false;const next=()=>{if(done||tourAt!==i)return;done=true;tourGo(i+1);if(st.finish&&i+1>=TOUR().length)st.finish();};
+    /* the click that follows a finger lift must not land on the next step's Next, which is drawn in the same place */
+    nx.onclick=()=>{if(performance.now()<(window.__tourLiftAt||0)+700)return;next();};
+    nx.onpointerup=e=>{if(e.pointerType!=='mouse'&&e.isPrimary){window.__tourLiftAt=performance.now();next();}};}
   /* Back: return to a clean Home first, then let the earlier step set itself up again. */
   const bk=card.querySelector('#tourBack'); if(bk)bk.onclick=()=>{stack=[];goTab('home');const h=document.querySelector('.ttabs [data-pane="h-games"]');if(h&&h.getAttribute('aria-selected')!=='true')h.click();tourGo(i-1);};
   /* A step that asks for a tap waits for the real control, not a Next button. */
@@ -16081,6 +16090,7 @@ function tourGo(i){
       card.querySelector('.tourfoot').insertAdjacentHTML('beforeend',
         '<button type="button" class="btn btn-primary" id="tourNext2">Continue</button>');
       card.querySelector('#tourNext2').onclick=()=>tourGo(i+1);}}
+  {const b=card.querySelector('.tourbar i');if(b)requestAnimationFrame(()=>{b.style.width=Math.round((i+1)/N*100)+'%';});}
   requestAnimationFrame(tourPlace);
   /* Scrolling into view can land a beat later on iPhone: measure again once it settles. */
   /* A game page can jump back to its top after it opens, so bring the target back if it did. */
@@ -16096,7 +16106,7 @@ function tourPlace(){
   const frame=document.getElementById('tour').offsetParent||document.querySelector('.phone');
   const fb=frame.getBoundingClientRect(), W=fb.width, H=fb.height;
   const el=tourEl(st);
-  document.querySelectorAll('.tour-lift').forEach(n=>{if(n!==el)n.classList.remove('tour-lift');});
+  document.querySelectorAll('.tour-lift').forEach(n=>{n.style.clipPath='';if(n!==el)n.classList.remove('tour-lift');});
   if(el)el.classList.add('tour-lift');
   if(!el){
     const noTarget=!st.sel;            /* a plain card step dims everything on purpose */
@@ -16104,15 +16114,29 @@ function tourPlace(){
     [1,2,3].forEach(n=>panels[n].style.cssText='width:0;height:0');
     ring.classList.add('off');
     tourDock(card,'bottom');return;}
-  const vr=el.getBoundingClientRect(), pad=8;
+  let vr=el.getBoundingClientRect();const pad=8;
   /* Frame-relative, not viewport-relative. */
+  /* A list row draws only its bottom line, so the line above it belongs to the row before. Reach up to that line too,
+     so the space above and below the row's lines is the same (Joseph Spanti, 24 Dec 2026). */
+  {const cs=getComputedStyle(el),bb=parseFloat(cs.borderBottomWidth)||0,bt=parseFloat(cs.borderTopWidth)||0,pv=el.previousElementSibling;
+    if(bb&&!bt&&pv&&(parseFloat(getComputedStyle(pv).borderBottomWidth)||0)){vr={left:vr.left,top:vr.top-bb,width:vr.width,height:vr.height+bb,right:vr.right,bottom:vr.bottom};}}
   const r={left:vr.left-fb.left,top:vr.top-fb.top,width:vr.width,height:vr.height};
   let x=Math.max(0,r.left-pad), y=Math.max(0,r.top-pad),
         w=Math.min(W-x,r.width+pad*2), hh=Math.min(H-y,r.height+pad*2);
   /* A wide target (a row, a card) gets a spotlight as wide as the tour card below it,
      so the two line up (Joseph, 5 Dec 2026). */
   /* A bottom tab keeps to its own width, so the spotlight never touches the next tab's name (Joseph Spanti, 20 Dec 2026). */
-  if(el.closest('#tabs')){x=r.left;w=r.width;}
+  if(el.closest('#tabs')){const tp=5;x=Math.max(0,r.left-tp);w=Math.min(W-x,r.width+tp*2);}   /* a little room either side of the name (21 Dec 2026) */
+  /* A tab or the Pay & play bar sits on the bottom bar: the highlight starts at the bar's top line, never above it (Joseph Spanti, 24 Dec 2026). */
+  const bar=el.closest('#tabs')||el.closest('#rsvpBar');
+  if(bar){const bt=bar.getBoundingClientRect().top-fb.top,bot=y+hh;if(y<bt){y=bt;hh=Math.max(0,bot-y);}}
+  /* The page's own top bar stays on top, as when you scroll: the highlight starts under it and the part of the target
+     behind it is hidden, so on a small phone nothing is drawn over the title (as TRIAL, Safari checks, 25 Dec 2026). */
+  {const scr=el.closest('.screen');let cb=0;
+   if(scr)scr.querySelectorAll('*').forEach(n=>{if(n.contains(el)||el.contains(n))return;const ps=getComputedStyle(n).position;if(ps!=='sticky'&&ps!=='fixed')return;
+     const b=n.getBoundingClientRect();if(b.height&&b.top-fb.top<H*0.15&&b.bottom-fb.top<H*0.5)cb=Math.max(cb,b.bottom-fb.top);});
+   if(cb&&y<cb){const bot=y+hh;y=cb;hh=Math.max(0,bot-y);
+     const cut=cb+fb.top-el.getBoundingClientRect().top;if(cut>0)el.style.clipPath=`inset(${cut}px -40px -40px -40px)`;}}
   if(r.width>W*0.6){const cw=Math.min(W-32,400),cx0=(W-cw)/2;if(cw>w){x=cx0;w=cw;}}
   panels[0].classList.remove('dim');
   panels[0].style.cssText=`left:0;top:0;width:${W}px;height:${y}px`;
@@ -16126,7 +16150,8 @@ function tourPlace(){
      than a white square cut out of the header. */
   const br=parseFloat(getComputedStyle(el).borderRadius)||0;
   const rad=br>=Math.min(r.width,r.height)/2-1 ? '999px' : (br+pad)+'px'; /* follows a pill button's shape, never an oval (Joseph Spanti, 20 Dec 2026) */
-  ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${rad}`;
+  /* Only the card's buttons work: the highlight itself catches taps, so nothing under it opens (Joseph Spanti, 24 Dec 2026). */
+  ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${rad};pointer-events:${st.tap||st.tapOk?'none':'auto'}`;
   /* The spotlight always stays on. Removing the dim when a hit test failed is what left the
      tour with no highlight on iPhone, where that test is unreliable inside the preview frame.
      If the target really can't be tapped, a Continue button appears so nobody is stuck. */
