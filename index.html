@@ -1544,6 +1544,10 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 .tourdots{display:flex;gap:5px;margin-bottom:14px}
 .tourdots i{width:6px;height:6px;border-radius:var(--radius-full);background:var(--grey-300)}
 .tourdots i.on{width:18px;background:var(--action)}
+/* Walkthrough progress is a bar that fills, for players and hosts alike, instead of dots (Joseph Spanti, 24 Dec 2026; MAIN from 29 Dec 2026). */
+.tourbar{height:6px;border-radius:var(--radius-full);background:var(--grey-300);margin-bottom:14px;overflow:hidden}
+.tourbar i{display:block;height:100%;border-radius:inherit;background:var(--action);transition:width .25s ease}
+@media (prefers-reduced-motion:reduce){.tourbar i{transition:none}}
 .tourtap{display:inline-flex;align-items:center;gap:7px;margin-top:14px;
   font-size:var(--text-sm);font-weight:700;color:var(--action)}
 .tourtap .i{width:17px;height:17px}
@@ -2647,7 +2651,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
 .c3mdot{width:14px;height:14px;border-radius:50%;background:#C8372D;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .c3meet .c3nm{color:#C8372D}
 .c3ground.far .c3pl,.c3ground .c3pl:not(.foc){opacity:0;pointer-events:none}
-.c3ground.edit .c3pl{cursor:grab;touch-action:none}.c3av img{-webkit-user-drag:none;user-select:none;pointer-events:none}.c3pl.pick .c3av{box-shadow:0 0 0 3px var(--green-500),0 4px 10px rgba(2,30,25,.25)}.c3pl.lift{z-index:5;opacity:.9}.c3pl.lift .c3av{transform:scale(1.15)}
+.c3av img{-webkit-user-drag:none;user-select:none;pointer-events:none}.c3pl.pick .c3av{box-shadow:0 0 0 3px var(--green-500),0 4px 10px rgba(2,30,25,.25)}.c3pl.lift{z-index:5;opacity:.9}.c3pl.lift .c3av{transform:scale(1.15)}
 .c3edit{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;justify-content:center;z-index:2}.c3stage.editing .c3way,.c3stage.editing .c3views{display:none}
 .c3ehint{pointer-events:none;z-index:3;position:absolute;top:10px;left:10px;right:10px;text-align:center;font-size:12.5px;color:var(--text-secondary);background:rgba(255,255,255,.92);border-radius:999px;padding:6px 10px}.c3ground.far .c3meet .c3nm{opacity:0}
 .c3walk{position:absolute;width:0;height:0;opacity:0}.c3route{display:none}.c3walk.on{opacity:1}
@@ -4497,6 +4501,10 @@ input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
 .lhrow .main span .lhmoney{display:inline!important;font-size:inherit!important;font-weight:600!important;color:var(--text-primary)!important;font-variant-numeric:tabular-nums}
 .lhbtn{width:96px;height:36px;border-radius:99px;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;padding:0;cursor:pointer;box-sizing:border-box}
 .lhbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* Hosts, option A (24 Dec 2026): a warning when the Paid to host has no PayID, as TRIAL. */
+.lhtx .main span.ptno{color:var(--apricot-700);font-weight:600}
+.ptwarn{appearance:none;width:100%;display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border:0;border-radius:var(--radius-xl);background:var(--apricot-50);color:var(--apricot-900);font:inherit;font-size:var(--text-sm);text-align:left}
+button.ptwarn{cursor:pointer}.ptwarn svg{flex:none;width:18px;height:18px;margin-top:1px;stroke:var(--apricot-700)}
 .lhbtn.conf{background:var(--green-500);color:#fff;border:0}
 .lhbtn.paid{background:var(--green-50);color:var(--green-700);border:1.5px solid var(--green-200)}
 .lhbtn.wait{background:var(--apricot-50);color:var(--apricot-800);border:1.5px solid var(--apricot-200)}
@@ -4783,6 +4791,8 @@ h2.sec :is(.more,.hint,small,button,a),.fh :is(.more,.hint,small,button,a){text-
 .ecard .going .stack{align-self:center}
 .ecard{padding-bottom:13.45px}
 /* Card price at the bottom right, as in TRIAL (Joseph, 22 Dec 2026): Inter bold 16, one step above the 13 and 14 lines and under the 20 title. "0 going" and the price share one baseline. */
+/* The price in the game page's bottom bar: Inter bold 20, as TRIAL. Prices are Inter everywhere (Joseph Spanti, 22 Dec 2026). */
+.rinfo b.bprice{font-family:var(--body);font-size:20px;line-height:23px;font-variation-settings:normal;letter-spacing:0}
 .ecard .going .gprice{margin-left:auto;flex:none;padding-left:8px;font-family:var(--body);font-size:16px;line-height:24px;font-weight:700;font-variation-settings:normal;letter-spacing:0;color:var(--text-strong)}
 /* With faces in the going row, the 24px faces are its top and bottom edge, so the 10 and 16 are measured to them. */
 .ecard:has(.going .stack span) .going{margin-top:8px}
@@ -8059,7 +8069,7 @@ function renderMyGames(){const el=document.getElementById('myGames');if(!el)retu
        empty state here just pushes them down. The section goes quiet and All games leads.
        The button is only for a sport with nothing at all in it (Joseph, 8 Dec 2026). */
     const anyOther=games.some(g=>!isSched(g)&&!isPast(g)&&!isYours(g)&&inArea(g)&&(sport==='all'||g.sport===sport)&&matchWhen(g)&&passFilt(g));
-    el.innerHTML=anyOther?'':`<div class="list">${emptyState(EI.cal,'No games yet','Games you join will show up here.','<button class="btn btn-secondary btn-md" data-scrollto="listTitle">Discover games</button>')}</div>`;
+    el.innerHTML=anyOther?'':`<div class="list">${emptyState(EI.cal,'No games yet','Games you join will show up here.','<button class="btn btn-secondary btn-md" data-scrollto="listTitle">Show all games</button>')}</div>`;
     el.dataset.quiet=anyOther?'1':'';}
   else if(!mine.length)
     el.innerHTML=out+`<div class="list">${emptyState(EI.search,'Nothing matches','Try another sport, or clear the filter.','<button class="btn btn-secondary btn-md" id="myClear">Clear filter</button>')}</div>`;
@@ -8721,21 +8731,16 @@ function c3Html(g,r,plan,N){
   h+=`<div class="c3park" style="left:${cpx}px;top:${cpy}px"></div>`;/* no Car park text: it squashes in the tilted entry view (Joseph Spanti, 18 Dec 2026) */
   const ccx=cl.x+cl.w/2,front=Gm.lastY+18;
   h+=`<div class="c3pin c3meet" style="left:${ccx}px;top:${cl.y+cd+88}px;transform:translateZ(2px)"><div class="c3bb" data-c3bb><span class="c3mdot"></span><span class="c3nm">Meet here</span></div></div>`;
-  /* route: car park, up to the path in front of the courts, along to your court (or the clubhouse when sitting out) */
-  const tx=me&&Gm.pos[me]?Gm.pos[me].x+cw/2:ccx,ty=me&&Gm.pos[me]?Gm.pos[me].y+ch-8:cl.y+cd+30;
-  const pts=[[cpx+150,cpy+10],[cpx+150,front+26],[ccx,front+26],[ccx,front],[tx,front],[tx,ty]];
-  h+=`<svg class="c3route" width="${Gm.W}" height="${Gm.H}"><path id="c3Path" d="${pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ')}"/></svg>`;
   /* players: faces on every court, shown only up close */
   Object.entries(Gm.pos).forEach(([c,p])=>{const cc=cs[+c-1];if(!cc)return;[cc.A,cc.B].forEach((sd,si)=>sd.slice(0,2).forEach((nm,k)=>{
     const px=p.x+(k?42:12),py=p.y+(si?112:44);
     h+=`<div class="c3pin c3pl" data-c3pc="${c}" data-ri="${r.ri}" data-ci="${+c-1}" data-sd="${si?'B':'A'}" data-n="${esc(nm)}" style="left:${px}px;top:${py}px"><span class="c3sh"></span><div class="c3bb" data-c3bb><span class="avatar c3av${nm==='You'?' you':''}">${ini(nm)}${face(nm)}</span><span class="c3nm">${esc(pFirst(nm))}</span><span class="c3stem"></span></div></div>`;}));});
-  h+=`<div class="c3walk" id="c3Walk" style="left:${pts[0][0]}px;top:${pts[0][1]}px"><span></span></div>`;
   return {html:h,Gm,L};}
 function c3Mount(g,r,plan,N,stage){
+  /* Court map is for looking only (Joseph Spanti, 24 Dec 2026, BOTH): the old drag-and-swap editor, the route
+     animation and the unused side views were taken out on 29 Dec 2026. Players are moved in Edit courts. */
   const {html,Gm}=c3Html(g,r,plan,N);hmEdit=false;
-  stage.innerHTML=`<div class="c3cam" id="c3Cam"><div class="c3ground" id="c3Ground" style="width:${Gm.W}px;height:${Gm.H}px;left:${-Gm.W/2}px;top:${-Gm.H/2}px">${html}</div></div>
-    
-    <div class="c3tip" id="c3Tip" hidden><b id="c3Tb"></b><span id="c3Ts"></span></div>`;
+  stage.innerHTML=`<div class="c3cam" id="c3Cam"><div class="c3ground" id="c3Ground" style="width:${Gm.W}px;height:${Gm.H}px;left:${-Gm.W/2}px;top:${-Gm.H/2}px">${html}</div></div>`;
   /* Horizontal only (Joseph Spanti, 18 Dec 2026, proposal): two flat views, Above and Court, in a short wide
      stage sized to the venue; the view switch sits above the stage and Show me the way below it. */
   stage.parentElement.querySelectorAll(':scope>.c3views').forEach(e=>e.remove());
@@ -8744,51 +8749,29 @@ function c3Mount(g,r,plan,N,stage){
   stage.style.height=Math.max(176,Math.min(232,Math.round(Gm.H*fit()+12)))+'px';
   const me=r.court&&Gm.pos[r.court]?r.court:null,focusX=me?Gm.pos[me].x+cw/2:Gm.club.x+Gm.club.w/2,focusY=me?Gm.pos[me].y+ch/2:Gm.club.y+80;
   const near=(Gm.club.x+Gm.club.w/2+focusX)/2;
-  const V={top:()=>({rx:0,rz:0,s:fit(),cx:Gm.W/2,cy:Gm.H/2}),side:()=>({rx:72,rz:0,s:Math.min(1,fit()*1.8),cx:near,cy:focusY+40}),
-    arrive:()=>({rx:58,rz:-18,s:Math.min(1.1,fit()*2.1),cx:near,cy:focusY+80}),edit:()=>{const cs2=Object.entries(Gm.pos).filter(([c])=>+c<=(r.courts||0)).map(([,p])=>p);if(!cs2.length)return V.top();
-      const x0=Math.min(...cs2.map(p=>p.x)),x1=Math.max(...cs2.map(p=>p.x))+cw,y0=Math.min(...cs2.map(p=>p.y)),y1=Math.max(...cs2.map(p=>p.y))+ch;
-      return {rx:0,rz:0,s:Math.min(1.6,sw()/(x1-x0+40),((stage.clientHeight||300)-96)/(y1-y0+16)),cx:(x0+x1)/2,cy:(y0+y1)/2-6};},
+  const V={top:()=>({rx:0,rz:0,s:fit(),cx:Gm.W/2,cy:Gm.H/2}),
     /* The entry (18 Dec 2026): zoomed in on the car park, the way in and the clubhouse, half turned toward your court. */
     /* Faces the entrance (18 Dec 2026): standing in the car park looking up at the clubhouse front. */
     entry:()=>({rx:52,rz:0,s:Math.min(1.1,fit()*2.6),cx:Gm.club.x+Gm.club.w/2,cy:Gm.club.y+190}),
     me:()=>({rx:32,rz:-90,s:Math.min(sw()/(ch*1.08),(stage.clientHeight||190)/(cw*1.3)),cx:focusX,cy:focusY})};
-  let view='arrive',turn=0,focC=null;
-  const set=(k,cxO,cyO)=>{if(k==='arrive'||k==='side')k='top';view=k;const v=V[k]();const cx=cxO??v.cx,cy=cyO??v.cy;
+  let view='top',turn=0,focC=null;
+  const set=(k,cxO,cyO)=>{view=k;const v=V[k]();const cx=cxO??v.cx,cy=cyO??v.cy;
     cam.style.transform=`scale(${v.s}) rotateX(${v.rx}deg) rotateZ(${v.rz+turn}deg) translate(${Gm.W/2-cx}px,${Gm.H/2-cy}px)`;
     G.querySelectorAll('[data-c3bb]').forEach(b=>b.style.transform=`rotateZ(${-(v.rz+turn)}deg) rotateX(${-v.rx}deg) scale(${k==='me'?Math.min(1,1/v.s):k==='entry'?Math.max(1,1.15/v.s):1})`);
-    G.classList.toggle('far',k!=='me'&&k!=='edit');G.classList.toggle('entry',k==='entry');G.classList.toggle('top',k==='top');G.classList.toggle('edit',k==='edit');
+    G.classList.toggle('far',k!=='me');G.classList.toggle('entry',k==='entry');G.classList.toggle('top',k==='top');
     /* Court view shows the faces on the one court you're looking at, not its neighbours (17 Dec 2026). */
-    const foc=k==='me'?(cxO!=null?focC:(me||1)):null;G.querySelectorAll('.c3pl').forEach(p=>p.classList.toggle('foc',k==='edit'||+p.dataset.c3pc===foc));
+    const foc=k==='me'?(cxO!=null?focC:(me||1)):null;G.querySelectorAll('.c3pl').forEach(p=>p.classList.toggle('foc',+p.dataset.c3pc===foc));
     };
   
-  G.addEventListener('click',e=>{if(view==='edit')return;const c=e.target.closest('[data-c3c]');if(!c)return;focC=+c.dataset.c3c;const p=Gm.pos[focC];turn=0;haptic('tap');set('me',p.x+cw/2,p.y+ch/2);
+  G.addEventListener('click',e=>{const c=e.target.closest('[data-c3c]');if(!c)return;focC=+c.dataset.c3c;const p=Gm.pos[focC];turn=0;haptic('tap');set('me',p.x+cw/2,p.y+ch/2);
 });
   /* drag sideways to turn */
-  let dx=null;stage.onpointerdown=e=>{if(view==='edit'||e.target.closest('button'))return;dx=e.clientX;dx0=0;};
+  let dx=null;stage.onpointerdown=e=>{if(e.target.closest('button'))return;dx=e.clientX;dx0=0;};
   let dx0=0;stage.onpointermove=e=>{if(dx==null)return;dx0=e.clientX-dx;};
   stage.onpointerup=stage.onpointercancel=()=>{if(dx==null)return;const d=dx0;dx=null;dx0=0;cam.style.transition='';if(Math.abs(d)>40&&api.onSwipe)api.onSwipe(d<0?1:-1);};
   set('top');
-  /* Host editing (Joseph Spanti, 17 Dec 2026): the plan seen flat from above with every player on the game's
-     courts. Drag a face onto another, or tap one then the other, to swap them. Undo from the toast. */
-  let pick=null,drag=null;
-  const ref=el=>({ri:+el.dataset.ri,ci:+el.dataset.ci,sd:el.dataset.sd,n:el.dataset.n});
-  const doSwap=(a,b)=>{if(!a||!b||a===b)return;const before=JSON.stringify(teamPlan);if(swapPlayers(ref(a),ref(b))){haptic('success');
-      if(g.courtsShared)g.courtsChanged=true;const A=pFirst(a.dataset.n),B=pFirst(b.dataset.n);(opts.onEdit||(()=>{}))();
-      toastUndo(`Swapped ${A} and ${B}.`,()=>{teamPlan=JSON.parse(before);(opts.onEdit||(()=>{}))();});}};
-  const opts={};
   G.addEventListener('dragstart',e=>e.preventDefault());
-  G.addEventListener('pointerdown',e=>{if(view!=='edit')return;const p=e.target.closest('.c3pl');if(!p)return;e.stopPropagation();drag={el:p,x:e.clientX,y:e.clientY,moved:false};});
-  addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const dx2=e.clientX-drag.x,dy2=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx2,dy2)<8)return;drag.moved=true;drag.el.classList.add('lift');drag.el.style.translate=`${dx2/(V.edit().s)}px ${dy2/(V.edit().s)}px`;});
-  addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('lift');d.el.style.translate='';
-    if(d.moved){d.el.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY);d.el.style.pointerEvents='';const to=t&&t.closest('.c3pl');if(to&&to!==d.el)doSwap(d.el,to);return;}
-    if(pick&&pick!==d.el){const a=pick;pick=null;a.classList.remove('pick');doSwap(a,d.el);}else if(pick===d.el){pick=null;d.el.classList.remove('pick');}else{pick=d.el;d.el.classList.add('pick');haptic('tap');}});
-  const api={opts,view(k){turn=0;const t=stage.querySelector('#c3Tip'),p=stage.querySelector('#c3Path'),w=stage.querySelector('#c3Walk');if(t)t.hidden=true;if(p)p.classList.remove('on');if(w)w.classList.remove('on');stage.dataset.run=String(+(stage.dataset.run||0)+1);set(k);},edit(on){turn=0;set(on?'edit':'top');},way(){const p=stage.querySelector('#c3Path'),w=stage.querySelector('#c3Walk'),tip=stage.querySelector('#c3Tip');if(!p)return;turn=0;set('top');
-    const run=String(+(stage.dataset.run||0)+1);stage.dataset.run=run;const L0=p.getTotalLength(),m=Math.round(L0*.15);p.classList.add('on');w.classList.add('on');tip.hidden=false;
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,st=performance.now(),dur=reduce?1:5000;
-    const step=n=>{if(stage.dataset.run!==run)return;const t=Math.min(1,(n-st)/dur),q=p.getPointAtLength(t*L0);w.style.left=q.x+'px';w.style.top=q.y+'px';const left=Math.round((1-t)*m);
-      stage.querySelector('#c3Tb').textContent=me?(left>2?`Court ${me} · ${left} m`:`You're at court ${me}`):(left>2?`Clubhouse · ${left} m`:"You're at the clubhouse");
-      stage.querySelector('#c3Ts').textContent=t<.3?'Head up from the car park':t<.6?'Past the clubhouse, the meet point':me&&left>2?`Court ${me} is ahead`:me?(r.partner.length?`${andList(r.partner.map(pFirst))} is on your side`:'This is your court'):'Wait here for the next round';
-      if(t<1)requestAnimationFrame(step);else if(api.onWayDone)api.onWayDone();};requestAnimationFrame(step);}};return api;}
+  const api={view(k){turn=0;set(k);}};return api;}
 
 
 /* Host court map (Joseph Spanti, 17 Dec 2026): hosts get a simple flat map, players keep the 3D view.
@@ -8973,7 +8956,6 @@ function openCourtMap(g,ri=0,edit=false){
       document.querySelectorAll('[data-hmai]').forEach(b=>b.onclick=()=>{if(b.dataset.hmai===hmAiChip)return;haptic('tap');ask(b.dataset.hmai,b.dataset.hmai);});
       const af=document.getElementById('hmAiForm');if(af)af.onsubmit=e=>{e.preventDefault();const i=document.getElementById('hmAiText');const t=i.value.trim();if(!t)return;i.value='';hmAiChip=null;ask(t);};}
     else{const st=document.getElementById('c3Stage');const c3=c3Mount(g,r,plan,N,st);
-     const canEdit=!!document.getElementById('c3Ed')&&r.host&&isHost(g)&&plan===teamPlan;
      st.parentElement.querySelectorAll(':scope>.c3way,:scope>.c3car').forEach(e=>e.remove());
      /* Carousel (Joseph Spanti, 18 Dec 2026, proposal): three slides, the venue, the entry, your court. It plays
         on its own, moving on every 5 seconds and looping back to the start; pause sits left of the dots and play
@@ -8994,11 +8976,7 @@ function openCourtMap(g,ri=0,edit=false){
      document.getElementById('c3Pause').onclick=()=>{haptic('tap');playing=false;clearTimeout(timer);paint();};
      document.getElementById('c3Play').onclick=()=>{haptic('tap');if(playing)return;playing=true;go(si+1);};
      go(0);
-     if(canEdit){const ed=document.getElementById('c3Ed');
-       const enter=()=>{st.classList.add('editing');c3.edit(true);st.insertAdjacentHTML('beforeend',`<p class="c3ehint" id="c3Eh">Drag or tap two players to swap them</p><div class="c3edit" id="c3Eb"><button type="button" class="btn btn-primary btn-sm" id="c3Done">Done moving</button></div>`);
-         document.getElementById('c3Done').onclick=()=>{st.classList.remove('editing');document.getElementById('c3Eh').remove();document.getElementById('c3Eb').remove();c3.edit(false);};};
-       ed.onclick=()=>{haptic('tap');enter();};
-       c3.opts.onEdit=()=>{draw();const st2=document.getElementById('c3Stage');if(st2&&!st2.classList.contains('editing'))document.getElementById('c3Ed').click();try{paintTeams&&paintTeams();}catch(err){}};}}
+     }
     const sc=document.getElementById('cmScroll');if(sc){const m=sc.querySelector('[data-mine]');const x=m?+m.getAttribute('x')+37:sc.scrollWidth/2;sc.scrollLeft=Math.max(0,x-sc.clientWidth/2);}};
   draw();
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
@@ -9024,6 +9002,8 @@ const STREET_NO={'Burleigh Heads':'27','Robina':'19','Southport':'12','Nerang':'
 /* Street, suburb and postcode, without the state: everyone here is in Queensland. */
 function addrText(g){const st=venueOf(g).street;if(g.venueOpen)return st;const m=st.match(/^(.*), (.*) [A-Z]{2,3} (\d{4})$/);if(!m)return st.replace(/ QLD\b/,'');const no=STREET_NO[g.venue];return `${no?no+' ':''}${m[1]}, ${m[2]} ${m[3]}`;}
 const durText=g=>lenText(+g.dur||90);
+/* The time row shows the start and finish, "5:00 to 6:30pm", not how long (Joseph Spanti, 20 Dec 2026 rule; as TRIAL, 29 Dec 2026). */
+const timeSpan=g=>{const f=addMins(g.time,+g.dur||90),s=String(g.time);return `${s.slice(-2)===String(f).slice(-2)?s.slice(0,-2):s} to ${f}`;};
 /* Players see the host's flat price here; the service fee is added in the payment step, so this line
    never says fees are included (22 Dec 2026). Players never see the amount Campa keeps
    (Joseph, 8 Dec 2026). Hosts still see the full breakdown on their payout screens. */
@@ -9208,7 +9188,8 @@ function hubHTML(){const gp=wallet.gp,hosted=games.filter(isHost).filter(g=>payO
     ${PASSES_ON?`<div class="toggle"><span>Sell a group pass<small>e.g. 10 games for the price of 9</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Sell a group pass"></button></div>`:''}
   </div>`;}
 function wireHub(root,redraw){
-  root.querySelectorAll('[data-hubpaid]').forEach(b=>b.onclick=()=>{const [id,n]=b.dataset.hubpaid.split('|');const g=games.find(x=>x.id===+id);if(!g)return;const p=payOf(g);p.paid=[...(p.paid||[]),n];p.pending=(p.pending||[]).filter(x=>x!==n);toast(`${n}'s payment confirmed. They're in.`);redraw();});
+  root.querySelectorAll('[data-hubpaid]').forEach(b=>b.onclick=()=>{const [id,n]=b.dataset.hubpaid.split('|');const g=games.find(x=>x.id===+id);if(!g)return;const p=payOf(g);p.paid=[...new Set([...(p.paid||[]),n])];p.pending=(p.pending||[]).filter(x=>x!==n);redraw();
+    toastUndo(`${n}'s payment confirmed.`,()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast('Undone.');redraw();});});
   root.querySelectorAll('[data-gpid]').forEach(b=>b.onclick=()=>push({type:'getpaid',step:'payid',m:'bank'}));
   root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>toast(b.dataset.act));}
 
@@ -9415,7 +9396,7 @@ function syncAlertBar(g){
    to your money. */
 function syncCancelBar(g){const hd=document.querySelector('#screen-game .detail-head');if(!hd)return;hd.querySelectorAll('.cxbar').forEach(x=>x.remove());
   if(!g.cancelled)return;const paid=g.mine==='in'&&!iPending(g)&&payOf(g).mode!=='free';
-  hd.insertAdjacentHTML('beforeend',`<div class="cxbar" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span><b>Cancelled${g.cancelReason?': '+esc(g.cancelReason):''}</b><small>${paid?'Your payment is refunded automatically.':'Everyone who replied has been told.'}</small></span></div>`);}
+  hd.insertAdjacentHTML('beforeend',`<div class="cxbar" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span><b>Cancelled${g.cancelReason?': '+esc(g.cancelReason):''}</b><small>${paid?'You got Campa credit, or ask for a refund.':payOf(g).mode==='free'?'Everyone who replied has been told.':'Everyone who paid got Campa credit.'}</small></span></div>`);}
 function renderDetail(){setTimeout(fixHeads,0);
   const g=current; if(!g) return;
   syncAlertBar(g);syncCancelBar(g);
@@ -9455,7 +9436,7 @@ function renderDetail(){setTimeout(fixHeads,0);
     <!-- The essentials first: when, where, how much (Joseph, 7 Dec 2026). The going bar is
          gone; spots left sit in the line under the title and in Who's playing. -->
     <div class="drule dtoprule"></div>
-    <div class="irow" data-field="time">${DI.clock}<div class="it"><b>${longDate(g).replace(/ · /,', ')}, ${g.time}</b><span>${durText(g)}${g.series?' · Every week':''}</span></div></div>
+    <div class="irow" data-field="time">${DI.clock}<div class="it"><b>${longDate(g).replace(/ · /,', ')}, ${timeSpan(g)}</b>${g.series?'<span>Every week</span>':''}</div></div>
     <div class="vrow"><button type="button" class="irow venuebtn" data-field="venue" data-view="venue" aria-label="${esc(venueOf(g).name)}, ${esc(addrText(g))}. Venue details">${DI.pin}<div class="it"><b>${esc(venueOf(g).name)}</b><span>${esc(addrText(g))}</span></div></button>${g.venueOpen?'':`<button type="button" class="vcopy" data-copyaddr="${g.id}" aria-label="Copy address">${VCOPY_I}</button>`}</div>
     <div class="irow" data-field="price">${DI.card}<div class="it"><b>${priceParts(g)[0]}</b><span>${paidLine(g)}</span></div>${payOf(g).mode!=='free'?`<button type="button" class="infobtn" id="payInfo" aria-label="How payment works for this game">${INFO_I}</button>`:''}</div>
     ${g.chargeFailed&&g.mine==='in'&&!iPaid(g)&&!iPending(g)?`<div class="payself failnote" role="status"><b>Your payment didn't go through</b><span>${esc(wallet.card||'Your card')} was declined when a spot opened. Pay ${money(dueOf(g))} by ${esc(g.payBy||'11:00am')} to keep your spot, or it goes to ${g.wait[0]?esc(g.wait[0]):'the next person'} on the waitlist.</span></div>`:''}
@@ -9525,11 +9506,10 @@ function renderDetail(){setTimeout(fixHeads,0);
   const nm=document.getElementById('nightMap'); if(nm) nm.addEventListener('click',()=>openCourtMap(g));
   document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.note;if(g.sentNotes&&g.sentNotes[k]){unsendNote(g,k);return;}sendNote(g,k);}));
   const sn=document.getElementById('sendNow'); if(sn) sn.addEventListener('click',()=>orgTool(g,'send'));
-  document.querySelectorAll('[data-markpaid]').forEach(b=>b.addEventListener('click',()=>{const p=payOf(g),n=b.dataset.markpaid;p.paid=[...(p.paid||[]),n];p.pending=(p.pending||[]).filter(x=>x!==n);toast(`${n}'s payment confirmed. They're in.`);renderDetail();}));
+  document.querySelectorAll('[data-markpaid]').forEach(b=>b.addEventListener('click',()=>hmPaidNow(g,b.dataset.markpaid)));
   /* Confirmed a transfer by mistake (Joseph, 6 Dec 2026): tap Paid to undo. Only for transfers
      the host confirms by hand; card payments are refunds, not undo. */
-  document.querySelectorAll('[data-unpaid]').forEach(b=>b.addEventListener('click',()=>{const p=payOf(g),n=b.dataset.unpaid;
-    confirmBox(`Undo ${n}'s payment?`,`${esc(n)} goes back to waiting for you to confirm their transfer. They keep their spot for now, and nothing is sent to them.`,'Undo payment',()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast(`${n} marked as not paid yet.`);renderDetail();});}));
+  document.querySelectorAll('[data-unpaid]').forEach(b=>b.addEventListener('click',()=>hmUnpaidNow(g,b.dataset.unpaid)));
   const ptr=document.querySelector('#detail [data-payto]'); if(ptr) ptr.addEventListener('click',()=>hmOpenHosts(g));
   hmBindMain(g);
   const dp=document.getElementById('declinePay'); if(dp) dp.addEventListener('click',()=>{const p=payOf(g);const n=g.in.find(x=>(p.pending||[]).includes(x));if(!n)return;confirmBox(`Release ${n}'s spot?`,`${esc(n)} said they transferred but nothing has arrived. They will be told, and everyone on the waitlist is told the spot is free.`,'Release spot',()=>{g.in=g.in.filter(x=>x!==n);p.pending=p.pending.filter(x=>x!==n);offerNext(g);renderDetail();},true);});
@@ -9647,14 +9627,14 @@ function drawRsvp(g){
   const btn=(v,label,cls='btn-primary')=>`<button class="btn ${cls} btn-md" data-v="${v}">${label}</button>`;
   const link=(v,label)=>`<button class="link" data-v="${v}">${label}</button>`;
   let info,act,sub='',confirmed=false,pending=false;
-  const price=`<b>${amt}</b><span>${g.in.length} of ${g.cap} in</span>`;
+  const price=`<b class="bprice">${amt}</b><span>${g.in.length} of ${g.cap} in</span>`;
   /* A game that has happened: just the outcome, muted, no buttons (Joseph, 5 Dec 2026). */
   const past=isPast(g)&&!g.cancelled;
   const jg=!past&&!host&&!g.mine&&!g.cancelled?gameGroup(g):null;
   if(jg){const gr=jg.g,org=gr.organiser&&gr.organiser!=='You'?gr.organiser:'the host';
     if(!jg.invited&&gr.privacy==='Private'&&gr.requested){info=`<b>Request sent</b><span>${esc(org)} will let you know</span>`;act='';}
-    else if(!jg.invited&&gr.privacy==='Private'){info=`<b>${amt}</b><span>Members only. Ask to join first</span>`;act=btn('joingrp','Ask to join');}
-    else{info=`<b>${amt}</b><span>Join the group to play</span>`;act=btn('joingrp',jg.invited?'Accept invite':'Join group');}
+    else if(!jg.invited&&gr.privacy==='Private'){info=`<b class="bprice">${amt}</b><span>Members only. Ask to join first</span>`;act=btn('joingrp','Ask to join');}
+    else{info=`<b class="bprice">${amt}</b><span>Join the group to play</span>`;act=btn('joingrp',jg.invited?'Accept invite':'Join group');}
   } else if(past){const wasIn=g.in.includes('You')||g.mine==='in';
     const myR=gameRatings[g.id];
     info=wasIn?`<span class="pring">${TICK}</span><span class="ptxt"><b>Played</b><span>${myR?`You rated ${CARD_STAR}${myR.stars}`:`${DAYS[g.day%7]} \u00b7 ${g.time} \u00b7 ${esc(g.venue)}`}</span></span>`
@@ -9705,13 +9685,13 @@ function drawRsvp(g){
     act=btn('msghost','Message','btn-outline');
   } else if(left<=0&&!host){
     /* A host who isn't playing never sees Join waitlist on their own game (design audit F02, 23 Dec 2026). */
-    info=`<b>${amt}</b><span>Full · ${g.wait.length} waiting</span>`;
+    info=`<b class="bprice">${amt}</b><span>Full · ${g.wait.length} waiting</span>`;
     act=btn('in','Join waitlist');
     sub='';
   } else {
     /* The price always sits on the left; the button stays short. */
     const payBtn=!host&&paid&&!iPaid(g);
-    info=host?`<b>Hosting</b><span>${g.in.length} of ${g.cap} in</span>`:ginvFor(g)?`<b>${amt}</b><span>${esc(ginvFor(g).from)} invited you</span>`:price;
+    info=host?`<b>Hosting</b><span>${g.in.length} of ${g.cap} in</span>`:ginvFor(g)?`<b class="bprice">${amt}</b><span>${esc(ginvFor(g).from)} invited you</span>`:price;
     /* Join is for groups now; a game is played (Joseph, 11 Dec 2026). */
     act=host&&left<=0?'':btn('in',host?"I'm playing too":payBtn?'Pay &amp; play':"I'm in");
     sub=g.mine==='maybe'?`You said maybe earlier. It does not hold a spot. ${link('maybe','Remove')}`:'';
@@ -10153,7 +10133,7 @@ const NOTIF_LEAD=`Only games you're in or waiting on, and only when something im
    offer expires in 2 hours (g.offered.expires), so email genuinely does arrive too late
    to act on. That asymmetry is the honest argument for saying yes, and it is a stronger
    one than pressure. No guilt, no fake urgency, no hiding the way out. */
-const ALERT_FINE=`Leave them off and the urgent ones go to your email only, nothing to your phone. A spot offer lasts 2 hours, so email often arrives after it has gone.`;
+const ALERT_FINE=`Leave them off and urgent alerts come by email only. An open spot goes to whoever claims it first, so email can be too late.`;
 /* iPhone web push only works once the app is on the Home Screen. That instruction
    used to sit above the button, where it read as an objection and cost 187px of
    height. It belongs after the tap, when it is the next step rather than a reason
@@ -10324,8 +10304,7 @@ function cancelGame(g,reason,note){
     c.msgs.push({who:'You',text:'Game cancelled: '+reason+(note?'. '+note:'')});}
   const p=payOf(g);
   const paid=(p.paid||[]).filter(n=>n!=='You');
-  if(p.mode!=='free'&&p.mode!=='venue'&&paid.length) toast(`Cancelled. ${paid.length} payment${paid.length>1?'s':''} refunded to the original card.`);
-  else if(p.mode==='venue'&&paid.length) toast(`Cancelled. Everyone has been told. Remember to send back the ${paid.length} transfer${paid.length>1?'s':''} you received.`,'warn');
+  if(p.mode!=='free'&&paid.length) toast('Game cancelled. Everyone who paid got Campa credit.');
   else toast('Cancelled. Everyone has been told.');
   if((p.paid||[]).includes('You')&&p.mode!=='venue'){/* host's own share is not a payment */}
   p.paid=[];p.pending=[];
@@ -10372,15 +10351,18 @@ function hostPayments(g){const m=hmPay(g),hs=hmHostNames(g),pt=payToOf(g),pct=m.
 function shareSlide(dir){const b=document.getElementById('shareBody');if(!b)return;b.classList.remove('slidel','slider');void b.offsetWidth;b.classList.add(dir>0?'slider':'slidel');setTimeout(()=>b.classList.remove('slidel','slider'),320);}
 function shareBackTo(fn){const b=document.getElementById('shareBack');if(!b)return;b.classList.toggle('hidden',!fn);b.onclick=fn?()=>{b.classList.add('hidden');fn();shareSlide(-1);}:null;}
 function hmSheetOn(k){const s=document.querySelector('#shareBody .mhmsheet');return !!s&&!document.getElementById('sharePop').classList.contains('hidden')&&(!k||s.dataset.k===k);}
-function hmPaidNow(g,n){const p=payOf(g);p.paid=[...new Set([...(p.paid||[]),n])];p.pending=(p.pending||[]).filter(x=>x!==n);toast(`${n}'s payment confirmed. They're in.`);renderDetail();}
-function hmUnpaidNow(g,n){const p=payOf(g);confirmBox(`Undo ${n}'s payment?`,`${esc(n)} goes back to waiting for you to confirm their transfer. They keep their spot for now, and nothing is sent to them.`,'Undo payment',()=>{p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];toast(`${n} marked as not paid yet.`);renderDetail();});}
+/* Confirm and Paid both offer Undo in the message for 5 seconds, with no question first: the player keeps their spot and isn't told (Joseph Spanti, 24 Dec 2026, Undo everywhere, BOTH; as TRIAL). */
+function hmRepaint(g){renderDetail();if(hmSheetOn('players'))hmSheetMain(g,'players');}
+function hmPaidNow(g,n,quiet){const p=payOf(g);p.paid=[...new Set([...(p.paid||[]),n])];p.pending=(p.pending||[]).filter(x=>x!==n);if(quiet)toast('Undone.');else toastUndo(`${n}'s payment confirmed.`,()=>hmUnpaidNow(g,n,true));hmRepaint(g);}
+function hmUnpaidNow(g,n,quiet){const p=payOf(g);p.paid=(p.paid||[]).filter(x=>x!==n);p.pending=[...new Set([...(p.pending||[]),n])];if(quiet)toast('Undone.');else toastUndo(`${n} marked as not paid.`,()=>hmPaidNow(g,n,true));hmRepaint(g);}
 /* The pop-ups behind each Manage row. Players holds the list that used to sit on the page, transfers to check first. */
 function hmSheetMain(g,k){const m=hmPay(g),pt=payToOf(g);let t,h;
   if(k==='players'){t='Players';const rows=[...m.pend,...m.payers.filter(n=>!m.pend.includes(n))];
     h=`${m.payers.length>=10?`<label class="search lhsearch">${LH_I.search}<input type="search" class="lhq" placeholder="Search ${m.payers.length} players" aria-label="Search players" autocomplete="off"></label>`:''}
     ${rows.length?`<div class="lhcard lhplist"><div class="lhhead">Players · <span class="lhcount">${rows.length}</span></div>${rows.map(n=>{const ok=(m.p.paid||[]).includes(n),nm=n==='You'?'You':n;
       /* Paid is a small tag where Confirm sits; undo a bank transfer from the ⋮ menu (Joseph Spanti, 24 Dec 2026). */
-      const tag=ok?'<em class="ptag">Paid</em>':`<button type="button" class="lhbtn conf" data-markpaid="${esc(n)}">Confirm</button>`;
+      /* A bank transfer's Paid is a pressed button, the same size and place as Confirm: tap it to mark as not paid (option B with C, 24 Dec 2026). */
+      const tag=ok?(m.venue?`<button type="button" class="lhbtn paid" style="cursor:pointer" data-unpaid="${esc(n)}" aria-pressed="true" aria-label="${esc(nm)} has paid. Tap to mark as not paid">${LH_TK}Paid</button>`:'<em class="ptag">Paid</em>'):`<button type="button" class="lhbtn conf" style="cursor:pointer" data-markpaid="${esc(n)}">Confirm</button>`;
       return `<div class="lhtx lhrow" data-q="${esc(nm.toLowerCase())}"><div class="avatar sm">${ini(n)}${face(n)}</div><div class="main"><b>${esc(nm)}</b><span><b class="lhmoney">${money(m.each)}</b> · ${ok?(m.venue?'Bank transfer':'Card'):'Bank transfer'}${!ok&&(m.p.nr||[]).includes(n)?'<em class="ptag bad">Not received</em>':''}</span></div>${tag}<button type="button" class="lhkeb" data-lhkeb="${esc(n)}" aria-label="More for ${esc(nm)}">${LH_I.kebab}</button>${!ok&&(m.p.nr||[]).includes(n)?'<p class="lhnr">Not received. Their spot is released in 24 hours unless it arrives.</p>':''}</div>`;}).join('')}<p class="lhempty lhnone hidden">No player matches that.</p></div>`:'<p class="hmlead">Nobody has joined yet. Players show here as they join.</p>'}
     ${m.pend.length?'<p class="hint" style="margin:12px 0 0">Confirm each transfer once it\'s in your account. If one doesn\'t arrive, use the player\'s ⋮ menu.</p>':''}`;}
   else if(k==='pay'){t='Payments';h=`<button type="button" class="lhset lhpayto" data-mhm-go="hosts"><span class="lhic sm">${LH_I.hosts}</span><div class="main"><b>Players pay ${pt==='You'?'you':esc(pt)}</b><span>Hosts and Paid to</span></div>${edBtn()}</button>
@@ -10392,7 +10374,7 @@ function hmSheetMain(g,k){const m=hmPay(g),pt=payToOf(g);let t,h;
   if(!hmSheetOn())shareOpener=document.activeElement;shareBackTo(null);
   document.getElementById('shareTitle').textContent=t;
   const body=document.getElementById('shareBody');body.innerHTML=`<div class="mhmsheet" data-k="${k}">${h}</div>`;
-  body.querySelectorAll('[data-markpaid]').forEach(b=>b.onclick=()=>{hmPaidNow(g,b.dataset.markpaid);hmSheetMain(g,'players');});
+  body.querySelectorAll('[data-markpaid]').forEach(b=>b.onclick=()=>hmPaidNow(g,b.dataset.markpaid));
   body.querySelectorAll('[data-unpaid]').forEach(b=>b.onclick=()=>hmUnpaidNow(g,b.dataset.unpaid));
   body.querySelectorAll('[data-mhm-give]').forEach(b=>b.onclick=()=>{closeShare();toast(`${money(m.each)} credit given to ${b.dataset.mhmGive}.`);});
   body.querySelectorAll('[data-mhm-go="hosts"]').forEach(b=>b.onclick=()=>{closeShare();hmOpenHosts(g);});
@@ -10413,15 +10395,18 @@ function hostsView(v){const g=games.find(x=>x.id===v.gid);if(!g)return {title:'H
   const canGo=n=>(g.hosts||[]).some(h=>h.n===n)&&n!==grp.organiser&&n!==g.poster;
   const fc=n=>`<span class="avatar lhface">${ini(n)}${face(n)}</span>`;
   const sh=!!v.sheet,again=()=>{route();try{renderHome();}catch(_){}if(sh)hmOpenHosts(g);};
+  /* Paid to warning (Hosts option A, Joseph Spanti, 24 Dec 2026, BOTH): the game takes bank transfers, they go to you, and you have no PayID yet. Other hosts are sample people, taken as set up. */
+  const pm=payOf(g),noPayid=pt==='You'&&(pm.mode==='venue'||(pm.mode!=='free'&&pm.bank))&&!wallet.gp.payid;
   const keb=(n,lab)=>`<button type="button" class="lhkeb" data-hkeb="${esc(n)}" aria-haspopup="dialog" aria-label="More for ${esc(lab)}">${LH_I.kebab}</button>`;
   return {title:'Hosts',html:`<h2 class="sec" style="margin-top:0">Paid to</h2>
-    <div class="lhcard" style="margin-top:0"><div class="lhtx">${fc(pt)}<div class="main"><b>${esc(pt)}</b><span>${role(pt)}</span></div>${hs.length>1?'<button type="button" class="btn btn-secondary btn-sm" id="ptEdit" aria-label="Edit who players pay">Edit</button>':''}</div></div>
+    <div class="lhcard" style="margin-top:0"><div class="lhtx">${fc(pt)}<div class="main"><b>${esc(pt)}</b><span${noPayid?' class="ptno"':''}>${noPayid?'No PayID yet':role(pt)}</span></div>${hs.length>1?'<button type="button" class="btn btn-secondary btn-sm" id="ptEdit" aria-label="Edit who players pay">Edit</button>':''}</div></div>${noPayid?`<button type="button" class="ptwarn" id="ptGetpaid">${LH_WARN}<span>Add your PayID in Settings, Get paid, so players can pay you by bank transfer.</span></button>`:''}
     <h2 class="sec" style="margin-top:22px">Hosts</h2>
     <div class="lhcard" style="margin-top:0">${hs.map(n=>`<div class="lhtx">${fc(n)}<div class="main"><b>${esc(n)}</b><span>${role(n)}</span></div>${canGo(n)?keb(n,n):''}</div>`).join('')}${inv.map(n=>`<div class="lhtx">${fc(n)}<div class="main"><b>${esc(n)}</b><span>Invited to co-host</span></div>${keb(n,n)}</div>`).join('')}</div>
     <h2 class="sec" style="margin-top:22px">Add a co-host</h2>
     <label class="search" style="margin:0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="hsQ" type="search" autocomplete="off" placeholder="Search by name" aria-label="Search everyone on Campa by name" maxlength="40"></label>
     <div id="hsRes"></div>`,
   after(){
+    const gpw=document.getElementById('ptGetpaid');if(gpw)gpw.onclick=()=>{if(sh)closeShare();push({type:'getpaid',step:'payid',m:'bank'});};
     const ed=document.getElementById('ptEdit');
     if(ed)ed.onclick=()=>{if(!sh)shareOpener=ed;document.getElementById('shareTitle').textContent='Paid to';
       document.getElementById('shareBody').innerHTML=`<p class="hint" style="margin:0 0 6px">Players who join from now pay this host. Anyone who's already paid stays paid to who they paid.</p>
@@ -10466,6 +10451,7 @@ function hmBindMain(g){const box=document.querySelector('#detail [data-mhm]');if
   /* An open Players pop-up shows the new numbers after a change. */
   if(hmSheetOn('players'))hmSheetMain(g,'players');}
 const LH_TK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const LH_WARN='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>';
 const LH_I=(()=>{const i=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;return {
   msg:i('<path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5z"/>'),late:i('<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>'),
   hosts:i('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
@@ -10797,7 +10783,7 @@ function teamsHTML(g){
   const side=(arr,ri,ci,sd)=>`<div class="side" data-zone="1" data-ri="${ri}" data-ci="${ci}" data-sd="${sd}">${arr.map(n=>chip(n,ri,ci,sd)).join('')}${isHost(g)&&sd!=='BENCH'?'<span class="plrgap">Open spot</span>'.repeat(Math.max(0,half-arr.length)):''}</div>`;
   const noun=golf?'groups':RACKET[k]?'courts':'teams';
   let html=`<div class="teams${ed?' editing':''}"><div class="teamtop">${ed?`<b>${pl.edited?'Edited by you':'Balanced by level'}</b><span class="ttacts"><button type="button" class="link" id="teamUndo"${teamUndo.length?'':' disabled'}>${UNDO_I}Undo</button>${pl.edited?'<button type="button" class="link" id="teamReset">Reset</button>':''}</span>`
-    :isHost(g)?`<b>${pl.edited?'Set by you':'Drafted by level'}</b>`
+    :isHost(g)?`<b>${pl.edited?'Set by you':'Balanced by level'}</b>`
     :`<b>${pl.edited?'Set by the host':'Balanced by level'}</b>`}</div>${isHost(g)&&!ed&&!g.courtsShared?'<p class="draftnote">Only you can see these until you share them.</p>':''}${isHost(g)&&!ed?`<button type="button" class="btn btn-secondary" id="editCourts">${PEN_I}Edit ${noun}</button>`:''}`;
   /* Courts first, one round at a time, with the rounds as a switch on top (Joseph, 6 Dec 2026). */
   if(teamRound>=pl.rounds.length)teamRound=0;
@@ -12269,7 +12255,7 @@ const VIEWS={
       <button class="sheetopt" data-act="Link copied.">${'<svg class="i" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'}Copy link</button>
       <button class="sheetopt" data-act="Would open WhatsApp with the link.">${'<svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'}WhatsApp</button>
       <button class="sheetopt" data-act="Would open Messages with the link.">${'<svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'}Messages</button>
-      <p class="hint" style="margin-top:12px">People who open the link can reply In with just a name, no account needed.</p>`,
+      <p class="hint" style="margin-top:12px">The link opens the game. New people sign up first, then land on it.</p>`,
       after(){document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>toast(b.dataset.act));}};
   },
   'share-group'(v){return {title:'Invite people',html:`<p style="margin:0 0 12px"><b>${esc(v.name)}</b></p>
@@ -12338,7 +12324,7 @@ const VIEWS={
         <label class="field req"><span>Display name</span><input name="name" value="${esc(me.name)}" autocomplete="nickname" aria-required="true"></label><p class="reqnote"><b>*</b> Required</p>
         <label class="field"><span>Location</span><select name="area">${opts(AREAS.map(a=>[a,a]),me.area)}</select></label>
         <label class="field"><span>Gender (optional)</span><select name="gender" aria-describedby="genderHint">${opts([['','Choose'],['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['none','Prefer not to say']],me.gender||'')}</select></label>
-        <p class="hint" id="genderHint" style="margin:-4px 0 12px">Used to suggest women's, men's or mixed games, and to help hosts arrange courts. Never shown on your profile.</p>
+        <p class="hint" id="genderHint" style="margin:-4px 0 12px">Only the hosts of games you join use this, to help arrange courts, like mixed doubles. It's never shown to anyone. You can skip it.</p>
         <label class="field"><span>Short bio <em class="count" id="bioCount">${me.bio.length}/140</em></span><textarea name="bio" maxlength="140">${esc(me.bio)}</textarea></label>
         <label class="field"><span>How far will you travel?</span><select name="radius">${opts([['5','Up to 5 km'],['10','Up to 10 km'],['15','Up to 15 km'],['25','Up to 25 km'],['50','Up to 50 km'],['100','Up to 100 km']],me.radius)}</select></label>
       </form>
@@ -12864,7 +12850,7 @@ function syncMe(){
    const nd=document.getElementById('pfNudge');if(nd){nd.classList.toggle('hidden',!miss.length);
     document.getElementById('pfRing').innerHTML=`<i style="width:${pct}%"></i>`;
     document.getElementById('pfNudgeT').textContent=`Your profile is ${pct}% done`;
-    document.getElementById('pfNudgeSub').textContent=miss.length?`Add ${miss.join(' and ')} for better game matches.`:'';
+    document.getElementById('pfNudgeSub').textContent=miss.length===1&&miss[0]==='gender'?'Add your gender to help hosts arrange courts.':miss.length?`Add ${miss.join(' and ').replace('gender','your gender')} to finish your profile.`:'';
     nd.setAttribute('aria-label',`Your profile is ${pct}% done. Finish your profile`);}}
   {const sa=document.querySelector('#tab-settings .setprofile .avatar');if(sa)sa.innerHTML=esc(myIni())+face(me.name);}
   try{const tp=document.getElementById('tab-profile');if(tp&&!tp.classList.contains('hidden'))renderProfile();}catch(e){}
@@ -13819,7 +13805,7 @@ function openPay(g,mode){
     b.innerHTML=`<div class="paylines infolist"><div><span>Cost</span><b>${priceText(g,true).replace(/<\/?b>/g,'')}</b></div>
       <div><span>Dropping out</span><b>${isHost(g)?'Players let you know, or drop out in the app.':p.mode!=='venue'?refText(g):'Let the host know as early as you can.'}</b></div>
       <div><span>${isHost(g)?'Player spots':'Your spot'}</span><b>${isHost(g)?'A player is in once their payment is confirmed.':p.mode==='venue'?'Only once the host confirms your transfer.':'Only once your payment has gone through.'}</b></div><div><span>Waitlist</span><b>${isHost(g)?'Free to join. Players are only charged if they claim a spot. When one opens, everyone waiting is told and the first to claim it gets it.':'Free to join. You\'re never charged unless you claim a spot. If one opens, everyone waiting is told and the first to claim it gets it.'}</b></div>
-      <div><span>Cancelled game</span><b>Everyone is refunded automatically.</b></div></div>
+      <div><span>Cancelled game</span><b>Everyone who paid gets Campa credit, or a refund if they ask.</b></div></div>
       <button class="btn btn-primary btn-block" id="payOk">Got it</button>`;
     show2();document.getElementById('payOk').onclick=closePay;return;}
   if(p.mode==='venue'){t.textContent='Pay the host';const grp=groups.find(x=>x.name===g.group)||{};const org=grp.organiser||'the host';
@@ -14098,17 +14084,20 @@ function openShare(o){
   shareOpener=document.activeElement;
   const I={copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',sms:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'};
   let title,sub,sport,link,hint,what,srcObj;
-  if(o.type==='game'){const g=games.find(x=>x.id===o.id);srcObj=g;title=g.title;sub=`${DAYS[g.day%7]} ${g.time} · ${g.venue} · ${spotsText(g)}`;sport=g.sport;link=LINK_HOST+'/g/'+tok(g.id);hint='Anyone with the link can reply In with just a name. No account needed.';what=canInvite(g)?'Invite players':'Share game';}
+  if(o.type==='game'){const g=games.find(x=>x.id===o.id);srcObj=g;title=g.title;sub=`${DAYS[g.day%7]} ${g.time} · ${g.venue} · ${spotsText(g)}`;sport=g.sport;link=LINK_HOST+'/g/'+tok(g.id);hint='The link opens this game. New people sign up first, then land on it.';what=canInvite(g)?'Invite players':'Share game';}
   else{const g=groups.find(x=>x.name===o.name)||invites.find(x=>x.group===o.name)||{sport:'all',members:''};srcObj=g;title=o.name;sub=`${mem(g.members)} · ${g.privacy||''}`;sport=g.sport;link=LINK_HOST+'/j/'+tok(o.name);hint=g.privacy==='Private'?'People who use this link ask to join. A host approves them.':'Anyone with the link can join.';what='Invite people';}
   document.getElementById('shareTitle').textContent=what;
   document.getElementById('shareBody').innerHTML=`<div class="lpv"><div class="th">${ico(sport)}${picSm(srcObj)}</div><div class="main"><b>${esc(title)}</b><span>${esc(sub)}</span><span>${link}</span></div></div>
     ${o.type==='game'&&canInvite(srcObj)?invSection(srcObj)+'<div class="orlink">Or share a link</div>':''}
-    <div class="shareopts">${[['copy','Copy link','Link copied.'],['wa','WhatsApp','Would open WhatsApp with the link.'],['sms','Messages','Would open Messages with the link.'],['mail','Email','Would open your email app with the link.']].map(([k,l,m])=>`<button type="button" data-sh="${m}"><span class="ic"><svg class="i" viewBox="0 0 24 24">${I[k]}</svg></span>${l}</button>`).join('')}</div>
+    <div class="shareopts">${[['copy','Copy link','copy'],['wa','WhatsApp','Would open WhatsApp with the link.'],['sms','Messages','Would open Messages with the link.'],['mail','Email','Would open your email app with the link.']].map(([k,l,m])=>`<button type="button" data-sh="${m}"><span class="ic"><svg class="i" viewBox="0 0 24 24">${I[k]}</svg></span>${l}</button>`).join('')}</div>
     ${o.type==='game'?`<div class="wapreview"><small>What your WhatsApp group sees</small><pre>${esc(waText(srcObj))}</pre><button type="button" class="link" id="seeGuest">See what someone without the app sees</button></div>`:''}
     <p class="hint">${hint}</p>`;
   const sg=document.getElementById('seeGuest'); if(sg) sg.onclick=()=>{closeShare();push({type:'guest',id:o.id});};
   if(o.type==='game'&&canInvite(srcObj)){invPick=new Set();bindInvSection(srcObj);}
-  document.querySelectorAll('#shareBody [data-sh]').forEach(b=>b.onclick=()=>{closeShare();toast(b.dataset.sh);});
+  /* Copy link really copies (as TRIAL). WhatsApp, Messages and Email stay as messages: MAIN's links are samples. */
+  document.querySelectorAll('#shareBody [data-sh]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.sh==='copy'){copyText('https://'+String(link).replace(/^https?:\/\//,'')).then(()=>{closeShare();toast('Link copied.');}).catch(()=>toast('Couldn\'t copy. Press and hold the link to copy it.','warn'));return;}
+    closeShare();toast(b.dataset.sh);});
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');
   document.getElementById('shareClose').focus({preventScroll:true});
 }
@@ -14535,7 +14524,7 @@ function openCancelSheet(g){
   document.getElementById('shareBody').innerHTML=
     `<p class="rpintro"><b>${esc(g.title)}</b>, ${esc(longDate(g))} ${esc(g.time)}.<br>`+
     `${told} player${told===1?'':'s'} who replied ${told===1?'is':'are'} told straight away`+
-    `${paid?', and card payments are refunded to the original card':xfer?'. Players paid you by transfer, so you will need to send that money back yourself':''}. This cannot be undone.</p>`+
+    `${paid||xfer?', and everyone who paid gets Campa credit, or a refund if they ask':''}. This can't be undone.</p>`+
     `<div role="radiogroup" aria-label="Reason">`+
     CXR.concat('Something else').map((r,i)=>
       `<button type="button" class="sheetopt rpopt" role="radio" aria-checked="false" data-cx="${i}"`+
@@ -15106,8 +15095,8 @@ function obRender(){
   let h='';
   if(key==='intro'){const SL=[
       ['tennis-2','Find a game near you','Social games near you, posted by local hosts. Filter by level and time.',['Sat 8:00am · Burleigh','2 spots left']],
-      ['pickleball-3','Tap In. That\'s it.','Skip the group chat scroll.<br>One tap and your spot is saved.',['You\'re in','4 of 4 going']],
-      ['basketball-2','Dropouts, sorted','Someone drops out and everyone<br>on the waitlist hears straight away.',['A spot just opened','Claim it']],
+      ['pickleball-3','Pay and you\'re in','Skip the group chat scroll.<br>Pay in the app and your spot is saved.',['You\'re in','4 of 4 going']],
+      ['basketball-2','Drop-outs, sorted','Someone drops out and everyone<br>on the waitlist hears straight away.',['A spot just opened','Claim it']],
       ['volleyball-1','Host, no chasing','Post once. Numbers, reminders,<br>payments and courts are handled.',['Courts by level','Paid $10']]];
     /* Photos, not illustrations (Joseph Spanti, 20 Dec 2026): option B, one photo per message, in img/onb. */
     const IMGS=['1','2','3','4'];
@@ -15234,7 +15223,7 @@ function obRender(){
     ${dobWheelHtml(dob)}
     <p class="dobage${ahead||(under&&ob.dobSet)?' bad':''}" id="obDobAge" role="status">${dobNote(age,ahead,ob.dobSet,under)}</p>
     <div class="onb-foot">${next('Continue',!ok)}</div>`;}
-  if(key==='gender') h=`<h1 id="onbTitle">What's your gender?</h1><p class="lead">This is how a host fills a women's, men's or mixed game and arranges courts. It never shows on your profile, and you can skip it.</p>
+  if(key==='gender') h=`<h1 id="onbTitle">What's your gender?</h1><p class="lead">Only the hosts of games you join use this, to help arrange courts, like mixed doubles. It's never shown to anyone. You can skip it.</p>
     <div class="obradios" role="radiogroup" aria-labelledby="onbTitle">${GENDERS.map(([v,t],i)=>`<button type="button" class="obradio" role="radio" aria-checked="${ob.gender===v}" tabindex="${ob.gender?(ob.gender===v?0:-1):(i===0?0:-1)}" data-ob="gender" data-v="${v}"><span class="rmark" aria-hidden="true"></span><span class="rtxt"><b>${t}</b></span></button>`).join('')}</div>
     <p class="hint" style="margin:14px 0 0">You can change this any time in Settings.</p>
     <div class="onb-foot">${next('Continue')}</div>`;
@@ -15293,7 +15282,7 @@ function obRender(){
   if(key==='invite') h=`<h1 id="onbTitle">Bring your players across</h1><p class="lead">Drop the link in your WhatsApp group. Players can reply In without making an account.</p>
     <div class="lpv" style="margin-bottom:16px"><div class="th">${ob.grpImg?`<img src="${esc(ob.grpImg)}" alt="">`:ico(document.getElementById('obGrpSport')?document.getElementById('obGrpSport').value:(ob.sports[0]||'tennis'))}</div><div class="main"><b>${esc(ob.grp||'Your group')}</b><span>${LINK_HOST}/j/${(ob.grp||'group').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,18)}</span></div></div>
     <div class="onb-foot"><button class="btn btn-secondary btn-block" data-ob="toast" data-v="Would open WhatsApp with the link.">${obIcon(OBI.wa)}Share to WhatsApp</button><button class="btn btn-secondary btn-block" data-ob="toast" data-v="Link copied.">${obIcon(OBI.link)}Copy link</button>${next('Continue')}</div>`;
-  if(key==='done'){const host=ob.role!=='player';const hs=ob.sports[0]||'tennis';h=`<div class="donehero"><img src="img/ev/${stockPick(hs,0)||'s6'}.webp" alt="" onerror="this.src='img/ev/s6.webp'"><span class="donetick">${obIcon(OBI.check)}</span></div><h1 id="onbTitle">You're all set${ob.name?', '+esc(ob.name.split(' ')[0]):''}</h1><p class="lead">${host?'Post your first game and the waitlist, reminders and courts are handled for you.':`We found games near you${ob.sports.length?' for '+ob.sports.slice(0,2).map(label).join(' and '):''}. Tap In on one to try it.`}</p>
+  if(key==='done'){const host=ob.role!=='player';const hs=ob.sports[0]||'tennis';h=`<div class="donehero"><img src="img/ev/${stockPick(hs,0)||'s6'}.webp" alt="" onerror="this.src='img/ev/s6.webp'"><span class="donetick">${obIcon(OBI.check)}</span></div><h1 id="onbTitle">You're all set${ob.name?', '+esc(ob.name.split(' ')[0]):''}</h1><p class="lead">${host?'Post your first game and the waitlist, reminders and courts are handled for you.':`We found games near you${ob.sports.length?' for '+ob.sports.slice(0,2).map(label).join(' and '):''}. Open one and tap Pay&nbsp;&amp;&nbsp;play. Your games show in Calendar.`}</p>
     <div class="onb-foot"><button class="btn btn-primary btn-block" data-ob="finish" data-v="tour">Start using ${BRAND}</button></div>`;}
   const same=ob._last===key,st=el.scrollTop,act=document.activeElement,actSel=act&&act.dataset&&act.dataset.ob?`[data-ob="${act.dataset.ob}"]${act.dataset.v?`[data-v="${act.dataset.v}"]`:''}${act.dataset.k?`[data-k="${act.dataset.k}"]`:''}`:null;ob._last=key;
   el.className='onb'+(key==='done'?' center':'')+((key==='intro'||key==='welcome')?' fb':'');
@@ -16055,7 +16044,7 @@ let tourAt=-1, tourTapTarget=null;
 function tourEl(st){ if(!st||!st.sel)return null;
   return [...document.querySelectorAll(st.sel)].find(n=>n.getBoundingClientRect().width>0)||null; }
 function tourEnd(){tourAt=-1;tourTapTarget=null;tourPayShut();tourGreenOff();
-  document.querySelectorAll('.tour-lift').forEach(n=>n.classList.remove('tour-lift'));
+  document.querySelectorAll('.tour-lift').forEach(n=>{n.style.clipPath='';n.classList.remove('tour-lift');});
   document.getElementById('tour').classList.add('hidden');
   window.removeEventListener('resize',tourPlace);
   window.removeEventListener('scroll',tourPlace,true);
@@ -16070,8 +16059,9 @@ function tourGo(i){
   tourAt=i;const st=TOUR()[i];tourPayShut();tourGreenOff();
   if(st.before)try{st.before();}catch(e){}
   const card=document.getElementById('tourCard');
-  const dots=TOUR().map((_,n)=>`<i class="${n===i?'on':''}"></i>`).join('');
-  card.innerHTML=`<div class="tourdots" aria-hidden="true">${dots}</div>
+  const N=TOUR().length,was=card.querySelector('.tourbar i'),from=was?was.style.width:null;
+  const prog=`<div class="tourbar" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${i+1}"><i style="width:${from||Math.round((i+1)/N*100)+'%'}"></i></div>`;
+  card.innerHTML=`${prog}
     <h2 id="tourTitle">${esc(st.t)}</h2>${st.html?st.html():''}<p>${esc(typeof st.b==='function'?st.b():st.b)}</p>
     ${st.tap?`<span class="tourtap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5a2 2 0 1 1 4 0v6"/><path d="M12 11V4a2 2 0 1 1 4 0v7"/><path d="M16 11V6a2 2 0 1 1 4 0v9a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-1l-2-3a1.6 1.6 0 0 1 2.6-1.9L8 13"/></svg>${esc(st.tap)}</span>`:''}
     <div class="tourfoot">
@@ -16079,8 +16069,12 @@ function tourGo(i){
       ${i>0?`<button type="button" class="tourback" id="tourBack" aria-label="Previous step"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>`:''}
       ${st.cta?`<button type="button" class="btn btn-primary" id="tourNext">${esc(st.cta)}</button>`:''}
     </div>`;
-  card.querySelector('#tourSkip').onclick=()=>{tourEnd();toast('Tour skipped. It is in Settings if you want it later.');};
-  const nx=card.querySelector('#tourNext'); if(nx)nx.onclick=()=>{tourGo(i+1);if(st.finish&&i+1>=TOUR().length)st.finish();};
+  card.querySelector('#tourSkip').onclick=()=>{tourEnd();toast('Tour skipped. You\'ll find it in Settings, under Show me around.');};
+  /* Next answers on the finger lifting as well as on the click, once, so one tap can't skip two steps (as TRIAL, Safari checks, 25 Dec 2026). */
+  const nx=card.querySelector('#tourNext'); if(nx){let done=false;const next=()=>{if(done||tourAt!==i)return;done=true;tourGo(i+1);if(st.finish&&i+1>=TOUR().length)st.finish();};
+    /* the click that follows a finger lift must not land on the next step's Next, which is drawn in the same place */
+    nx.onclick=()=>{if(performance.now()<(window.__tourLiftAt||0)+700)return;next();};
+    nx.onpointerup=e=>{if(e.pointerType!=='mouse'&&e.isPrimary){window.__tourLiftAt=performance.now();next();}};}
   /* Back: return to a clean Home first, then let the earlier step set itself up again. */
   const bk=card.querySelector('#tourBack'); if(bk)bk.onclick=()=>{stack=[];goTab('home');const h=document.querySelector('.ttabs [data-pane="h-games"]');if(h&&h.getAttribute('aria-selected')!=='true')h.click();tourGo(i-1);};
   /* A step that asks for a tap waits for the real control, not a Next button. */
@@ -16096,6 +16090,7 @@ function tourGo(i){
       card.querySelector('.tourfoot').insertAdjacentHTML('beforeend',
         '<button type="button" class="btn btn-primary" id="tourNext2">Continue</button>');
       card.querySelector('#tourNext2').onclick=()=>tourGo(i+1);}}
+  {const b=card.querySelector('.tourbar i');if(b)requestAnimationFrame(()=>{b.style.width=Math.round((i+1)/N*100)+'%';});}
   requestAnimationFrame(tourPlace);
   /* Scrolling into view can land a beat later on iPhone: measure again once it settles. */
   /* A game page can jump back to its top after it opens, so bring the target back if it did. */
@@ -16111,7 +16106,7 @@ function tourPlace(){
   const frame=document.getElementById('tour').offsetParent||document.querySelector('.phone');
   const fb=frame.getBoundingClientRect(), W=fb.width, H=fb.height;
   const el=tourEl(st);
-  document.querySelectorAll('.tour-lift').forEach(n=>{if(n!==el)n.classList.remove('tour-lift');});
+  document.querySelectorAll('.tour-lift').forEach(n=>{n.style.clipPath='';if(n!==el)n.classList.remove('tour-lift');});
   if(el)el.classList.add('tour-lift');
   if(!el){
     const noTarget=!st.sel;            /* a plain card step dims everything on purpose */
@@ -16119,15 +16114,31 @@ function tourPlace(){
     [1,2,3].forEach(n=>panels[n].style.cssText='width:0;height:0');
     ring.classList.add('off');
     tourDock(card,'bottom');return;}
-  const vr=el.getBoundingClientRect(), pad=8;
+  let vr=el.getBoundingClientRect();const pad=8;
   /* Frame-relative, not viewport-relative. */
+  /* A list row draws only its bottom line, so the line above it belongs to the row before. Reach up to that line too,
+     so the space above and below the row's lines is the same (Joseph Spanti, 24 Dec 2026). */
+  {const cs=getComputedStyle(el),bb=parseFloat(cs.borderBottomWidth)||0,bt=parseFloat(cs.borderTopWidth)||0,pv=el.previousElementSibling;
+    if(bb&&!bt&&pv&&(parseFloat(getComputedStyle(pv).borderBottomWidth)||0)){vr={left:vr.left,top:vr.top-bb,width:vr.width,height:vr.height+bb,right:vr.right,bottom:vr.bottom};}}
   const r={left:vr.left-fb.left,top:vr.top-fb.top,width:vr.width,height:vr.height};
   let x=Math.max(0,r.left-pad), y=Math.max(0,r.top-pad),
         w=Math.min(W-x,r.width+pad*2), hh=Math.min(H-y,r.height+pad*2);
   /* A wide target (a row, a card) gets a spotlight as wide as the tour card below it,
      so the two line up (Joseph, 5 Dec 2026). */
   /* A bottom tab keeps to its own width, so the spotlight never touches the next tab's name (Joseph Spanti, 20 Dec 2026). */
-  if(el.closest('#tabs')){x=r.left;w=r.width;}
+  if(el.closest('#tabs')){const tp=5;x=Math.max(0,r.left-tp);w=Math.min(W-x,r.width+tp*2);}   /* a little room either side of the name (21 Dec 2026) */
+  /* A tab or the Pay & play bar sits on the bottom bar: the highlight starts at the bar's top line, never above it (Joseph Spanti, 24 Dec 2026). */
+  const bar=el.closest('#tabs')||el.closest('#rsvpBar');
+  if(bar){const bt=bar.getBoundingClientRect().top-fb.top,bot=y+hh;if(y<bt){y=bt;hh=Math.max(0,bot-y);}}
+  /* The page's own top bar stays on top, as when you scroll: the highlight starts under it and the part of the target
+     behind it is hidden, so on a small phone nothing is drawn over the title (as TRIAL, Safari checks, 25 Dec 2026). */
+  {const scr=el.closest('.screen');let cb=0,pinned=false;
+   /* A target that is itself in a pinned bar (the + on Home, Back on a game) is never behind one. */
+   for(let a=el;a&&a!==scr;a=a.parentElement){const ps=getComputedStyle(a).position;if(ps==='sticky'||ps==='fixed'){pinned=true;break;}}
+   if(scr&&!pinned)scr.querySelectorAll('*').forEach(n=>{if(n.contains(el)||el.contains(n))return;const ps=getComputedStyle(n).position;if(ps!=='sticky'&&ps!=='fixed')return;
+     const b=n.getBoundingClientRect();if(b.height&&b.top-fb.top<H*0.15&&b.bottom-fb.top<H*0.5)cb=Math.max(cb,b.bottom-fb.top);});
+   if(cb&&y<cb){const bot=y+hh;y=cb;hh=Math.max(0,bot-y);
+     const cut=cb+fb.top-el.getBoundingClientRect().top;if(cut>0)el.style.clipPath=`inset(${cut}px -40px -40px -40px)`;}}
   if(r.width>W*0.6){const cw=Math.min(W-32,400),cx0=(W-cw)/2;if(cw>w){x=cx0;w=cw;}}
   panels[0].classList.remove('dim');
   panels[0].style.cssText=`left:0;top:0;width:${W}px;height:${y}px`;
@@ -16141,7 +16152,8 @@ function tourPlace(){
      than a white square cut out of the header. */
   const br=parseFloat(getComputedStyle(el).borderRadius)||0;
   const rad=br>=Math.min(r.width,r.height)/2-1 ? '999px' : (br+pad)+'px'; /* follows a pill button's shape, never an oval (Joseph Spanti, 20 Dec 2026) */
-  ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${rad}`;
+  /* Only the card's buttons work: the highlight itself catches taps, so nothing under it opens (Joseph Spanti, 24 Dec 2026). */
+  ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${rad};pointer-events:${st.tap||st.tapOk?'none':'auto'}`;
   /* The spotlight always stays on. Removing the dim when a hit test failed is what left the
      tour with no highlight on iPhone, where that test is unreliable inside the preview frame.
      If the target really can't be tapped, a Continue button appears so nobody is stuck. */

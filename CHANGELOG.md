@@ -4,6 +4,24 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b180 · 29 Dec 2026
+
+MAIN brought into line with rules already agreed for both apps (audit against TRIAL, items M01 to M13; Joseph, 29 Dec 2026).
+
+- Game pages show when a game finishes as well as when it starts: "Thu 12 Nov, 7:30 to 9:00pm".
+- The second intro slide says "Pay and you're in" instead of "Tap In", and the last sign-up screen says to tap Pay & play.
+- Cancelling a game: the question, the red strip, the message and Payment for this game all say everyone who paid gets Campa credit, or a refund if they ask, instead of "refunded automatically".
+- Hosts: Confirm and Paid on a bank transfer change straight away with Undo for 5 seconds, with no question first. Paid is a pressed light green button that marks the player as not paid when tapped.
+- Gender, in sign-up, Your profile and the Settings nudge, says it helps hosts arrange courts.
+- Court map is for looking only: the old way of moving players on it, the walking route and two unused views are gone from the code. Moving players stays in Edit courts.
+- Manage game, Hosts: when you're the Paid to host on a bank transfer game and have no PayID, it says "No PayID yet" with a link to Settings, Get paid.
+- Walkthrough: a bar that fills instead of dots, one tap moves one step, the highlighted part can't be tapped by mistake, and the highlight stays under the top bar and inside the bottom bar. Skipping says "You'll find it in Settings, under Show me around."
+- Alerts no longer says "A spot offer lasts 2 hours": an open spot goes to whoever claims it first.
+- Edit courts says "Balanced by level", not "Drafted by level".
+- The price in the bottom bar of a game is Inter bold 20, as in TRIAL.
+- Old words tidied: "Drop-outs", "Show all games", and share hints that no longer say new people reply In with just a name.
+- Share game: Copy link really copies the link.
+
 ## main-b179 · 29 Dec 2026
 
 - Create a password and Set a new password have a second box, Confirm password: it says "These don't match yet" or "Passwords match" as you type, and Continue won't go on until both are the same. Every password box has an eye button inside it to show or hide what's typed, in place of the Show password tick, on Welcome back too. Same as TRIAL (trial-b317; Joseph, 29 Dec 2026).
