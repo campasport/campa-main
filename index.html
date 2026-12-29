@@ -2,14 +2,26 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="description" content="Sport is better shared">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Campa">
+<meta property="og:title" content="Campa">
+<meta property="og:description" content="Sport is better shared">
+<meta property="og:url" content="https://main.playcampa.com/">
+<meta property="og:image" content="https://main.playcampa.com/img/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A big group of friends on a tennis court at night, racquets up">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="img/splash.webp" type="image/webp">
 <link rel="preload" as="font" type="font/woff" href="fonts/inter-regular.woff" crossorigin>
 <title>Campa preview, scrim applied</title>
@@ -808,7 +820,7 @@ fieldset.q legend{font-weight:700;font-size:var(--text-sm);padding:0 4px}
 .phone.kbup .onb{bottom:var(--kb,0px);box-shadow:0 0 0 100vmax var(--bg-primary)} /* the shadow keeps the screen behind hidden under the keyboard */
 /* While typing, the small link line (New to Campa? Sign up and the like) steps aside so the box you're typing in fits above Back and Continue on short phones. It's back as soon as the keyboard closes (29 Dec 2026). */
 .phone.kbup .onb-foot>.onb-skip{display:none}
-.phone.kbup .onb-foot{padding-top:12px}
+.phone.kbup .onb-foot{padding-top:12px;padding-bottom:24px}
 #sportPickBg{z-index:12}
 #sportPickPop{z-index:13}
 /* ---- Overlay headers: one pattern for every popup ----
@@ -1917,7 +1929,7 @@ h1.hasic{display:flex;align-items:center;gap:12px}
    markup; .onb is already the scroll container. The negative margins let the
    background span the container's 24px side padding. */
 .onb-foot{position:sticky;bottom:-24px;z-index:3;background:var(--bg-primary);
-  margin:auto -24px -24px;padding:12px 24px 24px}
+  margin:auto -24px -24px;padding:12px 24px calc(24px + env(safe-area-inset-bottom,0px))}
 .onb-foot.stuck{box-shadow:0 -1px 0 var(--grey-100)}
 .onb-nav .btn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 18px;height:var(--btn-lg);display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%}
 /* Optical centring, not box centring. The chevron's stroke occupies about a quarter of
@@ -2710,7 +2722,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
    shifts whenever the footer changes height. */
 .onb.fb .intro-slide .intro-art{flex:1 1 auto;min-height:0}
 .onb.fb .intro-slide .intro-panel{flex:0 0 auto;padding:24px 24px 4px}
-.intro-foot{flex:0 0 auto;padding:0 24px 20px;background:var(--bg-primary);
+.intro-foot{flex:0 0 auto;padding:0 24px calc(20px + env(safe-area-inset-bottom,0px));background:var(--bg-primary);
   display:flex;flex-direction:column;align-items:stretch;text-align:center}
 .onb.fb .intro-foot .intro-dots{margin:0 0 18px}
 .intro-foot .btn{margin:0 0 4px}
@@ -3619,14 +3631,16 @@ nav.tabs,.rsvp-bar{left:0;right:0;bottom:0;border-radius:0;border:0;border-top:1
    which is the classic mobile performance tax, and it was never carrying much. Instead
    the bar casts a soft shadow upward, onto the content passing underneath it, so the
    depth reads from the edge rather than from the surface. */
-nav.tabs{padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));
+nav.tabs{padding:8px 20px calc(8px + env(safe-area-inset-bottom,0px));
   background:#fff!important;
   /* border-top AND the shadow hairline were both drawing a line, so the edge read as 2px
      against the 1px line under the Your games / Discover tabs. One line only, same token. */
   border-top:0!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   box-shadow:0 -6px 16px -6px rgba(2,30,24,.10),0 -1px 0 var(--grey-100)!important}
-nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!important}
+/* 20px either side and 11px labels, as TRIAL (audit M15, Joseph, 29 Dec 2026). */
+nav.tabs button{font-size:11px!important;letter-spacing:.01em}
+nav.tabs.mini{padding:4px 20px calc(4px + env(safe-area-inset-bottom,0px))!important}
 /* 16px above and below (was 12px): the bar read as cramped. 64px of content plus the
    1px top line makes 81px; the odd pixel is the line, not uneven spacing. */
 .rsvp-bar{padding:16px 32px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:none}
