@@ -2,14 +2,26 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="description" content="Sport is better shared">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Campa">
+<meta property="og:title" content="Campa">
+<meta property="og:description" content="Sport is better shared">
+<meta property="og:url" content="https://main.playcampa.com/">
+<meta property="og:image" content="https://main.playcampa.com/img/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A big group of friends on a tennis court at night, racquets up">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="img/splash.webp" type="image/webp">
 <link rel="preload" as="font" type="font/woff" href="fonts/inter-regular.woff" crossorigin>
 <title>Campa preview, scrim applied</title>
@@ -808,7 +820,7 @@ fieldset.q legend{font-weight:700;font-size:var(--text-sm);padding:0 4px}
 .phone.kbup .onb{bottom:var(--kb,0px);box-shadow:0 0 0 100vmax var(--bg-primary)} /* the shadow keeps the screen behind hidden under the keyboard */
 /* While typing, the small link line (New to Campa? Sign up and the like) steps aside so the box you're typing in fits above Back and Continue on short phones. It's back as soon as the keyboard closes (29 Dec 2026). */
 .phone.kbup .onb-foot>.onb-skip{display:none}
-.phone.kbup .onb-foot{padding-top:12px}
+.phone.kbup .onb-foot{padding-top:12px;padding-bottom:24px}
 #sportPickBg{z-index:12}
 #sportPickPop{z-index:13}
 /* ---- Overlay headers: one pattern for every popup ----
@@ -829,7 +841,13 @@ fieldset.q legend{font-weight:700;font-size:var(--text-sm);padding:0 4px}
 /* Terms and Privacy open above the sign-up screens too (21 Dec 2026). */
 #docBg{z-index:70!important}#docPop{z-index:71!important}
 #docBody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:24px}
-#docBody h3{font-family:var(--display);font-size:var(--text-md);margin:18px 0 6px;color:var(--text-strong)}
+/* Reading style (Joseph, 27 Dec 2026, option A; MAIN from audit M20): Privacy Policy and Terms of Use are big Mona Sans
+   headings, the smaller headings under them dark Inter bold 16px with clear space above each. */
+#docBody h3{font-family:var(--body);font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-strong);font-variation-settings:normal;line-height:1.35;margin:30px 0 6px}
+#docBody h3:first-of-type{margin-top:8px}
+#docBody h2+h3{margin-top:14px}
+#docBody h2{font-family:var(--brand-face);font-variation-settings:'wdth' var(--wdth-title);font-size:20px;line-height:1.3;font-weight:700;margin:36px 0 2px;color:var(--text-strong)}
+#docBody h2:first-of-type{margin-top:8px}
 #docBody h3:first-of-type{margin-top:8px}
 #docBody p{margin:0 0 10px;font-size:var(--text-sm);line-height:1.55;color:var(--text-secondary)}
 .docnote{background:var(--apricot-50);border:1px solid var(--apricot-300);border-radius:var(--radius-xl);
@@ -1413,6 +1431,8 @@ nav.tabs button[data-tab="home"][aria-current="page"] .ico svg path[d^="M5 9"]{f
 .grules[open] summary::after{transform:rotate(-135deg)}
 .grules summary span{font-weight:400;color:var(--text-quaternary)}
 .grules[open] .rules{margin-top:8px}
+#shareBody.mmore{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}#shareBody.mmore.mmend{-webkit-mask-image:none;mask-image:none}
+.mmchip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:5;display:flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border:1px solid var(--border-secondary);border-radius:999px;background:var(--bg-primary);box-shadow:0 2px 8px rgba(2,30,24,.08);font:inherit;font-size:13px;font-weight:600;color:var(--text-secondary);cursor:pointer}.mmchip[hidden]{display:none}
 .sheetopt.danger{color:var(--alert)}.sheetopt svg{flex:0 0 auto}
 /* Built like the Going tag, a soft fill inside a visible outline, so the two read as a
    pair. Deliberately not green: Host is a role, and green in this app means a
@@ -1917,7 +1937,7 @@ h1.hasic{display:flex;align-items:center;gap:12px}
    markup; .onb is already the scroll container. The negative margins let the
    background span the container's 24px side padding. */
 .onb-foot{position:sticky;bottom:-24px;z-index:3;background:var(--bg-primary);
-  margin:auto -24px -24px;padding:12px 24px 24px}
+  margin:auto -24px -24px;padding:12px 24px calc(24px + env(safe-area-inset-bottom,0px))}
 .onb-foot.stuck{box-shadow:0 -1px 0 var(--grey-100)}
 .onb-nav .btn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 18px;height:var(--btn-lg);display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%}
 /* Optical centring, not box centring. The chevron's stroke occupies about a quarter of
@@ -2221,7 +2241,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .nyrow .nydbar .bar-label>span:last-child{flex:0 0 auto;margin-left:auto;padding-left:10px}
 #tab-notifications .nyrow .nydbar .bar-label>span:last-child{color:var(--fg-brand);font-weight:600}
 
-#tab-notifications .swipe-row{align-items:center}
+#tab-notifications .swipe-row{align-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform}
 /* Today in calendars: grey fill (no outline). The selected date's green style always wins. */
 .md.today,.wd.today{outline:none!important;background:rgba(2,30,24,.07)}
 .md.today[aria-pressed="true"],.wd.today[aria-pressed="true"]{background:var(--sel-bg)}
@@ -2710,7 +2730,7 @@ button.tmatch{cursor:pointer}.tmatch.mine{border-color:var(--green-300);backgrou
    shifts whenever the footer changes height. */
 .onb.fb .intro-slide .intro-art{flex:1 1 auto;min-height:0}
 .onb.fb .intro-slide .intro-panel{flex:0 0 auto;padding:24px 24px 4px}
-.intro-foot{flex:0 0 auto;padding:0 24px 20px;background:var(--bg-primary);
+.intro-foot{flex:0 0 auto;padding:0 24px calc(20px + env(safe-area-inset-bottom,0px));background:var(--bg-primary);
   display:flex;flex-direction:column;align-items:stretch;text-align:center}
 .onb.fb .intro-foot .intro-dots{margin:0 0 18px}
 .intro-foot .btn{margin:0 0 4px}
@@ -3312,7 +3332,7 @@ h3{font-family:var(--display);font-size:var(--text-md);font-weight:700;line-heig
 .cirow{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--border-secondary,#EAECEC)}
 .cirow .avatar{width:36px;height:36px;font-size:12px;flex:none}.cirow .pn{flex:1;min-width:0;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cibtn{min-width:84px;gap:4px}.cibtn svg{width:16px;height:16px}
-.cihint{margin:12px 0 14px}
+.cihint{margin:12px 0 14px;min-height:calc(2 * 1.5em)}
 .plr.picked{background:#fff;color:var(--text-primary);box-shadow:0 0 0 2.5px var(--green-500)}.plr.picked i{color:var(--text-tertiary)}
 /* Picked and just-moved players are light green, like a player making room during a drag (Joseph Spanti, 23 Dec 2026). */
 .plr.picked,.plr.lit,.plr.grab{background:var(--bg-brand-secondary);color:var(--fg-brand);box-shadow:0 2px 6px rgba(2,30,25,.2)}.plr.picked i,.plr.lit i,.plr.grab i{color:var(--fg-brand)}
@@ -3619,14 +3639,16 @@ nav.tabs,.rsvp-bar{left:0;right:0;bottom:0;border-radius:0;border:0;border-top:1
    which is the classic mobile performance tax, and it was never carrying much. Instead
    the bar casts a soft shadow upward, onto the content passing underneath it, so the
    depth reads from the edge rather than from the surface. */
-nav.tabs{padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));
+nav.tabs{padding:8px 20px calc(8px + env(safe-area-inset-bottom,0px));
   background:#fff!important;
   /* border-top AND the shadow hairline were both drawing a line, so the edge read as 2px
      against the 1px line under the Your games / Discover tabs. One line only, same token. */
   border-top:0!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   box-shadow:0 -6px 16px -6px rgba(2,30,24,.10),0 -1px 0 var(--grey-100)!important}
-nav.tabs.mini{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!important}
+/* 20px either side and 11px labels, as TRIAL (audit M15, Joseph, 29 Dec 2026). */
+nav.tabs button{font-size:11px!important;letter-spacing:.01em}
+nav.tabs.mini{padding:4px 20px calc(4px + env(safe-area-inset-bottom,0px))!important}
 /* 16px above and below (was 12px): the bar read as cramped. 64px of content plus the
    1px top line makes 81px; the odd pixel is the line, not uneven spacing. */
 .rsvp-bar{padding:16px 32px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:none}
@@ -5648,7 +5670,7 @@ window.SPLASH_PHOTO='img/splash.webp';
       <button class="toggle" data-view="privacy" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Privacy and blocking<small>Who sees you, blocked people</small></span></button>
       <button class="toggle" id="startTour" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m14.5 9.5-2 5-5 2 2-5z"/></svg><span>Show me around<small>A short tour of where things live</small></span></button><button class="toggle" id="replayOnb" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span>Replay sign-up<small>See the welcome screens again</small></span></button>
       <button class="toggle" data-view="help" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Help and feedback<small>Questions, problems and ideas</small></span></button>
-      <button class="toggle" data-act="Would show the privacy policy and terms." style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M8 13h8M8 17h5"/></svg><span>Privacy policy and terms<small>How we use your data</small></span></button><button class="toggle set-del" data-view="deleteacct" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span>Delete account<small>Permanently remove your account and data</small></span></button>
+      <button class="toggle" onclick="openDoc('all')" style="width:100%;border-left:0;border-right:0;border-top:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M8 13h8M8 17h5"/></svg><span>Privacy policy and terms<small>How we use your data</small></span></button><button class="toggle set-del" data-view="deleteacct" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;cursor:pointer"><svg class="i srowic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span>Delete account<small>Permanently remove your account and data</small></span></button>
     </div>
     <button class="btn btn-ghost btn-block" data-act="Would sign you out.">Sign out</button>
     <p class="hint" style="text-align:center;margin-top:8px">Version 0.2</p>
@@ -7352,16 +7374,37 @@ function restoreNote(tw){const src=TRASH_SRC.get(tw.dataset.tid),list=document.g
   else{const ic=tw.querySelector('.sicon,.avatar'),b=tw.querySelector('.main b'),sp=tw.querySelector('.main span');addNote(`<button class="row" data-kind="game">${ic?ic.outerHTML:''}<div class="main"><b>${esc(b.textContent)}</b><span>${esc(sp.textContent.split(' · ')[0])}</span></div></button>`);const d=list.querySelector('.swipe .unreaddot');if(d&&d.closest('.swipe')===list.querySelector('.swipe')){d.remove();swipeActs(list.querySelector('.swipe'));}}
   tw.remove();const t=TRASH_EL.querySelector('#trashList');if(t&&!t.children.length)t.outerHTML=`<div id="trashList">${emptyState(EI.search,'Trash is empty','Deleted alerts show here for 30 days.')}</div>`;
   updateNBadge();if(typeof applyNoteFilter==='function')applyNoteFilter();toast('Restored to Alerts.');}
+/* Swipe gesture, shared by Alerts and Trash (Joseph, 16 Dec 2026: the old one felt clunky).
+   It locks to sideways only after a clear sideways move, so scrolling never drags a row; it
+   follows the finger with a little give past the end; a quick flick opens or closes; and the
+   tap that ends a swipe never opens the alert or presses a button underneath. */
+function swipeGesture(root,widthOf){
+  const EASE='transform .26s cubic-bezier(.2,.8,.2,1)';
+  let cur=null,id=null,x0=0,y0=0,base=0,dx=0,axis=null,lastX=0,lastT=0,vel=0,quietUntil=0;
+  const set=(w,x,anim)=>{const r=w.querySelector('.swipe-row');if(!r)return;r.style.transition=anim?EASE:'none';r.style.transform=x?`translateX(${x}px)`:'';w.classList.toggle('open',x<0);};
+  const closeAll=ex=>root.querySelectorAll('.swipe.open').forEach(w=>{if(w!==ex)set(w,0,true);});
+  root.addEventListener('pointerdown',e=>{if(e.button>0)return;const w=e.target.closest('.swipe');if(!w||!root.contains(w)||e.target.closest('.swipe-acts'))return;
+    cur=w;id=e.pointerId;x0=lastX=e.clientX;y0=e.clientY;lastT=e.timeStamp;vel=0;dx=0;axis=null;base=w.classList.contains('open')?-widthOf(w):0;});
+  root.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==id)return;const mx=e.clientX-x0,my=e.clientY-y0;
+    if(!axis){if(Math.abs(mx)<8&&Math.abs(my)<8)return;axis=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';
+      if(axis==='y'){cur=null;return;}closeAll(cur);try{cur.setPointerCapture(id);}catch(_){}}
+    const W=widthOf(cur);let x=base+mx;
+    if(x<-W)x=-W-(-W-x)*0.25; if(x>0)x=x*0.15; dx=x;
+    const dt=e.timeStamp-lastT;if(dt>0)vel=0.7*((e.clientX-lastX)/dt)+0.3*vel;lastX=e.clientX;lastT=e.timeStamp;
+    set(cur,x,false);e.preventDefault();});
+  const end=e=>{if(!cur||(e&&e.pointerId!==id))return;const w=cur;cur=null;if(axis!=='x')return;
+    quietUntil=root._quiet=performance.now()+250;const W=widthOf(w);
+    const open=vel<-0.35?true:vel>0.35?false:dx<-W*0.4;set(w,open?-W:0,true);};
+  root.addEventListener('pointerup',end);root.addEventListener('pointercancel',end);
+  /* A tap on an open row just closes it. */
+  root.addEventListener('click',e=>{if(performance.now()<quietUntil){e.stopPropagation();e.preventDefault();return;}
+    const w=e.target.closest('.swipe.open');if(w&&!e.target.closest('.swipe-acts')){e.stopPropagation();e.preventDefault();set(w,0,true);}},true);
+  root.addEventListener('focusin',e=>{const w=e.target.closest('.swipe');if(w&&e.target.closest('.sa')){closeAll(w);set(w,-widthOf(w),true);}});
+  return {set,closeAll};
+}
 function initTrashSwipe(){const t0=TRASH_EL.querySelector('#trashList');if(t0)[...t0.children].filter(r=>r.classList.contains('row')).forEach(r=>{const ic=r.querySelector('.sicon'),b=r.querySelector('.main b'),sp=r.querySelector('.main span');r.outerHTML=trashRowHtml(ic?ic.outerHTML:'',b.textContent,sp.textContent);});
-  const W=88;let cur=null,x0=0,dx=0,drag=false,moved=false;
-  const set=(w,x,anim)=>{const r=w.querySelector('.swipe-row');r.style.transition=anim?'transform .2s ease':'none';r.style.transform=`translateX(${x}px)`;w.classList.toggle('open',x<0);};
-  const closeAll=ex=>TRASH_EL.querySelectorAll('.swipe.open').forEach(w=>{if(w!==ex)set(w,0,true);});
-  TRASH_EL.addEventListener('pointerdown',e=>{const w=e.target.closest('.swipe');if(!w||e.target.closest('.swipe-acts'))return;cur=w;x0=e.clientX;dx=0;drag=true;moved=false;closeAll(w);});
-  TRASH_EL.addEventListener('pointermove',e=>{if(!drag||!cur)return;dx=e.clientX-x0+(cur.classList.contains('open')?-W:0);if(Math.abs(e.clientX-x0)>6)moved=true;if(moved)set(cur,Math.max(-W,Math.min(0,dx)),false);});
-  const end=()=>{if(!drag||!cur)return;drag=false;if(moved)set(cur,dx<-W/2.5?-W:0,true);cur=null;};
-  TRASH_EL.addEventListener('pointerup',end);TRASH_EL.addEventListener('pointercancel',end);TRASH_EL.addEventListener('pointerleave',end);
-  TRASH_EL.addEventListener('click',e=>{const b=e.target.closest('[data-restore]');if(b){e.stopPropagation();restoreNote(b.closest('.swipe'));}});
-  TRASH_EL.addEventListener('focusin',e=>{const w=e.target.closest('.swipe');if(w&&e.target.closest('.sa')){closeAll(w);set(w,-W,true);}});}
+  if(TRASH_EL.dataset.swipewire)return;TRASH_EL.dataset.swipewire=1;swipeGesture(TRASH_EL,()=>88);
+  TRASH_EL.addEventListener('click',e=>{const b=e.target.closest('[data-restore]');if(b){e.stopPropagation();restoreNote(b.closest('.swipe'));}});}
 /* Alerts the app works out itself (payments to confirm, spots to fill, rate a game) are drawn again whenever anything
    changes, which used to bring back their unread dot and any you had deleted, so the badge got stuck. They now remember
    what you did, by a key that includes the detail: if the detail changes (another player to confirm), it's a new alert
@@ -7387,26 +7430,19 @@ function initSwipeList(list){if(!list)return;
      own Accept and Decline handlers, or by swiping to mark read. Every other alert, needs-you ones included, is read
      once opened (Joseph Spanti, 20 Dec 2026). */
   if(!list.dataset.readwire){list.dataset.readwire=1;list.addEventListener('click',e=>{
-    if(e.target.closest('.swipe-acts'))return;const row=e.target.closest('.swipe-row');if(!row||!e.target.closest('button'))return;
+    if(e.target.closest('.swipe-acts')||performance.now()<(list._quiet||0)||e.target.closest('.swipe.open'))return;const row=e.target.closest('.swipe-row');if(!row||!e.target.closest('button'))return;
     const w=row.closest('.swipe')||row;
     if(row.querySelector('.nacts'))return;
     const dot=row.querySelector('.unreaddot');if(!dot)return;dot.remove();swipeActs(row.parentElement);},true);}
   if(list.dataset.swipewire)return;list.dataset.swipewire=1;
-  const WW=w=>w.querySelector('.swipe-acts').offsetWidth||160;let cur=null,x0=0,dx=0,drag=false,moved=false;
-  const set=(w,x,anim)=>{const r=w.querySelector('.swipe-row');r.style.transition=anim?'transform .2s ease':'none';r.style.transform=`translateX(${x}px)`;w.classList.toggle('open',x<0);};
-  const closeAll=ex=>list.querySelectorAll('.swipe.open').forEach(w=>{if(w!==ex)set(w,0,true);});
-  list.addEventListener('pointerdown',e=>{const w=e.target.closest('.swipe');if(!w||e.target.closest('.swipe-acts'))return;cur=w;x0=e.clientX;dx=0;drag=true;moved=false;closeAll(w);});
-  list.addEventListener('pointermove',e=>{if(!drag||!cur)return;const W=WW(cur);dx=e.clientX-x0+(cur.classList.contains('open')?-W:0);if(Math.abs(e.clientX-x0)>6)moved=true;if(moved)set(cur,Math.max(-W,Math.min(0,dx)),false);});
-  const end=()=>{if(!drag||!cur)return;drag=false;const W=WW(cur);if(moved)set(cur,dx<-W/2.5?-W:0,true);cur=null;};
-  list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);list.addEventListener('pointerleave',end);
-  list.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;return;}
+  const WW=w=>w.querySelector('.swipe-acts').offsetWidth||160;const {set,closeAll}=swipeGesture(list,WW);
+  list.addEventListener('click',e=>{
     const b=e.target.closest('.sa');if(!b)return;e.stopPropagation();const w=b.closest('.swipe'),row=w.querySelector('.swipe-row');
     if(b.classList.contains('sa-del')){if(row.dataset.nkey){NSEEN[row.dataset.nkey]=2;nSeenSave();}if(row.dataset.nid&&window.__campaAlertGone)window.__campaAlertGone(row.dataset.nid,true);w.style.transition='opacity .2s';w.style.opacity='0';setTimeout(()=>{const t=TRASH_EL.querySelector('#trashList');
       if(t){if(!t.classList.contains('list')){t.outerHTML='<div class="list" id="trashList"></div>';}const t2=TRASH_EL.querySelector('#trashList'),b2=row.querySelector('.main b'),sp=row.querySelector('.main span'),ic=row.querySelector('.sicon,.avatar'),tid='t'+(++trashSeq);TRASH_SRC.set(tid,w);t2.insertAdjacentHTML('afterbegin',trashRowHtml(ic?ic.outerHTML:'',b2?b2.textContent:'',(sp?sp.textContent.split(' · ')[0]:'')+' · deletes in 30 days',tid));}
       w.remove();updateNBadge();applyNoteFilter();toast('Moved to Trash.');},200);return;}
     const dot=row.querySelector('.unreaddot');if(dot){dot.remove();}else{row.insertAdjacentHTML('beforeend','<span class="unreaddot" role="img" aria-label="Unread"></span>');}
     swipeActs(w);set(w,0,true);updateNBadge();toast(dot?'Marked as read.':'Marked as unread.');});
-  list.addEventListener('focusin',e=>{const w=e.target.closest('.swipe');if(w&&e.target.closest('.sa')){closeAll(w);set(w,-WW(w),true);}});
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tab-notifications .swipe'))closeAll(null);});
 }
 function matchWhen(g){
@@ -9144,8 +9180,10 @@ function openPollSheet(g){shareOpener=document.activeElement;const P=g.poll;cons
    <div class="set-group" style="margin:0 0 16px"><div class="toggle"><span>People can pick more than one</span><button type="button" class="switch" role="switch" id="pMulti" aria-checked="${!!(P&&P.multi)}" aria-label="People can pick more than one"></button></div><div class="toggle"><span>Show who voted<small>Off shows totals only</small></span><button type="button" class="switch" role="switch" id="pShow" aria-checked="${P?!!P.show:true}" aria-label="Show who voted"></button></div><div class="toggle"><span>Close the poll<small>5:00pm the day before the game</small></span><button type="button" class="switch" role="switch" id="pClose" aria-checked="${P?!!P.closes:true}" aria-label="Close the poll the day before"></button></div></div>
    <button type="button" class="btn btn-primary btn-block" id="pPost">${P?'Save poll':'Post poll'}</button>`;
   const box=document.getElementById('pOpts');
-  const wire=()=>box.querySelectorAll('[data-prm]').forEach(b=>b.onclick=()=>{if(box.children.length<=2){toast('A poll needs at least 2 options.');return;}b.parentElement.remove();});
-  wire();
+  /* Post poll stays pale until there's a question and 2 options (Joseph Spanti, 29 Dec 2026). */
+  const pReady=()=>{const pb=document.getElementById('pPost');if(!pb)return;const d=!(document.getElementById('pQ').value.trim()&&[...box.querySelectorAll('[data-popt]')].filter(x=>x.value.trim()).length>=2);pb.disabled=d;pb.setAttribute('aria-disabled',String(d));};
+  const wire=()=>box.querySelectorAll('[data-prm]').forEach(b=>b.onclick=()=>{if(box.children.length<=2){toast('A poll needs at least 2 options.');return;}b.parentElement.remove();pReady();});
+  wire();document.getElementById('shareBody').oninput=pReady;pReady();
   document.getElementById('pAdd').onclick=()=>{if(box.children.length>=6){toast('Up to 6 options.');return;}box.insertAdjacentHTML('beforeend',row('',box.children.length));wire();box.lastElementChild.querySelector('input').focus();};
   /* Suggested questions removed (Joseph, 7 Dec 2026): they took space and weren't needed. */
   document.getElementById('pPost').onclick=()=>{const q=document.getElementById('pQ').value.trim();const ts=[...box.querySelectorAll('[data-popt]')].map(x=>x.value.trim()).filter(Boolean);
@@ -10909,21 +10947,32 @@ function openCheckIn(g){shareOpener=document.activeElement;
   document.getElementById('shareTitle').textContent='Check in';
   paintCheckIn(g);
   document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');}
-function paintCheckIn(g){const here=hereOf(g),n=g.in.length,per=courtsPer(g),nn=RACKET[g.sport]?'courts':g.sport==='golf'?'groups':'teams';
-  const list=[...g.in].sort((a,b)=>(b==='You')-(a==='You')||a.localeCompare(b));const left=n-here.size;
-  const body=document.getElementById('shareBody');const top=body.querySelector('.cilist');const keep=top?top.scrollTop:0;
-  body.innerHTML=`<div class="cisum"><b>${here.size} of ${n} here</b><span>${left?`${left} to come`:'Everyone is here'}</span></div>
-    <div class="cilist">${list.map(p=>{const on=here.has(p);return `<div class="cirow">${courtFace(p)}<span class="pn">${esc(p)}</span><button type="button" class="btn btn-outline btn-sm cibtn" data-here="${esc(p)}" aria-pressed="${on}" aria-label="${esc(p)} is here">${on?'<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Here':'Here'}</button></div>`;}).join('')}</div>
-    ${here.size&&left?(here.size>=per?`<p class="hint cihint">Anyone not here sits out. Tick them when they arrive, then rebuild again.</p><button type="button" class="btn btn-primary btn-block" id="ciRebuild">Rebuild ${nn} with who's here</button>`
-      :`<p class="hint cihint">Tick at least ${per} players to rebuild the ${nn}.</p>`)
-      :`<p class="hint cihint">${here.size?`Everyone is here. The ${nn} stay as they are.`:`Tick players as they arrive. Ticking someone doesn't tell them anything.`}</p>`}`;
-  const nl=body.querySelector('.cilist');if(nl)nl.scrollTop=keep;
-  body.querySelectorAll('[data-here]').forEach(b=>b.onclick=()=>{const p=b.dataset.here;here.has(p)?here.delete(p):here.add(p);haptic('tap');paintCheckIn(g);paintTeams();
-    const nb=document.querySelector(`#shareBody [data-here="${CSS.escape(p)}"]`);if(nb)nb.focus({preventScroll:true});});
-  const rb=document.getElementById('ciRebuild');
-  if(rb)rb.onclick=()=>{const was=JSON.stringify(teamPlan),out=g.in.filter(p=>!here.has(p));
+/* Check in rows stay still while a host ticks (as TRIAL; MAIN from audit M18): only the count, hint and buttons change,
+   so quick taps land on the right player. */
+function ciNames(g){return RACKET[g.sport]?'courts':g.sport==='golf'?'groups':'teams';}
+function ciSync(g){const here=hereOf(g),n=g.in.length,per=courtsPer(g),nn=ciNames(g),left=n-here.size;
+  const q=id=>document.getElementById(id);if(!q('ciHint'))return;
+  q('ciCount').textContent=`${here.size} of ${n} here`;q('ciLeft').textContent=left?`${left} to come`:'Everyone is here';
+  q('ciHint').textContent=!here.size?"Tick players as they arrive. Ticking someone doesn't tell them anything."
+    :!left?`Everyone is here. The ${nn} stay as they are.`
+    :here.size<per?`Tick at least ${per} players to rebuild the ${nn}.`
+    :'Anyone not here sits out. Tick them when they arrive, then rebuild again.';
+  q('ciRebuild').disabled=!(here.size>=per&&left>0);
+  document.querySelectorAll('#shareBody [data-here]').forEach(b=>{const on=here.has(b.dataset.here);if(b.getAttribute('aria-pressed')===String(on))return;
+    b.setAttribute('aria-pressed',on);b.innerHTML=on?'<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Here':'Here';});
+}
+function paintCheckIn(g){const here=hereOf(g),nn=ciNames(g);
+  const list=[...g.in].sort((a,b)=>(b==='You')-(a==='You')||a.localeCompare(b));
+  const body=document.getElementById('shareBody');
+  body.innerHTML=`<div class="cisum"><b id="ciCount"></b><span id="ciLeft"></span></div>
+    <div class="cilist">${list.map(p=>`<div class="cirow">${courtFace(p)}<span class="pn">${esc(p)}</span><button type="button" class="btn btn-outline btn-sm cibtn" data-here="${esc(p)}" aria-label="${esc(p)} is here"></button></div>`).join('')}</div>
+    <p class="hint cihint" id="ciHint" aria-live="polite"></p><button type="button" class="btn btn-primary btn-block" id="ciRebuild">Rebuild ${nn} with who's here</button>`;
+  body.querySelectorAll('[data-here]').forEach(b=>b.onclick=()=>{const p=b.dataset.here;here.has(p)?here.delete(p):here.add(p);haptic('tap');ciSync(g);paintTeams();});
+  document.getElementById('ciRebuild').onclick=()=>{const per=courtsPer(g);if(here.size<per||here.size>=g.in.length)return;
+    const was=JSON.stringify(teamPlan);
     teamPlan=levelPlan(g);teamPick=null;teamLit=new Set();closeShare();paintTeams();
     toastUndo(`${nn[0].toUpperCase()+nn.slice(1)} rebuilt with the ${here.size} here.`,()=>{teamPlan=JSON.parse(was);paintTeams();});};
+  ciSync(g);
 }
 function openCourtNames(g){shareOpener=document.activeElement;const n=Math.max(...teamPlan.rounds.map(r=>r.length),(VENUES.find(x=>x.area===g.venue)||{}).courts||0,1);
   document.getElementById('shareTitle').textContent=RACKET[g.sport]?'Court names':'Names';
@@ -12550,7 +12599,9 @@ const VIEWS={
       <div class="set-group" style="margin:0 0 16px"><div class="toggle"><span>Remind people who haven't paid<small>2 hours before the game</small></span><button type="button" class="switch" role="switch" id="gpRemind" aria-checked="${gp.remind}" aria-label="Remind people who haven't paid"></button></div></div>
       <div class="vfoot gpfoot"><button type="button" class="btn btn-primary btn-block" id="gpSave">Save PayID</button></div>`,
       after(){const vi=document.getElementById('gpVal'),ni=document.getElementById('gpName'),pv=document.getElementById('gpPrev');
-        const prev=()=>{pv.innerHTML=`Players will see<br><b>Pay ${esc(ni.value.trim()||'your name')} · PayID ${esc(vi.value.trim()||PT[1])}</b><br>Reference: <b>THU-MIXER-MIA</b>, so you can match each payment`;};
+        const prev=()=>{pv.innerHTML=`Players will see<br><b>Pay ${esc(ni.value.trim()||'your name')} · PayID ${esc(vi.value.trim()||PT[1])}</b><br>Reference: <b>THU-MIXER-MIA</b>, so you can match each payment`;
+          /* Save stays pale until the PayID and the name are both in (Joseph Spanti, 29 Dec 2026). */
+          const sb=document.getElementById('gpSave'),d=!(vi.value.trim()&&ni.value.trim());if(sb&&!sb.classList.contains('is-loading')){sb.disabled=d;sb.setAttribute('aria-disabled',String(d));}};
         prev();vi.oninput=prev;ni.oninput=prev;
         document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{v.pt=b.dataset.pt;route();});
         document.getElementById('gpSave').onclick=e=>{const value=vi.value.trim(),name=ni.value.trim();if(!value){toast(`Add your ${PT[0]}.`);vi.focus();return;}if(!name){toast('Add the name on the account.');ni.focus();return;}
@@ -14063,8 +14114,9 @@ const DOCS={
     <h3>Your rights</h3>
     <p>You can ask for a copy of your data or ask us to correct or delete it.</p>`}
 };
+/* Settings, Privacy policy and terms opens both drafts in one sheet, privacy first (Joseph, 25 Dec 2026, option A). */
 function openDoc(which){
-  const d=DOCS[which]; if(!d)return;
+  const d=which==='all'?{title:'Privacy policy and terms',body:`<h2>Privacy Policy</h2>${DOCS.privacy.body}<h2>Terms of Use</h2>${DOCS.terms.body}`}:DOCS[which]; if(!d)return;
   docOpener=document.activeElement;
   document.getElementById('docTitle').textContent=d.title;
   document.getElementById('docBody').innerHTML=DOC_DRAFT_NOTE+d.body;
@@ -14134,7 +14186,7 @@ function setAreaLabel(a){const n=document.getElementById('setArea');if(n)n.textC
    8 Dec 2026) and the header space went to search. */
 document.getElementById('filtPop').addEventListener('click',e=>{if(e.target.closest('[data-area]')){closeFilt();push({type:'location'});}});
 document.getElementById('setAreaBtn').addEventListener('click',()=>push({type:'location'}));
-function closeShare(){shareBackTo(null);if(hmEdit&&hmSnap&&teamPlan&&hmSnap!==JSON.stringify(teamPlan)){hmRestore(hmSnap);hmEdit=false;try{paintTeams();}catch(e){}}hmEdit=false;hmSnap=null;document.getElementById('sharePop').classList.remove('cmpop','hmed');if(openCustomSport._cancel){const c=openCustomSport._cancel;openCustomSport._cancel=null;setTimeout(()=>c(),0);}stopDeck();const lb=document.getElementById('locBtn');if(lb)lb.classList.remove('open');document.getElementById('shareBg').classList.add('hidden');
+function closeShare(){{const b=document.getElementById('shareBody');b.classList.remove('mmore','mmend');b.style.removeProperty('max-height');document.querySelector('#sharePop .mmchip')?.remove();}shareBackTo(null);if(hmEdit&&hmSnap&&teamPlan&&hmSnap!==JSON.stringify(teamPlan)){hmRestore(hmSnap);hmEdit=false;try{paintTeams();}catch(e){}}hmEdit=false;hmSnap=null;document.getElementById('sharePop').classList.remove('cmpop','hmed');if(openCustomSport._cancel){const c=openCustomSport._cancel;openCustomSport._cancel=null;setTimeout(()=>c(),0);}stopDeck();const lb=document.getElementById('locBtn');if(lb)lb.classList.remove('open');document.getElementById('shareBg').classList.add('hidden');
   const pop=document.getElementById('sharePop');pop.classList.add('hidden');
   pop.classList.remove('pop-split','pop-scrolls');
   const f=document.getElementById('shareFoot');f.innerHTML='';f.classList.add('hidden');
@@ -15013,8 +15065,14 @@ const TERMS_VER='1.0';  // bump when the documents change; acceptance is stored 
    (Joseph, 8 Dec 2026). */
 const DOB_MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const leapYr=y=>(y%4===0&&y%100!==0)||y%400===0;
-function dobDays(m,y){if(!m)return 31;const n=+m;if(n===2)return !y?29:(leapYr(+y)?29:28);
-  return [31,28,31,30,31,30,31,31,30,31,30,31][n-1]||31;}
+function dobDays(m,y){if(!m)return 31;const n=+m;const len=n===2?(!y?29:(leapYr(+y)?29:28)):([31,28,31,30,31,30,31,31,30,31,30,31][n-1]||31);
+  const t=dobTop();return (+y===t.y&&n===t.m)?Math.min(len,t.d):len;}
+/* The wheel stops at the youngest birthday allowed (Joseph Spanti, 29 Dec 2026; MAIN from audit M22): today, MIN_AGE years ago.
+   Nobody can pick an age under 18, so the under-18 warning never shows, and in that last year the months
+   and days stop at today too. It moves on by itself each day. */
+function dobTop(){const t=new Date(),y=t.getFullYear()-MIN_AGE,m=t.getMonth()+1;
+  const len=m===2?(leapYr(y)?29:28):[31,28,31,30,31,30,31,31,30,31,30,31][m-1];return {y,m,d:Math.min(t.getDate(),len)};}
+function dobMonths(y){const t=dobTop();return +y===t.y?t.m:12;}
 /* Provisional floor (Joseph, 9 Dec 2026): 18 and over, "for the time being". One constant,
    because the real number is a policy call that lands in the terms and privacy policy. */
 const MIN_AGE=18;
@@ -15036,11 +15094,11 @@ function dobCol(k,lab,val,opts){
   return `<div class="dw-col" data-dw="${k}" data-at="${at}" role="spinbutton" tabindex="0" aria-label="${lab}"
     aria-valuemin="1" aria-valuemax="${opts.length}" aria-valuenow="${items[at][0]}" aria-valuetext="${esc(String(items[at][1]))}">
     <ul aria-hidden="true">${items.map((o,i)=>`<li data-v="${o[0]}"${i===at?' aria-selected="true"':''}>${o[1]}</li>`).join('')}</ul></div>`;}
-function dobWheelHtml(dob){const YN=new Date().getFullYear();
+function dobWheelHtml(dob){const YN=dobTop().y;
   return `<div class="dobwheel" role="group" aria-labelledby="onbTitle" id="dobWheel">
     <div class="dw-cols">
       ${dobCol('d','Day',dob.d,[...Array(dobDays(dob.m,dob.y))].map((_,i)=>[i+1,i+1]))}
-      ${dobCol('m','Month',dob.m,DOB_MO_SHORT.map((t,i)=>[i+1,t]))}
+      ${dobCol('m','Month',dob.m,DOB_MO_SHORT.slice(0,dobMonths(dob.y)).map((t,i)=>[i+1,t]))}
       ${dobCol('y','Year',dob.y,[...Array(101)].map((_,i)=>[YN-i,YN-i]))}
     </div>
     <div class="dw-band" aria-hidden="true"></div></div>`;}
@@ -15210,10 +15268,11 @@ function obRender(){
      the app fill it correctly, and the lead on each says so before the field.
      The date is a wheel, not three selects: a wheel cannot hold an impossible date,
      because the day column is built from the chosen month and year. Day, month, year in
-     Australian order. It opens on today, which is nobody's birthday, so an untouched
-     wheel cannot pass as an answer. */
+     Australian order. */
   if(key==='dob'){
-    if(!(ob.dob&&ob.dob.y)){const t=new Date();ob.dob={d:String(t.getDate()),m:String(t.getMonth()+1),y:String(t.getFullYear())};}
+    /* Opens on the youngest birthday allowed. It's a real, allowed date, so Continue is ready straight away
+       for someone who has just turned 18 (Joseph Spanti, 29 Dec 2026). */
+    if(!(ob.dob&&ob.dob.y)){const t=dobTop();ob.dob={d:String(t.d),m:String(t.m),y:String(t.y)};ob.dobSet=true;}
     const dob=ob.dob,full=dob.d&&dob.m&&dob.y;
     const age=full?dobAge(dob):null;
     const ahead=!!(full&&age!==null&&age<0);
@@ -15297,7 +15356,7 @@ function obRender(){
   /* Centre the map on the suburb they picked, clamped so the image always covers the
      panel. The map asset spans about 17km, so the ring is a proportional device, not a
      surveyed overlay: the label carries the real distance. */
-  dobInit();
+  dobInit();obReady();
   /* Play area: centre on the suburb, draw the circle to scale, slider sets the distance. */
   const arMap=el.querySelector('#arMap');
   if(arMap&&arMap.querySelector('.armapimg')){
@@ -15501,6 +15560,11 @@ function dobMark(col,i){const ls=[...col.querySelectorAll('li')];
    new month cannot hold is never on the wheel to begin with. */
 function dobApply(){
   const w=document.getElementById('dobWheel');if(!w)return;
+  {const moCol=w.querySelector('[data-dw="m"]'),nm=dobMonths(ob.dob.y);
+   if(moCol&&moCol.querySelectorAll('li').length!==nm){
+    const m2=Math.max(1,Math.min(+ob.dob.m||1,nm));
+    moCol.querySelector('ul').innerHTML=DOB_MO_SHORT.slice(0,nm).map((t,i)=>`<li data-v="${i+1}">${t}</li>`).join('');
+    moCol.setAttribute('aria-valuemax',nm);ob.dob.m=String(m2);dobMark(moCol,m2-1);dobGo(moCol,m2-1,false,true);}}
   const dayCol=w.querySelector('[data-dw="d"]'),n=dobDays(ob.dob.m,ob.dob.y);
   const have=dayCol.querySelectorAll('li').length-1;
   if(have!==n){
@@ -15616,8 +15680,23 @@ document.getElementById('onb').addEventListener('input',e=>{if(e.target.id!=='ob
 /* The eye in a password box shows or hides that box. pointerdown is stopped so the box keeps the keyboard up. */
 document.getElementById('onb').addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-pweye]'))e.preventDefault();});
 document.getElementById('onb').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pweye]');if(!b)return;e.preventDefault();const f=b.parentNode.querySelector('input');if(!f)return;const show=f.type==='password';f.type=show?'text':'password';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'Hide password':'Show password');});
-/* Confirm password: say so as soon as the two differ, and when they match. */
-['input','change','keyup'].forEach(t=>document.getElementById('onb').addEventListener(t,e=>{if(!e.target||(e.target.id!=='obPw'&&e.target.id!=='obPw2'))return;const pw=document.getElementById('obPw'),pw2=document.getElementById('obPw2'),h=document.getElementById('obPw2Hint');if(!pw||!pw2||!h)return;const st=!pw2.value?'':(pw.value===pw2.value?'good':'bad');h.className='hint pwmatch'+(st?' '+st:'');h.textContent=st==='good'?'Passwords match.':st==='bad'?'These don\u2019t match yet.':'';}));
+/* Continue and Sign in stay pale until the step is filled in (Joseph Spanti, 29 Dec 2026; MAIN from audit M21):
+   a real-looking email and a password on Welcome back, and 8 characters typed twice on Create a password.
+   Checked on every keystroke and twice a second too, because a password manager's autofill doesn't always say
+   it typed anything, and a pale button must never trap someone whose details are already in. */
+const OB_EMAIL_OK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||'').trim());
+function obReady(){
+  const em=document.getElementById('obSiEmail'),pw=document.getElementById('obPw'),pw2=document.getElementById('obPw2');
+  /* Confirm password: say so as soon as the two differ, and when they match. */
+  if(pw&&pw2){const h=document.getElementById('obPw2Hint'),a=pw.value,b=pw2.value;const st=!b?'':(a===b?'good':'bad');
+    if(h&&h.dataset.st!==st){h.dataset.st=st;h.className='hint pwmatch'+(st?' '+st:'');h.textContent=st==='good'?'Passwords match.':st==='bad'?'These don\u2019t match yet.':'';}}
+  if(!em&&!pw){clearInterval(obReady._t);obReady._t=0;return;}
+  if(!obReady._t)obReady._t=setInterval(obReady,500);
+  const cta=[...document.querySelectorAll('#onb .onb-nav .btn-primary')].pop();if(!cta)return;
+  const ok=(!em||OB_EMAIL_OK(em.value))&&(!pw||(em?pw.value.length>0:pw.value.length>=8))&&(!pw2||pw2.value===pw.value);
+  if(cta.disabled===!ok)return;
+  cta.disabled=!ok;cta.setAttribute('aria-disabled',String(!ok));}
+['input','change','keyup'].forEach(t=>document.getElementById('onb').addEventListener(t,e=>{if(e.target&&(e.target.id==='obSiEmail'||e.target.id==='obPw'||e.target.id==='obPw2'))obReady();}));
 document.getElementById('onb').addEventListener('click',e=>{const b=e.target.closest('[data-ob]');if(!b||b.disabled)return;const a=b.dataset.ob,v=b.dataset.v;
   if(a==='via'){ob.via=v;obNext();}
   else if(a==='next'){ob.lvg=null;obNext();}
@@ -16270,7 +16349,64 @@ function openGameMenu(){const g=current;if(!g)return;shareOpener=document.active
       else if(k==='mhosts')hmOpenHosts(g);
       else if(k==='mplayers'||k==='mpay'||k==='mdrop')hmSheetMain(g,k.slice(1)==='players'?'players':k.slice(1));
       else{orgTool(g,k);const p=document.getElementById('otPanel');if(p&&p.innerHTML.trim())p.scrollIntoView({behavior:'smooth',block:'center'});}},280);});
-  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');document.getElementById('shareClose').focus({preventScroll:true});}
+  document.getElementById('shareBg').classList.remove('hidden');document.getElementById('sharePop').classList.remove('hidden');document.getElementById('shareClose').focus({preventScroll:true});
+  if(host)menuMore();}
+/* A long Manage game menu shows there is more (Joseph Spanti, 24 Dec 2026, option C): the sheet stops halfway through a row,
+   the bottom fades, and an "N more" chip scrolls down when tapped. It goes once you scroll, and comes back at the top. */
+function menuMore(){const b=document.getElementById('shareBody'),pop=document.getElementById('sharePop');
+  b.classList.remove('mmore');b.style.removeProperty('max-height');pop.querySelector('.mmchip')?.remove();
+  requestAnimationFrame(()=>{const rows=[...b.querySelectorAll('.sheetopt')];if(rows.length<2||b.scrollHeight<=b.clientHeight+2)return;
+    const top=b.getBoundingClientRect().top,room=b.clientHeight;let cut=room;
+    const ys=rows.map(r=>{const rr=r.getBoundingClientRect();return [rr.top-top+b.scrollTop,rr.height];});for(let i=0;i<ys.length;i++){const [y0,h]=ys[i];if(y0+h>room){let c=y0+h*0.5;if(c>room&&i>0)c=ys[i-1][0]+ys[i-1][1]*0.5;cut=Math.max(c,48);break;}}
+    b.style.maxHeight=Math.round(cut)+'px';b.classList.add('mmore');
+    const hidden=()=>rows.filter(r=>r.getBoundingClientRect().top+r.offsetHeight*0.5>b.getBoundingClientRect().bottom).length;
+    const chip=document.createElement('button');chip.type='button';chip.className='mmchip';
+    const paint=()=>{const n=hidden(),end=b.scrollTop+b.clientHeight>=b.scrollHeight-2;chip.innerHTML='<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'+n+' more';chip.hidden=b.scrollTop>8||!n;b.classList.toggle('mmend',end);};
+    chip.onclick=()=>{b.scrollTo({top:b.scrollHeight,behavior:'smooth'});haptic('tap');};
+    pop.appendChild(chip);paint();b.addEventListener('scroll',paint,{passive:true});});}
+/* Swipe down to close (Joseph Spanti, 26 Dec 2026, design 5; tried on his iPhone and approved for every sheet, 27 Dec 2026; MAIN from audit M14, 29 Dec 2026). On a phone, drag a
+   sheet down from anywhere once it's scrolled to the top (or from its grey bar or header at any time), or flick it, and it
+   slides away the same way × closes it. A short drag springs back. While you drag, the sheet's own bounce is stopped.
+   Things you drag inside a sheet (Edit courts players, maps, sliders) keep working: a drag that starts on them is left alone. */
+(function(){
+  let st=null;const E='cubic-bezier(.2,.8,.2,1)';
+  const SKIP='input,textarea,select,[contenteditable],.plr,.court,.cmap,.armap,.gm-style,canvas,iframe,[draggable="true"],.noswipe,.hmp,.hmap,.hmbench,.c3stage,.c3ground,#edRow,.swipe,.dw-col,.stage';
+  const closeBtn=pop=>pop.querySelector('.share-head [id$="Close"],.sheet-head [id$="Close"]')||pop.querySelector('[aria-label^="Close"]');
+  const begin=(target,x,y,touch)=>{
+    const pop=target.closest&&target.closest('.share-pop,.sheet');if(!pop||pop.classList.contains('hidden'))return null;
+    if(target.closest(SKIP))return null;
+    if(!closeBtn(pop))return null;
+    const head=!!target.closest('.sheet-grip,.share-head,.sheet-head');
+    if(!head&&!touch)return null;                       // with a mouse, only the bar and header drag
+    if(!touch&&target.closest('button,a'))return null;  // with a mouse, a press on a button stays a click
+    /* Anything between the finger and the sheet that's scrolled down scrolls first, as on iPhone. */
+    let scrolled=false;for(let n=target;n&&n!==pop.parentElement;n=n.parentElement){if(n.scrollTop>0){scrolled=true;break;}}
+    if(scrolled&&!head)return null;
+    return {pop,x0:x,y0:y,ly:y,lt:performance.now(),v:0,moved:false,head};};
+  const move=(x,y,ev)=>{if(!st)return;const dy=y-st.y0,dx=x-st.x0;
+    if(!st.moved){if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>6){st=null;return;}if(dy<-4&&!st.head){st=null;return;}if(dy<8)return;
+      st.moved=true;st.pop.style.transition='none';st.pop.style.willChange='transform';}
+    if(ev&&ev.cancelable)ev.preventDefault();
+    const now=performance.now();st.v=st.v*.3+((y-st.ly)/Math.max(1,now-st.lt))*.7;st.ly=y;st.lt=now;
+    st.pop.style.transform=`translateY(${Math.max(0,dy)}px)`;};
+  const end=cancel=>{if(!st)return;const s=st;st=null;if(!s.moved)return;
+    const dy=Math.max(0,s.ly-s.y0),go=!cancel&&(dy>110||(dy>30&&s.v>.5));
+    s.pop.style.transition=`transform .22s ${E}`;
+    if(go){s.pop.style.transform='translateY(110%)';
+      setTimeout(()=>{const b=closeBtn(s.pop);s.pop.style.transition='none';if(b)b.click();
+        requestAnimationFrame(()=>{s.pop.style.transform='';s.pop.style.willChange='';requestAnimationFrame(()=>{s.pop.style.transition='';});});},210);}
+    else{s.pop.style.transform='';setTimeout(()=>{s.pop.style.transition='';s.pop.style.willChange='';},260);}};
+  /* Touch: the finger. touchmove isn't passive, so the sheet's bounce can be stopped once a drag has started. */
+  document.addEventListener('touchstart',e=>{if(e.touches.length!==1){end(true);return;}const t=e.touches[0];st=begin(e.target,t.clientX,t.clientY,true);},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!st)return;const t=e.touches[0];if(t)move(t.clientX,t.clientY,e);},{passive:false});
+  document.addEventListener('touchend',()=>end(false),{passive:true});
+  document.addEventListener('touchcancel',()=>end(true),{passive:true});
+  /* Mouse, on a computer: the grey bar and the header only. */
+  let mid=null;
+  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button>0)return;st=begin(e.target,e.clientX,e.clientY,false);mid=st?e.pointerId:null;});
+  document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.pointerId===mid)move(e.clientX,e.clientY,null);});
+  document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&e.pointerId===mid){mid=null;end(false);}});
+})();
 document.getElementById('gameMenuBtn').addEventListener('click',openGameMenu);
 /* Repeat every week for a game that already exists (from TRIAL, 15 Dec 2026). Next week's game
    appears once this one is over. This week's payments stay with the past game; next week
