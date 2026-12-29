@@ -4,6 +4,21 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b181 · 29 Dec 2026
+
+The feel group from the audit against TRIAL, items M14 to M23 (Joseph, 29 Dec 2026: "Build M14 to M23").
+
+- Swipe down to close: every sheet that comes up from the bottom closes by dragging it down or flicking it, the same as the X. A short drag springs back.
+- Bottom menu: 20px either side and 11px labels, with room above the iPhone home bar. The page now fills the whole iPhone screen when opened from the home screen.
+- Sign-up and sign-in: Back and Continue sit above the iPhone home bar.
+- Alerts and Trash: the swipe locks sideways, flicks open or shut, and the tap that ends a swipe no longer opens the alert. A tap on an open row closes it.
+- Check in: rows stay still while a host ticks players, so quick taps land on the right player.
+- Manage game menu: when it is longer than the screen, the bottom fades and a chip says how many more rows there are.
+- Settings, Privacy policy and terms opens the draft policy and terms in one sheet, with big Mona Sans headings and dark Inter bold sub-headings. It used to show only a message. The wording is MAIN's own draft.
+- Buttons stay pale until the form is ready: Sign in, Continue on Create a password, Post poll and Save PayID.
+- Birthday wheel stops at the youngest birthday allowed, so nobody can pick an age under 18 and the red warning never shows. It opens on Age 18 with Continue ready.
+- A browser tab icon, the round Android icon, one even green on the Android opening screen, and the Campa photo card when a MAIN link is shared.
+
 ## main-b180 · 29 Dec 2026
 
 MAIN brought into line with rules already agreed for both apps (audit against TRIAL, items M01 to M13; Joseph, 29 Dec 2026).
