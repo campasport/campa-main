@@ -16132,8 +16132,10 @@ function tourPlace(){
   if(bar){const bt=bar.getBoundingClientRect().top-fb.top,bot=y+hh;if(y<bt){y=bt;hh=Math.max(0,bot-y);}}
   /* The page's own top bar stays on top, as when you scroll: the highlight starts under it and the part of the target
      behind it is hidden, so on a small phone nothing is drawn over the title (as TRIAL, Safari checks, 25 Dec 2026). */
-  {const scr=el.closest('.screen');let cb=0;
-   if(scr)scr.querySelectorAll('*').forEach(n=>{if(n.contains(el)||el.contains(n))return;const ps=getComputedStyle(n).position;if(ps!=='sticky'&&ps!=='fixed')return;
+  {const scr=el.closest('.screen');let cb=0,pinned=false;
+   /* A target that is itself in a pinned bar (the + on Home, Back on a game) is never behind one. */
+   for(let a=el;a&&a!==scr;a=a.parentElement){const ps=getComputedStyle(a).position;if(ps==='sticky'||ps==='fixed'){pinned=true;break;}}
+   if(scr&&!pinned)scr.querySelectorAll('*').forEach(n=>{if(n.contains(el)||el.contains(n))return;const ps=getComputedStyle(n).position;if(ps!=='sticky'&&ps!=='fixed')return;
      const b=n.getBoundingClientRect();if(b.height&&b.top-fb.top<H*0.15&&b.bottom-fb.top<H*0.5)cb=Math.max(cb,b.bottom-fb.top);});
    if(cb&&y<cb){const bot=y+hh;y=cb;hh=Math.max(0,bot-y);
      const cut=cb+fb.top-el.getBoundingClientRect().top;if(cut>0)el.style.clipPath=`inset(${cut}px -40px -40px -40px)`;}}
