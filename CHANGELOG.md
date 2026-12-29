@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b179 · 29 Dec 2026
+
+- Create a password and Set a new password have a second box, Confirm password: it says "These don't match yet" or "Passwords match" as you type, and Continue won't go on until both are the same. Every password box has an eye button inside it to show or hide what's typed, in place of the Show password tick, on Welcome back too. Same as TRIAL (trial-b317; Joseph, 29 Dec 2026).
+
 ## main-b178 · 29 Dec 2026
 
 - Sign-in and sign-up: the box you're typing in now stays in view above Back and Continue when the keyboard is open. On short Android phones it was hidden behind them. While typing, the small link line (New to Campa? Sign up and the like) steps aside to make room (Joseph's Samsung, 29 Dec 2026).
