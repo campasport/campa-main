@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b182 · 1 Jan 2027
+
+- Game cards: the save button is about 15% bigger (28px, was 24px), and the Hosting, Playing and price tags on the photo are the same height (Joseph, 1 Jan 2027).
+
 ## main-b181 · 29 Dec 2026
 
 The feel group from the audit against TRIAL, items M14 to M23 (Joseph, 29 Dec 2026: "Build M14 to M23").
