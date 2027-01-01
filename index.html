@@ -4050,16 +4050,13 @@ body .rsvp-bar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none
 .payidbox .copybtn:hover{background:var(--action-soft)}
 .payidbox .copybtn:focus-visible{outline:2px solid var(--focus);outline-offset:0}
 .payidbox .copybtn.done{color:var(--green-700)}
-/* Bank details, stacked (Joseph, 8 Dec 2026). Label and value shared one line, so a long PayID
-   was squeezed to the right and broke mid-word. Now the label sits above its value, both on the
-   left, with the copy button on the right and a hairline between rows, the way Wise and Revolut
-   set out account details. The last row has no line under it. */
-.bankbox.payidbox{gap:0;padding:4px 16px}
-.payidbox>div,.payidbox .bkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l c" "v c";align-items:center;column-gap:12px;row-gap:2px;padding:12px 0}
-.payidbox>div + div{border-top:1px solid var(--border-secondary)}
-.payidbox>div>span{grid-area:l;font-size:var(--text-xs);line-height:var(--lh-xs)}
-.payidbox>div>b,.payidbox .bkrow b{grid-area:v;text-align:left;font-size:var(--text-md);line-height:var(--lh-md);word-break:normal;overflow-wrap:anywhere}
-.payidbox .copybtn{grid-area:c;width:44px;height:44px;margin:0 -10px 0 0}
+/* The same size as the card cost box, .jpsum: 14px, one line each (Joseph, 1 Jan 2027, option B). Replaces the stacked
+   rows of 8 Dec 2026, made because long PayIDs broke mid-word: a long one now breaks at the @. The copy button keeps a 44px tap area. */
+.bankbox.payidbox{gap:0;padding:12px 14px;border:0}
+.payidbox>div,.payidbox .bkrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 0}
+.payidbox>div>span{flex:none;color:inherit}
+.payidbox>div>b,.payidbox .bkrow b{flex:1;min-width:0;text-align:right;font-weight:600;word-break:normal;overflow-wrap:anywhere}
+.payidbox .copybtn{width:44px;height:44px;margin:-12px -12px -12px -12px}
 :is(#payBody,#cardBody) .payidbox + .hint{text-align:left}
 /* Filter sheets: the options scroll and Show and Reset stay pinned at the bottom, so the
    result count is always in view (Joseph, 8 Dec 2026). */
@@ -13989,7 +13986,7 @@ function openPay(g,mode){
   /* Join and pay (Joseph Spanti, 1 Jan 2027): TRIAL's layout with one short line under each way to pay. Nothing is
      picked the first time; after that the way you used last is ready. Saved cards: the last one is ready with Edit
      beside it, Edit opens Choose a card, and a payment warning sits right above the way that failed. */
-  const f=document.getElementById('payFoot'),pop=document.getElementById('payPop'),$p=id=>document.getElementById(id);
+  const f=document.getElementById('payFoot'),pop=document.getElementById('payPop'),$p=id=>document.getElementById(id);pop._game=g;
   const org=(groups.find(x=>x.name===g.group)||{}).organiser||'the host',orgS=org==='You'?'Joseph':org==='the host'?org:org.split(' ')[0];
   /* A game that only takes bank transfer uses the same sheet, with Bank transfer already picked (Joseph, 1 Jan 2027, option A). */
   const only=p.mode==='venue',bank=only||p.bank;
@@ -14012,9 +14009,9 @@ function openPay(g,mode){
     if(how==='card')wallet.lastPay='card';
     btnDone(btn,r.usePass?"You're in":'Paid',()=>{closePay();render();
       toast(r.usePass?`You're going. ${pass.left} passes left.`:"Paid. You're going. Receipt sent to your email.");});};
-  const attempt=(btn,how,r,ok)=>busy(btn,r.usePass||r.covered?'Joining…':'Paying…',()=>{
+  const attempt=(btn,how,r,ok)=>{document.getElementById('toast').classList.remove('show');busy(btn,r.usePass||r.covered?'Joining…':'Paying…',()=>{
     if(payFail&&payFail===how){payFail='';fail=how;if(how==='card')pm='card';main();closeCard();return;}
-    fail='';if(ok)ok();finish(how,r,btn);});
+    fail='';if(ok)ok();finish(how,r,btn);});}
   const main=()=>{t.textContent='Join and pay';const r=calc(),c=wallet.cards[0],bad=c&&cardExpired(c),base=r.covered?price:r.left,tot=Math.round((base+svcFee(price))*100)/100;
     const row=(k,ic,name,small,amt)=>`<button type="button" role="radio" data-pm="${k}" aria-checked="${pm===k&&!r.covered}"><span class="pmic">${ic}</span><span class="pmt"><b>${name}</b>${small}</span>${amt?`<span class="pmamt">${amt}</span>`:''}</button>`;
     const cardOn=pm==='card'&&!r.covered;
@@ -14053,8 +14050,11 @@ function openPay(g,mode){
     /* The tick moves first and Join and pay updates underneath, then this sheet slides down to show it. */
     const rows=[...$p('cardBody').querySelectorAll('[data-card]')];let picked=false;
     rows.forEach(x=>x.onclick=()=>{if(picked)return;picked=true;rows.forEach(y=>y.setAttribute('aria-checked',String(y===x)));haptic('tap');
-      useCard(cards[+x.dataset.card]);pm='card';fail='';main();setTimeout(closeCard,300);});
-    $p('cardBody').querySelectorAll('[data-cardkeb]').forEach(x=>x.onclick=()=>{const c=cards[+x.dataset.cardkeb];cardMenu(c,x,()=>{useCard(c);main();choose(0);},()=>gone(c));
+      /* The message names the card once the sheet slides down, with Undo (Joseph, 1 Jan 2027). Tapping the card already in use says nothing. */
+      const c=cards[+x.dataset.card],was=wallet.cards,way=wallet.lastPay,wasPm=pm,swap=c!==was[0],here=()=>pop._game===g&&!pop.classList.contains('hidden')&&!!$p('payGo');
+      useCard(c);pm='card';fail='';main();setTimeout(()=>{closeCard();
+        if(swap&&here())toastUndo(`Paying with ${c.label}.`,()=>{wallet.cards=was;wallet.lastPay=way;if(here()){pm=wasPm;main();}});},300);});
+    $p('cardBody').querySelectorAll('[data-cardkeb]').forEach(x=>x.onclick=()=>{const c=cards[+x.dataset.cardkeb];cardMenu(c,x,()=>{useCard(c);main();choose(0);toast(`${c.label} is your usual card.`);},()=>gone(c));
       document.getElementById('sharePop').classList.add('overpay');document.getElementById('shareBg').classList.add('overpay');});
     $p('payAdd').onclick=()=>form(()=>choose(-1));};
   const gone=c=>{cardView(`Remove ${c.label}?`,()=>choose(-1),1,`<p style="font-size:var(--text-sm);margin:0 0 16px">${CARD_GONE}</p><button class="btn btn-danger-solid btn-block" id="cgYes">Remove card</button><button class="btn btn-secondary btn-block" id="cgNo">Keep my card</button>`);
