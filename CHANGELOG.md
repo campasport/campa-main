@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b189 · 1 Jan 2027
+
+- Forecast sky card: fog is a new photo of swirling mist, in place of the one that looked like the sea.
+
 ## main-b188 · 1 Jan 2027
 
 - Forecast sky card: rain drops now vary in size, weight, shape and transparency.
