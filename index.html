@@ -7559,12 +7559,12 @@ const wxIcon=w=>`<svg class="i" viewBox="0 0 24 24">${WX_IC[w.ic||w[0]]||'<path 
 /* The sky behind the Forecast card, the same as TRIAL's: a real photo picked from the game's sample weather and its start time
    (day, golden hour, blue hour or night). Rain and stars are drawn over the photo. Photos: Unsplash, in img/wx. */
 const WX_SKY={day:{clear:'01a3',fair:'18as',partly:'02bs',cloudy:'03bs',light:'04bs',showers:'04as',heavy:'05as',storms:'06b',fog:'19h'},
-  golden:{clear:'07g',fair:'08m',partly:'08bs',cloudy:'09k',light:'10as',showers:'10as',heavy:'11as',storms:'06c',fog:'19g'},
-  blue:{clear:'21bs',fair:'21bs',partly:'13bs',cloudy:'14cl',light:'15d',showers:'15d',heavy:'15d',storms:'06d',fog:'19k'},
-  night:{clear:'16fm',fair:'16fm',partly:'13bs',cloudy:'14cl',light:'15d',showers:'15d',heavy:'15d',storms:'06d',fog:'19k'}};
+  golden:{clear:'07g',fair:'08m',partly:'08bs',cloudy:'09c',light:'10as',showers:'10as',heavy:'11as',storms:'06c',fog:'19g'},
+  blue:{clear:'21bs',fair:'21bs',partly:'13bs',cloudy:'14cl',light:'15l',showers:'15s',heavy:'15h',storms:'06d',fog:'19n'},
+  night:{clear:'16fm',fair:'16fm',partly:'13bs',cloudy:'14cl',light:'15l',showers:'15s',heavy:'15h',storms:'06d',fog:'19n'}};
 /* Storms: one real cloud photo that gets darker as the storm gets heavier, and a step darker again later in the day (Joseph, 1 Jan 2027). */
 const WX_STORM={day:['06as','06b','06c'],golden:['06b','06c','06d'],blue:['06c','06d','06e'],night:['06c','06d','06e']};
-const WX_PALE=['01a3','01d2','01es','18as','02bs','03bs','04bs','07g','08m','08bs','21bs','03c'];
+const WX_PALE=['01a3','01s','01es','18as','02bs','03bs','04bs','07g','08m','08bs','21bs','03c'];
 function wxSun(ms,lat,lon){const R=Math.PI/180,d=ms/864e5-10957.5,g=(357.529+.98560028*d)*R,L=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=23.439*R,
   dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),H=((18.697374558+24.06570982441908*d)%24*15+lon)*R-ra;
   return Math.asin(Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(H))/R;}
@@ -7572,10 +7572,10 @@ function wxSun(ms,lat,lon){const R=Math.PI/180,d=ms/864e5-10957.5,g=(357.529+.98
 function wxEl(g,hr){const m=/^(\d+):(\d+)\s*(am|pm)?$/.exec(g.time||'')||[0,9,0,'am'],d=gameDate(g);return wxSun(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),(+m[1]%12)+(m[3]==='pm'||(!m[3]&&+m[1]===12)?12:0)-10+(hr||0),+m[2]),-28.05,153.43);}
 const wxIc=(c,el)=>c==='Sunny'||c==='Clear'?(el<-6?'Clear':el<10?'Sunset':'Sunny'):'';
 function wxSky(g,w){const el=wxEl(g),light=el>10?'day':el>-1?'golden':el>-6?'blue':'night',k={Sunny:'clear',Clear:'clear','Partly cloudy':'partly',Showers:'showers',Windy:'fair'}[w[0]]||'cloudy';
-  let img=WX_SKY[light][k];if(img==='01a3'&&w[2]===0)img='01d2';
+  let img=WX_SKY[light][k];if(img==='01a3'&&w[2]===0)img='01s';
   return {img,light,k,rain:k==='showers'?2:0,flash:false,stars:img==='16fm',fog:k==='fog',deep:!WX_PALE.includes(img)};}
 function wxSkyCard(w){const s=w.sky,u=`background-image:url(img/wx/${s.img}.webp)`;
-  return `<div class="wxsky${s.deep?' deep':''}"><div class="wxs-bg" style="${u}"></div>${s.stars?`<div class="wxs-stars">${[[30,22,0],[42,70,1.1],[55,30,2.3],[64,80,.6],[93,72,1.7],[48,48,2.9],[64,16,3.4]].map(p=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:-${p[2]}s"></i>`).join('')}</div>`
+  return `<div class="wxsky${s.deep?' deep':''}"><div class="wxs-bg" style="${u}"></div>${s.stars?`<div class="wxs-stars">${[[30,22,0],[42,70,1.1],[55,30,2.3],[64,80,.6],[93,72,1.7],[64,16,3.4]].map(p=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:-${p[2]}s"></i>`).join('')}</div>`
     :''}${s.rain?`<canvas class="wxs-rain" data-lv="${s.rain}" aria-hidden="true"></canvas>`:''}${s.flash?`<div class="wxs-flash" style="animation-duration:${[12,7,4][s.flash-1]||9}s"></div>`:''}${s.fog?'<i class="wxs-fog a"></i><i class="wxs-fog b"></i>':''}<div class="wxs-scrim"></div><div class="wxs-t"><b>${w.t}°</b><span>${w.c}</span>${w.f!=null?`<small>Feels like ${w.f}°</small>`:''}</div></div>`;}
 /* Rain: four kinds of drop so no two look alike. Far mist is tiny, faint and slow, and some of it is dots not streaks; mid drops are the ones you read as rain; near drops are long, fast and soft; a few very near ones are wide, blurred and barely there. Every drop has its own length, weight, slant, brightness and flicker, fades along its length, and comes in gusts. Stops when the sheet closes. */
 function wxRain(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;

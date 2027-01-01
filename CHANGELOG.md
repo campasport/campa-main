@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b199 · 1 Jan 2027
+
+- Forecast sky card: new photos for rain and fog after dark, the clearest day shows the sun on the right, the clear night has six stars in place of seven, and golden hour Cloudy has a new photo (BACKLOG 491).
+
 ## main-b198 · 1 Jan 2027
 
 - Forecast sky card at golden hour: new photos for Clear (a real sky in place of the flat gradient), Mostly clear and Cloudy, so each has its own (BACKLOG 489).
