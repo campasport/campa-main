@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b196 · 1 Jan 2027
+
+- Forecast sky card: fog has its own photo for each time of day (a pale sun through fog by day, grey fog in the late afternoon, a dark peak in fog after dark), and soft fog drifts slowly across each one (Joseph).
+
 ## main-b195 · 1 Jan 2027
 
 - Paying with a new card on a short Android screen: the box you're typing in now stays above the keyboard. It used to slide out of view.
