@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b195 · 1 Jan 2027
+
+- Paying with a new card on a short Android screen: the box you're typing in now stays above the keyboard. It used to slide out of view.
+- iPhone Safari: picking Bank transfer now scrolls down to show the PayID details, as it already did elsewhere.
+
 ## main-b194 · 1 Jan 2027
 
 - Switching card says so: "Paying with Mastercard ending 8210." with Undo for 5 seconds (Joseph). Make this my usual card says so there too, as it does in Settings.

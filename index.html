@@ -815,6 +815,11 @@ fieldset.q legend{font-weight:700;font-size:var(--text-sm);padding:0 4px}
    pop-up or chat sheet that's being typed in sits above it while it's open (Joseph Spanti, 23 Dec 2026). */
 .phone.kbup :is(.share-pop,.sheet):not(.hidden){bottom:var(--kb,0px);max-height:calc(100% - var(--kb,0px) - 12px)}
 .phone.kbup .share-pop:not(.hidden){padding-bottom:16px}
+.phone.kbpop .share-pop.kbon:not(.hidden):is(#payPop,#cardPop,#sharePop){max-height:calc(var(--vvh,100%) - 12px)}
+/* Short screens: the whole pop-up scrolls under its title, buttons included, so there's room for the box being typed in. */
+.phone.kbshort .share-pop.pop-split.kbon:not(.hidden):is(#payPop,#cardPop){display:block;overflow-y:auto}
+.phone.kbshort .share-pop.pop-split.kbon:is(#payPop,#cardPop)>.popbody{overflow:visible}
+.phone.kbshort .share-pop.pop-split.kbon:is(#payPop,#cardPop)>.share-head{position:sticky;top:0;z-index:3;background:var(--bg-primary)}
 /* Sign-in and sign-up steps: the page stops at the top of the keyboard, so Back and Continue ride on it
    (Joseph Spanti, 23 Dec 2026, option A, as the Message pop-up does). */
 .phone.kbup .onb{bottom:var(--kb,0px);box-shadow:0 0 0 100vmax var(--bg-primary)} /* the shadow keeps the screen behind hidden under the keyboard */
@@ -13035,12 +13040,24 @@ function renderMsgs(){const el=document.getElementById('msgList');if(!el)return;
 async function sendDM(key,title,t){const c=ensureChat(key);c.title=title;c.dm=true;stampChat(c);c._stamped=1;c.msgs.push({who:'You',text:t});updateMsgBadge();return true;}
 /* Keyboard: measure how much of the app it covers and lift the open pop-up or chat sheet by
    that much. Only while a text box inside one has focus (Joseph Spanti, 23 Dec 2026, BOTH). */
-(function(){const vv=window.visualViewport;if(!vv)return;let raf=0;
+(function(){const vv=window.visualViewport;if(!vv)return;let raf=0,bring=false;
   const fit=()=>{raf=0;const ph=document.querySelector('.phone');if(!ph)return;const a=document.activeElement;
     const typing=a&&a.matches&&a.matches('input,textarea,[contenteditable="true"]')&&a.closest('.share-pop,.sheet,.onb');
     const kb=typing?Math.max(0,Math.round(ph.getBoundingClientRect().bottom-(vv.offsetTop+vv.height))):0;
     ph.style.setProperty('--kb',kb+'px');ph.classList.toggle('kbup',kb>0);
-    if(kb>0&&a.closest('.onb'))requestAnimationFrame(()=>showField(a));};
+    if(kb>0&&a.closest('.onb'))requestAnimationFrame(()=>showField(a));
+    /* Pop-ups (Joseph Spanti, 1 Jan 2027): no taller than what the keyboard leaves, and the box being typed in stays in view.
+       When the browser has slid the page up by itself, kb is 0, so this measures the visible height instead. */
+    const pop=typing&&a.closest('.share-pop'),up=!!pop&&vv.height<ph.clientHeight-100;
+    ph.style.setProperty('--vvh',Math.round(vv.height)+'px');ph.classList.toggle('kbpop',up);ph.classList.toggle('kbshort',up&&vv.height<420);
+    /* Only the pop-up being typed in, marked by class and not :focus-within, which let go the moment a button was pressed and moved it mid-tap. */
+    document.querySelectorAll('.share-pop.kbon').forEach(x=>{if(x!==pop||!up)x.classList.remove('kbon');});if(up)pop.classList.add('kbon');
+    /* Only when a box is first tapped or the keyboard changes size, so scrolling down to the button never pulls you back. */
+    if(up&&bring){bring=false;requestAnimationFrame(()=>showPopField(a,pop));}};
+  const showPopField=(a,pop)=>{if(document.activeElement!==a)return;let s=a.parentElement;while(s&&s!==pop&&!(s.scrollHeight>s.clientHeight+1&&/auto|scroll/.test(getComputedStyle(s).overflowY)))s=s.parentElement;if(!s)return;
+    const hd=pop.querySelector('.share-head'),ft=pop.querySelector(':scope>.popfoot:not(.hidden)'),pinned=ft&&!s.contains(ft),r=a.getBoundingClientRect();
+    const top=Math.max(vv.offsetTop,hd?hd.getBoundingClientRect().bottom:0)+32,bottom=Math.min(vv.offsetTop+vv.height,pinned?ft.getBoundingClientRect().top:1e5)-12;
+    if(r.bottom>bottom)s.scrollTop+=r.bottom-bottom;else if(r.top<top)s.scrollTop-=top-r.top;};
   /* Sign-up and sign-in: the box you're typing in stays in view, above the Back and Continue bar that rides
      the keyboard. On short Android screens it ended up hidden behind the bar (Joseph's Samsung, 29 Dec 2026). */
   const showField=a=>{const o=a.closest('.onb');if(!o||document.activeElement!==a)return;const f=o.querySelector('.onb-foot'),fld=a.closest('.field')||a;
@@ -13049,8 +13066,8 @@ async function sendDM(key,title,t){const c=ensureChat(key);c.title=title;c.dm=tr
     const ir=a.getBoundingClientRect();   /* the box itself first; its label too when there's room */
     if(r.bottom>bottom)o.scrollTop+=Math.min(r.bottom-bottom,Math.max(r.top-top,ir.bottom-bottom));else if(r.top<top)o.scrollTop-=Math.min(top-r.top,bottom-ir.bottom);};
   const q=()=>{if(!raf)raf=requestAnimationFrame(fit);};
-  vv.addEventListener('resize',q);vv.addEventListener('scroll',q);
-  document.addEventListener('focusin',()=>{q();setTimeout(q,350);});document.addEventListener('focusout',()=>setTimeout(q,60));})();
+  vv.addEventListener('resize',()=>{bring=true;q();});vv.addEventListener('scroll',q);
+  document.addEventListener('focusin',()=>{bring=true;q();setTimeout(()=>{bring=true;q();},350);});document.addEventListener('focusout',()=>setTimeout(q,60));})();
 function openMsgPop(key,title){shareOpener=document.activeElement;
   document.getElementById('shareTitle').textContent='Message '+title;
   document.getElementById('shareBody').innerHTML=`<p class="mpnote">Just the two of you</p><textarea class="mptext" id="mpText" maxlength="1000" aria-label="Message to ${esc(title)}" placeholder="Write a message"></textarea><button type="button" class="btn btn-primary btn-block" id="mpSend" disabled>Send</button>`;
@@ -14033,7 +14050,10 @@ function openPay(g,mode){
     f.classList.remove('hidden');split();
     const sw=$p('payCr');if(sw)sw.onclick=()=>{useCr=!useCr;if(useCr&&pm==='pass')pm=remembered()==='pass'?'':remembered();haptic('tap');main();$p('payCr').focus({preventScroll:true});};
     b.querySelectorAll('[data-pm]').forEach(x=>x.onclick=()=>{if(calc().covered)useCr=false;/* picking another way keeps the credit */
-      pm=x.dataset.pm;if(pm!==fail)fail='';haptic('tap');main();const y=b.querySelector(`[data-pm="${pm}"]`);if(y)y.focus({preventScroll:true});if(pm==='payid')b.scrollTo({top:b.scrollHeight,behavior:'smooth'});});
+      pm=x.dataset.pm;if(pm!==fail)fail='';haptic('tap');main();const y=b.querySelector(`[data-pm="${pm}"]`);if(y)y.focus({preventScroll:true});
+      /* Bank transfer scrolls down to show its details. iPhone Safari drops a smooth scroll asked for in the same moment the sheet is redrawn, so it waits a frame, then makes sure (1 Jan 2027). */
+      if(pm==='payid'){const end=()=>b.scrollHeight-b.clientHeight;requestAnimationFrame(()=>requestAnimationFrame(()=>b.scrollTo({top:end(),behavior:'smooth'})));
+        const from=b.scrollTop;setTimeout(()=>{if(pm==='payid'&&b.querySelector('.payidbox')&&b.scrollTop===from&&from<end()-1)b.scrollTop=end();},260);}});
     b.querySelectorAll('[data-copy]').forEach(x=>x.onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(x.dataset.copy);}catch(e){}x.innerHTML=TICK_SM;x.classList.add('done');haptic('tap');toast('Copied PayID.');setTimeout(()=>{x.innerHTML=COPY_I;x.classList.remove('done');},1600);});
     const ed=$p('payEdit');if(ed)ed.onclick=()=>choose();
     if(!only)$p('payWal').onclick=e=>{if(calc().covered)useCr=false;if(pm==='pass')pm='';attempt(e.currentTarget,'apple',calc());};
