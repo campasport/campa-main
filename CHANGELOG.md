@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b198 · 1 Jan 2027
+
+- Forecast sky card at golden hour: new photos for Clear (a real sky in place of the flat gradient), Mostly clear and Cloudy, so each has its own (BACKLOG 489).
+
 ## main-b197 · 1 Jan 2027
 
 - Forecast sky card: Cloudy after dark has its darkest parts lifted, and rain after dark is navy, not teal. The storm cards (one storm cloud in three levels) are ready for when MAIN's sample weather has storms.

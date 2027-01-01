@@ -7559,12 +7559,12 @@ const wxIcon=w=>`<svg class="i" viewBox="0 0 24 24">${WX_IC[w.ic||w[0]]||'<path 
 /* The sky behind the Forecast card, the same as TRIAL's: a real photo picked from the game's sample weather and its start time
    (day, golden hour, blue hour or night). Rain and stars are drawn over the photo. Photos: Unsplash, in img/wx. */
 const WX_SKY={day:{clear:'01a3',fair:'18as',partly:'02bs',cloudy:'03bs',light:'04bs',showers:'04as',heavy:'05as',storms:'06b',fog:'19h'},
-  golden:{clear:'07bs',fair:'08bs',partly:'08bs',cloudy:'09as',light:'10as',showers:'10as',heavy:'11as',storms:'06c',fog:'19g'},
+  golden:{clear:'07g',fair:'08m',partly:'08bs',cloudy:'09k',light:'10as',showers:'10as',heavy:'11as',storms:'06c',fog:'19g'},
   blue:{clear:'21bs',fair:'21bs',partly:'13bs',cloudy:'14cl',light:'15d',showers:'15d',heavy:'15d',storms:'06d',fog:'19k'},
   night:{clear:'16fm',fair:'16fm',partly:'13bs',cloudy:'14cl',light:'15d',showers:'15d',heavy:'15d',storms:'06d',fog:'19k'}};
 /* Storms: one real cloud photo that gets darker as the storm gets heavier, and a step darker again later in the day (Joseph, 1 Jan 2027). */
 const WX_STORM={day:['06as','06b','06c'],golden:['06b','06c','06d'],blue:['06c','06d','06e'],night:['06c','06d','06e']};
-const WX_PALE=['01a3','01d2','01es','18as','02bs','03bs','04bs','07bs','08bs','09as','21bs','03c'];
+const WX_PALE=['01a3','01d2','01es','18as','02bs','03bs','04bs','07g','08m','08bs','21bs','03c'];
 function wxSun(ms,lat,lon){const R=Math.PI/180,d=ms/864e5-10957.5,g=(357.529+.98560028*d)*R,L=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=23.439*R,
   dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),H=((18.697374558+24.06570982441908*d)%24*15+lon)*R-ra;
   return Math.asin(Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(H))/R;}
