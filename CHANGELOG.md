@@ -6,6 +6,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## main-b187 · 1 Jan 2027
 
+- Forecast sky card: the sky photo is now a still picture, cropped so the words sit on open sky and the cloud sits on the right. It no longer drifts. Rain still falls, with more and finer drops, and the stars still twinkle.
+
+## main-b187 · 1 Jan 2027
+
 Four of TRIAL's updates, picked by Joseph from the audit boards (1 Jan 2027).
 
 - Settings: one Alerts row with Edit opens an Alerts page (how you get them, then a switch for each kind), in place of the list of switches. Game invites moved there. Only tell me about my games, Daily summary and Sync my games are gone; adding games to your phone's calendar stays in Calendar. Your name card is Campa green and Campa credit has its own row.
