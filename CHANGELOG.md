@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b191 · 1 Jan 2027
+
+- Forecast sky card: some rain drops are brighter, and drop sizes vary more.
+
 ## main-b190 · 1 Jan 2027
 
 Join and pay and saved cards, picked by Joseph from the boards (1 Jan 2027).
