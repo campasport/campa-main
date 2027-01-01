@@ -14,6 +14,10 @@ Join and pay and saved cards, picked by Joseph from the boards (1 Jan 2027).
 - Settings, Payments and wallet lists all your cards. The three dots make one your usual card or remove it, and removing asks first.
 - A payment warning sits right above the way that failed: Apple Pay, Card or Bank transfer (PayID). An expired card says so before you pay.
 
+## main-b189 · 1 Jan 2027
+
+- Forecast sky card: fog is a new photo of swirling mist, in place of the one that looked like the sea.
+
 ## main-b188 · 1 Jan 2027
 
 - Forecast sky card: rain drops now vary in size, weight, shape and transparency.
