@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b193 · 1 Jan 2027
+
+- Choose a card is now its own sheet that slides up over Join and pay, which stays underneath, dimmed (Joseph). Tap a card and the tick moves first, then the sheet slides down to show that card ready to pay with.
+- Card details and Remove card slide across inside that sheet, and it eases to its new height instead of jumping. Phones set to reduce motion skip the sliding.
+
 ## main-b192 · 1 Jan 2027
 
 - Games that only take PayID now use the same Join and pay screen as every other game, with "Bank transfer only" and the total at the top and Bank transfer already picked (Joseph, option A). The PayID has a copy button, the date shows, and the reference is your name.
