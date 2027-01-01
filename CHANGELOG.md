@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b197 · 1 Jan 2027
+
+- Forecast sky card: Cloudy after dark has its darkest parts lifted, and rain after dark is navy, not teal. The storm cards (one storm cloud in three levels) are ready for when MAIN's sample weather has storms.
+
 ## main-b196 · 1 Jan 2027
 
 - Forecast sky card: fog has its own photo for each time of day (a pale sun through fog by day, grey fog in the late afternoon, a dark peak in fog after dark), and soft fog drifts slowly across each one (Joseph).
