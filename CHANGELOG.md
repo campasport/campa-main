@@ -4,6 +4,15 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b187 · 1 Jan 2027
+
+Four of TRIAL's updates, picked by Joseph from the audit boards (1 Jan 2027).
+
+- Settings: one Alerts row with Edit opens an Alerts page (how you get them, then a switch for each kind), in place of the list of switches. Game invites moved there. Only tell me about my games, Daily summary and Sync my games are gone; adding games to your phone's calendar stays in Calendar. Your name card is Campa green and Campa credit has its own row.
+- Dropping out asks in Campa's own pop-up, not in the bottom bar.
+- Manage game, Players: Going, Paid, To check and Waiting filter the list, with search from 10 players up. Rows stay in place while the pop-up is open.
+- Game cards say "Only 3 spots left" in apricot from 5 spots. 1 on 1 games don't, because they always have one.
+
 ## main-b186 · 1 Jan 2027
 
 - Forecast sky card: the clear sky with wisps is now a real, sharp photo with a few thin wisps, in place of the edited one.
