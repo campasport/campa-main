@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b186 · 1 Jan 2027
+
+- Forecast sky card: the clear sky with wisps is now a real, sharp photo with a few thin wisps, in place of the edited one.
+
 ## main-b185 · 1 Jan 2027
 
 - Forecast sky card: the clear sky photo with wisps has much less cloud on a clearer blue, so it no longer looks hazy.
