@@ -962,8 +962,30 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 .paylines .tot{border-top:1px solid var(--border-secondary);padding-top:8px;font-size:var(--text-md)}.paylines .tot b{font-weight:700}
 #payPop:focus{outline:none}
 /* Taller pay sheet (Joseph Spanti, 17 Dec 2026): the important parts (credit, ways to pay, total) should fit without scrolling. */
+/* Join and pay and saved cards (Joseph Spanti, 1 Jan 2027) */
+#payBack{grid-column:1;justify-self:start}
+.clogo{width:34px;height:22px;flex:none;display:block}.clogos{display:flex;gap:6px;margin-top:6px}.clogos .clogo{width:31px;height:20px}
+.pmamt{margin-left:auto;padding-left:8px;font-weight:700;color:var(--text-strong);font-variant-numeric:tabular-nums;white-space:nowrap}
+.paywal{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;height:48px;margin:16px 0 0;border:0;border-radius:12px;background:#000;color:#fff;font:inherit;font-size:20px;font-weight:600;letter-spacing:-.01em;cursor:pointer}
+.paywal svg{width:22px;height:22px}.paywal:disabled{opacity:.7}.paywal:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#payBody .paywalnote{text-align:center;margin:8px 0 0}
+.payor{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--text-tertiary);font-size:var(--text-sm)}.payor::before,.payor::after{content:"";flex:1;height:1px;background:var(--border-secondary)}
+#payPop .paymethods{margin:12px 0 8px}#payPop .paymethods [role=radio]{padding:12px 16px}
+.paywarn{border:1px solid var(--apricot-300);background:var(--apricot-50);border-radius:var(--radius-xl);padding:12px 16px;font-size:var(--text-sm);line-height:1.45;color:var(--text-primary)}.paywarn b{display:block}.paywarn+.paywal{margin-top:12px}#payBody>.paywarn{margin-top:16px}
+.cardbox{border:1px solid var(--sel-border);box-shadow:inset 0 0 0 1px var(--sel-border);background:var(--sel-bg);border-radius:var(--radius-xl)}
+#payPop .cardbox>[role=radio]{border:0;background:none;box-shadow:none}
+.carduse{display:flex;align-items:center;gap:12px;margin:0 16px;padding:10px 0 12px;border-top:1px solid var(--green-200);font-size:var(--text-sm)}.carduse b{flex:1;min-width:0;font-weight:600;color:var(--text-primary)}.carduse b.bad{color:var(--apricot-800,var(--apricot-900))}
+#payPop .carduse button{width:auto;flex:none;justify-content:center;padding:0 16px;border:1px solid var(--border-primary);border-radius:999px;background:var(--bg-primary);min-height:36px}#payPop .carduse button::after,#payPop .cardrow .lhkeb::after{display:none}
+.cardrow{display:flex;align-items:center;gap:4px}.cardrow>[role=radio]{flex:1;min-width:0}
+#payPop .cardrow .lhkeb{width:44px;height:44px;margin:0 -12px 0 0;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+#payPop .paymethods button.exp{opacity:1}#payPop .paymethods button.exp b{color:var(--text-tertiary)}#payPop .paymethods button.exp small{color:var(--apricot-700)}#payPop .paymethods button.exp::after{display:none}
+.cardadd{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:1.5px dashed var(--green-300);border-radius:var(--radius-xl);background:none;font:inherit;font-size:var(--text-md);font-weight:600;color:var(--text-brand);cursor:pointer}
+.jpsum{margin:12px 0 0;padding:12px 14px;border-radius:var(--radius-xl);background:var(--bg-secondary);font-size:var(--text-sm)}.jpsum>div{display:flex;justify-content:space-between;align-items:center;padding:3px 0}.jpsum b{font-weight:600}.jpsum .tot{border-top:1px solid var(--border-primary);margin-top:6px;padding-top:8px}.jpsum .tot,.jpsum .tot b{font-weight:700}
+@media (max-width:374px){#payPop .paymethods [role=radio]{padding-left:10px;padding-right:12px;gap:10px}#payPop .paymethods .pmt b{font-size:15px}#payPop .paymethods .pmt small{font-size:13px}#payPop .paymethods .pmamt{padding-left:0}.cardrow{gap:0}.carduse{margin:0 12px 0 10px}}
+#shareBg.overpay{z-index:60}#sharePop.overpay{z-index:61}
+.sicon.lgs{background:none}
 #payPop.share-pop{max-height:calc(100% - 16px)}
-#payMethods[hidden],#payRestHead[hidden]{display:none!important}
+#payRestHead[hidden]{display:none!important}
 /* Small phones (360x640): the game summary card goes, since the game is already open behind the sheet. */
 @media (max-height:700px){#payBody .lpv{display:none}#payFoot .hint:last-child{display:none}#payBody .paymethods [role=radio]{min-height:0;padding-top:9px;padding-bottom:9px}#payBody .lcredit{margin-top:4px;padding:9px 12px}#payLines{gap:4px;margin-top:8px}#payLines .pw{display:none}}
 .costpick{grid-template-columns:repeat(4,1fr);gap:8px}.costpick button{font-size:var(--text-xs);padding:12px 0;border:1.5px solid transparent}
@@ -5727,7 +5749,7 @@ window.SPLASH_PHOTO='img/splash.webp';
   <div class="sheet-bg hidden" id="payBg"></div>
   <div class="share-pop hidden" id="payPop" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="sheet-grip" aria-hidden="true"></div>
-    <div class="share-head"><h2 id="payTitle">Join and pay</h2><button class="icon-btn" id="payClose" aria-label="Close"><svg class="i sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="share-head"><button class="icon-btn hidden" id="payBack" aria-label="Back"><svg class="i sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="payTitle">Join and pay</h2><button class="icon-btn" id="payClose" aria-label="Close"><svg class="i sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div id="payBody" class="popbody"></div>
     <div id="payFoot" class="popfoot hidden"></div>
   </div>
@@ -6971,14 +6993,14 @@ function vibePass(g){/* Social, Mixed and Competitive are the same three a host 
   const on=['social','mixed','comp'].filter(k=>filt['v'+k]);if(!on.length)return true;return on.includes(vibeOf(g));}
 let nextId=100;
 const PAY={905:{mode:'fixed',amt:14,paid:['Priya','Tom']},906:{mode:'fixed',amt:14,paid:['Kai']},1:{mode:'split',amt:60},2:{mode:'fixed',amt:15},3:{mode:'venue',amt:8,pending:['Priya','Ava']},4:{mode:'free'},5:{mode:'venue',amt:6,pending:['Jo']},6:{mode:'free'},7:{mode:'fixed',amt:12},
-  41:{mode:'fixed',amt:25},44:{mode:'fixed',amt:15},42:{mode:'fixed',amt:35},43:{mode:'fixed',amt:30},
+  41:{mode:'fixed',amt:25,bank:true},44:{mode:'fixed',amt:15},42:{mode:'fixed',amt:35},43:{mode:'fixed',amt:30},
   8:{mode:'split',amt:40},9:{mode:'fixed',amt:6},10:{mode:'split',amt:120},11:{mode:'free'},12:{mode:'free'},13:{mode:'venue',amt:5,pending:[]},14:{mode:'fixed',amt:14},15:{mode:'split',amt:64}};
 // Nobody counts as In on a paid game until their payment has gone through (card) or the host has confirmed it (pay host).
 function initPaid(){games.forEach(g=>{const p=payOf(g);if(p.mode==='free')return;p.pending=p.pending||[];p.paid=g.in.filter(n=>!p.pending.includes(n));});}
 /* Group passes are switched off for now (Joseph, 13 Dec 2026). Set PASSES_ON to true to bring
    back the sample pass, the pay-sheet option, the wallet section and the host setting. */
 const PASSES_ON=false;
-const wallet={campa:12,credits:{'Sam':8},card:'Visa ending 4417',passes:PASSES_ON?{'Tennis Social':{left:6,of:10}}:{},history:[{t:'Thu pickleball mixer',a:-8,d:'2 Nov'},{t:'Refund: Tue twilight padel',a:15,d:'28 Oct'}].concat(PASSES_ON?[{t:'Burleigh 10-game pass',a:-90,d:'12 Oct'}]:[])};
+const wallet={campa:12,credits:{'Sam':8},cards:[{label:'Visa ending 4417',exp:'08/28'},{label:'Mastercard ending 8210',exp:'03/27'},{label:'Amex ending 1005',exp:'09/26'}],lastPay:'card',get card(){return (this.cards.find(c=>!cardExpired(c))||{}).label||'';},passes:PASSES_ON?{'Tennis Social':{left:6,of:10}}:{},history:[{t:'Thu pickleball mixer',a:-8,d:'2 Nov'},{t:'Refund: Tue twilight padel',a:15,d:'28 Oct'}].concat(PASSES_ON?[{t:'Burleigh 10-game pass',a:-90,d:'12 Oct'}]:[])};
 const FEE=0; // players pay exactly the price the host sets; nothing is added at checkout
 /* Campa's 5% booking fee sits inside the price players pay (Joseph, 7 Dec 2026). The host sets a
    round all-in price, e.g. $16, and players see the fee as part of it ("Includes $0.76 Campa
@@ -7321,7 +7343,7 @@ function cardFields(save){return `<div class="cardform">
   <label class="field req"><span>Card number</span><input name="ccnum" aria-required="true" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="19"></label>
   <div class="row2"><label class="field req" style="flex:1"><span>Expiry</span><input name="ccexp" aria-required="true" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></label>
   <label class="field req" style="flex:1"><span>CVC</span><input name="cccvc" aria-required="true" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></label></div><p class="reqnote"><b>*</b> Required</p>
-  ${save?`<label class="checkrow"><input type="checkbox" name="ccsave" checked> Save this card for next time</label>`:''}
+  ${save?`<label class="checkrow"><input type="checkbox" name="ccsave"> Save this card for next time</label>`:''}
   <p class="fhint secure"><svg class="i sm" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secured by Stripe. ${BRAND} never sees your full card number.</p></div>`;}
 function cardFormat(root){const n=root.querySelector('[name=ccnum]'),x=root.querySelector('[name=ccexp]');
   n.addEventListener('input',()=>{n.value=n.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();});
@@ -12608,8 +12630,8 @@ const VIEWS={
       after(){document.getElementById('lqRedo').onclick=()=>{v.q=0;v.ans=[];route();};
         document.getElementById('lqQuit').onclick=()=>pop();
         document.getElementById('lqUse').onclick=()=>{if(v.back){v.back.pick=lv;v.back.yrs=LVG_YEARS[v.ans[0]]||null;}pop();setTimeout(()=>toast(`${nm} picked. Check it, then save.`),350);};}};},
-  addcard(){return {title:wallet.card?'Replace card':'Add a card',html:`<form id="cardForm" novalidate>${cardFields(false)}<div class="vfoot"><button class="btn btn-primary btn-block" type="submit">Save card</button></div><i class="vsent" aria-hidden="true"></i></form>`,
-    after(){const f=document.getElementById('cardForm');cardFormat(f);f.onsubmit=e=>{e.preventDefault();const c=cardRead(f);if(!c)return;const sb=f.querySelector('[type=submit]');busy(sb,'Saving…',()=>{wallet.card=c.label;wallet.exp=c.exp;pop();toast(`${c.label} saved.`);},700);};}};},
+  addcard(){return {title:'Add a card',html:`<form id="cardForm" novalidate>${cardFields(false)}<div class="vfoot"><button class="btn btn-primary btn-block" type="submit">Save card</button></div><i class="vsent" aria-hidden="true"></i></form>`,
+    after(){const f=document.getElementById('cardForm');cardFormat(f);f.onsubmit=e=>{e.preventDefault();const c=cardRead(f);if(!c)return;const sb=f.querySelector('[type=submit]');busy(sb,'Saving…',()=>{saveCard(c);pop();toast(`${c.label} saved.`);},700);};}};},
   host(v){const n=v.host,h=HOSTS[n]||{area:'Gold Coast',role:'Organiser'},gr=hostGroups(n),gs=hostGames(n),hin=[...new Set(gs.map(x=>x.group))].map(x=>groups.find(y=>y.name===x)).filter(Boolean);
     return {title:n,html:`
       <div class="hcover hero-bleed">${hostCover(n)}</div>
@@ -12701,11 +12723,9 @@ const VIEWS={
       <div class="ttabs" role="tablist" aria-label="Wallet"><button role="tab" data-pane="w-pay" aria-selected="true">Paying</button><button role="tab" data-pane="w-host" aria-selected="false">Hosting</button></div>
       <div class="tpane" id="w-pay" role="tabpanel">
         <div class="walletcard"><span>Campa credit</span><b>${money(creditTotal())}</b><small>${[(wallet.campa||0)>0?`${money(wallet.campa)} for any game`:''].concat(Object.entries(wallet.credits).filter(([,v])=>v>0).map(([k,v])=>`${money(v)} for ${esc(k)}'s games`)).filter(Boolean).join(' · ')||'From drop-outs. Use it on your next game.'}</small><small>Used first on your next paid game.${(()=>{const hc=Object.entries(wallet.credits).filter(([,v])=>v>0);return hc.length===1?` ${money(hc[0][1])} can only be used on ${esc(hc[0][0])}'s games, because it came from a bank transfer.`:hc.length?` Credit for one host's games came from a bank transfer, so it can only be used on their games.`:'';})()}</small></div>
-        <h2 class="sec">Pay with</h2>
-        <div class="list"><div class="row" style="cursor:default"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><div class="main"><b>${PHONE_PAY.name}</b><span>Default</span></div></div>
-        ${wallet.card?`<div class="row" style="cursor:default"><div class="sicon"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div><div class="main"><b>${wallet.card}</b><span>Expires ${wallet.exp||'08/28'}</span></div><button class="btn btn-outline btn-sm" id="cardRemove">Remove</button></div>`:''}</div>
-        ${wallet.card?'':`<p class="hint notice">No card saved. You can still pay with ${PHONE_PAY.name}, or add a card when you join a paid game.</p>`}
-        <button class="btn btn-secondary btn-block" data-view="addcard">${wallet.card?'Replace card':'Add a card'}</button>
+        <h2 class="sec">Your cards</h2>
+        ${wallet.cards.length?`<div class="list">${wallet.cards.map((c,i)=>{const x=cardExpired(c);return `<div class="row" style="cursor:default"><div class="sicon lgs">${cardLogo(c)}</div><div class="main"><b>${esc(c.label)}${i===0&&!x?'<em class="ptag" style="font-style:normal">Usual card</em>':''}</b><span${x?' style="color:var(--apricot-700)"':''}>${x?'Expired':'Expires'} ${esc(c.exp)}</span></div><button type="button" class="lhkeb" data-walletcard="${i}" aria-haspopup="dialog" aria-label="More for ${esc(c.label)}">${LH_I.kebab}</button></div>`;}).join('')}</div>`:`<p class="hint notice">No card saved. You can still pay with ${PHONE_PAY.name}, or add a card when you join a paid game.</p>`}
+        <button class="btn btn-secondary btn-block" data-view="addcard">Add a card</button>
         ${PASSES_ON?`<h2 class="sec">Group passes</h2>
         <div class="list">${Object.entries(wallet.passes).map(([n,v])=>`<div class="row" style="cursor:default"><div class="sicon">${ico('tennis')}</div><div class="main"><b>${esc(n)}</b><span>${v.left} of ${v.of} games left</span><div class="minibar"><i style="width:${v.left/v.of*100}%"></i></div></div></div>`).join('')}</div>`:''}
         <h2 class="sec">History</h2>
@@ -13903,6 +13923,27 @@ document.getElementById('mapBtn').addEventListener('click',()=>push({type:'map'}
 document.addEventListener('click',e=>{if(e.target.closest('#alertOn'))openAlertAsk();const d=e.target.closest('[data-dir]');if(d){const g=games.find(x=>x.id===+d.dataset.dir);if(g)openDirections(g);}});
 document.getElementById('shareBtn').addEventListener('click',()=>openShare({type:'game',id:current.id}));
 let payOpener=null;
+/* Saved cards (Joseph Spanti, 1 Jan 2027): the first card is your usual one, and using or picking a card moves it to
+   the front, so removing it leaves the next most recent. wallet.card is the card that can be charged, or ''. */
+const CARD_I='<svg class="i sm" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>';
+const PAYBANK_I='<svg class="i sm" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M12 3 3 8h18Z"/><path d="M9 21v-7M15 21v-7"/></svg>';
+const APPLE_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.4 5.6 8.3 4.8 9.7c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.3-.9-2.3-3.7ZM14.2 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3Z"/></svg>';
+const GOOGLE_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6Z"/></svg>';
+const CARD_LOGO={Visa:'<svg viewBox="0 0 38 24" class="clogo" aria-hidden="true"><rect x=".5" y=".5" width="37" height="23" rx="4" fill="#fff" stroke="#d5dbd9"/><text x="19" y="16.4" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="12" fill="#1a1f71">VISA</text></svg>',
+  Mastercard:'<svg viewBox="0 0 38 24" class="clogo" aria-hidden="true"><rect x=".5" y=".5" width="37" height="23" rx="4" fill="#fff" stroke="#d5dbd9"/><circle cx="15.5" cy="12" r="6.5" fill="#eb001b"/><circle cx="22.5" cy="12" r="6.5" fill="#f79e1b"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11 6.5 6.5 0 0 1 0-11Z" fill="#ff5f00"/></svg>',
+  Amex:'<svg viewBox="0 0 38 24" class="clogo" aria-hidden="true"><rect width="38" height="24" rx="4" fill="#016fd0"/><text x="19" y="15.8" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10" fill="#fff">AMEX</text></svg>'};
+const CARD_LOGOS=`<span class="clogos" role="img" aria-label="Visa, Mastercard and Amex">${CARD_LOGO.Visa}${CARD_LOGO.Mastercard}${CARD_LOGO.Amex}</span>`;
+const cardLogo=c=>CARD_LOGO[c.label.split(' ')[0]]||CARD_I;
+/* The prototype's today is November 2026. */
+const cardExpired=c=>{const [m,y]=String(c.exp||'12/99').split('/').map(Number);return y*12+m<26*12+11;};
+const useCard=c=>{wallet.cards=[c,...wallet.cards.filter(x=>x!==c)];wallet.lastPay='card';};
+function saveCard(c,front){const n={label:c.label,exp:c.exp},rest=wallet.cards.filter(x=>x.label!==n.label);wallet.cards=front||!rest.some(x=>!cardExpired(x))?[n,...rest]:[...rest,n];}
+function removeCard(c){wallet.cards=wallet.cards.filter(x=>x!==c);if(!wallet.cards.length&&wallet.lastPay==='card')wallet.lastPay='';}
+const CARD_GONE='It won’t be there next time you pay. Games you’ve already paid for don’t change.';
+function cardMenu(c,opener,usual,remove){personMenu(c.label,[...(wallet.cards[0]!==c&&!cardExpired(c)?[{t:'Make this my usual card',s:'Picked first when you pay by card',ic:LH_I.check,go:usual}]:[]),
+  {t:'Remove card',s:'You can add it again any time',red:true,ic:PM_I('<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>'),go:remove}],opener);}
+/* To show the payment warnings: open main.playcampa.com/?payfail=card, apple or payid, then pay for a game. Happens once. */
+let payFail=(new URLSearchParams(location.search).get('payfail')||'');
 function openPay(g,mode){
   payOpener=document.activeElement; const p=payOf(g); const pass0=wallet.passes[g.group];
   /* A pass with no games left is not a way to pay: it was offered, ticked by default,
@@ -13925,76 +13966,83 @@ function openPay(g,mode){
       <p class="hint">You show as Payment pending until ${org==='You'?'you confirm':esc(org)+' confirms'} it. If it is not confirmed within 24 hours, the spot opens up and everyone waiting is told.</p>`;
     document.getElementById('payGo').onclick=e=>{const pb=e.currentTarget;busy(pb,'Holding your spot…',()=>{p.pending=[...(p.pending||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';btnDone(pb,'Spot held',()=>{closePay();render();toast(`Spot held. ${org} will confirm your transfer.`);});},700);};
     show2();return;}
-  const total=paidOf(g);
-  t.textContent='Join and pay';
-  b.innerHTML=`<div class="lpv"><div class="th">${ico(g.sport)}${picSm(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${DAYS[g.day%7]} ${g.time} · ${esc(g.venue)}</span><span>Spot held while you pay</span></div></div>
-    ${creditFor(g)>0?`<button type="button" class="lcredit" role="switch" id="payCr" aria-checked="true"><span class="pmic">$</span><span class="pmt"><b>Use my Campa credit</b><small id="payCrSub"></small>${creditSplit(g)?`<span class="lcsplit">${creditSplit(g)}</span>`:''}</span><span class="lsw" aria-hidden="true"><i></i></span></button>`:''}
-    <p class="fsub" id="payRestHead" hidden></p>
-    <div class="paymethods" id="payMethods" role="radiogroup" aria-label="Pay with">
-      ${pass?`<button type="button" role="radio" data-pm="pass" aria-checked="true"><span class="pmic">${ico(g.sport,'i sm')}</span><span class="pmt"><b>Group pass</b><small>${pass.left} of ${pass.of} games left</small></span></button>`:''}
-      <button type="button" role="radio" data-pm="apple" aria-checked="${!pass}"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><span class="pmt"><b>${PHONE_PAY.name}</b><small>${PHONE_PAY.sub}</small></span></button>
-      <button type="button" role="radio" data-pm="card" aria-checked="false"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span><span class="pmt"><b>${wallet.card||'Debit or credit card'}</b><small>${wallet.card?'Saved card':'Add a new card'}</small></span></button>
-      ${p.bank?`<button type="button" role="radio" data-pm="payid" aria-checked="false"><span class="pmic"><svg class="i sm" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M12 3 3 8h18Z"/><path d="M9 21v-7M15 21v-7"/></svg></span><span class="pmt"><b>Bank transfer</b><small>PayID to the host. Your spot is held until they confirm it</small></span></button>`:''}
-    </div>
-    <div id="payRest" class="hidden" role="radiogroup" aria-label="Pay the rest with"></div>
-    <div id="payCard" class="hidden">${cardFields(true)}</div>
-    <div id="payId" class="hidden">${(()=>{const org=(groups.find(x=>x.name===g.group)||{}).organiser||'Host';const pid=(org==='You'?'joseph':org.toLowerCase().replace(/[^a-z0-9]+/g,''))+'.'+g.group.toLowerCase().split(' ')[0]+'@payid.example';
-      return `<div class="bankbox payidbox"><div><span>Amount</span><b>${money(paidOf(g))}</b></div><div class="bkrow"><span>PayID</span><b>${esc(pid).replace('@','<wbr>@')}</b><button type="button" class="copybtn" data-copy="${esc(pid)}" aria-label="Copy PayID">${COPY_I}</button></div><div class="bkrow"><span>Name</span><b>${esc(org==='You'?'Joseph Spanti':org)}</b></div><div class="bkrow"><span>Reference</span><b>CA${1000+g.id}</b><button type="button" class="copybtn" data-copy="CA${1000+g.id}" aria-label="Copy reference">${COPY_I}</button></div></div>
-      <p class="hint" style="margin:8px 0 0">Pay in your bank app, then tap I've sent it. Your spot is held while ${org==='You'?'you confirm':esc(org)+' confirms'} the transfer.</p>`;})()}</div>
-    <div class="paylines" id="payLines"></div>`;
-  /* The action is pinned, not scrolled. The method list plus the card fields plus the
-     PayID box is taller than the sheet on every phone, so the button that costs money
-     was reachable only by scrolling to the bottom of a list you had already read. */
-  {const f=document.getElementById('payFoot');
-   f.innerHTML=`<p class="hint" id="payErr" role="alert" style="color:var(--alert,#B42318);font-weight:500;margin:0 0 8px;text-align:left" hidden></p><button class="btn btn-primary btn-block" id="payGo"></button>
-     <p class="hint">Can't make it? ${refText(g,true)}</p>`;
-   f.classList.remove('hidden');
-   const pop=document.getElementById('payPop');
-   pop.classList.add('pop-split');
-   const sync=()=>pop.classList.toggle('pop-scrolls',b.scrollHeight>b.clientHeight+1);
-   requestAnimationFrame(sync);b.onscroll=sync;
-   if(openPay._ro)openPay._ro.disconnect();
-   openPay._ro=new ResizeObserver(sync);openPay._ro.observe(b);}
-  let pm=(b.querySelector('[data-pm][aria-checked="true"]')||{}).dataset?.pm||'apple';
-  /* Credit that doesn't cover the whole game: the player picks how to pay the rest
-     (audit bug, fixed 7 Dec 2026). */
-  /* Campa credit is a switch above the ways to pay (Joseph Spanti, 17 Dec 2026, as in TRIAL): use part of it and
-     pay the rest with the method picked below. */
-  let useCr=creditFor(g)>0;const restPm='apple';
-  const draw=()=>{const usePass=pm==='pass',useCredit=!usePass&&useCr&&creditFor(g)>0;const gp0=dueOf(g),cr=useCredit?Math.min(creditFor(g),gp0):0,left=Math.max(0,gp0-cr),feeNow=left>0?svcFee(gp0):0;const due=usePass?0:Math.round((left+feeNow)*100)/100;
-    const via=pm==='apple'?PHONE_PAY.name:pm==='card'?(wallet.card||'New card'):pm==='payid'?'PayID':'';
-    {const sw=document.getElementById('payCr');if(sw){sw.setAttribute('aria-checked',String(useCr));sw.classList.toggle('off',usePass);
-      document.getElementById('payCrSub').textContent=useCr?(left===0?`${money(cr)} of your ${money(creditFor(g))} covers this game`:`${money(cr)} off, ${money(left)} left to pay`):`You have ${money(creditFor(g))}. Turn on to use it.`;}
-     const pmw=document.getElementById('payMethods');pmw.hidden=useCredit&&left===0;
-     const rh=document.getElementById('payRestHead');rh.hidden=!(useCredit&&left>0);rh.textContent=`Pay the other ${money(left)} with`;}
-    const rest=false,pr=document.getElementById('payRest');pr.classList.toggle('hidden',true);
-    if(rest)pr.innerHTML=`<p class="fsub">Pay the remaining ${money(due)} with</p><div class="restpm">${[['apple',PHONE_PAY.name],['card',wallet.card||'New card']].concat(p.bank?[['payid','PayID']]:[]).map(([k,l])=>`<button type="button" role="radio" data-rpm="${k}" aria-checked="${restPm===k}">${esc(l)}</button>`).join('')}</div>`;
-    pr.querySelectorAll('[data-rpm]').forEach(x=>x.onclick=()=>{restPm=x.dataset.rpm;draw();});
-    document.getElementById('payCard').classList.toggle('hidden',!(due>0&&(pm==='card'||(rest&&restPm==='card'))&&!wallet.card));
-    document.getElementById('payId').classList.toggle('hidden',!(due>0&&(pm==='payid'||(rest&&restPm==='payid'))));
-    {const amtEl=document.querySelector('#payId .bankbox b');if(amtEl)amtEl.textContent=money(due);}
-    {const er=document.getElementById('payErr');if(er)er.hidden=true;}
-    document.getElementById('payLines').innerHTML=usePass?`<div><span>Group pass</span><b>1 game</b></div><div><span>Passes left after</span><b>${pass.left-1} of ${pass.of}</b></div><div class="tot"><span>To pay</span><b>$0</b></div>`
-      :`<div><span>${p.mode==='split'?'Your share':'Game'}</span><b>${money(dueOf(g))}</b></div>${feeNow>0?`<div><span>Service fee<button type="button" class="feeinfo" aria-label="What is the service fee?" data-feeinfo>?</button></span><b>${money(feeNow)}</b></div>`:''}${useCredit?`<div><span>Campa credit</span><b>−${money(cr)}</b></div>`:''}${due>0?`<div class="pw"><span>Paying with</span><b>${via}</b></div>`:''}<div class="tot"><span>Total</span><b>${money(due)}</b></div>`;
-    document.getElementById('payGo').textContent=usePass?'Use 1 pass and join':due===0?'Join with Campa credit':(pm==='payid'||(rest&&restPm==='payid'))?`I've sent ${money(due)}`:`Pay ${money(due)} and join`;
-    return {due,usePass,useCredit};};
-  {const sw=document.getElementById('payCr');if(sw)sw.onclick=()=>{useCr=!useCr;haptic('tap');draw();};}
-  b.querySelectorAll('[data-pm]').forEach(x=>x.onclick=()=>{pm=x.dataset.pm;b.querySelectorAll('[data-pm]').forEach(y=>y.setAttribute('aria-checked',y===x));draw();});
-  b.querySelectorAll('[data-copy]').forEach(x=>x.onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(x.dataset.copy);}catch(e){}x.innerHTML=TICK_SM;x.classList.add('done');haptic('tap');toast(x.getAttribute('aria-label').replace('Copy','Copied')+'.');setTimeout(()=>{x.innerHTML=COPY_I;x.classList.remove('done');},1600);});
-  draw();cardFormat(document.getElementById('payCard'));
-  document.getElementById('payGo').onclick=e=>{const r=draw();
-    if(r.due>0&&pm==='payid'){const org=(groups.find(x=>x.name===g.group)||{}).organiser||'the host';const pb=e.currentTarget;g.chargeFailed=false;
-      busy(pb,'Holding your spot…',()=>{if(r.useCredit){spendCredit(g,dueOf(g));}p.how='payid';p.pending=[...(p.pending||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';
-        btnDone(pb,'Spot held',()=>{closePay();render();toast(org==='You'?'Spot held. Confirm the transfer in Payments.':`Spot held. ${org} will confirm your transfer.`);});},700);return;}
-    if(r.due>0&&pm==='card'&&!wallet.card){const c=cardRead(document.getElementById('payCard'));if(!c){const er=document.getElementById('payErr');if(er){er.textContent='Check the card details above, then try again.';er.hidden=false;}return;}if(c.save){wallet.card=c.label;wallet.exp=c.exp;}}
-    busy(e.currentTarget,r.usePass?'Joining…':'Paying…',()=>{
-    if(r.usePass)pass.left--; else if(r.useCredit)spendCredit(g,dueOf(g));
-    wallet.history.unshift({t:g.title,a:-(r.usePass?0:r.useCredit?dueOf(g)+(r.due>0?svcFee(dueOf(g)):0):total),d:'Today'});
-    /* Remember how this spot was paid for, so dropping out gives back the same thing. */
-    p.how=r.usePass?'pass':r.useCredit?'credit':'card';
-    p.paid=[...(p.paid||[]),'You']; if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false; g.mine='in'; g.chargeFailed=false;
-    btnDone(e.currentTarget||document.getElementById('payGo'),r.usePass?"You're in":'Paid',()=>{closePay(); render();
-    toast(r.usePass?`You're going. ${pass.left} passes left.`:`Paid. You're going. Receipt sent to your email.`);});});};
+  /* Join and pay (Joseph Spanti, 1 Jan 2027): TRIAL's layout with one short line under each way to pay. Nothing is
+     picked the first time; after that the way you used last is ready. Saved cards: the last one is ready with Edit
+     beside it, Edit opens Choose a card, and a payment warning sits right above the way that failed. */
+  const f=document.getElementById('payFoot'),pop=document.getElementById('payPop'),$p=id=>document.getElementById(id);
+  const org=(groups.find(x=>x.name===g.group)||{}).organiser||'the host',orgS=org==='You'?'Joseph':org==='the host'?org:org.split(' ')[0];
+  const wal=PHONE_PAY.name,google=/google/i.test(wal),price=dueOf(g);
+  const pid=(org==='You'?'joseph':orgS.toLowerCase().replace(/[^a-z0-9]+/g,''))+'.'+g.group.toLowerCase().split(' ')[0]+'@payid.example';
+  const remembered=()=>pass?'pass':wallet.lastPay==='payid'&&!p.bank?'':wallet.lastPay||'';
+  let useCr=creditFor(g)>0,fail=g.chargeFailed?'card':payFail==='payid'&&p.bank?'payid':'',pm=fail||remembered();
+  if(fail==='payid')payFail='';
+  const calc=()=>{const usePass=pm==='pass',cr=useCr&&!usePass?Math.min(creditFor(g),price):0,left=Math.round((price-cr)*100)/100,fee=left>0?svcFee(price):0;
+    return {usePass,cr,left,fee,due:usePass?0:Math.round((left+fee)*100)/100,covered:!usePass&&cr>0&&left===0};};
+  const head=(title,back)=>{t.textContent=title;const k=$p('payBack');k.classList.toggle('hidden',!back);k.onclick=back||null;};
+  const split=()=>{pop.classList.add('pop-split');const sync=()=>pop.classList.toggle('pop-scrolls',b.scrollHeight>b.clientHeight+1);
+    requestAnimationFrame(sync);b.onscroll=sync;if(openPay._ro)openPay._ro.disconnect();openPay._ro=new ResizeObserver(sync);openPay._ro.observe(b);};
+  const gameBox=line=>`<div class="lpv"><div class="th">${ico(g.sport)}${picSm(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${longDate(g)} · ${g.time} · ${esc(g.venue)}</span><span>${line}</span></div></div>`;
+  const warn=k=>fail!==k?'':`<div class="paywarn" role="alert"><b>${k==='card'?'Your card was declined':k==='apple'?`${wal} didn’t go through`:`${esc(orgS==='the host'?'The host':orgS)} hasn’t received your transfer`}</b>${k==='card'?`You haven’t been charged. Your spot is still held. ${wallet.cards.length?'Tap Edit to use another card.':'Try again, or use another card.'}`:k==='apple'?'You haven’t been charged. Your spot is still held. Try again, or pay another way.':`Check your bank app. Your spot is held until ${g.time} tomorrow.`}</div>`;
+  /* Every way of paying ends here, so the game, the history and what dropping out gives back always agree. */
+  const finish=(how,r)=>{if(r.usePass)pass.left--;else if(r.cr>0)spendCredit(g,price);
+    wallet.history.unshift({t:g.title,a:-(r.usePass?0:Math.round((price+r.fee)*100)/100),d:'Today'});
+    p.how=r.usePass?'pass':r.cr>0?'credit':'card';
+    p.paid=[...(p.paid||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';g.chargeFailed=false;
+    if(how==='card')wallet.lastPay='card';
+    btnDone($p(how==='apple'?'payWal':'payGo'),r.usePass?"You're in":'Paid',()=>{closePay();render();
+      toast(r.usePass?`You're going. ${pass.left} passes left.`:"Paid. You're going. Receipt sent to your email.");});};
+  const attempt=(btn,how,r,ok)=>busy(btn,r.usePass||r.covered?'Joining…':'Paying…',()=>{
+    if(payFail&&payFail===how){payFail='';fail=how;if(how==='card')pm='card';main();return;}
+    fail='';if(ok)ok();finish(how,r);});
+  const main=()=>{head('Join and pay');const r=calc(),c=wallet.cards[0],bad=c&&cardExpired(c),base=r.covered?price:r.left,tot=Math.round((base+svcFee(price))*100)/100;
+    const row=(k,ic,name,small,amt)=>`<button type="button" role="radio" data-pm="${k}" aria-checked="${pm===k&&!r.covered}"><span class="pmic">${ic}</span><span class="pmt"><b>${name}</b>${small}</span>${amt?`<span class="pmamt">${amt}</span>`:''}</button>`;
+    const cardOn=pm==='card'&&!r.covered;
+    const cardRow=row('card',CARD_I,'Card',c?'<small>You’re in straight away</small>':CARD_LOGOS,money(tot));
+    b.innerHTML=`${gameBox(`${money(price)} ${p.mode==='split'?'is your share':'a spot'}`)}
+      ${creditFor(g)>0?`<button type="button" class="lcredit${r.usePass?' off':''}" role="switch" id="payCr" aria-checked="${useCr}"><span class="pmic">$</span><span class="pmt"><b>Use my Campa credit</b><small>${useCr?(r.covered?`${money(r.cr)} of your ${money(creditFor(g))} covers this game`:`${money(Math.min(creditFor(g),price))} off, ${money(Math.max(0,price-creditFor(g)))} left to pay`):`You have ${money(creditFor(g))}. Turn on to use it.`}</small>${creditSplit(g)?`<span class="lcsplit">${creditSplit(g)}</span>`:''}</span><span class="lsw" aria-hidden="true"><i></i></span></button><p class="fsub" id="payRestHead"${r.cr>0?'':' hidden'}>${r.covered?'Or pay another way and keep your credit':`Pay the other ${money(r.left)} with`}</p>`:''}
+      ${warn('apple')}<button type="button" class="paywal" id="payWal" aria-label="Pay with ${wal}">${google?GOOGLE_I:APPLE_I}<span>Pay</span></button>
+      <p class="hint paywalnote">${money(tot)} in total (${money(base)} plus ${money(svcFee(price))} service fee)</p>
+      <div class="payor">or pay another way</div>
+      <div class="paymethods" role="radiogroup" aria-label="Pay with">
+        ${pass?row('pass',ico(g.sport,'i sm'),'Group pass',`<small>${pass.left} of ${pass.of} games left</small>`):''}
+        ${warn('card')}${c&&cardOn?`<div class="cardbox">${cardRow}<div class="carduse">${cardLogo(c)}<b${bad?' class="bad"':''}>${esc(c.label)}${bad?' has expired':''}</b><button type="button" class="btn btn-secondary btn-sm" id="payEdit" aria-label="Edit, use a different card">Edit</button></div></div>`:cardRow}
+        ${p.bank?warn('payid')+row('payid',PAYBANK_I,'Bank transfer (PayID)',`<small>In once ${esc(orgS)} confirms it</small>`,money(tot)):''}
+      </div>
+      ${pm==='payid'&&!r.covered?`<div class="bankbox payidbox"><div><span>Amount</span><b>${money(r.due)}</b></div><div class="bkrow"><span>PayID</span><b>${esc(pid).replace('@','<wbr>@')}</b><button type="button" class="copybtn" data-copy="${esc(pid)}" aria-label="Copy PayID">${COPY_I}</button></div><div><span>Reference</span><b>${esc(me.name)}</b></div></div><p class="hint" style="margin:8px 0 0;text-align:left">Pay in your bank app, then tap I've sent ${money(r.due)} below.</p>`:''}
+      ${r.usePass?`<div class="jpsum"><div><span>Group pass</span><b>1 game</b></div><div><span>Passes left after</span><b>${pass.left-1} of ${pass.of}</b></div><div class="tot"><span>Total</span><b>$0</b></div></div>`
+        :cardOn&&!bad&&fail!=='card'?`<div class="jpsum"><div><span>${p.mode==='split'?'Your share':'Game'}</span><b>${money(price)}</b></div>${r.cr>0?`<div><span>Campa credit</span><b>−${money(r.cr)}</b></div>`:''}<div><span>Service fee<button type="button" class="feeinfo" aria-label="What is the service fee?" data-feeinfo>?</button></span><b>${money(r.fee)}</b></div><div class="tot"><span>Total</span><b>${money(r.due)}</b></div></div>`:''}`;
+    f.innerHTML=`<button class="btn btn-primary btn-block" id="payGo"${!pm&&!r.covered?' disabled':''}>${r.covered?'Play with credit':r.usePass?'Use 1 pass and join':!pm?'Choose a way to pay':pm==='payid'?`I've sent ${money(r.due)}`:bad?'Choose another card':fail==='card'?`Try ${money(r.due)} again`:`Pay ${money(r.due)} and join`}</button>`;
+    f.classList.remove('hidden');split();
+    const sw=$p('payCr');if(sw)sw.onclick=()=>{useCr=!useCr;if(useCr&&pm==='pass')pm=remembered()==='pass'?'':remembered();haptic('tap');main();$p('payCr').focus({preventScroll:true});};
+    b.querySelectorAll('[data-pm]').forEach(x=>x.onclick=()=>{if(calc().covered)useCr=false;/* picking another way keeps the credit */
+      pm=x.dataset.pm;if(pm!==fail)fail='';haptic('tap');main();const y=b.querySelector(`[data-pm="${pm}"]`);if(y)y.focus({preventScroll:true});if(pm==='payid')b.scrollTo({top:b.scrollHeight,behavior:'smooth'});});
+    b.querySelectorAll('[data-copy]').forEach(x=>x.onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(x.dataset.copy);}catch(e){}x.innerHTML=TICK_SM;x.classList.add('done');haptic('tap');toast('Copied PayID.');setTimeout(()=>{x.innerHTML=COPY_I;x.classList.remove('done');},1600);});
+    const ed=$p('payEdit');if(ed)ed.onclick=choose;
+    $p('payWal').onclick=e=>{if(calc().covered)useCr=false;if(pm==='pass')pm='';attempt(e.currentTarget,'apple',calc());};
+    $p('payGo').onclick=e=>{const r=calc(),btn=e.currentTarget;
+      if(r.covered||r.usePass){attempt(btn,'credit',r);return;}
+      if(pm==='payid'){g.chargeFailed=false;busy(btn,'Holding your spot…',()=>{if(r.cr>0)spendCredit(g,price);p.how='payid';wallet.lastPay='payid';p.pending=[...(p.pending||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';
+        btnDone(btn,'Spot held',()=>{closePay();render();toast(org==='You'?'Spot held. Confirm the transfer in Payments.':`Spot held. ${org} will confirm your transfer.`);});},700);return;}
+      if(!c){form(main);return;}
+      if(bad){choose();return;}
+      attempt(btn,'card',r,()=>useCard(c));};
+    const w=b.querySelector('.paywarn');if(w)requestAnimationFrame(()=>{const a=w.getBoundingClientRect(),q=b.getBoundingClientRect();if(a.top<q.top||a.bottom>q.bottom-90)b.scrollTop+=a.top-q.top-12;});};
+  const choose=()=>{head('Choose a card',main);f.classList.add('hidden');f.innerHTML='';b.scrollTop=0;
+    b.innerHTML=`<div class="paymethods" role="radiogroup" aria-label="Your cards">${wallet.cards.map((c,i)=>{const x=cardExpired(c);return `<div class="cardrow"><button type="button" role="radio" data-card="${i}" class="${x?'exp':''}" aria-checked="${i===0&&!x}"${x?' disabled':''}><span class="pmic">${cardLogo(c)}</span><span class="pmt"><b>${esc(c.label)}</b><small>${x?'Expired':'Expires'} ${esc(c.exp)}</small></span></button><button type="button" class="lhkeb" data-cardkeb="${i}" aria-haspopup="dialog" aria-label="More for ${esc(c.label)}">${LH_I.kebab}</button></div>`;}).join('')}</div>
+      <button type="button" class="cardadd" id="payAdd">+ Add a new card</button><p class="hint" style="margin:14px 0 0">${wallet.cards.some(c=>!cardExpired(c))?'Tap a card to use it for this game.':'Add a card to pay for this game.'}</p>`;
+    b.querySelectorAll('[data-card]').forEach(x=>x.onclick=()=>{useCard(wallet.cards[+x.dataset.card]);pm='card';fail='';haptic('tap');main();});
+    b.querySelectorAll('[data-cardkeb]').forEach(x=>x.onclick=()=>{const c=wallet.cards[+x.dataset.cardkeb];cardMenu(c,x,()=>{useCard(c);choose();},()=>gone(c));
+      document.getElementById('sharePop').classList.add('overpay');document.getElementById('shareBg').classList.add('overpay');});
+    $p('payAdd').onclick=()=>form(choose);pop.focus({preventScroll:true});};
+  const gone=c=>{head(`Remove ${c.label}?`,choose);b.innerHTML=`<p style="font-size:var(--text-sm);margin:0 0 16px">${CARD_GONE}</p><button class="btn btn-danger-solid btn-block" id="cgYes">Remove card</button><button class="btn btn-secondary btn-block" id="cgNo">Keep my card</button>`;
+    $p('cgNo').onclick=choose;$p('cgYes').onclick=()=>{removeCard(c);if(wallet.cards.length)choose();else{pm=wallet.lastPay;fail='';main();}toast('Card removed.');};pop.focus({preventScroll:true});};
+  const form=back=>{const r=calc();head('Card details',back);b.scrollTop=0;
+    b.innerHTML=gameBox(`${money(r.due)} including ${money(r.fee)} service fee`)+`<div id="payCard" style="margin-top:16px">${cardFields(true)}</div>`;
+    f.innerHTML=`<p class="hint" id="payErr" role="alert" style="color:var(--alert,#B42318);font-weight:500;margin:0 0 8px;text-align:left" hidden></p><button class="btn btn-primary btn-block" id="payGo">Pay ${money(r.due)} and join</button><p class="hint">Your spot is held while you pay.</p>`;
+    f.classList.remove('hidden');split();cardFormat($p('payCard'));
+    $p('payGo').onclick=e=>{const c=cardRead($p('payCard'));if(!c){const er=$p('payErr');er.textContent='Check the card details above, then try again.';er.hidden=false;return;}
+      pm='card';attempt(e.currentTarget,'card',r,()=>{if(c.save)saveCard(c,true);});};pop.focus({preventScroll:true});};
+  main();
   show2();
   function show2(){document.getElementById('payBg').classList.remove('hidden');document.getElementById('payPop').classList.remove('hidden');document.getElementById('payPop').focus({preventScroll:true});}
 }
@@ -14058,7 +14106,7 @@ function openBooking(ven,sp,day,court,dur,time,price){
     document.getElementById('bWhere').textContent=v==='any'?`Shows on ${ven.name}'s page and on Home, so players nearby can find it.`:v.startsWith('g:')?`Shows in ${v.slice(2)} and on ${ven.name}'s page, for its members only.`:'';};
   bw.onchange=()=>{whoSync();haptic('tap');draw();};bs.onchange=whoSync;whoSync();
   go.onclick=()=>{
-    if(price&&pm==='card'&&!wallet.card){const c=cardRead(document.getElementById('bCard'));if(!c){const er=document.getElementById('bErr');er.textContent='Check the card details above, then try again.';er.hidden=false;return;}if(c.save){wallet.card=c.label;wallet.exp=c.exp;}}
+    if(price&&pm==='card'&&!wallet.card){const c=cardRead(document.getElementById('bCard'));if(!c){const er=document.getElementById('bErr');er.textContent='Check the card details above, then try again.';er.hidden=false;return;}if(c.save)saveCard(c,true);}
     /* At a SportLogic venue the court is booked through SportLogic first, so a time someone else just took
        is caught before anything is paid (Joseph Spanti, 23 Dec 2026). */
     busy(go,price?'Paying…':'Booking…',()=>{
@@ -14119,7 +14167,7 @@ function confirmBox(title,body,okLabel,onOk,danger){
   document.getElementById('payBg').classList.remove('hidden');document.getElementById('payPop').classList.remove('hidden');document.getElementById('payPop').focus({preventScroll:true});
 }
 function closePay(){document.getElementById('payBg').classList.add('hidden');
-  const pop=document.getElementById('payPop');pop.classList.add('hidden');
+  const pop=document.getElementById('payPop');pop.classList.add('hidden');document.getElementById('payBack').classList.add('hidden');
   /* The split layout is set per open, because one of the two pay sheets keeps its
      action in the body. Clear it on close or the next open inherits it. */
   pop.classList.remove('pop-split','pop-scrolls');
@@ -14128,7 +14176,7 @@ function closePay(){document.getElementById('payBg').classList.add('hidden');
   if(payOpener&&payOpener.focus)payOpener.focus();}
 document.getElementById('payClose').addEventListener('click',closePay);
 document.getElementById('payBg').addEventListener('click',closePay);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('payPop').classList.contains('hidden'))closePay();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('payPop').classList.contains('hidden')&&document.getElementById('sharePop').classList.contains('hidden'))closePay();});
 let shareOpener=null;
 const tok=seed=>{let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;const al='abcdefghjkmnpqrstuvwxyz23456789';let o='';for(let i=0;i<10;i++){h=(h*1103515245+12345)>>>0;o+=al[h%al.length];}return o;};
 function waText(g){const left=g.cap-g.in.length;return `${g.title}\n${longDate(g)} ${g.time}\n${venueOf(g).name}, ${venueOf(g).street}\n${g.in.length} in, ${left>0?left+' spot'+(left===1?'':'s')+' left':'full, waitlist open'} · ${priceText(g)}\nTap to say you're in: ${LINK_HOST}/g/${tok(g.id)}`;}
@@ -14246,7 +14294,7 @@ function setAreaLabel(a){const n=document.getElementById('setArea');if(n)n.textC
    8 Dec 2026) and the header space went to search. */
 document.getElementById('filtPop').addEventListener('click',e=>{if(e.target.closest('[data-area]')){closeFilt();push({type:'location'});}});
 document.getElementById('setAreaBtn').addEventListener('click',()=>push({type:'location'}));
-function closeShare(){{const b=document.getElementById('shareBody');b.classList.remove('mmore','mmend');b.style.removeProperty('max-height');document.querySelector('#sharePop .mmchip')?.remove();}shareBackTo(null);if(hmEdit&&hmSnap&&teamPlan&&hmSnap!==JSON.stringify(teamPlan)){hmRestore(hmSnap);hmEdit=false;try{paintTeams();}catch(e){}}hmEdit=false;hmSnap=null;document.getElementById('sharePop').classList.remove('cmpop','hmed');if(openCustomSport._cancel){const c=openCustomSport._cancel;openCustomSport._cancel=null;setTimeout(()=>c(),0);}stopDeck();const lb=document.getElementById('locBtn');if(lb)lb.classList.remove('open');document.getElementById('shareBg').classList.add('hidden');
+function closeShare(){{const b=document.getElementById('shareBody');b.classList.remove('mmore','mmend');b.style.removeProperty('max-height');document.querySelector('#sharePop .mmchip')?.remove();}shareBackTo(null);if(hmEdit&&hmSnap&&teamPlan&&hmSnap!==JSON.stringify(teamPlan)){hmRestore(hmSnap);hmEdit=false;try{paintTeams();}catch(e){}}hmEdit=false;hmSnap=null;document.getElementById('sharePop').classList.remove('cmpop','hmed','overpay');document.getElementById('shareBg').classList.remove('overpay');if(openCustomSport._cancel){const c=openCustomSport._cancel;openCustomSport._cancel=null;setTimeout(()=>c(),0);}stopDeck();const lb=document.getElementById('locBtn');if(lb)lb.classList.remove('open');document.getElementById('shareBg').classList.add('hidden');
   const pop=document.getElementById('sharePop');pop.classList.add('hidden');
   pop.classList.remove('pop-split','pop-scrolls');
   const f=document.getElementById('shareFoot');f.innerHTML='';f.classList.add('hidden');
@@ -14745,7 +14793,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElemen
 document.getElementById('emptyTrash').addEventListener('click',()=>confirmBox('Empty trash?','These notifications will be deleted for good.','Empty trash',()=>{document.getElementById('trashList').outerHTML=`<div id="trashList">${emptyState('<svg class="i" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>','Trash is empty','Read notifications land here after 14 days.')}</div>`;document.getElementById('emptyTrash').classList.add('hidden');toast('Trash emptied.');},true));
 /* Trash is its own screen: the panel is kept in memory and shown inside the sub screen when opened. */
 const TRASH_EL=document.getElementById('nTrash');TRASH_EL.remove();TRASH_EL.classList.remove('hidden');initTrashSwipe();
-document.addEventListener('click',e=>{if(!e.target.closest('#cardRemove'))return;confirmBox(`Remove ${wallet.card}?`,'You can add a card again any time, or pay with '+PHONE_PAY.name+'.','Remove card',()=>{wallet.card='';route();toast('Card removed.');},true);});
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('[data-walletcard]');if(!k)return;const c=wallet.cards[+k.dataset.walletcard];if(!c)return;
+  cardMenu(c,k,()=>{useCard(c);route();toast(`${c.label} is your usual card.`);},()=>askBox(`Remove ${c.label}?`,CARD_GONE,'Remove card','Keep my card',true).then(y=>{if(y){removeCard(c);route();toast('Card removed.');}}));});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nout]');if(!b)return;const g=games.find(x=>x.id==b.dataset.nout);if(!g)return;current=g;push({type:'game',id:g.id});setTimeout(()=>reply('out'),300);});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pane-go]');if(b){const t=document.querySelector(`.ttabs [data-pane="${b.dataset.paneGo}"]`);if(t)t.click();}});
 /* Discover games from an empty My games: with the list already a few hundred pixels down a

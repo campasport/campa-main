@@ -4,6 +4,16 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b190 · 1 Jan 2027
+
+Join and pay and saved cards, picked by Joseph from the boards (1 Jan 2027).
+
+- Join and pay: TRIAL's layout, with Apple Pay or Google Pay on top, then Card and Bank transfer (PayID) with one short line and the total on each. Nothing is picked the first time; after that the way you used last is ready.
+- Card shows the Visa, Mastercard and Amex logos until you save a card. Then your last card is ready with Edit beside it, which opens Choose a card: use another one, add one or remove one.
+- Save this card for next time starts off.
+- Settings, Payments and wallet lists all your cards. The three dots make one your usual card or remove it, and removing asks first.
+- A payment warning sits right above the way that failed: Apple Pay, Card or Bank transfer (PayID). An expired card says so before you pay.
+
 ## main-b189 · 1 Jan 2027
 
 - Forecast sky card: fog is a new photo of swirling mist, in place of the one that looked like the sea.
