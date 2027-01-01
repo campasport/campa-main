@@ -881,7 +881,7 @@ fieldset.q legend{font-weight:700;font-size:var(--text-sm);padding:0 4px}
    closer to the last row of chips than those chips were to their own heading, so the
    button read as part of the last filter group. Stacked buttons stay close together. */
 .share-pop > :not(.btn) + .btn-block{margin-top:28px}
-#shareBody>*:first-child,#payBody>*:first-child,#ctBody>*:first-child,
+#shareBody>*:first-child,:is(#payBody,#cardBody)>*:first-child,#ctBody>*:first-child,
 .pplbody>*:first-child{margin-top:0}
 /* A divider inside a popup reaches both edges, the same as the header's line. An inset
    rule sitting under a full-bleed one is the "two different lines" problem again. */
@@ -960,35 +960,37 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 .paylines div{display:flex;justify-content:space-between;gap:16px}
 .paylines span{color:var(--text-tertiary);flex:0 0 auto}.paylines b{text-align:right;font-weight:600}
 .paylines .tot{border-top:1px solid var(--border-secondary);padding-top:8px;font-size:var(--text-md)}.paylines .tot b{font-weight:700}
-#payPop:focus{outline:none}
+:is(#payPop,#cardPop):focus{outline:none}
 /* Taller pay sheet (Joseph Spanti, 17 Dec 2026): the important parts (credit, ways to pay, total) should fit without scrolling. */
 /* Join and pay and saved cards (Joseph Spanti, 1 Jan 2027) */
-#payBack{grid-column:1;justify-self:start}
+#cardBack{grid-column:1;justify-self:start}
 .clogo{width:34px;height:22px;flex:none;display:block}.clogos{display:flex;gap:6px;margin-top:6px}.clogos .clogo{width:31px;height:20px}
 .pmamt{margin-left:auto;padding-left:8px;font-weight:700;color:var(--text-strong);font-variant-numeric:tabular-nums;white-space:nowrap}
 .paywal{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;height:48px;margin:16px 0 0;border:0;border-radius:12px;background:#000;color:#fff;font:inherit;font-size:20px;font-weight:600;letter-spacing:-.01em;cursor:pointer}
 .paywal svg{width:22px;height:22px}.paywal:disabled{opacity:.7}.paywal:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-#payBody .paywalnote{text-align:center;margin:8px 0 0}
+:is(#payBody,#cardBody) .paywalnote{text-align:center;margin:8px 0 0}
 .payonly{margin:20px 0 0;font-size:var(--text-md);font-weight:600;color:var(--text-strong)}.payonly small{display:block;margin-top:2px;font-size:var(--text-sm);font-weight:400;color:var(--text-tertiary)}.payonly+.paymethods{margin-top:10px!important}
 .payor{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--text-tertiary);font-size:var(--text-sm)}.payor::before,.payor::after{content:"";flex:1;height:1px;background:var(--border-secondary)}
-#payPop .paymethods{margin:12px 0 8px}#payPop .paymethods [role=radio]{padding:12px 16px}
-.paywarn{border:1px solid var(--apricot-300);background:var(--apricot-50);border-radius:var(--radius-xl);padding:12px 16px;font-size:var(--text-sm);line-height:1.45;color:var(--text-primary)}.paywarn b{display:block}.paywarn+.paywal{margin-top:12px}#payBody>.paywarn{margin-top:16px}
+:is(#payPop,#cardPop) .paymethods{margin:12px 0 8px}:is(#payPop,#cardPop) .paymethods [role=radio]{padding:12px 16px}
+.paywarn{border:1px solid var(--apricot-300);background:var(--apricot-50);border-radius:var(--radius-xl);padding:12px 16px;font-size:var(--text-sm);line-height:1.45;color:var(--text-primary)}.paywarn b{display:block}.paywarn+.paywal{margin-top:12px}:is(#payBody,#cardBody)>.paywarn{margin-top:16px}
 .cardbox{border:1px solid var(--sel-border);box-shadow:inset 0 0 0 1px var(--sel-border);background:var(--sel-bg);border-radius:var(--radius-xl)}
-#payPop .cardbox>[role=radio]{border:0;background:none;box-shadow:none}
+:is(#payPop,#cardPop) .cardbox>[role=radio]{border:0;background:none;box-shadow:none}
 .carduse{display:flex;align-items:center;gap:12px;margin:0 16px;padding:10px 0 12px;border-top:1px solid var(--green-200);font-size:var(--text-sm)}.carduse b{flex:1;min-width:0;font-weight:600;color:var(--text-primary)}.carduse b.bad{color:var(--apricot-800,var(--apricot-900))}
-#payPop .carduse button{width:auto;flex:none;justify-content:center;padding:0 16px;border:1px solid var(--border-primary);border-radius:999px;background:var(--bg-primary);min-height:36px}#payPop .carduse button::after,#payPop .cardrow .lhkeb::after{display:none}
+:is(#payPop,#cardPop) .carduse button{width:auto;flex:none;justify-content:center;padding:0 16px;border:1px solid var(--border-primary);border-radius:999px;background:var(--bg-primary);min-height:36px}:is(#payPop,#cardPop) .carduse button::after,:is(#payPop,#cardPop) .cardrow .lhkeb::after{display:none}
 .cardrow{display:flex;align-items:center;gap:4px}.cardrow>[role=radio]{flex:1;min-width:0}
-#payPop .cardrow .lhkeb{width:44px;height:44px;margin:0 -12px 0 0;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%}
-#payPop .paymethods button.exp{opacity:1}#payPop .paymethods button.exp b{color:var(--text-tertiary)}#payPop .paymethods button.exp small{color:var(--apricot-700)}#payPop .paymethods button.exp::after{display:none}
+:is(#payPop,#cardPop) .cardrow .lhkeb{width:44px;height:44px;margin:0 -12px 0 0;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+:is(#payPop,#cardPop) .paymethods button.exp{opacity:1}:is(#payPop,#cardPop) .paymethods button.exp b{color:var(--text-tertiary)}:is(#payPop,#cardPop) .paymethods button.exp small{color:var(--apricot-700)}:is(#payPop,#cardPop) .paymethods button.exp::after{display:none}
 .cardadd{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:1.5px dashed var(--green-300);border-radius:var(--radius-xl);background:none;font:inherit;font-size:var(--text-md);font-weight:600;color:var(--text-brand);cursor:pointer}
 .jpsum{margin:12px 0 0;padding:12px 14px;border-radius:var(--radius-xl);background:var(--bg-secondary);font-size:var(--text-sm)}.jpsum>div{display:flex;justify-content:space-between;align-items:center;padding:3px 0}.jpsum b{font-weight:600}.jpsum .tot{border-top:1px solid var(--border-primary);margin-top:6px;padding-top:8px}.jpsum .tot,.jpsum .tot b{font-weight:700}
-@media (max-width:374px){#payPop .paymethods [role=radio]{padding-left:10px;padding-right:12px;gap:10px}#payPop .paymethods .pmt b{font-size:15px}#payPop .paymethods .pmt small{font-size:13px}#payPop .paymethods .pmamt{padding-left:0}.cardrow{gap:0}.carduse{margin:0 12px 0 10px}}
+@media (max-width:374px){:is(#payPop,#cardPop) .paymethods [role=radio]{padding-left:10px;padding-right:12px;gap:10px}:is(#payPop,#cardPop) .paymethods .pmt b{font-size:15px}:is(#payPop,#cardPop) .paymethods .pmt small{font-size:13px}:is(#payPop,#cardPop) .paymethods .pmamt{padding-left:0}.cardrow{gap:0}.carduse{margin:0 12px 0 10px}}
+/* Choose a card is its own sheet over Join and pay (Joseph, 1 Jan 2027): the pay sheet stays underneath, dimmed. */
+#cardBg{z-index:20}#cardPop{z-index:21}
 #shareBg.overpay{z-index:60}#sharePop.overpay{z-index:61}
 .sicon.lgs{background:none}
-#payPop.share-pop{max-height:calc(100% - 16px)}
+:is(#payPop,#cardPop).share-pop{max-height:calc(100% - 16px)}
 #payRestHead[hidden]{display:none!important}
 /* Small phones (360x640): the game summary card goes, since the game is already open behind the sheet. */
-@media (max-height:700px){#payBody .lpv{display:none}#payFoot .hint:last-child{display:none}#payBody .paymethods [role=radio]{min-height:0;padding-top:9px;padding-bottom:9px}#payBody .lcredit{margin-top:4px;padding:9px 12px}#payLines{gap:4px;margin-top:8px}#payLines .pw{display:none}}
+@media (max-height:700px){:is(#payBody,#cardBody) .lpv{display:none}#payFoot .hint:last-child{display:none}:is(#payBody,#cardBody) .paymethods [role=radio]{min-height:0;padding-top:9px;padding-bottom:9px}:is(#payBody,#cardBody) .lcredit{margin-top:4px;padding:9px 12px}#payLines{gap:4px;margin-top:8px}#payLines .pw{display:none}}
 .costpick{grid-template-columns:repeat(4,1fr);gap:8px}.costpick button{font-size:var(--text-xs);padding:12px 0;border:1.5px solid transparent}
 .costpick button[aria-checked="true"]{background:var(--bg-brand-solid);border-color:var(--green-700);color:var(--text-on-brand)}
 .walletcard{background:var(--bg-brand-solid);color:var(--text-on-brand);border-radius:var(--radius-3xl);padding:16px 20px;margin-top:4px}
@@ -1050,15 +1052,15 @@ img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;borde
 /* Only the body of a pop-up scrolls; the grip and title stay put. Scrolling the whole
    panel let the title and grip slide up out of view (Joseph, 5 Dec 2026). The body
    takes the panel's side padding as its own so full-bleed rows are not clipped. */
-.share-pop:not(.hidden):is(#sharePop,#payPop){display:flex;flex-direction:column;overflow:hidden}
+.share-pop:not(.hidden):is(#sharePop,:is(#payPop,#cardPop)){display:flex;flex-direction:column;overflow:hidden}
 /* The ids in :not() put this rule at (1,1,0), which outranks .share-pop.pop-split>.popbody
    at (0,3,0): any sheet body named by class rather than id was pinned at flex:0 0 auto and
    could not scroll, pushing its footer off screen. .popbody is a scrolling body too, so it
    belongs in the exclusion list (Joseph, 9 Dec 2026). #filtPop and #gfiltPop had been
    worked around one at a time with id-scoped rules; this fixes the rest. */
-.share-pop>*:not(#shareBody,#pplBody,#ctBody,#docBody,#payBody,.popbody){flex:0 0 auto}
-.share-pop>#shareBody,.share-pop>#pplBody,.share-pop>#ctBody,.share-pop>#docBody,.share-pop>#payBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
-.share-pop>#shareBody::-webkit-scrollbar,.share-pop>#pplBody::-webkit-scrollbar,.share-pop>#ctBody::-webkit-scrollbar,.share-pop>#docBody::-webkit-scrollbar,.share-pop>#payBody::-webkit-scrollbar{display:none}
+.share-pop>*:not(#shareBody,#pplBody,#ctBody,#docBody,:is(#payBody,#cardBody),.popbody){flex:0 0 auto}
+.share-pop>#shareBody,.share-pop>#pplBody,.share-pop>#ctBody,.share-pop>#docBody,.share-pop>:is(#payBody,#cardBody){flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+.share-pop>#shareBody::-webkit-scrollbar,.share-pop>#pplBody::-webkit-scrollbar,.share-pop>#ctBody::-webkit-scrollbar,.share-pop>#docBody::-webkit-scrollbar,.share-pop>:is(#payBody,#cardBody)::-webkit-scrollbar{display:none}
 /* Filter panels are one flat list, so they keep scrolling as a whole, with the grip
    and title pinned on top. */
 #filtPop>.sheet-grip,#gfiltPop>.sheet-grip{position:sticky;top:0;z-index:6;margin:0 -16px;width:auto;height:14px;border-radius:0;background:linear-gradient(var(--grey-200),var(--grey-200)) center 8px/40px 4px no-repeat,var(--bg-primary)}
@@ -2316,7 +2318,7 @@ nav.tabs.mini button{font-size:0!important;gap:0!important;padding-top:6px!impor
 nav.tabs.mini button .badge{transform:scale(.85)}
 @media (prefers-reduced-motion:reduce){nav.tabs,nav.tabs button{transition:none}}
 .dropwarn{display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--alert) 8%,#fff);border:1px solid color-mix(in srgb,var(--alert) 30%,#fff);border-radius:var(--radius-xl);padding:12px 16px;margin:4px 0 16px;font-size:var(--text-sm);color:var(--text-primary)}.dropwarn.fill{background:var(--apricot-50);border-color:var(--apricot-200)}.dropwarn b{color:var(--text-primary)}
-#payBody .hint{margin-top:12px}
+:is(#payBody,#cardBody) .hint{margin-top:12px}
 #costMore{padding:0 16px 12px}
 .fsub{font-weight:700;font-size:var(--text-sm);margin:0 0 8px;color:var(--text-primary)}
 .iossteps{background:var(--bg-secondary);border-radius:var(--radius-xl);padding:12px 16px;margin:12px 0 16px;font-size:var(--text-sm);display:flex;flex-direction:column;gap:4px}.iossteps>span{color:var(--text-tertiary)}.iossteps ol{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:2px}
@@ -4058,7 +4060,7 @@ body .rsvp-bar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none
 .payidbox>div>span{grid-area:l;font-size:var(--text-xs);line-height:var(--lh-xs)}
 .payidbox>div>b,.payidbox .bkrow b{grid-area:v;text-align:left;font-size:var(--text-md);line-height:var(--lh-md);word-break:normal;overflow-wrap:anywhere}
 .payidbox .copybtn{grid-area:c;width:44px;height:44px;margin:0 -10px 0 0}
-#payBody .payidbox + .hint{text-align:left}
+:is(#payBody,#cardBody) .payidbox + .hint{text-align:left}
 /* Filter sheets: the options scroll and Show and Reset stay pinned at the bottom, so the
    result count is always in view (Joseph, 8 Dec 2026). */
 /* 8px left the last row of chips sitting on the footer's divider. 20px matches the gap
@@ -4087,7 +4089,7 @@ body{text-wrap:pretty}
 h1,h2,h3,h4,.lead,.radios label,.sheet-head h2,.month,.detail-head .title,.badge,.pstats div,.avail .ah,.share-head h2,.share-pop .hint,.paysum div,.estate,.arempty,.onb-legal,.onb-tile,.ospop,.arlabel,.arv .armap.off .armapoff,.arv .arcount,.onb.center h1,.onb.center .lead,.lvcard,.intro-brand,.intro-slide,.npop-sub,.ctile.up span,.calprompt,.onb.fb .intro-slide,.onb.fb .intro-brand,.intro-panel,.intro-foot,.intro-foot .onb-skip,.intro-panel .onb-skip,.cropcount,.cropthumb em,.starn,.starhead,.cmhead,.share-pop.pop-split>#shareFoot .hint,.share-pop.pop-split>.popfoot .hint,.mcal-dow,.mcal-grid,.chatempty,.splash,.dropout,.hsx span,.hstiles div{text-wrap:balance}
 
 /* A little air between "To pay" and the pinned footer line (Joseph, 6 Dec 2026). */
-#payBody .paylines{margin-bottom:16px}
+:is(#payBody,#cardBody) .paylines{margin-bottom:16px}
 /* Weather tag (Joseph, 6 Dec 2026): one quiet style. The warning is an outline icon in the
    tag's own text colour, not a filled red disc. */
 .dbanner .wxtag .wxwarn2{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
@@ -5750,9 +5752,16 @@ window.SPLASH_PHOTO='img/splash.webp';
   <div class="sheet-bg hidden" id="payBg"></div>
   <div class="share-pop hidden" id="payPop" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="sheet-grip" aria-hidden="true"></div>
-    <div class="share-head"><button class="icon-btn hidden" id="payBack" aria-label="Back"><svg class="i sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="payTitle">Join and pay</h2><button class="icon-btn" id="payClose" aria-label="Close"><svg class="i sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="share-head"><h2 id="payTitle">Join and pay</h2><button class="icon-btn" id="payClose" aria-label="Close"><svg class="i sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div id="payBody" class="popbody"></div>
     <div id="payFoot" class="popfoot hidden"></div>
+  </div>
+  <div class="sheet-bg hidden" id="cardBg"></div>
+  <div class="share-pop hidden" id="cardPop" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="share-head"><button class="icon-btn hidden" id="cardBack" aria-label="Back"><svg class="i sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="cardTitle">Choose a card</h2><button class="icon-btn" id="cardClose" aria-label="Close"><svg class="i sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div id="cardBody" class="popbody"></div>
+    <div id="cardFoot" class="popfoot hidden"></div>
   </div>
   <div class="sheet-bg hidden" id="gfiltBg"></div>
   <div class="share-pop pop-split hidden" id="gfiltPop" role="dialog" aria-modal="true" aria-labelledby="gfiltTitle">
@@ -13945,6 +13954,22 @@ function cardMenu(c,opener,usual,remove){personMenu(c.label,[...(wallet.cards[0]
   {t:'Remove card',s:'You can add it again any time',red:true,ic:PM_I('<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>'),go:remove}],opener);}
 /* To show the payment warnings: open main.playcampa.com/?payfail=card, apple or payid, then pay for a game. Happens once. */
 let payFail=(new URLSearchParams(location.search).get('payfail')||'');
+/* The card sheet over Join and pay. The first view slides up with the sheet; moving between views slides the content
+   sideways and eases the sheet to its new height. dir: 1 forward, -1 back, 0 in place. */
+function cardView(title,back,dir,html,foot){
+  const pop=document.getElementById('cardPop'),b=document.getElementById('cardBody'),f=document.getElementById('cardFoot'),k=document.getElementById('cardBack');
+  const open=!pop.classList.contains('hidden'),from=open?pop.offsetHeight:0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.getElementById('cardTitle').textContent=title;k.classList.toggle('hidden',!back);k.onclick=back||null;
+  b.innerHTML=html;b.scrollTop=0;f.innerHTML=foot||'';f.classList.toggle('hidden',!foot);pop.classList.toggle('pop-split',!!foot);
+  document.getElementById('cardBg').classList.remove('hidden');pop.classList.remove('hidden');
+  if(open&&!still){const to=pop.offsetHeight,ease='cubic-bezier(.2,.8,.2,1)';
+    if(from!==to)pop.animate([{height:from+'px'},{height:to+'px'}],{duration:320,easing:ease});
+    if(dir)b.animate([{transform:`translateX(${dir*40}px)`,opacity:0},{transform:'none',opacity:1}],{duration:280,easing:ease});}
+  pop.focus({preventScroll:true});}
+function closeCard(){const pop=document.getElementById('cardPop');if(pop.classList.contains('hidden'))return;
+  document.getElementById('cardBg').classList.add('hidden');pop.classList.add('hidden');
+  if(!document.getElementById('payPop').classList.contains('hidden'))(document.getElementById('payEdit')||document.getElementById('payGo')||document.getElementById('payPop')).focus({preventScroll:true});}
+document.getElementById('cardClose').addEventListener('click',closeCard);document.getElementById('cardBg').addEventListener('click',closeCard);
 function openPay(g,mode){
   payOpener=document.activeElement; const p=payOf(g); const pass0=wallet.passes[g.group];
   /* A pass with no games left is not a way to pay: it was offered, ticked by default,
@@ -13975,23 +14000,22 @@ function openPay(g,mode){
   if(fail==='payid')payFail='';
   const calc=()=>{const usePass=pm==='pass',cr=useCr&&!usePass?Math.min(creditFor(g),price):0,left=Math.round((price-cr)*100)/100,fee=left>0?svcFee(price):0;
     return {usePass,cr,left,fee,due:usePass?0:Math.round((left+fee)*100)/100,covered:!usePass&&cr>0&&left===0};};
-  const head=(title,back)=>{t.textContent=title;const k=$p('payBack');k.classList.toggle('hidden',!back);k.onclick=back||null;};
   const split=()=>{pop.classList.add('pop-split');const sync=()=>pop.classList.toggle('pop-scrolls',b.scrollHeight>b.clientHeight+1);
     requestAnimationFrame(sync);b.onscroll=sync;if(openPay._ro)openPay._ro.disconnect();openPay._ro=new ResizeObserver(sync);openPay._ro.observe(b);};
   const gameBox=line=>`<div class="lpv"><div class="th">${ico(g.sport)}${picSm(g)}</div><div class="main"><b>${esc(g.title)}</b><span>${longDate(g)} · ${g.time} · ${esc(g.venue)}</span><span>${line}</span></div></div>`;
   const warn=k=>fail!==k?'':`<div class="paywarn" role="alert"><b>${k==='card'?'Your card was declined':k==='apple'?`${wal} didn’t go through`:`${esc(orgS==='the host'?'The host':orgS)} hasn’t received your transfer`}</b>${k==='card'?`You haven’t been charged. Your spot is still held. ${wallet.cards.length?'Tap Edit to use another card.':'Try again, or use another card.'}`:k==='apple'?'You haven’t been charged. Your spot is still held. Try again, or pay another way.':`Check your bank app. Your spot is held until ${g.time} tomorrow.`}</div>`;
   /* Every way of paying ends here, so the game, the history and what dropping out gives back always agree. */
-  const finish=(how,r)=>{if(r.usePass)pass.left--;else if(r.cr>0)spendCredit(g,price);
+  const finish=(how,r,btn)=>{if(r.usePass)pass.left--;else if(r.cr>0)spendCredit(g,price);
     wallet.history.unshift({t:g.title,a:-(r.usePass?0:Math.round((price+r.fee)*100)/100),d:'Today'});
     p.how=r.usePass?'pass':r.cr>0?'credit':'card';
     p.paid=[...(p.paid||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';g.chargeFailed=false;
     if(how==='card')wallet.lastPay='card';
-    btnDone($p(how==='apple'?'payWal':'payGo'),r.usePass?"You're in":'Paid',()=>{closePay();render();
+    btnDone(btn,r.usePass?"You're in":'Paid',()=>{closePay();render();
       toast(r.usePass?`You're going. ${pass.left} passes left.`:"Paid. You're going. Receipt sent to your email.");});};
   const attempt=(btn,how,r,ok)=>busy(btn,r.usePass||r.covered?'Joining…':'Paying…',()=>{
-    if(payFail&&payFail===how){payFail='';fail=how;if(how==='card')pm='card';main();return;}
-    fail='';if(ok)ok();finish(how,r);});
-  const main=()=>{head('Join and pay');const r=calc(),c=wallet.cards[0],bad=c&&cardExpired(c),base=r.covered?price:r.left,tot=Math.round((base+svcFee(price))*100)/100;
+    if(payFail&&payFail===how){payFail='';fail=how;if(how==='card')pm='card';main();closeCard();return;}
+    fail='';if(ok)ok();finish(how,r,btn);});
+  const main=()=>{t.textContent='Join and pay';const r=calc(),c=wallet.cards[0],bad=c&&cardExpired(c),base=r.covered?price:r.left,tot=Math.round((base+svcFee(price))*100)/100;
     const row=(k,ic,name,small,amt)=>`<button type="button" role="radio" data-pm="${k}" aria-checked="${pm===k&&!r.covered}"><span class="pmic">${ic}</span><span class="pmt"><b>${name}</b>${small}</span>${amt?`<span class="pmamt">${amt}</span>`:''}</button>`;
     const cardOn=pm==='card'&&!r.covered;
     const cardRow=row('card',CARD_I,'Card',c?'<small>You’re in straight away</small>':CARD_LOGOS,money(tot));
@@ -14014,31 +14038,32 @@ function openPay(g,mode){
     b.querySelectorAll('[data-pm]').forEach(x=>x.onclick=()=>{if(calc().covered)useCr=false;/* picking another way keeps the credit */
       pm=x.dataset.pm;if(pm!==fail)fail='';haptic('tap');main();const y=b.querySelector(`[data-pm="${pm}"]`);if(y)y.focus({preventScroll:true});if(pm==='payid')b.scrollTo({top:b.scrollHeight,behavior:'smooth'});});
     b.querySelectorAll('[data-copy]').forEach(x=>x.onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(x.dataset.copy);}catch(e){}x.innerHTML=TICK_SM;x.classList.add('done');haptic('tap');toast('Copied PayID.');setTimeout(()=>{x.innerHTML=COPY_I;x.classList.remove('done');},1600);});
-    const ed=$p('payEdit');if(ed)ed.onclick=choose;
+    const ed=$p('payEdit');if(ed)ed.onclick=()=>choose();
     if(!only)$p('payWal').onclick=e=>{if(calc().covered)useCr=false;if(pm==='pass')pm='';attempt(e.currentTarget,'apple',calc());};
     $p('payGo').onclick=e=>{const r=calc(),btn=e.currentTarget;
       if(r.covered||r.usePass){attempt(btn,'credit',r);return;}
       if(pm==='payid'){g.chargeFailed=false;busy(btn,'Holding your spot…',()=>{if(r.cr>0)spendCredit(g,price);p.how='payid';if(!only)wallet.lastPay='payid';p.pending=[...(p.pending||[]),'You'];if(!g.in.includes('You'))g.in.push('You');g.wait=g.wait.filter(x=>x!=='You');if(g.in.length>=g.cap)g.spotOpen=false;g.mine='in';
         btnDone(btn,'Spot held',()=>{closePay();render();toast(org==='You'?'Spot held. Confirm the transfer in Payments.':`Spot held. If ${org} hasn’t confirmed your transfer in 24 hours, the spot opens up.`);});},700);return;}
-      if(!c){form(main);return;}
+      if(!c){form();return;}
       if(bad){choose();return;}
       attempt(btn,'card',r,()=>useCard(c));};
     const w=b.querySelector('.paywarn');if(w)requestAnimationFrame(()=>{const a=w.getBoundingClientRect(),q=b.getBoundingClientRect();if(a.top<q.top||a.bottom>q.bottom-90)b.scrollTop+=a.top-q.top-12;});};
-  const choose=()=>{head('Choose a card',main);f.classList.add('hidden');f.innerHTML='';b.scrollTop=0;
-    b.innerHTML=`<div class="paymethods" role="radiogroup" aria-label="Your cards">${wallet.cards.map((c,i)=>{const x=cardExpired(c);return `<div class="cardrow"><button type="button" role="radio" data-card="${i}" class="${x?'exp':''}" aria-checked="${i===0&&!x}"${x?' disabled':''}><span class="pmic">${cardLogo(c)}</span><span class="pmt"><b>${esc(c.label)}</b><small>${x?'Expired':'Expires'} ${esc(c.exp)}</small></span></button><button type="button" class="lhkeb" data-cardkeb="${i}" aria-haspopup="dialog" aria-label="More for ${esc(c.label)}">${LH_I.kebab}</button></div>`;}).join('')}</div>
-      <button type="button" class="cardadd" id="payAdd">+ Add a new card</button><p class="hint" style="margin:14px 0 0">${wallet.cards.some(c=>!cardExpired(c))?'Tap a card to use it for this game.':'Add a card to pay for this game.'}</p>`;
-    b.querySelectorAll('[data-card]').forEach(x=>x.onclick=()=>{useCard(wallet.cards[+x.dataset.card]);pm='card';fail='';haptic('tap');main();});
-    b.querySelectorAll('[data-cardkeb]').forEach(x=>x.onclick=()=>{const c=wallet.cards[+x.dataset.cardkeb];cardMenu(c,x,()=>{useCard(c);choose();},()=>gone(c));
+  const choose=dir=>{const cards=wallet.cards;cardView('Choose a card',null,dir,`<div class="paymethods" role="radiogroup" aria-label="Your cards">${cards.map((c,i)=>{const x=cardExpired(c);return `<div class="cardrow"><button type="button" role="radio" data-card="${i}" class="${x?'exp':''}" aria-checked="${i===0&&!x}"${x?' disabled':''}><span class="pmic">${cardLogo(c)}</span><span class="pmt"><b>${esc(c.label)}</b><small>${x?'Expired':'Expires'} ${esc(c.exp)}</small></span></button><button type="button" class="lhkeb" data-cardkeb="${i}" aria-haspopup="dialog" aria-label="More for ${esc(c.label)}">${LH_I.kebab}</button></div>`;}).join('')}</div>
+      <button type="button" class="cardadd" id="payAdd">+ Add a new card</button><p class="hint" style="margin:14px 0 0">${cards.some(c=>!cardExpired(c))?'Tap a card to use it for this game.':'Add a card to pay for this game.'}</p>`);
+    /* The tick moves first and Join and pay updates underneath, then this sheet slides down to show it. */
+    const rows=[...$p('cardBody').querySelectorAll('[data-card]')];let picked=false;
+    rows.forEach(x=>x.onclick=()=>{if(picked)return;picked=true;rows.forEach(y=>y.setAttribute('aria-checked',String(y===x)));haptic('tap');
+      useCard(cards[+x.dataset.card]);pm='card';fail='';main();setTimeout(closeCard,300);});
+    $p('cardBody').querySelectorAll('[data-cardkeb]').forEach(x=>x.onclick=()=>{const c=cards[+x.dataset.cardkeb];cardMenu(c,x,()=>{useCard(c);main();choose(0);},()=>gone(c));
       document.getElementById('sharePop').classList.add('overpay');document.getElementById('shareBg').classList.add('overpay');});
-    $p('payAdd').onclick=()=>form(choose);pop.focus({preventScroll:true});};
-  const gone=c=>{head(`Remove ${c.label}?`,choose);b.innerHTML=`<p style="font-size:var(--text-sm);margin:0 0 16px">${CARD_GONE}</p><button class="btn btn-danger-solid btn-block" id="cgYes">Remove card</button><button class="btn btn-secondary btn-block" id="cgNo">Keep my card</button>`;
-    $p('cgNo').onclick=choose;$p('cgYes').onclick=()=>{removeCard(c);if(wallet.cards.length)choose();else{pm=wallet.lastPay;fail='';main();}toast('Card removed.');};pop.focus({preventScroll:true});};
-  const form=back=>{const r=calc();head('Card details',back);b.scrollTop=0;
-    b.innerHTML=gameBox(`${money(r.due)} including ${money(r.fee)} service fee`)+`<div id="payCard" style="margin-top:16px">${cardFields(true)}</div>`;
-    f.innerHTML=`<p class="hint" id="payErr" role="alert" style="color:var(--alert,#B42318);font-weight:500;margin:0 0 8px;text-align:left" hidden></p><button class="btn btn-primary btn-block" id="payGo">Pay ${money(r.due)} and join</button><p class="hint">Your spot is held while you pay.</p>`;
-    f.classList.remove('hidden');split();cardFormat($p('payCard'));
-    $p('payGo').onclick=e=>{const c=cardRead($p('payCard'));if(!c){const er=$p('payErr');er.textContent='Check the card details above, then try again.';er.hidden=false;return;}
-      pm='card';attempt(e.currentTarget,'card',r,()=>{if(c.save)saveCard(c,true);});};pop.focus({preventScroll:true});};
+    $p('payAdd').onclick=()=>form(()=>choose(-1));};
+  const gone=c=>{cardView(`Remove ${c.label}?`,()=>choose(-1),1,`<p style="font-size:var(--text-sm);margin:0 0 16px">${CARD_GONE}</p><button class="btn btn-danger-solid btn-block" id="cgYes">Remove card</button><button class="btn btn-secondary btn-block" id="cgNo">Keep my card</button>`);
+    $p('cgNo').onclick=()=>choose(-1);$p('cgYes').onclick=()=>{removeCard(c);if(!wallet.cards.length)pm=wallet.lastPay;fail='';main();if(wallet.cards.length)choose(-1);else closeCard();toast('Card removed.');};};
+  const form=back=>{const r=calc();cardView('Card details',back,1,gameBox(`${money(r.due)} including ${money(r.fee)} service fee`)+`<div id="payCard" style="margin-top:16px">${cardFields(true)}</div>`,
+      `<p class="hint" id="payErr" role="alert" style="color:var(--alert,#B42318);font-weight:500;margin:0 0 8px;text-align:left" hidden></p><button class="btn btn-primary btn-block" id="cardGo">Pay ${money(r.due)} and join</button><p class="hint">Your spot is held while you pay.</p>`);
+    cardFormat($p('payCard'));
+    $p('cardGo').onclick=e=>{const c=cardRead($p('payCard'));if(!c){const er=$p('payErr');er.textContent='Check the card details above, then try again.';er.hidden=false;return;}
+      pm='card';attempt(e.currentTarget,'card',r,()=>{if(c.save)saveCard(c,true);});};};
   main();
   show2();
   function show2(){document.getElementById('payBg').classList.remove('hidden');document.getElementById('payPop').classList.remove('hidden');document.getElementById('payPop').focus({preventScroll:true});}
@@ -14164,7 +14189,7 @@ function confirmBox(title,body,okLabel,onOk,danger){
   document.getElementById('payBg').classList.remove('hidden');document.getElementById('payPop').classList.remove('hidden');document.getElementById('payPop').focus({preventScroll:true});
 }
 function closePay(){document.getElementById('payBg').classList.add('hidden');
-  const pop=document.getElementById('payPop');pop.classList.add('hidden');document.getElementById('payBack').classList.add('hidden');
+  const pop=document.getElementById('payPop');pop.classList.add('hidden');closeCard();
   /* The split layout is set per open, because one of the two pay sheets keeps its
      action in the body. Clear it on close or the next open inherits it. */
   pop.classList.remove('pop-split','pop-scrolls');
@@ -14173,7 +14198,7 @@ function closePay(){document.getElementById('payBg').classList.add('hidden');
   if(payOpener&&payOpener.focus)payOpener.focus();}
 document.getElementById('payClose').addEventListener('click',closePay);
 document.getElementById('payBg').addEventListener('click',closePay);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('payPop').classList.contains('hidden')&&document.getElementById('sharePop').classList.contains('hidden'))closePay();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('payPop').classList.contains('hidden')&&document.getElementById('sharePop').classList.contains('hidden')){if(document.getElementById('cardPop').classList.contains('hidden'))closePay();else closeCard();}});
 let shareOpener=null;
 const tok=seed=>{let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;const al='abcdefghjkmnpqrstuvwxyz23456789';let o='';for(let i=0;i<10;i++){h=(h*1103515245+12345)>>>0;o+=al[h%al.length];}return o;};
 function waText(g){const left=g.cap-g.in.length;return `${g.title}\n${longDate(g)} ${g.time}\n${venueOf(g).name}, ${venueOf(g).street}\n${g.in.length} in, ${left>0?left+' spot'+(left===1?'':'s')+' left':'full, waitlist open'} · ${priceText(g)}\nTap to say you're in: ${LINK_HOST}/g/${tok(g.id)}`;}
@@ -15727,7 +15752,7 @@ function openOnboarding(){ob=obBlank();document.getElementById('onb').classList.
 /* Keyboard focus stays inside the sheet on top. Without this, Tab walked out of an open
    sheet and into the page behind it, which a screen reader user cannot see is covered.
    The tour is left alone: it needs the page underneath to be usable. */
-const FOCUS_LAYERS=['osPop','cmSheet','payPop','ctPop','pplPop','gfiltPop','filtPop','sharePop','onb','sheet'];
+const FOCUS_LAYERS=['osPop','cmSheet','cardPop','payPop','ctPop','pplPop','gfiltPop','filtPop','sharePop','onb','sheet'];
 function topLayer(){
   const t=document.getElementById('tour'); if(t&&!t.classList.contains('hidden'))return null;
   for(const id of FOCUS_LAYERS){const e=document.getElementById(id); if(!e||e.classList.contains('hidden'))continue;
