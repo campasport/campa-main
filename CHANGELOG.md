@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b188 · 1 Jan 2027
+
+- Forecast sky card: rain drops now vary in size, weight, shape and transparency.
+- Forecast sky card: the sky photo is now a still picture, cropped so the words sit on open sky and the cloud sits on the right. It no longer drifts. Rain still falls, with more and finer drops, and the stars still twinkle.
+
 ## main-b187 · 1 Jan 2027
 
 Four of TRIAL's updates, picked by Joseph from the audit boards (1 Jan 2027).
