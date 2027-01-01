@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b192 · 1 Jan 2027
+
+- Games that only take PayID now use the same Join and pay screen as every other game, with "Bank transfer only" and the total at the top and Bank transfer already picked (Joseph, option A). The PayID has a copy button, the date shows, and the reference is your name.
+- After a bank transfer, the message says the spot opens up if the host hasn't confirmed it in 24 hours, and the game page shows the full amount you sent, service fee included.
+
 ## main-b191 · 1 Jan 2027
 
 - Forecast sky card: some rain drops are brighter, and drop sizes vary more.
