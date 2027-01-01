@@ -7514,7 +7514,7 @@ const WX_SKY={day:{clear:'01a',fair:'18a',partly:'02b',cloudy:'03b',light:'04b',
   golden:{clear:'07b',fair:'08b',partly:'08b',cloudy:'09a',light:'10a',showers:'10a',heavy:'11a',storms:'12a',fog:'19a'},
   blue:{clear:'21b',fair:'21b',partly:'13b',cloudy:'14a',light:'15c',showers:'15c',heavy:'15c',storms:'17a',fog:'14a'},
   night:{clear:'16fm',fair:'16fm',partly:'13b',cloudy:'14a',light:'15c',showers:'15c',heavy:'15c',storms:'17a',fog:'14a'}};
-const WX_PALE=['01a','01d','18a','02b','03b','04b','19a','07b','08b','09a','21b'];
+const WX_PALE=['01a','01d2','01e','18a','02b','03b','04b','19a','07b','08b','09a','21b'];
 function wxSun(ms,lat,lon){const R=Math.PI/180,d=ms/864e5-10957.5,g=(357.529+.98560028*d)*R,L=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=23.439*R,
   dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),H=((18.697374558+24.06570982441908*d)%24*15+lon)*R-ra;
   return Math.asin(Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(H))/R;}
@@ -7522,7 +7522,7 @@ function wxSun(ms,lat,lon){const R=Math.PI/180,d=ms/864e5-10957.5,g=(357.529+.98
 function wxEl(g,hr){const m=/^(\d+):(\d+)\s*(am|pm)?$/.exec(g.time||'')||[0,9,0,'am'],d=gameDate(g);return wxSun(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),(+m[1]%12)+(m[3]==='pm'||(!m[3]&&+m[1]===12)?12:0)-10+(hr||0),+m[2]),-28.05,153.43);}
 const wxIc=(c,el)=>c==='Sunny'||c==='Clear'?(el<-6?'Clear':el<10?'Sunset':'Sunny'):'';
 function wxSky(g,w){const el=wxEl(g),light=el>10?'day':el>-1?'golden':el>-6?'blue':'night',k={Sunny:'clear',Clear:'clear','Partly cloudy':'partly',Showers:'showers',Windy:'fair'}[w[0]]||'cloudy';
-  let img=WX_SKY[light][k];if(img==='01a'&&w[2]===0)img='01d';
+  let img=WX_SKY[light][k];if(img==='01a'&&w[2]===0)img='01d2';
   return {img,light,k,rain:k==='showers'?2:0,flash:false,stars:img==='16fm',deep:!WX_PALE.includes(img),speed:w[0]==='Windy'?'fast':k==='clear'?'slow':''};}
 function wxSkyCard(w){const s=w.sky,u=`background-image:url(img/wx/${s.img}.webp)`;
   return `<div class="wxsky${s.deep?' deep':''}${s.speed?' '+s.speed:''}">${s.stars?`<div class="wxs-bg" style="${u}"></div><div class="wxs-stars">${[[30,22,0],[42,70,1.1],[55,30,2.3],[64,80,.6],[93,72,1.7],[48,48,2.9],[64,16,3.4]].map(p=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:-${p[2]}s"></i>`).join('')}</div>`
