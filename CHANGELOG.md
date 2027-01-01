@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b200 · 1 Jan 2027
+
+- Forecast sky card: when it says Windy, a few leaves and fine dust blow across the photo in gusts (BACKLOG 492).
+
 ## main-b199 · 1 Jan 2027
 
 - Forecast sky card: new photos for rain and fog after dark, the clearest day shows the sun on the right, the clear night has six stars in place of seven, and golden hour Cloudy has a new photo (BACKLOG 491).
