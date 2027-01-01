@@ -4,6 +4,11 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b194 · 1 Jan 2027
+
+- Switching card says so: "Paying with Mastercard ending 8210." with Undo for 5 seconds (Joseph). Make this my usual card says so there too, as it does in Settings.
+- The PayID details match the card cost box: same text size, one line each, about half the height (Joseph, option B). A long PayID breaks at the @.
+
 ## main-b193 · 1 Jan 2027
 
 - Choose a card is now its own sheet that slides up over Join and pay, which stays underneath, dimmed (Joseph). Tap a card and the tick moves first, then the sheet slides down to show that card ready to pay with.
