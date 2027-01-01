@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b184 · 1 Jan 2027
+
+- Forecast sky card: the bluest clear sky is a brighter blue, so it sits with the other clear skies.
+
 ## main-b183 · 1 Jan 2027
 
 - The Forecast pop-up opens with a sky card, the same as TRIAL's: a real sky photo behind the temperature that matches the game's weather and time of day (day, golden hour, blue hour or night), with drifting clouds, drawn rain and stars. The light, the words and the icons follow the real sunrise and sunset: Sunny until sunset, then Clear, with a sun-on-the-horizon icon around sunrise and sunset and the moon once it is dark.
