@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b201 · 2 Jan 2027
+
+- Forecast sky card: a fine lightning bolt comes with each storm flash, from the cloud to the bottom of the card, drawn fresh each time. No sample game has storms yet, so it does not show until one does (BACKLOG 499).
+
 ## main-b200 · 1 Jan 2027
 
 - Forecast sky card: when it says Windy, a few leaves and fine dust blow across the photo in gusts (BACKLOG 492).
