@@ -4,6 +4,10 @@ One plain-English line per change. `/release` moves "Unreleased" under a build n
 
 ## Unreleased
 
+## main-b202 · 2 Jan 2027
+
+- Forecast sky card: when it rains and the wind is 30 km/h or more, the rain slants hard in gusts and a few leaves blow through. No sample game is both wet and windy yet, so it does not show until one is (BACKLOG 501).
+
 ## main-b201 · 2 Jan 2027
 
 - Forecast sky card: a fine lightning bolt comes with each storm flash, from the cloud to the bottom of the card, drawn fresh each time. No sample game has storms yet, so it does not show until one does (BACKLOG 499).
